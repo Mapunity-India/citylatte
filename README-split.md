@@ -7,9 +7,8 @@ urban local body, with its assets, wards, budgets and officials.
 
 - `india.html` — the home page: the mark, a search box and a Go button. It carries an index of
   the 167 cities built from the tree itself, so it cannot fall out of step with the pages.
-- `india-browse.html` — the previous home: a map of states, regions, districts and cities. Kept
-  for reference, no longer the entry point.
-- `sources.html`, `logo-compare.html`, `india-old.html` — reference and archive pages.
+
+- `sources.html`, `logo-compare.html` — reference pages.
 - `<state>/ulbs/` — **419 city pages**, each with its asset pages and, for Bengaluru South, 72 ward
   pages.
 - `<state>/missions/`, `<state>/panchayats/` — two Karnataka dashboards that are not cities; they are
