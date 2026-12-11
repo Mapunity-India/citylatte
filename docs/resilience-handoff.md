@@ -50,3 +50,14 @@ Mapunity's work into City Latte, which is not the intent.
 
 Until one of those exists, the merged snapshot in this repository is the record, and it is correct as
 of its last sync.
+
+## Status: the embed is live (11 December 2026)
+
+`?embed=1` is in place upstream. `karnataka/ulbs/bengaluru-south/resilience-live.html` frames it,
+the height message is received and the frame follows the content when the trigger tabs change — all
+verified in a browser. The hub card points at the live page; `resilience.html` remains as the record
+of the last merge.
+
+The frame carries no border and sits on the page's own cream, so there is no seam between it and the
+page. The embedded page credits Mapunity itself; the credit line under the frame says City Latte does
+not redraw the numbers.
