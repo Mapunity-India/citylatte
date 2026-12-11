@@ -20,7 +20,13 @@ urban local body, with its assets, wards, budgets and officials.
 pages, the 12 Meghalaya districts, MeghalAI, Regen and Public AI, and the 6 regional dashboards —
 225 pages. In future it will carry links back to the city pages rather than its own copies of them.
 
-## Known gap
+## Known gap — accepted for now
+
+Ashwin's call, 11 December 2026: the cross-repo links stay broken until the pages are hosted. Both
+sides will carry full URLs to the other once there is an address to point at; until then, treat a
+missing district or city page as expected rather than a fault.
+
+
 
 `india.html` still carries its district list — 204 of its 507 data-block links point at district
 pages that now live in District Mocha. They will 404 until the India page is repointed at cities,
