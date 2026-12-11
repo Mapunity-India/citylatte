@@ -33,14 +33,20 @@ Roughly 07:30, 12:30 and 17:30 IST. A hand-run sync is therefore always behind, 
 stale first — the standing trigger, the air-quality readings, the reservoir levels — are the parts the
 page exists to show.
 
-## Two things Mapunity could offer that would end the problem
+## The platform stays Mapunity's
 
-1. **An embed mode.** `?embed=1` rendering the body only, no header or footer, plus a `postMessage`
-   of its content height. The page can then be framed and stays live, with no sync at all.
-2. **A data endpoint.** `/data/cities/<slug>.json` with the day's trigger state, readings, reservoir
-   levels and events, with `Access-Control-Allow-Origin`. City Latte would draw those numbers in its
-   own type and layout — no iframe, no double header, no height handshake, and the numbers become
-   printable and quotable.
+The resilience platform is Mapunity's work, and City Latte does not re-present its data. So the
+integration is **framing, not absorption**: City Latte shows the live page and says whose it is; it
+does not redraw the trigger state, the readings or the reservoir levels in its own type.
+
+## The one thing that would end the sync problem
+
+**An embed mode.** `?embed=1` rendering the body only — no header, no footer, no outer padding — plus
+a `postMessage` of its content height so the frame sizes itself. The page can then be framed and stays
+live, with no sync at all, and Mapunity remains the publisher.
+
+A JSON endpoint was considered and set aside for that reason: it would move the presentation of
+Mapunity's work into City Latte, which is not the intent.
 
 Until one of those exists, the merged snapshot in this repository is the record, and it is correct as
 of its last sync.
