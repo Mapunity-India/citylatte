@@ -12,7 +12,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>District Mocha, City Latte</title>
+<title>City Latte</title>
 <style>
 :root {
   --font-display: 'Instrument Serif', Georgia, serif;
@@ -367,10 +367,10 @@ html,body{overflow-x:hidden}
 <header class="header">
   <div class="header__text">
     <div class="header__eyebrow">Public A.I.</div>
-    <h1 class="header__title">District Mocha, City Latte</h1>
-    <p class="header__sub">Brewing development dashboards for districts, bioregions and cities across India</p>
+    <h1 class="header__title">City Latte</h1>
+    <p class="header__sub">A page for every city in India &mdash; its budget, wards, works, schemes and the officials who run them</p>
   </div>
-  <img class="header__logo" src="logos/dmocha.jpg" alt="District Mocha">
+  <img class="header__logo" src="logos/city-latte.png" alt="City Latte">
 </header>
 
 <div class="ihome">
@@ -395,9 +395,8 @@ html,body{overflow-x:hidden}
     <div class="panel__head"><span class="panel__title" id="ct">Cities</span>
       <span class="panel__n" id="cn"></span></div>
     <div class="panel__body rows" id="cities"></div>
-    <p class="panel__note">Click a state on the map to list the districts we have pages for,
-      then a district to see its cities. To request a page we haven&rsquo;t built, ping me on
-      <a href="https://www.linkedin.com/in/ashwinmahesh" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    <p class="panel__note">Click a state on the map to list its districts, then a district to see its cities.
+      Cities with a page carry an arrow. To request one we haven&rsquo;t built, ping me on       <a href="https://www.linkedin.com/in/ashwinmahesh" target="_blank" rel="noopener">LinkedIn</a>.</p>
   </div>
 </div>
 </div>
@@ -534,6 +533,6 @@ paths.forEach(function(p){
 render(START, CAPITAL[START] || null);
 </script>
 
-<script src="shared-footer.js"></script>
+<script src="shared-footer-city.js"></script>
 </body>
 </html>
