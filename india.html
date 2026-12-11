@@ -94,10 +94,12 @@ q.focus();
 </script>
 <script src="shared-footer-city.js"></script>
 <script>
-/* the closing sentence of the about text, dropped on this page only */
+/* the standing 'Verify before official use' line, dropped on this page only */
 (function () {
-  var p = document.querySelector('.footer p');
-  if (p) p.innerHTML = p.innerHTML.replace(/ The goal of the project is[\s\S]*$/, '');
+  var ps = document.querySelectorAll('.footer p');
+  for (var i = 0; i < ps.length; i++) {
+    if (ps[i].textContent.indexOf('Verify before official use') === 0) { ps[i].parentNode.removeChild(ps[i]); break; }
+  }
 })();
 </script>
 </body>
