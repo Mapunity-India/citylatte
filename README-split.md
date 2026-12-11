@@ -16,9 +16,9 @@ urban local body, with its assets, wards, budgets and officials.
 
 ## What is not here
 
-**District Mocha** holds the district layer: 192 district pages, the 12 Meghalaya districts,
-MeghalAI, Regen and Public AI, and the 6 regional dashboards. In future it will carry links back to
-the city pages rather than its own copies of them.
+**District Mocha** holds the district layer at `github.com/appinmahesh/districtmocha`: 192 district
+pages, the 12 Meghalaya districts, MeghalAI, Regen and Public AI, and the 6 regional dashboards —
+225 pages. In future it will carry links back to the city pages rather than its own copies of them.
 
 ## Known gap
 
