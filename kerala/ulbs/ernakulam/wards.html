@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!-- wards | built 2026-11-07 19:21 IST -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wards &mdash; Kochi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 21px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:5px; border-top:5px solid #E88B1A; background:#1F7A33; }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:nowrap;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:200px;max-width:360px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:6px;padding:6px 12px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:1%;text-align:right;padding-left:4px;padding-right:6px}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 9px;border-radius:4px;opacity:.7}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+table.roads th.ty,table.roads td.ty{text-align:center;width:56px;padding-left:4px;padding-right:4px}
+/* every column but the ward name is centred — the note column stays left, it is prose */
+table.roads td.km,table.roads td.blank,table.roads td.sch{text-align:center}
+table.roads td[data-key$="::pop"]{text-align:center}
+table.roads th:nth-child(n+2):not(.note){text-align:center}
+table.roads td.ty input{cursor:pointer;width:15px;height:15px}
+table.roads th.ty{font-size:9px;white-space:normal;line-height:1.25}
+/* ---- register pages ---- */
+table.roads.reg{width:100%}
+table.roads.reg th[scope=row]{width:27%;white-space:normal;overflow-wrap:anywhere}
+table.roads.reg td.tag{width:150px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim)}
+table.roads.reg td.note{min-width:220px}
+
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+#tb-export{background:#111;color:#fff;border-color:#111;min-width:150px}
+  td.clin{font-family:var(--font-mono);font-size:12px;text-align:center}
+table.roads.reg th:nth-child(5),table.roads.reg td:nth-child(5){min-width:104px}
+table.roads.reg th:nth-child(6),table.roads.reg td:nth-child(6){min-width:110px}
+table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
+  .tabbar{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .tab{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    border:1px solid #cf9f20;background:#E88B1A;color:#111;padding:10px 20px;cursor:pointer;border-radius:8px 8px 0 0}
+  .tab:hover{background:#f0c34c}
+  .tab.on{background:#1F7A33;border-color:#9a1c26;color:#fff}
+  .tab.on:hover{background:#1F7A33}
+  .tabpanel[hidden]{display:none}
+  table.notes-tbl th[scope=row]{width:34%}
+  table.notes-tbl td.note{min-width:420px}
+  .wnum-h{width:52px}
+  td.wnum{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);text-align:center;width:52px}
+  td.wname{font-family:var(--font-display);font-size:16px;color:var(--text-bright)}
+  table.notes-tbl td.wname{width:30%}
+  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
+  .hero{padding-right:120px}
+  .hero__legend{margin:6px 0 0;font-size:13px}
+
+  .srcnote{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.3px;color:var(--muted);margin:14px 0 0;line-height:1.6;max-width:840px}
+
+  .srcnote{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.3px;color:var(--muted);margin:14px 0 0;line-height:1.6;max-width:840px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Kochi</div>
+      <h1 class="hero__title">Wards</h1>
+      <p class="hero__sub">Every ward in the corporation, with its area.</p>
+    </div>
+    <img class="hero__logo" src="../../../logos/city-latte.png" alt="City Latte">
+  </header>
+
+  <div class="tablewrap">
+    <table class="roads reg">
+      <thead><tr><th class="wnum-h">#</th><th>Ward</th><th>Area (sq km)</th></tr></thead>
+      <tbody>
+<tr data-row="w-1"><td class="wnum">1</td><td class="wname">Fort Kochi</td><td class="km">1.30</td></tr><tr data-row="w-2"><td class="wnum">2</td><td class="wname">Kalvathy</td><td class="km">0.37</td></tr><tr data-row="w-3"><td class="wnum">3</td><td class="wname">Earaveli</td><td class="km">0.20</td></tr><tr data-row="w-4"><td class="wnum">4</td><td class="wname">Karippalam</td><td class="km">0.37</td></tr><tr data-row="w-5"><td class="wnum">5</td><td class="wname">Mattancheri</td><td class="km">0.81</td></tr><tr data-row="w-6"><td class="wnum">6</td><td class="wname">Kochangadi</td><td class="km">0.36</td></tr><tr data-row="w-7"><td class="wnum">7</td><td class="wname">Cheralai</td><td class="km">0.70</td></tr><tr data-row="w-8"><td class="wnum">8</td><td class="wname">Panayappilly</td><td class="km">0.71</td></tr><tr data-row="w-9"><td class="wnum">9</td><td class="wname">Chakkamadom</td><td class="km">0.26</td></tr><tr data-row="w-10"><td class="wnum">10</td><td class="wname">Karauvelipady</td><td class="km">0.69</td></tr><tr data-row="w-11"><td class="wnum">11</td><td class="wname">Thoppumpady</td><td class="km">1.21</td></tr><tr data-row="w-12"><td class="wnum">12</td><td class="wname">Tharebagom</td><td class="km">1.03</td></tr><tr data-row="w-13"><td class="wnum">13</td><td class="wname">Kadebagom</td><td class="km">0.66</td></tr><tr data-row="w-14"><td class="wnum">14</td><td class="wname">Thazhappu</td><td class="km">0.60</td></tr><tr data-row="w-15"><td class="wnum">15</td><td class="wname">Edakochi North</td><td class="km">1.37</td></tr><tr data-row="w-16"><td class="wnum">16</td><td class="wname">Edakochi South</td><td class="km">1.37</td></tr><tr data-row="w-17"><td class="wnum">17</td><td class="wname">Perumpadappu</td><td class="km">0.71</td></tr><tr data-row="w-18"><td class="wnum">18</td><td class="wname">Konam</td><td class="km">0.88</td></tr><tr data-row="w-19"><td class="wnum">19</td><td class="wname">Palluruthy Kacheripady</td><td class="km">0.57</td></tr><tr data-row="w-20"><td class="wnum">20</td><td class="wname">Nambiapuram</td><td class="km">0.48</td></tr><tr data-row="w-21"><td class="wnum">21</td><td class="wname">Pullardesam</td><td class="km">0.79</td></tr><tr data-row="w-22"><td class="wnum">22</td><td class="wname">Mundamveli</td><td class="km">1.54</td></tr><tr data-row="w-23"><td class="wnum">23</td><td class="wname">Manassery</td><td class="km">0.61</td></tr><tr data-row="w-24"><td class="wnum">24</td><td class="wname">Moolamkuzhi</td><td class="km">0.79</td></tr><tr data-row="w-25"><td class="wnum">25</td><td class="wname">Chullikkal</td><td class="km">0.40</td></tr><tr data-row="w-26"><td class="wnum">26</td><td class="wname">Nazarat</td><td class="km">0.32</td></tr><tr data-row="w-27"><td class="wnum">27</td><td class="wname">Fort Kochi Veli</td><td class="km">0.71</td></tr><tr data-row="w-28"><td class="wnum">28</td><td class="wname">Amaravathy</td><td class="km">0.57</td></tr><tr data-row="w-29"><td class="wnum">29</td><td class="wname">Island North</td><td class="km">5.37</td></tr><tr data-row="w-30"><td class="wnum">30</td><td class="wname">Island South</td><td class="km">2.41</td></tr><tr data-row="w-31"><td class="wnum">31</td><td class="wname">Vaduthala West</td><td class="km">0.94</td></tr><tr data-row="w-32"><td class="wnum">32</td><td class="wname">Vaduthala East</td><td class="km">0.84</td></tr><tr data-row="w-33"><td class="wnum">33</td><td class="wname">Elamakkara North</td><td class="km">0.98</td></tr><tr data-row="w-34"><td class="wnum">34</td><td class="wname">Puthukalavattom</td><td class="km">1.28</td></tr><tr data-row="w-35"><td class="wnum">35</td><td class="wname">Ponekkara</td><td class="km">1.10</td></tr><tr data-row="w-36"><td class="wnum">36</td><td class="wname">Kunnumpuram</td><td class="km">2.08</td></tr><tr data-row="w-37"><td class="wnum">37</td><td class="wname">Edappally</td><td class="km">1.63</td></tr><tr data-row="w-38"><td class="wnum">38</td><td class="wname">Devankulangara</td><td class="km">1.47</td></tr><tr data-row="w-39"><td class="wnum">39</td><td class="wname">Karukapiili</td><td class="km">0.76</td></tr><tr data-row="w-40"><td class="wnum">40</td><td class="wname">Mamangalam</td><td class="km">1.01</td></tr><tr data-row="w-41"><td class="wnum">41</td><td class="wname">Padivattom</td><td class="km">1.02</td></tr><tr data-row="w-42"><td class="wnum">42</td><td class="wname">Vennala</td><td class="km">1.38</td></tr><tr data-row="w-43"><td class="wnum">43</td><td class="wname">Palarivattom</td><td class="km">1.27</td></tr><tr data-row="w-44"><td class="wnum">44</td><td class="wname">Karanakodam</td><td class="km">1.25</td></tr><tr data-row="w-45"><td class="wnum">45</td><td class="wname">Thammanam</td><td class="km">1.03</td></tr><tr data-row="w-46"><td class="wnum">46</td><td class="wname">Chakkaraparambu</td><td class="km">1.95</td></tr><tr data-row="w-47"><td class="wnum">47</td><td class="wname">Chalikkavattom</td><td class="km">0.64</td></tr><tr data-row="w-48"><td class="wnum">48</td><td class="wname">Ponnurunni East</td><td class="km">1.20</td></tr><tr data-row="w-49"><td class="wnum">49</td><td class="wname">Vyttila</td><td class="km">0.72</td></tr><tr data-row="w-50"><td class="wnum">50</td><td class="wname">Chambakkara</td><td class="km">0.71</td></tr><tr data-row="w-51"><td class="wnum">51</td><td class="wname">Poonithura</td><td class="km">1.24</td></tr><tr data-row="w-52"><td class="wnum">52</td><td class="wname">Vyttila Janatha</td><td class="km">1.35</td></tr><tr data-row="w-53"><td class="wnum">53</td><td class="wname">Ponnurunni</td><td class="km">1.41</td></tr><tr data-row="w-54"><td class="wnum">54</td><td class="wname">Elamkualam</td><td class="km">1.14</td></tr><tr data-row="w-55"><td class="wnum">55</td><td class="wname">Girinagar</td><td class="km">0.97</td></tr><tr data-row="w-56"><td class="wnum">56</td><td class="wname">Panampilly Nagar</td><td class="km">0.78</td></tr><tr data-row="w-57"><td class="wnum">57</td><td class="wname">Kadavanthra</td><td class="km">1.79</td></tr><tr data-row="w-58"><td class="wnum">58</td><td class="wname">Konthuruthy</td><td class="km">0.62</td></tr><tr data-row="w-59"><td class="wnum">59</td><td class="wname">Thevara</td><td class="km">0.54</td></tr><tr data-row="w-60"><td class="wnum">60</td><td class="wname">Perumanoor</td><td class="km">0.99</td></tr><tr data-row="w-61"><td class="wnum">61</td><td class="wname">Ravipuram</td><td class="km">1.50</td></tr><tr data-row="w-62"><td class="wnum">62</td><td class="wname">Ernakulam South</td><td class="km">1.23</td></tr><tr data-row="w-63"><td class="wnum">63</td><td class="wname">Gandhi Nagar</td><td class="km">1.66</td></tr><tr data-row="w-64"><td class="wnum">64</td><td class="wname">Kathrukadavu</td><td class="km">1.17</td></tr><tr data-row="w-65"><td class="wnum">65</td><td class="wname">Kaloor South</td><td class="km">1.48</td></tr><tr data-row="w-66"><td class="wnum">66</td><td class="wname">Ernakulam Central</td><td class="km">1.31</td></tr><tr data-row="w-67"><td class="wnum">67</td><td class="wname">Ernakulam North</td><td class="km">1.44</td></tr><tr data-row="w-68"><td class="wnum">68</td><td class="wname">Ayyappankavu</td><td class="km">1.68</td></tr><tr data-row="w-69"><td class="wnum">69</td><td class="wname">Thrikkanarvattom</td><td class="km">0.80</td></tr><tr data-row="w-70"><td class="wnum">70</td><td class="wname">Kaloor North</td><td class="km">0.75</td></tr><tr data-row="w-71"><td class="wnum">71</td><td class="wname">Elamakkara</td><td class="km">0.80</td></tr><tr data-row="w-72"><td class="wnum">72</td><td class="wname">Pottakuzhi</td><td class="km">0.60</td></tr><tr data-row="w-73"><td class="wnum">73</td><td class="wname">Pachalam</td><td class="km">0.89</td></tr><tr data-row="w-74"><td class="wnum">74</td><td class="wname">Thattazham</td><td class="km">0.72</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="srcnote">Ward boundaries from the corporation ward map, 74 wards, 78.3 sq km in all. The corporation was delimitated to 76 wards in 2025, so this file predates that revision.</p>
+</div>
+<script src="../../../shared-footer-city.js"></script>
+</body>
+</html>

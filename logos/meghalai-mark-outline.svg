@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 46" role="img" aria-label="MeghalAI">
+  <path d="M12 37.5 C8.5 37.5 6 34.5 6 31 C6 27.4 8.6 24.6 12.1 24.2 C12.4 19.2 16.4 15.2 21.4 14.8 C24 10.6 28.6 7.8 33.6 7.8 C39.6 7.8 44.8 11.6 47.2 17 C52 17.8 55.6 21.8 55.6 26.6 C55.6 32 51.2 37.5 45.4 37.5 Z"
+        fill="none" stroke="#2b2620" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="none" stroke="#2b2620" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="27" cy="26.5" r="5.4"/>
+    <path d="M32.7 20.9v11.2"/>
+    <path d="M40.6 22.6v9.5"/>
+  </g>
+  <circle cx="40.6" cy="18.9" r="1.76" fill="#2b2620"/>
+</svg>

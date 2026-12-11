@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schemes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 28px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:nowrap;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:280px;max-width:420px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:6px;padding:6px 12px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:1%;text-align:right;padding-left:4px;padding-right:6px}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 9px;border-radius:4px;opacity:.7}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+table.roads th.ty,table.roads td.ty{text-align:center;width:56px;padding-left:4px;padding-right:4px}
+table.roads td.ty input{cursor:pointer;width:15px;height:15px}
+table.roads th.ty{font-size:9px;white-space:normal;line-height:1.25}
+/* ---- register pages ---- */
+table.roads.reg{width:100%}
+table.roads.reg th[scope=row]{width:52%;white-space:normal;overflow-wrap:anywhere}
+table.roads.reg td.tag{width:150px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim)}
+table.roads.reg td.note{min-width:220px}
+
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+#tb-export{background:#111;color:#fff;border-color:#111;min-width:150px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+
+
+
+
+
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__eyebrow">Bengaluru Central</div>
+    <h1 class="hero__title">Schemes</h1>
+    <p class="hero__sub">Financial aid, grants and welfare expenditure, seeded from the 2026-27 budget speech</p>
+  </header>
+
+  <div class="exportbar"><button class="tb" id="tb-export">Create JSON</button></div>
+
+  <div class="toolbar">
+    <span class="tb-status" id="tb-status"></span>
+  </div>
+
+  <div class="tablewrap"><table class="roads reg">
+    <thead><tr><th class="">Scheme</th><th class="tag">Category</th><th class="note">Update Notes</th></tr></thead>
+    <tbody>
+      <tr data-row="goal-60"><th scope="row" contenteditable="true" data-key="goal-60::scheme">28 UPHCs and 49 Namma Clinics — free check-ups, medicines, maternal and child care, disease control</th><td class="tag" contenteditable="true" data-key="goal-60::category" data-ph="[to fill]">Health</td><td class="note" contenteditable="true" data-key="goal-60::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-61"><th scope="row" contenteditable="true" data-key="goal-61::scheme">Dialysis center in Gandhinagar; free physiotherapy with APD organization; school health check-ups</th><td class="tag" contenteditable="true" data-key="goal-61::category" data-ph="[to fill]">Health</td><td class="note" contenteditable="true" data-key="goal-61::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-63"><th scope="row" contenteditable="true" data-key="goal-63::scheme">Shelter homes and protection centers; Indira Canteens — affordable meals for daily wage workers and students</th><td class="tag" contenteditable="true" data-key="goal-63::category" data-ph="[to fill]">Health</td><td class="note" contenteditable="true" data-key="goal-63::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-84"><th scope="row" contenteditable="true" data-key="goal-84::scheme">Free textbooks, notebooks, uniforms, bags, shoes, socks and sweaters</th><td class="tag" contenteditable="true" data-key="goal-84::category" data-ph="[to fill]">Public Education</td><td class="note" contenteditable="true" data-key="goal-84::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-87"><th scope="row" contenteditable="true" data-key="goal-87::scheme">Sports coaching — badminton, karate, cricket, swimming; free sports kits for talented athletes</th><td class="tag" contenteditable="true" data-key="goal-87::category" data-ph="[to fill]">Public Education</td><td class="note" contenteditable="true" data-key="goal-87::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-52"><th scope="row" contenteditable="true" data-key="goal-52::scheme">3,464 sanitation workers; regularisation of eligible workers; biometric attendance; ID cards and health insurance</th><td class="tag" contenteditable="true" data-key="goal-52::category" data-ph="[to fill]">Sanitation</td><td class="note" contenteditable="true" data-key="goal-52::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-78"><th scope="row" contenteditable="true" data-key="goal-78::scheme">Individual houses for 500 beneficiaries — ₹10 Cr sanitation workers, ₹17 Cr SC/ST, ₹5.50 Cr OBC, ₹3.20 Cr specially-abled</th><td class="tag" contenteditable="true" data-key="goal-78::category" data-ph="[to fill]">Social Welfare</td><td class="note" contenteditable="true" data-key="goal-78::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-79"><th scope="row" contenteditable="true" data-key="goal-79::scheme">School fees ₹4.50 Cr + scholarships ₹3 Cr + free laptops ₹4 Cr + economically disadvantaged ₹1.50 Cr + senior citizens ₹0.90 Cr + shelter homes ₹1.80 Cr</th><td class="tag" contenteditable="true" data-key="goal-79::category" data-ph="[to fill]">Social Welfare</td><td class="note" contenteditable="true" data-key="goal-79::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-80"><th scope="row" contenteditable="true" data-key="goal-80::scheme">Electric two-wheelers for SC/ST women and sanitation workers; e-vending vehicles for street vendors</th><td class="tag" contenteditable="true" data-key="goal-80::category" data-ph="[to fill]">Social Welfare</td><td class="note" contenteditable="true" data-key="goal-80::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-81"><th scope="row" contenteditable="true" data-key="goal-81::scheme">Sarathi scheme ₹4.50 Cr (450 auto-rickshaws/cars) + retro-fitted three-wheelers ₹3.50 Cr + sewing machines ₹1.80 Cr + musical instruments ₹1 Cr</th><td class="tag" contenteditable="true" data-key="goal-81::category" data-ph="[to fill]">Social Welfare</td><td class="note" contenteditable="true" data-key="goal-81::note" data-ph="[to fill]"></td></tr>
+      <tr data-row="goal-77"><th scope="row" contenteditable="true" data-key="goal-77::scheme">Tree canopy ₹11.50 Cr + 50,000 roadside saplings ₹3.50 Cr; 25,000 nursery saplings for free distribution; heritage tree care</th><td class="tag" contenteditable="true" data-key="goal-77::category" data-ph="[to fill]">Urban Forestry</td><td class="note" contenteditable="true" data-key="goal-77::note" data-ph="[to fill]"></td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="road__src"><span class="lbl">Source</span> Budget Speech 2026-27 for Bengaluru Central.</p>
+
+<div class="xpanel" id="xpanel" hidden>
+    <div class="xpanel__box">
+      <div class="xpanel__head"><span>Your edits &mdash; copy the text below</span><button class="tb" id="xp-close">Close</button></div>
+      <textarea id="xp-text" spellcheck="false"></textarea>
+      <div class="xpanel__foot"><button class="tb" id="xp-copy">Copy</button><button class="tb" id="xp-dl">Download .json</button><span class="xpanel__msg" id="xp-msg"></span></div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='schemes-v1';
+  var DELKEY=KEY+'-deleted';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  var deleted=[];try{deleted=JSON.parse(localStorage.getItem(DELKEY)||'[]');}catch(e){}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));status();}catch(e){}}
+  function saveDeleted(){try{localStorage.setItem(DELKEY,JSON.stringify(deleted));}catch(e){}}
+  function status(){var n=Object.keys(saved).length;var t=n?(n+' edit'+(n>1?'s':'')+' saved'):'';if(deleted.length)t+=(t?' \u00b7 ':'')+deleted.length+' deleted';var el=document.getElementById('tb-status');if(el)el.textContent=t;}
+  function wire(c){
+    var k=c.getAttribute('data-key');if(c.disabled)return;
+    if(c.tagName==='INPUT'){if(saved[k]!==undefined)c.checked=!!saved[k];c.addEventListener('change',function(){saved[k]=this.checked;persist();});return;}
+    if(saved[k]!==undefined)c.textContent=saved[k];
+    c.addEventListener('input',function(){if(this.textContent.trim()==='')this.innerHTML='';saved[this.getAttribute('data-key')]=this.textContent;persist();});
+    c.addEventListener('blur',function(){saved[this.getAttribute('data-key')]=this.textContent;persist();});
+  }
+  function wireAll(){var c=document.querySelectorAll('[data-key]');for(var i=0;i<c.length;i++)wire(c[i]);}
+  function applyDeleted(){document.querySelectorAll('tr[data-row]').forEach(function(tr){if(deleted.indexOf(tr.getAttribute('data-row'))>=0)tr.remove();});}
+  wireAll();applyDeleted();status();
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-delrow]');if(!b)return;
+    var slug=b.getAttribute('data-delrow');
+    if(!confirm('Delete this row?'))return;
+    if(deleted.indexOf(slug)<0)deleted.push(slug);saveDeleted();
+    var tr=b.closest('tr');if(tr)tr.remove();
+    Object.keys(saved).forEach(function(k){if(k.indexOf(slug+'::')===0)delete saved[k];});
+    persist();
+  });
+  document.getElementById('tb-export').addEventListener('click',function(){
+    var p={file:'works-v1.html',key:KEY,exported_at:new Date().toISOString(),cells:saved,deleted:deleted};
+    var ta=document.getElementById('xp-text');ta.value=JSON.stringify(p,null,2);
+    document.getElementById('xpanel').hidden=false;document.getElementById('xp-msg').textContent='';ta.focus();ta.select();
+  });
+  document.getElementById('xp-close').addEventListener('click',function(){document.getElementById('xpanel').hidden=true;});
+  document.getElementById('xp-copy').addEventListener('click',function(){
+    var ta=document.getElementById('xp-text'),msg=document.getElementById('xp-msg');ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){msg.textContent='Copied';},function(){msg.textContent=ok?'Copied':'Press Ctrl+C to copy';});}
+    else{msg.textContent=ok?'Copied':'Press Ctrl+C to copy';}
+  });
+  document.getElementById('xp-dl').addEventListener('click',function(){
+    var msg=document.getElementById('xp-msg');
+    try{var b=new Blob([document.getElementById('xp-text').value],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='schemes-edits.json';
+      document.body.appendChild(a);a.click();a.remove();msg.textContent='Downloaded';
+    }catch(e){msg.textContent='Download blocked - use Copy';}
+  });
+  document.querySelectorAll('[data-addrow]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.closest('.rowtools').previousElementSibling.querySelector('table');
+      var id='row-'+Date.now();
+      var tr=document.createElement('tr');tr.setAttribute('data-row',id);
+      var h=document.createElement('th');h.scope='row';h.setAttribute('contenteditable','true');h.setAttribute('data-key',id+'::name');h.textContent='[new lake]';tr.appendChild(h);
+      ['area'].forEach(function(k){var td=document.createElement('td');td.setAttribute('contenteditable','true');td.setAttribute('data-key',id+'::'+k);td.setAttribute('data-ph','[to fill]');tr.appendChild(td);});
+      ['fence','path','sewage'].forEach(function(k){var td=document.createElement('td');td.className='ty';var inp=document.createElement('input');inp.type='checkbox';inp.setAttribute('data-key',id+'::'+k);td.appendChild(inp);tr.appendChild(td);});
+      var del=document.createElement('td');del.className='rowdel';del.innerHTML='<button class="rowdel__btn" data-delrow="'+id+'" title="Delete row">&times;</button>';tr.appendChild(del);
+      t.querySelector('tbody').appendChild(tr);wireAll();h.focus();
+    });
+  });
+})();
+</script>
+<script src="../../../../shared-footer-city.js"></script>
+</body>
+</html>

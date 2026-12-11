@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bengaluru West &mdash; Budget 2026-27 | City Latte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: 'Instrument Serif', Georgia, 'Noto Serif Kannada', serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    --bg: #faf9f7; --ink: #2b2620; --muted: #6b635a; --line: #e8e4de;
+    --accent: #b05529; --accent-soft: #f6e8e0; --card: #ffffff;
+    --kn: #8a7f6f;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg); color: var(--ink); line-height: 1.55;
+  }
+  .page{ max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px; }
+
+  /* Hero — compressed, monitoring style */
+  .hero { padding: 20px 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 28px; position:relative;margin: 0 0 34px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+  .hero__text { min-width: 0; }
+  .hero__logo { height: 108px; width: auto; margin: 0; flex-shrink: 0; }
+  @media (max-width: 640px) { .hero { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .hero__logo { height: 110px; } }
+  .eyebrow { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--ink); font-family: var(--font-mono); margin-bottom: 6px; font-weight: 700; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(28px,4vw,40px); font-weight: 400; margin: 2px 0; line-height:1.15;
+    color: var(--accent); }
+  .hero .sub { font-size: 15px; color: var(--muted); margin-top: 0; }
+  .hero .facts { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-family: sans-serif; }
+
+  /* KPI strip */
+  .kpi-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-bottom: 32px;
+    position: relative; }
+  .kpi { background: var(--accent-soft); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+    border-radius: 0;
+    padding: 14px 12px; text-align: center; }
+  .kpi .val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--ink); }
+  .kpi .val small { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .kpi .label { font-size: 10.5px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1px; margin-top: 4px; font-family: var(--font-mono); }
+
+  /* Sections */
+  .section { margin: 32px 0; }
+  .section-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin-bottom: 4px; color: var(--accent); }
+  .section-intro { font-size: 13px; color: var(--muted); max-width: 820px; margin-bottom: 14px; }
+
+  /* Budget tables */
+  table { width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--line); overflow: hidden; }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); padding: 12px 14px; border-bottom: 2px solid var(--line);
+    font-family: var(--font-mono); text-align: left; }
+  th.num, td.num { text-align: center; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  tr:last-child td, tr.total-row td { border-bottom: none; }
+  tr:hover td { background: var(--accent-soft); }
+  tr.total-row td { border-top: 2px solid var(--line); font-weight: 600; }
+  .minibar { height: 3px; background: var(--accent); border-radius: 2px;
+    margin-top: 5px; }
+
+  /* Side-by-side budget tables */
+  .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 0; }
+  .budget-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 0; overflow: hidden; }
+  .budget-card h3 { font-family: var(--font-display); font-size: 17px; font-weight: 400; padding: 14px 20px; background: var(--accent-soft);
+    border-bottom: 1px solid var(--line); }
+  .budget-card table { border: none; }
+  .budget-card th { font-size: 10.5px; }
+  .budget-card th:first-child, .budget-card td:first-child { text-align: left; }
+  .budget-card td { font-size: 13px; padding: 9px 10px; }
+  .budget-card table { margin: 14px 20px 18px; width: calc(100% - 40px); }
+  @media (max-width: 720px) { .budget-grid { grid-template-columns: 1fr; } }
+
+  /* Section cards */
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .section-card--full { grid-column: 1 / -1; }
+  @media (max-width: 900px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; }
+    .section-card--full .item-list { columns: 1 !important; } }
+  .section-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+    border-radius: 8px; padding: 0; overflow: hidden; }
+  .section-card--full .item-list { columns: 2; column-gap: 40px; padding: 0 20px 18px; }
+  .section-card--full .item-list li { break-inside: avoid; }
+  .section-card__head { display: flex; justify-content: space-between;
+    align-items: flex-start; padding: 14px 20px; background: var(--accent-soft);
+    border-bottom: 1px solid var(--line); }
+  .section-card__name { font-family: var(--font-display); font-size: 17px; font-weight: 400; }
+  .section-card__kn { font-family: var(--font-display); font-size: 14px; color: var(--kn); font-weight: 400; line-height: 1.3; }
+  .section-card__amount { font-size: 18px; font-weight: 700; white-space: nowrap;
+    color: var(--accent); }
+  .section-card__amount.muted { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .item-list { list-style: none; padding: 14px 20px 18px; }
+  .item-list li { font-size: 13.5px; padding: 7px 0; border-bottom: 1px dashed var(--line);
+    color: var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .item-list li:last-child { border-bottom: none; }
+  .item-list .item-text { flex: 1; min-width: 0; display: flex; align-items: baseline; }
+  .item-list .num-tag { color: var(--muted); font-size: 11px; font-family: var(--font-mono);
+    flex-shrink: 0; min-width: 26px; }
+  .item-list .item-desc { flex: 1; min-width: 0; }
+  .item-list .amt { font-family: var(--font-mono); font-weight: 600; color: var(--accent);
+    font-size: 13px; white-space: nowrap; flex-shrink: 0; min-width: 95px; text-align: right; }
+  .footer { position:relative;  margin-top: 56px; padding: 32px 0 40px;
+    font-size: 12px; color: var(--muted); font-family: var(--font-body); }
+.footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:2px; border-top:2px solid #E9B422; border-bottom:2px solid #B3212D; background:rgba(0,0,0,0.12); }
+  .footer p { margin: 0 0 6px; max-width: 820px; line-height: 1.5; }
+html,body{overflow-x:hidden}
+/* ---- Karnataka state colours ---- */
+.kpi { border-top: none; position: relative; padding-top: 24px; }
+  .kpi-grid::before { content:''; position:absolute; z-index:1; top:0; left:0; right:0; height:5px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+.kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:5px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+.rb-dot { width:10px; height:10px; border-radius:50%; background:#b05529; flex-shrink:0; }
+.rb-link { margin-left:auto; font-size:11.5px; color:inherit; text-decoration:none; border-bottom:1px solid #b05529; white-space:nowrap; }
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero__text">
+<div class="eyebrow"><a href="index.html" style="color:inherit;text-decoration:none;">&larr; Bengaluru West</a></div>
+    <h1>Bengaluru West</h1>
+<p class="sub">A dashboard of the city’s projects and other initiatives in the current financial year.</p>
+    </div>
+    <img class="hero__logo" src="../../../logos/dmocha.jpg" alt="District Mocha">
+  </div>
+
+  
+<div class="kpi-grid">
+    <div class="kpi"><div class="val">2026-27</div><div class="label">Fiscal Year</div></div>
+    <div class="kpi"><div class="val">₹4,732.82 <small> Cr</small></div><div class="label">Revenue</div></div>
+    <div class="kpi"><div class="val">₹4,732.73 <small> Cr</small></div><div class="label">Expenditure</div></div>
+    <div class="kpi"><div class="val">112</div><div class="label">Wards</div></div>
+    <div class="kpi"><div class="val">115</div><div class="label">Budget Goals</div></div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Budget at a Glance</h2>
+    <p class="section-intro">The city's expected revenue sources and its plans for expenditure.</p>
+    <div class="budget-grid">
+      <div class="budget-card">
+        <h3>Receipts — Money In</h3>
+        <table>
+          <thead><tr>
+            <th>Source of Revenue</th><th class="num">Amount</th><th class="num">%</th>
+          </tr></thead>
+          <tbody>
+      <tr>
+        <td>Non-Tax Revenue</td>
+        <td class="num">₹1,305.21 Cr
+          <div class="minibar" style="width:55.0%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">27.58%</td>
+      </tr>
+
+      <tr>
+        <td>Property Tax, Cesses, and Tax-Related Income</td>
+        <td class="num">₹1,074.80 Cr
+          <div class="minibar" style="width:45.3%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">22.71%</td>
+      </tr>
+
+      <tr>
+        <td>Capital Grants from Karnataka Government</td>
+        <td class="num">₹1,034.99 Cr
+          <div class="minibar" style="width:43.6%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">21.87%</td>
+      </tr>
+
+      <tr>
+        <td>Extraordinary Receipts</td>
+        <td class="num">₹931.53 Cr
+          <div class="minibar" style="width:39.3%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">19.68%</td>
+      </tr>
+
+      <tr>
+        <td>Grants from Government of India</td>
+        <td class="num">₹224.56 Cr
+          <div class="minibar" style="width:9.5%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">4.74%</td>
+      </tr>
+
+      <tr>
+        <td>Revenue Grants from Karnataka Government</td>
+        <td class="num">₹161.73 Cr
+          <div class="minibar" style="width:6.8%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">3.42%</td>
+      </tr>
+
+      <tr class="total-row">
+        <td>Total Receipts</td>
+        <td class="num">₹4,732.82 Cr</td>
+        <td class="num">100%</td>
+      </tr></tbody>
+        </table>
+      </div>
+      <div class="budget-card">
+        <h3>Allocations — Money Out</h3>
+        <table>
+          <thead><tr>
+            <th>Expenditure Category</th><th class="num">Amount</th><th class="num">%</th>
+          </tr></thead>
+          <tbody>
+      <tr>
+        <td>Public Works / Developmental Works</td>
+        <td class="num">₹2,834.68 Cr
+          <div class="minibar" style="width:55.0%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">59.90%</td>
+      </tr>
+
+      <tr>
+        <td>Operations &amp; Maintenance Costs</td>
+        <td class="num">₹531.26 Cr
+          <div class="minibar" style="width:10.3%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">11.23%</td>
+      </tr>
+
+      <tr>
+        <td>Establishment Expenses</td>
+        <td class="num">₹488.54 Cr
+          <div class="minibar" style="width:9.5%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">10.32%</td>
+      </tr>
+
+      <tr>
+        <td>Solid Waste Management Costs</td>
+        <td class="num">₹322.00 Cr
+          <div class="minibar" style="width:6.2%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">6.80%</td>
+      </tr>
+
+      <tr>
+        <td>Program (Health, Education, Welfare) Costs</td>
+        <td class="num">₹243.49 Cr
+          <div class="minibar" style="width:4.7%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">5.14%</td>
+      </tr>
+
+      <tr>
+        <td>Repayment of Deposits and Taxes</td>
+        <td class="num">₹158.56 Cr
+          <div class="minibar" style="width:3.1%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">3.35%</td>
+      </tr>
+
+      <tr>
+        <td>Administrative Costs</td>
+        <td class="num">₹154.21 Cr
+          <div class="minibar" style="width:3.0%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">3.26%</td>
+      </tr>
+
+      <tr class="total-row">
+        <td>Total Expenditure</td>
+        <td class="num">₹4,732.73 Cr</td>
+        <td class="num">100%</td>
+      </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Goals from the Budget Speech</h2>
+    <p class="section-intro">All 115 numbered goals, with their original numbering from the speech.</p>
+    <div class="cards-grid">
+    <div class="section-card section-card--full">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Revenue</div>
+          <div class="section-card__kn">ಕಂದಾಯ</div>
+        </div>
+        <div class="section-card__amount">₹3,508.30 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">1</span><span class="item-desc">Revenue collection target for 2026-27 — standardized operating procedures, staff training, bringing out-of-tax-net properties into taxation</span></span><span class="amt">₹1,964.60 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">2</span><span class="item-desc">B-Khata to A-Khata conversion under the state government's decision — confirms property rights, raises property values and access to bank loans</span></span><span class="amt">₹563.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">21</span><span class="item-desc">Premium FAR revenue under the new government policy, for the all-round development of Bengaluru</span></span><span class="amt">₹380.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">20</span><span class="item-desc">Urban Planning approvals — building and layout plans, plinth and occupation certificates plus e-Swathu single-site plans for revenue land and B-Khata properties</span></span><span class="amt">₹254.20 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">22</span><span class="item-desc">Single Window Approval system for citizens</span></span><span class="amt">₹200.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">9</span><span class="item-desc">Private commercial advertisements under the Greater Bengaluru Area (Advertisement) Rules 2025, permitted through tenders</span></span><span class="amt">₹116.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">3</span><span class="item-desc">New e-Khata accounts — online submission of documents for public land properties, under a new registration provision</span></span><span class="amt">₹18.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">23</span><span class="item-desc">Urban Design Cell and Master Plan preparation — city's share through the G.B.A.</span></span><span class="amt">₹5.50 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">8</span><span class="item-desc">Chain-link fencing for vacant plots, including BDA-transferred properties, to protect assets from encroachment</span></span><span class="amt">₹5.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">10</span><span class="item-desc">Skywalks at 50 public-demand locations, with commercial advertising on the skywalks</span></span><span class="amt">₹2.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">4</span><span class="item-desc">Digital IT application for contactless permissions — community halls, city building rentals, land leases, stadium and film-shooting bookings</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">5</span><span class="item-desc">122 computers and 83 printers via tender for revenue inspectors and the e-Office system — faster online services and document management</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">6</span><span class="item-desc">1,946 city assets — buildings, schools, hospitals, playgrounds, parks, lakes, dhobighats and other properties</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">7</span><span class="item-desc">Comprehensive digital asset survey with GIS maps and precise IDs; web portal and mobile app for the public; legal action to repossess encroached assets</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">16</span><span class="item-desc">~75% of vehicles entering Bengaluru from other states and cities pass through Tumkur Road, Mysore Road and Magadi Road within city limits</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">17</span><span class="item-desc">Old-limit constituencies fully developed; Rajarajeshwari Nagar and Yeshwanthpur on the periphery with partial development and future opportunities</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">18</span><span class="item-desc">Revised master plan being prepared jointly with the other four cities' Urban Planning Departments</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">19</span><span class="item-desc">Master Plan road widening — Ittamadu (10 to 18 m, 5 km), Kurubarahalli (12 to 24 m, 1.4 km), Mahalakshmipura (15 to 24 m, 3 km), Hanumanth Nagar (12 to 18 m, 4.5 km), Herohalli (9.5 to 15 m, 0.9 km), Thyagarajanagar (12 to 24 m, 1.27 km), Hosakerehalli to ORR (12 to 24 m, 1.9 km), Katriguppe to 50 Feet Road (12 to 24 m, 0.78 km)</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Administration</div>
+          <div class="section-card__kn">ಆಡಳಿತ</div>
+        </div>
+        <div class="section-card__amount">₹6.00 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">28</span><span class="item-desc">Brand Bengaluru – Tech Bengaluru — IT Cell and Integrated Command and Control Center under the G.B.A.</span></span><span class="amt">₹6.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">24</span><span class="item-desc">Cadre &amp; Recruitment (C&amp;R) process finalization and recruitment to fill vacancies; training and performance monitoring for timely public services</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">25</span><span class="item-desc">Timely training from reputed institutions — administrative skills, capacity building and personality development of staff</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">26</span><span class="item-desc">Staff transfers as per government transfer guidelines, with transparency through the counselling process</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">27</span><span class="item-desc">Attendance-management application for timely staff attendance and engagement in duty</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Land Acquisition and TDR</div>
+          <div class="section-card__kn">ಭೂಸ್ವಾಧಿನ</div>
+        </div>
+        <div class="section-card__amount">₹20.00 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">13</span><span class="item-desc">Land acquisition reserve — enabling road widening, circle development, commercial assets and multi-level car parking systems</span></span><span class="amt">₹20.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">11</span><span class="item-desc">TDR cell under the competent commissioner; TDR/DRC provided for acquired properties as per the 07/02/2026 circular</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">12</span><span class="item-desc">Land purchase facilitated through Distribution of Development Rights Certificates (TDR); a dedicated TDR Exchange Cell</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">14</span><span class="item-desc">Digitised identification of land for acquisition, Forms 1 and 3 notifications, and provisional approval orders</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">15</span><span class="item-desc">Complete TDR/DRC information available online — public sale and purchase in a transparent TDR/DRC marketplace</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Public Relations</div>
+          <div class="section-card__kn">ಸಾರ್ವಜನಿಕ ಸಂಪರ್ಕ</div>
+        </div>
+        <div class="section-card__amount muted"></div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">40</span><span class="item-desc">Information flow via digital media, social networks and IT — clear, timely information on city plans and services</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">41</span><span class="item-desc">Facebook and X (Twitter) accounts plus a dedicated e-newsletter on the city's development works</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">42</span><span class="item-desc">Monthly digital news bulletins on programs, projects, achievements and public services</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card section-card--full">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Public Works</div>
+          <div class="section-card__kn">ಸಾರ್ವಜನಿಕ ಕಾಮಗಾರಿಗಳು</div>
+        </div>
+        <div class="section-card__amount">₹1,613.49 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">91</span><span class="item-desc">Special Infrastructure Capital Support Scheme (ASICS) — arterial and sub-arterial major roads and other basic infrastructure</span></span><span class="amt">₹667.74 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">93</span><span class="item-desc">CM's Infrastructure Development Scheme (CMIDS) — 174.49 km of ward roads</span></span><span class="amt">₹317.25 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">95</span><span class="item-desc">Ward development — ₹1.50 Cr capital works and ₹75.00 L maintenance per ward (₹168.00 Cr + ₹85.50 Cr)</span></span><span class="amt">₹253.50 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">89</span><span class="item-desc">Municipal bonds of ₹200.00 Cr with ₹26.00 Cr GoI incentive (₹13 Cr per ₹100 Cr of bonds) — total used for capital works</span></span><span class="amt">₹226.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">94</span><span class="item-desc">Beautification of 175 junctions, upgradation of 500 km pedestrian paths and 100 skywalks over three years — this year's share</span></span><span class="amt">₹50.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">101</span><span class="item-desc">Kempegowda Bhavan at Hampinagar Ward-133, Vijayanagar Assembly Constituency</span></span><span class="amt">₹25.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">115</span><span class="item-desc">50-bed maternity and children's hospital in Yeshwanthpur Assembly Constituency — ₹10.00 Cr reserved this year</span></span><span class="amt">₹20.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">105</span><span class="item-desc">Additional development of the Kumbalagodu electric crematorium, Yeshwanthpur Assembly Constituency</span></span><span class="amt">₹10.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">92</span><span class="item-desc">Widening of main and sub-main roads to reduce traffic congestion</span></span><span class="amt">₹8.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">107</span><span class="item-desc">Comprehensive development of Malleshwaram Assembly Constituency</span></span><span class="amt">₹5.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">108</span><span class="item-desc">Comprehensive development of Rajarajeshwari Nagar Assembly Constituency</span></span><span class="amt">₹5.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">111</span><span class="item-desc">Ganesh Public Playground, Kengeri — green grass, electric lighting, seating and sports equipment; rental revenue for the city</span></span><span class="amt">₹5.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">112</span><span class="item-desc">Dr. Rajkumar Kalakshetra and overall development of Rajajinagar Assembly Constituency</span></span><span class="amt">₹5.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">109</span><span class="item-desc">Comprehensive development of Dasarahalli Assembly Constituency</span></span><span class="amt">₹4.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">86</span><span class="item-desc">Multi-purpose building at P.F. Layout, Govindarajanagar constituency — function hall, dining area and terrace play area; revenue-generating</span></span><span class="amt">₹3.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">113</span><span class="item-desc">Observation tower at Kumaraswamy Park, Hanumanthanagar Ward-102 — completing the Amrita Nagarothana construction with amenities</span></span><span class="amt">₹3.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">96</span><span class="item-desc">Transit-Oriented Development at Goraguntepalya — pedestrian-friendly paths, feeder bus services, metro-station parking and road widening</span></span><span class="amt">₹2.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">103</span><span class="item-desc">Rooftop solar at 5 human crematoria and 1 animal crematorium; phased solar for all city buildings</span></span><span class="amt">₹2.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">97</span><span class="item-desc">Demolition of the dilapidated bridge over the major stormwater drain in Vidyanagar, Ward 39 – Chokkasandra, and construction of a new bridge</span></span><span class="amt">₹1.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">114</span><span class="item-desc">Multi-purpose building at Thyagarajanagar Ward-104 — legislator's office, MP's office and auditorium</span></span><span class="amt">₹1.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">84</span><span class="item-desc">Department goal — innovative technical methods, reduced project costs, safe construction and maintenance of city buildings, roads, pedestrian paths and bridges</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">85</span><span class="item-desc">Vijayanagar constituency 2025-26 works — 215-foot flagpole at Chandra Layout Circle (₹5.00 Cr) and air-conditioned shopping building for street vendors at Vijayanagar Market (₹11.00 Cr)</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">87</span><span class="item-desc">Basavanagudi constituency — sports building at Chennamanakere Layout (₹11.30 Cr): 222.75 m skating track and shooting centre (₹7.30 Cr), badminton and table-tennis courts (₹4.00 Cr)</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">88</span><span class="item-desc">Padmanabhanagar (Yediyur Division) — A.N.K. Community Hall opposite Yediyur Lake (₹26.50 Cr) and Kari Sandra Maternity Hospital (₹12.00 Cr)</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">90</span><span class="item-desc">Karnataka Water Security and Resilience (Jalasiri) — World Bank/ADB externally aided projects: retaining walls, water harvesting, nature-based solutions, culverts and SWD flood control in Rajarajeshwari Nagar and Dasarahalli zones</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">98</span><span class="item-desc">Tender-based parking in markets and commercial areas per constituency — disciplined parking with EV and parking-fee revenue</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">99</span><span class="item-desc">10 towing vehicles (one per assembly constituency, on contract) with the traffic police to clear no-parking and abandoned vehicles</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">100</span><span class="item-desc">Multi-level car parking systems at suitable locations to end roadside parking problems</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">102</span><span class="item-desc">QR codes on all road nameplates — citizen services and the officers and staff behind daily utility services</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">104</span><span class="item-desc">1,12,119 sodium street lights to LED under 'Foundation for a Green Future' — approximately 65.95% electricity savings</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">106</span><span class="item-desc">Dr. Rajkumar Auditorium rejuvenation under PPP; auditoriums in all constituencies upgraded with modern sound, lighting and seating — local talent plus revenue</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">110</span><span class="item-desc">Gyanasoudha Sports Activity Center and Auditorium, Nagarabhavi — pilot with professional event managers, quality sports training and modern facilities</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Sanitation</div>
+          <div class="section-card__kn">ಸ್ವಚ್ಛತೆ</div>
+        </div>
+        <div class="section-card__amount">₹325.00 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">31</span><span class="item-desc">Solid Waste Management organisation — modern equipment, vehicles and technology for waste collection, segregation, recycling and scientific disposal</span></span><span class="amt">₹300.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">30</span><span class="item-desc">Mechanical sweepers — purchase via tenders plus one rental sweeper per assembly constituency for arterial and sub-arterial roads</span></span><span class="amt">₹25.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">29</span><span class="item-desc">4,754 Pourakarmikas — daily cleaning of roads, drains, public places and residential areas</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">32</span><span class="item-desc">10 transfer stations, one per assembly constituency, for efficient scientific collection and transport, coordinated with BSWML</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Lakes</div>
+          <div class="section-card__kn">ಕೆರೆಗಳ ವಿಭಾಗ</div>
+        </div>
+        <div class="section-card__amount">₹21.25 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">58</span><span class="item-desc">Lake development — ₹10.00 Cr annual maintenance and ₹6.25 Cr boundary wire fencing</span></span><span class="amt">₹16.25 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">60</span><span class="item-desc">Yediyur and Chikkallasandra lakes — clearing encroachments, desilting for storage capacity and phased comprehensive development</span></span><span class="amt">₹5.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">55</span><span class="item-desc">49 lakes across eight assembly constituencies — rejuvenation, development, ecosystem conservation and biodiversity</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">56</span><span class="item-desc">2025-26 — chain-link fencing for 4 lakes (₹4.20 Cr, in progress); Brand Bengaluru development of 3 lakes (₹9.40 Cr, completed)</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">57</span><span class="item-desc">2025-26 development of 8 lakes (₹14.50 Cr) — ₹3.00 Cr of works completed, remainder to be completed this year</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">59</span><span class="item-desc">Lake rejuvenation works — aerators, bio-enzymes, digital water-quality equipment, sluice gates, CCTVs and public spaces</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Health</div>
+          <div class="section-card__kn">ಆರೋಗ್ಯ</div>
+        </div>
+        <div class="section-card__amount">₹133.73 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">76</span><span class="item-desc">6 of 15 hospitals upgraded under Brand Bengaluru (Srirampura Referral, Azadnagar, Nandini Layout, Palace Guttahalli, Moodalapalya, M.C. Layout) — ₹64.68 Cr works, ₹27.29 Cr machinery, ₹3.76 Cr vehicles and software; ₹35.00 Cr reserved this year</span></span><span class="amt">₹95.73 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">80</span><span class="item-desc">Jayadeva Institute of Cardiology regional centre at BBMP Multi-Specialty Hospital, Govindarajanagar — ₹15.00 Cr state + ₹10.00 Cr city</span></span><span class="amt">₹25.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">79</span><span class="item-desc">Mosquito control — gangmen and autos per division for spraying, fogging and power spraying; Brand Bengaluru upgrades of health centers and Namma Clinics</span></span><span class="amt">₹9.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">78</span><span class="item-desc">Central Clinical Command Center in Sadashivanagar and 28 smart virtual clinics, extended to 20 more health centers</span></span><span class="amt">₹4.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">75</span><span class="item-desc">3 referral hospitals, 11 maternity hospitals and 1 multi-specialty hospital — 50,000 pregnant women examined, 7,000 deliveries and about 1 lakh outpatients treated free annually</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">77</span><span class="item-desc">44 UPHCs and 77 Namma Clinics — National Health Mission programs: immunization, TB and vector-borne disease control, anti-rabies vaccines, AIDS, tobacco, blindness and mental health programs</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Horticulture</div>
+          <div class="section-card__kn">ತೋಟಗಾರಿಕೆ</div>
+        </div>
+        <div class="section-card__amount">₹65.02 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">47</span><span class="item-desc">496 parks — maintenance ₹47.45 Cr, development and upgrading ₹6.32 Cr, wire fencing ₹3.25 Cr (2025-26: ₹36.71 Cr and ₹24.41 Cr)</span></span><span class="amt">₹57.02 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">54</span><span class="item-desc">Comprehensive development of Anjaneya Temple Park, UAS Park, Kuvempu Park and Kirloskar Colony Park, Mahalakshmi Layout constituency</span></span><span class="amt">₹5.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">51</span><span class="item-desc">Rainwater harvesting units in 20 parks at ₹10.00 lakhs each — water conservation and sustainable park maintenance</span></span><span class="amt">₹2.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">48</span><span class="item-desc">Miyawaki forests with native species in each constituency — parks, schools and vacant roadside spaces</span></span><span class="amt">₹1.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">49</span><span class="item-desc">Specially-abled-friendly parks per division, pet parks and libraries for senior citizens</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">50</span><span class="item-desc">Pay &amp; Use EV charging point stations at city offices, grounds and properties</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">52</span><span class="item-desc">Cycle tracks at 5 locations per division and around Nayandahalli Lake, Govindarajanagar constituency</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">53</span><span class="item-desc">Special programs by private institutions in parks and playgrounds — public entertainment plus city revenue</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Education Department</div>
+          <div class="section-card__kn">ಶಿಕ್ಷಣ</div>
+        </div>
+        <div class="section-card__amount">₹49.35 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">74</span><span class="item-desc">Total allocation for education in the 2026-27 budget</span></span><span class="amt">₹44.35 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">67</span><span class="item-desc">3-day 'Karnataka Darshana' educational tour for high school students — Kituru Karnataka, Kalyan Karnataka and Coastal Karnataka (replacing the one-day tour)</span></span><span class="amt">₹2.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">73</span><span class="item-desc">Additional floor and necessary facilities for the city school in Kempambudi Ward-101, Basavanagudi constituency</span></span><span class="amt">₹2.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">68</span><span class="item-desc">5 'Smart Schools' — Shaktiganapati Nagar, Sriramapura, Kodandarampura, Basavanagudi and Vijayanagar</span></span><span class="amt">₹1.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">61</span><span class="item-desc">8,205 students in 28 kindergarten, 5 primary and 10 high schools, 5 pre-university colleges, and 1 degree and 1 post-graduate college</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">62</span><span class="item-desc">Smart education — digital boards in schools and colleges; SDMCs and CDCs trained by the Azim Premji Foundation</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">63</span><span class="item-desc">Merit incentives — ₹25,000 for SSLC toppers, ₹35,000 for 2nd-year PUC toppers and ₹35,000 for final-degree toppers</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">64</span><span class="item-desc">NGO partnership — health check-ups, medicines, sanitary napkins and new toilets for primary and high school students</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">65</span><span class="item-desc">CBSE public school in Srirampura with Bharatiya Vidya Bhavan — 30 students per year under BBMP quota, city pays ₹7,000 per student fee</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">66</span><span class="item-desc">Student health check-ups via city PHCs and Namma Clinic doctors; free Ayushman Bharat health insurance for students and parents</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">69</span><span class="item-desc">'Safe School' scheme in phases — CCTV surveillance, security measures, cleanliness and safe infrastructure</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">70</span><span class="item-desc">Environmentally friendly digital libraries within each zone of the city</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">71</span><span class="item-desc">'Shuchi Program' — free sanitary pads for girl students from 5th standard to PG, plus sanitary-pad incinerators</span></span><span class="amt">&nbsp;</span></li>
+<li><span class="item-text"><span class="num-tag">72</span><span class="item-desc">Hobby sports and arts training — skating, badminton, karate, music, theatre, cricket, swimming — with equipment kits</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div>
+
+    <div class="section-card section-card--full">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Welfare</div>
+          <div class="section-card__kn">ಕಲ್ಯಾಣ</div>
+        </div>
+        <div class="section-card__amount">₹651.96 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">33</span><span class="item-desc">Welfare programs — educational, financial and health grants for SC/ST, Pourakarmikas, backward classes, minorities, EWS, women and specially-abled persons, plus basic infrastructure works</span></span><span class="amt">₹334.99 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">35</span><span class="item-desc">Basic infrastructure development works in areas where SC/ST, Pourakarmikas, backward classes, minorities and specially-abled persons reside</span></span><span class="amt">₹150.97 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">34</span><span class="item-desc">Single-house scheme — ₹5.00 lakh assistance each; Amrita Mahotsava ₹5.00 lakh for landless buyers of government housing-complex units</span></span><span class="amt">₹71.64 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">37</span><span class="item-desc">Health programs, fee reimbursement (1st standard to higher education), laptops for degree students, women's skill training (driving, beautician, fashion design), free electric two-wheelers for working women and Pourakarmikas, sewing machines, scholarships for intellectually disabled children, entrepreneur grants, health insurance, prosthetic limbs and foreign-education grants</span></span><span class="amt">₹47.17 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">36</span><span class="item-desc">Adapted two-wheelers and electric wheelchairs for specially-abled persons; Sarathi autos and cars for all classes; general-category and third-gender beneficiaries</span></span><span class="amt">₹23.34 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">38</span><span class="item-desc">High-quality e-vending vehicles for street vendors, with well-equipped vending zones to prevent traffic congestion</span></span><span class="amt">₹13.35 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">39</span><span class="item-desc">Financial assistance including the Kempegowda Study Centre and other grant-in-aid institutions</span></span><span class="amt">₹10.50 Cr</span></li></ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card__head">
+        <div>
+          <div class="section-card__name">Animal Husbandry</div>
+          <div class="section-card__kn">ಪಶು ಸಂಗೋಪನೆ</div>
+        </div>
+        <div class="section-card__amount">₹3.12 Cr</div>
+      </div>
+      <ul class="item-list"><li><span class="item-text"><span class="num-tag">83</span><span class="item-desc">Shelter with 500 capacity for stray dogs and an ABC (Animal Birth Control) center for 200 surgeries</span></span><span class="amt">₹2.00 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">81</span><span class="item-desc">ABC (Animal Birth Control – Anti Rabies) and AR programs in all wards — a completely rabies-free, cruelty-free, human-animal friendly society</span></span><span class="amt">₹1.12 Cr</span></li>
+<li><span class="item-text"><span class="num-tag">82</span><span class="item-desc">At least one model Animal Husbandry ward per constituency (20 total); sterilisation and ABC+AR vaccination of 70% of stray dogs; free vaccination for adopted dogs; licensed hygienic meat shops; pet-friendly park per constituency</span></span><span class="amt">&nbsp;</span></li></ul>
+    </div></div>
+  </div>
+
+  <script src="../shared-footer.js"></script>
+
+</div>
+</body>
+</html>

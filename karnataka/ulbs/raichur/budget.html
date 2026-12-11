@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raichur &mdash; Budget 2026-27 | City Latte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: 'Instrument Serif', Georgia, 'Noto Serif Kannada', serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    --bg: #faf9f7; --ink: #2b2620; --muted: #6b635a; --line: #e8e4de;
+    --accent: #b05529; --accent-soft: #f6e8e0; --card: #ffffff;
+    --kn: #8a7f6f;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg); color: var(--ink); line-height: 1.55;
+  }
+  .page{ max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px; }
+
+  /* Hero — compressed, monitoring style */
+  .hero { padding: 20px 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 28px; position:relative;margin: 0 0 34px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+  .hero__text { min-width: 0; }
+  .hero__logo { height: 108px; width: auto; margin: 0; flex-shrink: 0; }
+  @media (max-width: 640px) { .hero { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .hero__logo { height: 110px; } }
+  .eyebrow { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--ink); font-family: var(--font-mono); margin-bottom: 6px; font-weight: 700; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(28px,4vw,40px); font-weight: 400; margin: 2px 0; line-height:1.15;
+    color: var(--accent); }
+  .hero .sub { font-size: 15px; color: var(--muted); margin-top: 0; }
+  .hero .facts { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-family: sans-serif; }
+
+  /* KPI strip */
+  .kpi-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-bottom: 32px;
+    position: relative; }
+  .kpi { background: var(--accent-soft); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+    border-radius: 0;
+    padding: 14px 12px; text-align: center; }
+  .kpi .val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--ink); }
+  .kpi .val small { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .kpi .label { font-size: 10.5px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1px; margin-top: 4px; font-family: var(--font-mono); }
+
+  /* Sections */
+  .section { margin: 32px 0; }
+  .section-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin-bottom: 4px; color: var(--accent); }
+  .section-intro { font-size: 13px; color: var(--muted); max-width: 820px; margin-bottom: 14px; }
+
+  /* Budget tables */
+  table { width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--line); overflow: hidden; }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); padding: 12px 14px; border-bottom: 2px solid var(--line);
+    font-family: var(--font-mono); text-align: left; }
+  th.num, td.num { text-align: center; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  tr:last-child td, tr.total-row td { border-bottom: none; }
+  tr:hover td { background: var(--accent-soft); }
+  tr.total-row td { border-top: 2px solid var(--line); font-weight: 600; }
+  .minibar { height: 3px; background: var(--accent); border-radius: 2px;
+    margin-top: 5px; }
+
+  /* Side-by-side budget tables */
+  .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 0; }
+  .budget-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 0; overflow: hidden; }
+  .budget-card h3 { font-family: var(--font-display); font-size: 17px; font-weight: 400; padding: 14px 20px; background: var(--accent-soft);
+    border-bottom: 1px solid var(--line); }
+  .budget-card table { border: none; }
+  .budget-card th { font-size: 10.5px; }
+  .budget-card th:first-child, .budget-card td:first-child { text-align: left; }
+  .budget-card td { font-size: 13px; padding: 9px 10px; }
+  .budget-card table { margin: 14px 20px 18px; width: calc(100% - 40px); }
+  @media (max-width: 720px) { .budget-grid { grid-template-columns: 1fr; } }
+
+  /* Section cards */
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .section-card--full { grid-column: 1 / -1; }
+  @media (max-width: 900px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; }
+    .section-card--full .item-list { columns: 1 !important; } }
+  .section-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+    border-radius: 8px; padding: 0; overflow: hidden; }
+  .section-card--full .item-list { columns: 2; column-gap: 40px; padding: 0 20px 18px; }
+  .section-card--full .item-list li { break-inside: avoid; }
+  .section-card__head { display: flex; justify-content: space-between;
+    align-items: flex-start; padding: 14px 20px; background: var(--accent-soft);
+    border-bottom: 1px solid var(--line); }
+  .section-card__name { font-family: var(--font-display); font-size: 17px; font-weight: 400; }
+  .section-card__kn { font-family: var(--font-display); font-size: 14px; color: var(--kn); font-weight: 400; line-height: 1.3; }
+  .section-card__amount { font-size: 18px; font-weight: 700; white-space: nowrap;
+    color: var(--accent); }
+  .section-card__amount.muted { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .item-list { list-style: none; padding: 14px 20px 18px; }
+  .item-list li { font-size: 13.5px; padding: 7px 0; border-bottom: 1px dashed var(--line);
+    color: var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .item-list li:last-child { border-bottom: none; }
+  .item-list .item-text { flex: 1; min-width: 0; display: flex; align-items: baseline; }
+  .item-list .num-tag { color: var(--muted); font-size: 11px; font-family: var(--font-mono);
+    flex-shrink: 0; min-width: 26px; }
+  .item-list .item-desc { flex: 1; min-width: 0; }
+  .item-list .amt { font-family: var(--font-mono); font-weight: 600; color: var(--accent);
+    font-size: 13px; white-space: nowrap; flex-shrink: 0; min-width: 95px; text-align: right; }
+  .footer { position:relative;  margin-top: 56px; padding: 32px 0 40px;
+    font-size: 12px; color: var(--muted); font-family: var(--font-body); }
+.footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:2px; border-top:2px solid #E9B422; border-bottom:2px solid #B3212D; background:rgba(0,0,0,0.12); }
+  .footer p { margin: 0 0 6px; max-width: 820px; line-height: 1.5; }
+html,body{overflow-x:hidden}
+/* ---- Karnataka state colours ---- */
+.kpi { border-top: none; position: relative; padding-top: 24px; }
+  .kpi-grid::before { content:''; position:absolute; z-index:1; top:0; left:0; right:0; height:5px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+.kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:5px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero__text">
+      <div class="eyebrow"><a href="index.html" style="color:inherit;text-decoration:none;">&larr; Raichur</a></div>
+      <h1>Raichur</h1>
+      <p class="sub">A dashboard of the city's budget for 2026-27 — from its own Budget Summary Statement and function-wise estimates.</p>
+    </div>
+    <img class="hero__logo" src="../../../logos/dmocha.jpg" alt="District Mocha">
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">2026-27</div><div class="label">Fiscal Year</div></div>
+    <div class="kpi"><div class="val">₹440.24 <small> Cr</small></div><div class="label">Total Budget</div></div>
+    <div class="kpi"><div class="val">₹139.47 <small> Cr</small></div><div class="label">Revenue Receipts</div></div>
+    <div class="kpi"><div class="val">₹142.86 <small> Cr</small></div><div class="label">Revenue Payments</div></div>
+    <div class="kpi"><div class="val">35</div><div class="label">Wards</div></div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Budget at a Glance</h2>
+    <p class="section-intro">The city's money in and money out for 2026-27, from the Budget Summary Statement (KMF 79). Money received during the year totals ₹40,896.82 lakh; with the opening balance of ₹3,127.01 lakh carried forward from 2025-26, funds available and payments each total ₹44,023.83 lakh, and the year ends with ₹133.20 lakh earmarked as the priority works list.</p>
+    <div class="budget-grid">
+      <div class="budget-card">
+        <h3>Receipts — Money In</h3>
+        <table>
+          <thead><tr>
+            <th>Source of Receipts</th><th class="num">Amount</th><th class="num">%</th>
+          </tr></thead>
+          <tbody>
+      <tr>
+        <td>Capital receipts (grants and asset-related)</td>
+        <td class="num">₹236.15 Cr
+          <div class="minibar" style="width:100%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">57.7%</td>
+      </tr>
+      <tr>
+        <td>Revenue receipts (taxes, grants-in-aid, fees)</td>
+        <td class="num">₹139.47 Cr
+          <div class="minibar" style="width:59.1%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">34.1%</td>
+      </tr>
+      <tr>
+        <td>Extraordinary receipts</td>
+        <td class="num">₹33.34 Cr
+          <div class="minibar" style="width:14.1%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">8.2%</td>
+      </tr>
+      <tr class="total-row">
+        <td>Total Receipts</td>
+        <td class="num">₹408.97 Cr</td>
+        <td class="num">100%</td>
+      </tr>
+</tbody>
+        </table>
+        <p class="muted" style="margin:0 20px 10px 30px;font-size:13px;">*Opening Balance - ₹31.27 Cr</p>
+      </div>
+      <div class="budget-card">
+        <h3>Allocations — Money Out</h3>
+        <table>
+          <thead><tr>
+            <th>Expenditure Category</th><th class="num">Amount</th><th class="num">%</th>
+          </tr></thead>
+          <tbody>
+      <tr>
+        <td>Capital payments (works and asset creation)</td>
+        <td class="num">₹262.70 Cr
+          <div class="minibar" style="width:59.7%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">59.7%</td>
+      </tr>
+      <tr>
+        <td>Revenue payments (establishment, O&amp;M, programmes)</td>
+        <td class="num">₹142.86 Cr
+          <div class="minibar" style="width:32.5%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">32.5%</td>
+      </tr>
+      <tr>
+        <td>Extraordinary payments</td>
+        <td class="num">₹33.34 Cr
+          <div class="minibar" style="width:7.6%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">7.6%</td>
+      </tr>
+      <tr>
+        <td>Priority works list (closing balance)</td>
+        <td class="num">₹1.33 Cr
+          <div class="minibar" style="width:0.5%;margin-left:auto;margin-right:auto;"></div>
+        </td>
+        <td class="num">0.3%</td>
+      </tr>
+      <tr class="total-row">
+        <td>Total Payments</td>
+        <td class="num">₹440.24 Cr</td>
+        <td class="num">100%</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+            <h2 class="section-title">Function-wise Highlights</h2>
+    <p class="section-intro">Where the money goes — the major spending functions of the 2026-27 budget, in crores of rupees, spanning revenue, capital and extraordinary accounts. Card totals are the sum of the rows shown.</p>
+    <div class="cards-grid">
+      <div class="section-card">
+        <div class="section-card__head">
+          <span class="section-card__name">Street Lighting †</span>
+          <span class="section-card__amount">₹99.06 Cr</span>
+        </div>
+        <ul class="item-list">
+          <li><span class="item-text"><span class="item-desc">KPTCL power for street lights</span></span><span class="amt">₹36.77 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Street light maintenance</span></span><span class="amt">₹32.38 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Supply of LED street lights</span></span><span class="amt">₹19.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Street lighting & traffic lights — capital works</span></span><span class="amt">₹8.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Repairs, painting & others</span></span><span class="amt">₹1.50 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Rentals & maintenance</span></span><span class="amt">₹1.41 Cr</span></li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <div class="section-card__head">
+          <span class="section-card__name">Water Supply †</span>
+          <span class="section-card__amount">₹87.45 Cr</span>
+        </div>
+        <ul class="item-list">
+          <li><span class="item-text"><span class="item-desc">Distribution mains & pipes — capital</span></span><span class="amt">₹20.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Water works — others (capital)</span></span><span class="amt">₹15.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Underground drainage lines — capital</span></span><span class="amt">₹15.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Electricals & pumping machinery — capital</span></span><span class="amt">₹10.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Treatment plants, OHTs & source works — capital</span></span><span class="amt">₹5.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Public taps — capital</span></span><span class="amt">₹5.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Water purifying material</span></span><span class="amt">₹7.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">STP operation — outsourced</span></span><span class="amt">₹3.70 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Salaries & wages (water supply)</span></span><span class="amt">₹2.25 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Distribution O&M — outsourced</span></span><span class="amt">₹2.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Office & sanitation consumption</span></span><span class="amt">₹1.50 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Water works cleaning</span></span><span class="amt">₹1.00 Cr</span></li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <div class="section-card__head">
+          <span class="section-card__name">Roads, Footpaths & Drains †</span>
+          <span class="section-card__amount">₹66.10 Cr</span>
+        </div>
+        <ul class="item-list">
+          <li><span class="item-text"><span class="item-desc">Roads, pavements & footpaths — capital</span></span><span class="amt">₹30.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Storm water drains — capital</span></span><span class="amt">₹8.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Drains & causeways — capital</span></span><span class="amt">₹5.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Other fixed assets — capital</span></span><span class="amt">₹5.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Road infrastructure maintenance</span></span><span class="amt">₹7.04 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Roads repairs & maintenance</span></span><span class="amt">₹6.43 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Consultancy & supervision</span></span><span class="amt">₹2.11 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Salaries</span></span><span class="amt">₹1.41 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Street-side drain repairs</span></span><span class="amt">₹1.13 Cr</span></li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <div class="section-card__head">
+          <span class="section-card__name">Sanitation & Solid Waste †</span>
+          <span class="section-card__amount">₹48.83 Cr</span>
+        </div>
+        <ul class="item-list">
+          <li><span class="item-text"><span class="item-desc">SWM fixed assets — capital</span></span><span class="amt">₹30.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Outsourced SWM operations</span></span><span class="amt">₹8.03 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Power & fuel — SWM plants & vehicles</span></span><span class="amt">₹8.35 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Salaries</span></span><span class="amt">₹1.55 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Dumping & drying charges</span></span><span class="amt">₹0.90 Cr</span></li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <div class="section-card__head">
+          <span class="section-card__name">General Administration †</span>
+          <span class="section-card__amount">₹33.69 Cr</span>
+        </div>
+        <ul class="item-list">
+          <li><span class="item-text"><span class="item-desc">Salaries & allowances</span></span><span class="amt">₹15.74 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Leave encashment & retirement benefits</span></span><span class="amt">₹6.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Electricity</span></span><span class="amt">₹1.90 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Rent, taxes & insurance</span></span><span class="amt">₹2.08 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Misc & programme expenses</span></span><span class="amt">₹2.07 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Printing, stationery & office</span></span><span class="amt">₹1.57 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Repairs — buildings & parks</span></span><span class="amt">₹2.00 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">IT & data entry operations</span></span><span class="amt">₹0.80 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Advertisement & publicity</span></span><span class="amt">₹0.65 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Audit, legal & consultancy</span></span><span class="amt">₹0.66 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Council expenses</span></span><span class="amt">₹0.22 Cr</span></li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <div class="section-card__head">
+          <span class="section-card__name">Sewerage & Drain Cleaning †</span>
+          <span class="section-card__amount">₹6.70 Cr</span>
+        </div>
+        <ul class="item-list">
+          <li><span class="item-text"><span class="item-desc">Complementary sewerage works</span></span><span class="amt">₹1.35 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Jet & vacuum machine cleaning</span></span><span class="amt">₹1.35 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">New sewerage works</span></span><span class="amt">₹1.15 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Repair works</span></span><span class="amt">₹1.05 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Infrastructure repairs & maintenance</span></span><span class="amt">₹1.21 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Grating post — SWM daily grant</span></span><span class="amt">₹0.59 Cr</span></li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <div class="section-card__head">
+          <span class="section-card__name">Property Tax Administration †</span>
+          <span class="section-card__amount">₹4.09 Cr</span>
+        </div>
+        <ul class="item-list">
+          <li><span class="item-text"><span class="item-desc">Property tax survey</span></span><span class="amt">₹1.80 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Tax administration — salaries</span></span><span class="amt">₹1.59 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Other & miscellaneous</span></span><span class="amt">₹0.70 Cr</span></li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <div class="section-card__head">
+          <span class="section-card__name">Public Health †</span>
+          <span class="section-card__amount">₹1.56 Cr</span>
+        </div>
+        <ul class="item-list">
+          <li><span class="item-text"><span class="item-desc">Salaries & allowances</span></span><span class="amt">₹1.41 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Hospital services — contributions</span></span><span class="amt">₹0.16 Cr</span></li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <div class="section-card__head">
+          <span class="section-card__name">Welfare & Slum Development †</span>
+          <span class="section-card__amount">₹1.22 Cr</span>
+        </div>
+        <ul class="item-list">
+          <li><span class="item-text"><span class="item-desc">Slum improvement works</span></span><span class="amt">₹0.70 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">SC/ST development (1% fund)</span></span><span class="amt">₹0.30 Cr</span></li>
+          <li><span class="item-text"><span class="item-desc">Backward classes development (2% fund)</span></span><span class="amt">₹0.22 Cr</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="section-intro" style="margin-top:10px;">† These cards were transcribed by AI from dense scans of the function-wise statements and carry digit-level uncertainty; some rows could not be read reliably and smaller rows are omitted, so cards need not add up to the Budget at a Glance totals. Verify against the print original before official use.</p>
+  </div>
+
+  <script src="../shared-footer.js"></script>
+
+</div>
+</body>
+</html>

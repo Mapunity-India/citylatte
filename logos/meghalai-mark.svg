@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 46" role="img" aria-label="MeghalAI">
+  <mask id="meghalai-clear" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="46">
+    <rect width="64" height="46" fill="#fff"/>
+    <rect x="17.5" y="14" width="25" height="17.5" rx="5" fill="#000"/>
+  </mask>
+  <g fill="#2b2620" fill-opacity="0.5" mask="url(#meghalai-clear)">
+    <path d="M13 7.98 Q15.375 3.05 17.75 7.98 Q20.125 3.05 22.5 7.98 Q24.875 3.05 27.25 7.98 Q29.625 3.05 32 7.98 Q42.45 12.23 32 12.4 Q21.55 12.23 13 7.98 Z"/>
+    <path d="M11 35.71 Q13.625 30.78 16.25 35.71 Q18.875 30.78 21.5 35.71 Q24.125 30.78 26.75 35.71 Q29.375 30.78 32 35.71 Q43.55 39.96 32 40.13 Q20.45 39.96 11 35.71 Z"/>
+  </g>
+  <g transform="translate(-4.025 0) translate(0 28.4) scale(1 0.9) translate(0 -28.4)">
+    <g fill="none" stroke="#2b2620" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.4 28.4 27 16.33 32.6 28.4"/>
+      <path d="M23.6 23.98h6.8"/>
+      <path d="M38.46 21.35v7.05"/>
+    </g>
+    <circle cx="38.46" cy="16.6" r="1.6" fill="#2b2620"/>
+  </g>
+</svg>

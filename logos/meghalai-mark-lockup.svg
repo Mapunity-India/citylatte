@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 36" role="img" aria-label="MeghalAI">
+  <g fill="#2b2620" transform="translate(-2,0)">
+    <circle cx="16" cy="20.5" r="9.2"/>
+    <circle cx="27.5" cy="23" r="7.2"/>
+    <circle cx="8" cy="24.6" r="5"/>
+    <rect x="8" y="22" width="21.5" height="9" rx="4.5"/>
+  </g>
+  <g fill="none" stroke="#2b2620" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M39 31 46.6 10 54.2 31"/>
+    <path d="M42.1 23.6h9"/>
+    <path d="M61.5 10v21"/>
+  </g>
+</svg>

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<!-- lakes register | built 2026-10-31 10:34 IST | 50 lakes -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 28px;margin:0 0 18px;border-bottom:1px solid var(--border-bright);position:relative}
+.hero::after{content:'';position:absolute;left:-24px;right:-24px;bottom:0;height:2px;border-top:4px solid #E9B422;border-bottom:4px solid #B3212D;background:rgba(0,0,0,0.12)}
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+.ph{font-style:italic;color:var(--text-dim)}
+
+/* ---- legend ---- */
+.legend-link{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:12px;letter-spacing:.4px;
+  color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);cursor:pointer}
+.legend-link:hover{color:var(--text-bright);border-bottom-color:var(--text-bright)}
+.lg-overlay{position:fixed;inset:0;background:rgba(12,10,9,.45);display:none;align-items:center;justify-content:center;
+  padding:24px;z-index:60}
+.lg-overlay.open{display:flex}
+.lg-box{background:var(--surface);border-radius:14px;max-width:640px;width:100%;max-height:84vh;overflow:auto;
+  padding:26px 28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.lg-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:4px}
+.lg-title{font-family:var(--font-display);font-size:26px;color:var(--text-bright)}
+.lg-close{border:none;background:none;font-size:24px;line-height:1;color:var(--text-dim);cursor:pointer;padding:0 4px}
+.lg-close:hover{color:var(--accent)}
+.lg-sub{font-size:13px;color:var(--text-dim);margin-bottom:18px;line-height:1.5}
+.lg-grid{display:grid;grid-template-columns:96px 1fr;gap:10px 16px;align-items:baseline}
+.lg-k{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--text-bright)}
+.lg-v{font-size:13.5px;color:var(--text);line-height:1.45}
+.lg-note{margin-top:18px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--text-dim);line-height:1.5}
+@media (max-width:560px){ .lg-grid{grid-template-columns:74px 1fr} }
+.lg-tabbar{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.lg-tab{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  border:1px solid #cf9f20;background:#E9B422;color:#111;padding:6px 13px;cursor:pointer;border-radius:6px 6px 0 0}
+.lg-tab:hover{background:#f0c34c}
+.lg-tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+.lg-tab.on:hover{background:#B3212D}
+.lg-panel[hidden]{display:none}
+.lg-grid--states{align-items:start}
+.lg-grid--states .lg-k{display:flex;align-items:center;justify-content:flex-end}
+.lg-grid--states .lg-v{padding-top:1px}
+.sw{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #111}
+
+/* ---- squares: needed (terracotta) / done (green) / not needed (grey) ---- */
+.imp{display:inline-block;width:15px;height:15px;padding:0;border-radius:3px;cursor:pointer;
+  border:1px solid transparent;background:transparent}
+.imp[data-state="needed"]{background:#b05529;border-color:#8f4520}
+.imp[data-state="ongoing"]{background:#E9B422;border-color:#C99A1E}
+.imp[data-state="done"]{background:#65a30d;border-color:#4d7c0f}
+.imp[data-state="notneeded"]{background:#d6d3d1;border-color:#b8b3ae}
+table.roads th.yn-h{border-left:1px solid var(--border-bright);width:130px;text-align:center}
+#tab-around table.roads{width:auto;min-width:52%}
+#tab-around table.roads th:first-child{width:300px}
+#tab-around table.roads th:nth-child(2),#tab-around table.roads td:nth-child(2){width:110px}
+table.roads td.yn-cell{border-left:1px solid var(--border-bright);text-align:center}
+button.yn{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.6px;
+  min-width:56px;padding:4px 8px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--border-bright);background:var(--surface);color:var(--text-dim)}
+button.yn[data-state="no"]{background:#2f6b4f;border-color:#245540;color:#fff}
+button.yn[data-state="yes"]{background:#b3212d;border-color:#8f1b24;color:#fff}
+button.yn:hover{filter:brightness(1.08)}
+.imp:hover{outline:2px solid rgba(0,0,0,.18);outline-offset:1px}
+
+/* ---- tabs ---- */
+.tabbar{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.tab{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+  border:1px solid #cf9f20;background:#E9B422;color:#111;padding:10px 20px;cursor:pointer;
+  border-radius:8px 8px 0 0}
+.tab:hover{background:#f0c34c}
+.tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+.tab.on:hover{background:#B3212D}
+.tabpanel[hidden]{display:none}
+
+/* ---- table ---- */
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:normal!important;line-height:1.3;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+
+/* column widths — 296 + 156 + 8x60 = 932px, the page width.
+   The square pitch came down 10% (67 -> 60) and the 56px that freed went to AREA. */
+#tab-water table.roads th:nth-child(1),#tab-water table.roads td:nth-child(1){width:296px}
+#tab-water table.roads th:nth-child(2),#tab-water table.roads td:nth-child(2){width:156px}
+#tab-water table.roads th:nth-child(n+3):nth-child(-n+10),#tab-water table.roads td:nth-child(n+3):nth-child(-n+10){width:60px}
+/* tab 2 — 296 + 6x106 = 932px */
+#tab-access table.roads th:nth-child(1),#tab-access table.roads td:nth-child(1){width:296px}
+#tab-access table.roads th:nth-child(n+2):nth-child(-n+7),#tab-access table.roads td:nth-child(n+2):nth-child(-n+7){width:106px}
+
+table.roads th.ty,table.roads td.ty{text-align:center;padding-left:4px;padding-right:4px}
+table.roads th.ty{white-space:normal;font-size:10px;line-height:1.2;letter-spacing:.2px;padding-left:2px;padding-right:2px}
+table.roads td.ar{font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);text-align:left}
+table.roads th.ar-h{text-align:left}
+table.roads th.rowdel,table.roads td.rowdel{width:40px;text-align:right;padding-left:2px;padding-right:4px}
+
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+
+/* ---- toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
+.tb{display:inline-flex;align-items:center;justify-content:center;height:32px;box-sizing:border-box;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:999px;padding:0 18px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage);margin-right:auto}
+.tb-counts{display:inline-flex;gap:7px;align-items:center;margin-left:auto;margin-right:10px}
+.tb-count{display:inline-flex;align-items:center;gap:6px;height:32px;box-sizing:border-box;font-family:var(--font-mono);font-size:11px;letter-spacing:.4px;color:var(--text-dim);background:var(--surface);border:1px solid #111;border-radius:999px;padding:0 12px;cursor:default;user-select:none}
+.tb-count b{font-family:var(--font-display);font-size:15px;font-weight:400;color:var(--text-bright)}
+.tb-count i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.tb-count[data-k="needed"]{background:#f8ece7;border-color:#111}
+.tb-count[data-k="done"]{background:#eff4e7;border-color:#111}
+.tb-count[data-k="notneeded"]{background:#f2f0ee;border-color:#111}
+#tb-export{background:#111;color:#fff;border-color:#111}
+#tb-export:hover{background:#000;border-color:#000;color:#fff}
+
+/* ---- row tools ---- */
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 4px;border-radius:4px;opacity:.7;white-space:nowrap}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+
+/* ---- export panel ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+/* ---- notes tab ---- */
+#tab-notes table.roads th:nth-child(1),#tab-notes table.roads td:nth-child(1){width:296px}
+table.roads td.note{font-size:13px;line-height:1.45;white-space:normal;color:var(--text);border-left:2px solid var(--accent)}
+table.roads th.note-h{border-left:2px solid var(--accent)}
+
+/* ---- location + map ---- */
+#tab-edit table.roads th:nth-child(2),#tab-edit table.roads td:nth-child(2){width:330px}
+#tab-edit table.roads th:nth-child(3),#tab-edit table.roads td:nth-child(3){width:40px}
+table.roads td.loc{border-left:2px solid var(--accent);white-space:nowrap}
+table.roads td.loc [contenteditable]{outline:none;border-radius:3px;padding:1px 3px;font-family:var(--font-mono);font-size:11.5px}
+table.roads td.loc [contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic}
+table.roads td.loc [contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+.locadd{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;
+  color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);margin-left:8px;white-space:nowrap}
+.locadd:hover{color:var(--text-bright);border-bottom-color:var(--text-bright)}
+input.locin{font-family:var(--font-mono);font-size:11px;border:1px solid var(--accent);border-radius:4px;
+  padding:3px 6px;width:132px;margin-left:8px;outline:none;background:#fff;color:var(--text)}
+input.locin[hidden]{display:none}
+.roadmap{position:relative;height:460px;border:1px solid var(--border-bright);border-radius:12px;margin:0 0 20px;background:var(--surface-warm)}
+.roadmap .fallback{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;
+  font-family:var(--font-mono);font-size:12px;color:var(--text-dim);line-height:1.6}
+.mapwarn{position:absolute;left:12px;right:12px;bottom:12px;z-index:500;background:#fff;border:1px solid var(--border-bright);
+  border-radius:8px;padding:10px 14px;font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);line-height:1.5}
+table.roads td.coord{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim)}
+#tab-map table.roads th:nth-child(2),#tab-map table.roads td:nth-child(2){width:250px}
+
+/* ---- add and remove tab ---- */
+.editnote{font-size:13px;color:var(--text-dim);margin:0 0 18px;line-height:1.55;max-width:640px}
+#tab-edit table.roads th:nth-child(1),#tab-edit table.roads td:nth-child(1){width:auto}
+#tab-edit table.roads th:nth-child(2),#tab-edit table.roads td:nth-child(2){width:40px}
+
+/* ---- undo toast ---- */
+.undo-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,200%);z-index:70;
+  display:flex;align-items:center;gap:16px;background:#111;color:#fff;border-radius:999px;
+  padding:11px 12px 11px 22px;box-shadow:0 12px 34px rgba(0,0,0,.3);transition:transform .22s ease;
+  font-size:13px;max-width:92vw}
+.undo-toast.show{transform:translate(-50%,0)}
+.undo-toast__text{color:#e8e4df}
+.undo-toast__text b{color:#fff;font-weight:600}
+.undo-toast__btn{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.6px;
+  text-transform:uppercase;border:1px solid #fff;background:transparent;color:#fff;
+  border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap}
+.undo-toast__btn:hover{background:#fff;color:#111}
+
+@media (max-width:640px){ .hero__title{font-size:32px} }
+
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+
+  /* ---- one row: status, counters, then the Create JSON pill; one gap to the tabs ---- */
+  .exportbar { display: flex; align-items: center; gap: 10px; justify-content: flex-start;
+    flex-wrap: nowrap; margin: 16px 0 0; }
+  .exportbar .tb-status { margin-right: auto; }
+  .exportbar .tb-counts { margin-left: auto; margin-right: 8px; flex: 0 0 auto; }
+  .tabbar { margin: 18px 0 18px; }
+  .tabs { margin: 18px 0 0; }
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="hero__eyebrow">Bengaluru North</div>
+    <h1 class="hero__title">Lakes</h1>
+    <p class="hero__sub"><a class="legend-link" id="legend-open" href="#">Legend &mdash; what the abbreviations and colours mean</a></p>
+  </header>
+
+  <div class="exportbar"><span class="tb-status" id="tb-status"></span>
+    <span class="tb-counts" aria-live="polite">
+      <span class="tb-count" data-k="needed" title="Needed"><i style="background:#b05529"></i><b id="tc-needed">0</b></span>
+      <span class="tb-count" data-k="ongoing" title="Ongoing"><i style="background:#E9B422"></i><b id="tc-ongoing">0</b></span>
+      <span class="tb-count" data-k="done" title="Done through works"><i style="background:#65a30d"></i><b id="tc-done">0</b></span>
+      <span class="tb-count" data-k="notneeded" title="Not needed"><i style="background:#d6d3d1"></i><b id="tc-not">0</b></span>
+    </span>
+    <button class="tb" id="tb-export">Create JSON</button></div>
+
+  
+
+  <div class="tabbar">
+    <button class="tab on" data-tab="water">Lake and Water</button>
+    <button class="tab" data-tab="access">Access and Amenities</button>
+    <button class="tab" data-tab="around">Around the Lake</button>
+    <button class="tab" data-tab="notes">Notes</button>
+    <button class="tab" data-tab="map">Map</button>
+    <button class="tab" data-tab="edit">Manage</button>
+  </div>
+
+  <div class="tabpanel" id="tab-water">
+<div class="tablewrap"><table class="roads">
+    <thead><tr><th>Lake</th><th class="ar-h">Area (acres)</th><th class="ty">FENC</th><th class="ty">WALK</th><th class="ty">SEW</th><th class="ty">DESILT</th><th class="ty">INLET</th><th class="ty">WEIR</th><th class="ty">TRT</th><th class="ty">QUAL</th></tr></thead>
+    <tbody></tbody></table></div>
+  </div>
+
+  <div class="tabpanel" id="tab-around" hidden>
+<div class="tablewrap"><table class="roads">
+    <thead><tr><th>Lake</th><th class="ty" title="Feeder and overflow channel intact">KALUVE</th>
+    <th class="yn-h" title="Is there encroachment on the lake bed or buffer?">ENCROACH</th></tr></thead>
+    <tbody></tbody></table></div>
+  </div>
+
+  <div class="tabpanel" id="tab-access" hidden>
+<div class="tablewrap"><table class="roads">
+    <thead><tr><th>Lake</th><th class="ty">LIGHT</th><th class="ty">GUARD</th><th class="ty">SEAT</th><th class="ty">PARK</th><th class="ty">TOILET</th><th class="ty">SIGN</th></tr></thead>
+    <tbody></tbody></table></div>
+  </div>
+
+  <div class="tabpanel" id="tab-notes" hidden>
+    <p class="editnote">Everything said about a lake in words lives here, one line each. Click a line to edit it;
+    the lake name follows the register.</p>
+<div class="tablewrap"><table class="roads notes">
+    <thead><tr><th>Lake</th><th class="note-h">Note</th></tr></thead>
+    <tbody></tbody></table></div>
+  </div>
+
+  <div class="tabpanel" id="tab-map" hidden>
+    <p class="editnote">Every lake that has a location. Hover a pin for its name and position; the same
+    coordinates are listed below. Lakes without a location cannot be shown &mdash; add one on the
+    <b>Manage</b> tab.</p>
+    <div class="roadmap" id="roadmap"></div>
+<div class="tablewrap"><table class="roads">
+    <thead><tr><th>Lake</th><th>Latitude, longitude</th></tr></thead>
+    <tbody></tbody></table></div>
+  </div>
+
+  <div class="tabpanel" id="tab-edit" hidden>
+    <p class="editnote">Lakes are added and removed here, away from the registers, so that a stray click on a
+    register cannot take a lake out of the record. Deleting asks first and can be undone for eight seconds.</p>
+<div class="tablewrap"><table class="roads edit">
+    <thead><tr><th>Lake</th><th class="rowdel"></th></tr></thead>
+    <tbody></tbody></table></div>
+    <div class="rowtools"><button data-addrow="lake">+ Add lake</button></div>
+  </div>
+
+<div class="xpanel" id="xpanel" hidden>
+  <div class="xpanel__box">
+    <div class="xpanel__head">
+      <span>Your edits &mdash; copy the text below</span>
+      <button class="tb" id="xp-close">Close</button>
+    </div>
+    <textarea id="xp-text" spellcheck="false"></textarea>
+    <div class="xpanel__foot">
+      <button class="tb" id="xp-copy">Copy</button>
+      <button class="tb" id="xp-dl">Download .json</button>
+      <span class="xpanel__msg" id="xp-msg"></span>
+    </div>
+  </div>
+</div>
+
+<div class="undo-toast" id="undo-toast" role="status" aria-live="polite">
+  <span class="undo-toast__text">Deleted <b id="undo-name"></b></span>
+  <button class="undo-toast__btn" id="undo-btn">Undo</button>
+</div>
+
+<div class="lg-overlay" id="lg-overlay" role="dialog" aria-modal="true" aria-labelledby="lg-title">
+  <div class="lg-box">
+    <div class="lg-head">
+      <span class="lg-title" id="lg-title">Legend</span>
+      <button class="lg-close" id="lg-close" aria-label="Close">&times;</button>
+    </div>
+    <p class="lg-sub">Two sets of squares and one key. <strong>Lake and Water</strong> covers the eight works on the lake itself; <strong>Access and Amenities</strong> the six around its edge; <strong>Colours</strong> explains what the squares mean.</p>
+    <div class="lg-tabbar">
+      <button class="lg-tab on" data-lgtab="water">Lake and Water</button>
+      <button class="lg-tab" data-lgtab="access">Access and Amenities</button>
+      <button class="lg-tab" data-lgtab="around">Around the Lake</button>
+      <button class="lg-tab" data-lgtab="colours">Colours</button>
+    </div>
+    <div class="lg-panel" id="lg-water">
+    <div class="lg-grid">
+    <div class="lg-k">FENC</div><div class="lg-v">Fenced</div>
+    <div class="lg-k">WALK</div><div class="lg-v">Walking path in place</div>
+    <div class="lg-k">SEW</div><div class="lg-v">Sewage kept out</div>
+    <div class="lg-k">DESILT</div><div class="lg-v">Desilted</div>
+    <div class="lg-k">INLET</div><div class="lg-v">Inlet and outlet clear</div>
+    <div class="lg-k">WEIR</div><div class="lg-v">Weir and surplus works sound</div>
+    <div class="lg-k">TRT</div><div class="lg-v">Interception and treatment in place</div>
+    <div class="lg-k">QUAL</div><div class="lg-v">Water quality monitored</div>
+    </div>
+    </div>
+    <div class="lg-panel" id="lg-access" hidden>
+    <div class="lg-grid">
+    <div class="lg-k">LIGHT</div><div class="lg-v">Lit</div>
+    <div class="lg-k">GUARD</div><div class="lg-v">Guard post in place</div>
+    <div class="lg-k">SEAT</div><div class="lg-v">Seating in place</div>
+    <div class="lg-k">PARK</div><div class="lg-v">Parking provided</div>
+    <div class="lg-k">TOILET</div><div class="lg-v">Public toilet in place</div>
+    <div class="lg-k">SIGN</div><div class="lg-v">Signage and information in place</div>
+    </div>
+    </div>
+    <div class="lg-panel" id="lg-around" hidden>
+      <div class="lg-grid">
+        <div class="lg-k">KALUVE</div><div class="lg-v">The feeder and overflow channel &mdash; the drain that
+        brings water in and takes the surplus away. Marked as a work like the others: needed, ongoing, done or
+        not needed where the lake has no named channel.</div>
+        <div class="lg-k">ENCROACH</div><div class="lg-v">Whether the lake bed or its buffer has been built on.
+        A yes/no fact rather than a work, so it reads <strong>&mdash;</strong> until someone has looked,
+        <strong>NO</strong> where none was found, and <strong>YES</strong> where there is. An unanswered
+        square is not a clean one.</div>
+      </div>
+    </div>
+    <div class="lg-panel" id="lg-colours" hidden>
+      <div class="lg-grid lg-grid--states">
+        <div class="lg-k"><span class="sw" style="background:#b05529"></span></div>
+        <div class="lg-v"><strong>Needed</strong> &mdash; the work is required at this lake and has not been done.
+        Every square starts here; the cycle is needed &rarr; ongoing &rarr; done &rarr; not needed.</div>
+        <div class="lg-k"><span class="sw" style="background:#E9B422"></span></div>
+        <div class="lg-v"><strong>Ongoing</strong> &mdash; work has started at this lake and is not finished.</div>
+        <div class="lg-k"><span class="sw" style="background:#65a30d"></span></div>
+        <div class="lg-v"><strong>Done through works</strong> &mdash; delivered, and the square has turned green.</div>
+        <div class="lg-k"><span class="sw" style="background:#d6d3d1"></span></div>
+        <div class="lg-v"><strong>Not needed</strong> &mdash; the work does not apply at this lake. Marking a square grey
+        is a judgement that has to be made per lake: not every lake needs fencing, a weir or a guard post.</div>
+      </div>
+    </div>
+    <p class="lg-note">Click a square to move it on: needed &rarr; done &rarr; not needed.</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var KEY='lakes-v2';
+  var DELKEY=KEY+'-deleted';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  var deleted=[];try{deleted=JSON.parse(localStorage.getItem(DELKEY)||'[]');}catch(e){}
+  var CYCLE=['needed','ongoing','done','notneeded'];
+  var YNCYCLE=['unset','no','yes'];
+  var YNLABEL={unset:'\u2014',no:'NO',yes:'YES'};
+  var LABEL={needed:'Needed',ongoing:'Ongoing',done:'Done through works',notneeded:'Not needed'};
+
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));status();}catch(e){}}
+  function saveDeleted(){try{localStorage.setItem(DELKEY,JSON.stringify(deleted));}catch(e){}}
+  function status(){
+    var n=Object.keys(saved).length;
+    var t=n?(n+' edit'+(n>1?'s':'')+' saved'):'';
+    if(deleted.length)t+=(t?' \u00b7 ':'')+deleted.length+' deleted';
+    var el=document.getElementById('tb-status');if(el)el.textContent=t;
+  }
+
+  /* ---- editable text cells (delegated, so added rows work) ---- */
+  document.addEventListener('input',function(e){
+    var c=e.target.closest&&e.target.closest('[contenteditable][data-key]');if(!c)return;
+    if(c.textContent.trim()==='')c.innerHTML='';
+    saved[c.getAttribute('data-key')]=c.textContent;
+    mirror(c);persist();
+  });
+  document.addEventListener('blur',function(e){
+    var c=e.target;
+    if(!c||!c.getAttribute||!c.hasAttribute('data-key'))return;
+    if(!c.isContentEditable)return;
+    saved[c.getAttribute('data-key')]=c.textContent;mirror(c);persist();
+  },true);
+  function mirror(c){
+    var k=c.getAttribute('data-key');if(!k)return;
+    var v=c.textContent;
+    document.querySelectorAll('[data-mirror="'+k+'"]').forEach(function(m){m.textContent=v;});
+  }
+  function applySaved(){
+    document.querySelectorAll('[contenteditable][data-key]').forEach(function(c){
+      var k=c.getAttribute('data-key');
+      if(saved[k]!==undefined&&typeof saved[k]!=='boolean'){c.textContent=saved[k];}
+      mirror(c);
+    });
+  }
+
+  /* ---- the squares ---- */
+  function paint(b,v){b.setAttribute('data-state',v);b.title=LABEL[v]||'Needed';}
+  function initSquares(){
+    document.querySelectorAll('.imp').forEach(function(b){
+      var k=b.getAttribute('data-key'),v=saved[k];
+      if(CYCLE.indexOf(v)<0)v=b.getAttribute('data-state')||'needed';
+      paint(b,v);
+    });
+  }
+  document.addEventListener('click',function(e){
+    var y=e.target.closest&&e.target.closest('button.yn');
+    if(y){
+      var cur=y.getAttribute('data-state')||'unset';
+      var next=YNCYCLE[(YNCYCLE.indexOf(cur)+1)%YNCYCLE.length];
+      y.setAttribute('data-state',next); y.textContent=YNLABEL[next];
+      var k=y.getAttribute('data-key');
+      if(k){saved[k]=next;persist();}
+      return;
+    }
+
+    var b=e.target.closest&&e.target.closest('.imp');if(!b)return;
+    var k=b.getAttribute('data-key');
+    var cur=b.getAttribute('data-state');
+    var next=CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
+    paint(b,next);saved[k]=next;persist();tally();
+  });
+
+  /* ---- counts for the tab on screen ---- */
+  function tally(){
+    var panel=document.querySelector('.tabpanel:not([hidden])');
+    var pills=document.querySelector('.tb-counts');
+    if(pills) pills.style.display=(!panel||!panel.querySelector('.imp'))?'none':'';
+    var c={needed:0,ongoing:0,done:0,notneeded:0};
+    if(panel){panel.querySelectorAll('.imp').forEach(function(b){
+      var v=b.getAttribute('data-state');if(c[v]!==undefined)c[v]++;
+    });}
+    var m={needed:'tc-needed',ongoing:'tc-ongoing',done:'tc-done',notneeded:'tc-not'};
+    Object.keys(m).forEach(function(k){var el=document.getElementById(m[k]);if(el)el.textContent=c[k];});
+  }
+
+  /* ---- delete, then eight seconds of undo ---- */
+  var undoTimer=null;
+  function offerUndo(slug,nm){
+    var t=document.getElementById('undo-toast');if(!t)return;
+    t.setAttribute('data-slug',slug);
+    document.getElementById('undo-name').textContent=nm;
+    t.classList.add('show');
+    if(undoTimer)clearTimeout(undoTimer);
+    undoTimer=setTimeout(function(){t.classList.remove('show');},8000);
+  }
+  document.addEventListener('click',function(e){
+    var y=e.target.closest&&e.target.closest('button.yn');
+    if(y){
+      var cur=y.getAttribute('data-state')||'unset';
+      var next=YNCYCLE[(YNCYCLE.indexOf(cur)+1)%YNCYCLE.length];
+      y.setAttribute('data-state',next); y.textContent=YNLABEL[next];
+      var k=y.getAttribute('data-key');
+      if(k){saved[k]=next;persist();}
+      return;
+    }
+
+    var b=e.target.closest&&e.target.closest('[data-delrow]');if(!b)return;
+    var slug=b.getAttribute('data-delrow');
+    var tr=b.closest('tr');
+    var nm=tr&&tr.querySelector('th[scope=row]')?tr.querySelector('th[scope=row]').textContent.trim():slug;
+    if(!confirm('Delete "'+nm+'" from the register?\n\nYou can undo this for a few seconds afterwards.'))return;
+    if(deleted.indexOf(slug)<0)deleted.push(slug);
+    saveDeleted();
+    document.querySelectorAll('tr[data-row="'+slug+'"]').forEach(function(r){r.style.display='none';});
+    offerUndo(slug,nm);
+  });
+  document.addEventListener('click',function(e){
+    var y=e.target.closest&&e.target.closest('button.yn');
+    if(y){
+      var cur=y.getAttribute('data-state')||'unset';
+      var next=YNCYCLE[(YNCYCLE.indexOf(cur)+1)%YNCYCLE.length];
+      y.setAttribute('data-state',next); y.textContent=YNLABEL[next];
+      var k=y.getAttribute('data-key');
+      if(k){saved[k]=next;persist();}
+      return;
+    }
+
+    var u=e.target.closest&&e.target.closest('#undo-btn');if(!u)return;
+    var t=document.getElementById('undo-toast');
+    var slug=t.getAttribute('data-slug');
+    var i=deleted.indexOf(slug);
+    if(i>=0){deleted.splice(i,1);saveDeleted();}
+    document.querySelectorAll('tr[data-row="'+slug+'"]').forEach(function(r){r.style.display='';});
+    t.classList.remove('show');
+    if(undoTimer)clearTimeout(undoTimer);
+  });
+  function applyDeleted(){
+    deleted.forEach(function(slug){
+      document.querySelectorAll('tr[data-row="'+slug+'"]').forEach(function(r){r.style.display='none';});
+    });
+  }
+
+  /* ---- add a lake to both tabs ---- */
+  var NEW_W=['fenc','walk','sew','desilt','inlet','weir','trt','qual'];
+  var NEW_A=['lght','guard','seat','park','toilet','sign'];
+  document.querySelectorAll('[data-addrow]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id='row-'+Date.now();
+      var t1=document.querySelector('#tab-water tbody');
+      var tr=document.createElement('tr');tr.setAttribute('data-row',id);
+      var h=document.createElement('th');h.scope='row';
+      h.innerHTML='<span data-mirror="'+id+'::name">[new lake]</span>';tr.appendChild(h);
+      var ar=document.createElement('td');ar.className='ar';ar.setAttribute('contenteditable','true');
+      ar.setAttribute('data-key',id+'::area');ar.setAttribute('data-ph','[to fill]');tr.appendChild(ar);
+      NEW_W.forEach(function(k){
+        var td=document.createElement('td');td.className='ty';
+        var b=document.createElement('button');b.className='imp';b.setAttribute('data-key',id+'::'+k);
+        b.setAttribute('data-state','needed');b.title='Needed';td.appendChild(b);tr.appendChild(td);
+      });
+      t1.appendChild(tr);
+
+      var t2=document.querySelector('#tab-access tbody');
+      var tr2=document.createElement('tr');tr2.setAttribute('data-row',id);
+      var h2=document.createElement('th');h2.scope='row';
+      h2.innerHTML='<span data-mirror="'+id+'::name"></span>';tr2.appendChild(h2);
+      NEW_A.forEach(function(k){
+        var td=document.createElement('td');td.className='ty';
+        var b=document.createElement('button');b.className='imp';b.setAttribute('data-key',id+'::'+k);
+        b.setAttribute('data-state','needed');b.title='Needed';td.appendChild(b);tr2.appendChild(td);
+      });
+      t2.appendChild(tr2);
+
+      var trn=document.createElement('tr');trn.setAttribute('data-row',id);
+      var hn=document.createElement('th');hn.scope='row';
+      hn.innerHTML='<span data-mirror="'+id+'::name"></span>';trn.appendChild(hn);
+      var nt=document.createElement('td');nt.className='note';nt.setAttribute('contenteditable','true');
+      nt.setAttribute('data-key',id+'::note');nt.setAttribute('data-ph','[add a note]');trn.appendChild(nt);
+      document.querySelector('#tab-notes tbody').appendChild(trn);
+
+      var tr3=document.createElement('tr');tr3.setAttribute('data-row',id);
+      var h3=document.createElement('th');h3.scope='row';
+      h3.setAttribute('contenteditable','true');h3.setAttribute('data-key',id+'::name');
+      h3.textContent='[new lake]';tr3.appendChild(h3);
+      var del3=document.createElement('td');del3.className='rowdel';
+      del3.innerHTML='<button class="rowdel__btn" data-delrow="'+id+'" title="Delete row">&times;</button>';
+      tr3.appendChild(del3);
+      document.querySelector('#tab-edit tbody').appendChild(tr3);
+
+      h3.focus();tally();
+    });
+  });
+
+  /* ---- export ---- */
+  document.getElementById('tb-export').addEventListener('click',function(){
+    var p={file:'lakes.html',key:KEY,exported_at:new Date().toISOString(),cells:saved,deleted:deleted};
+    var ta=document.getElementById('xp-text');ta.value=JSON.stringify(p,null,2);
+    document.getElementById('xpanel').hidden=false;document.getElementById('xp-msg').textContent='';
+    ta.focus();ta.select();
+  });
+  document.getElementById('xp-close').addEventListener('click',function(){document.getElementById('xpanel').hidden=true;});
+  document.getElementById('xp-copy').addEventListener('click',function(){
+    var ta=document.getElementById('xp-text'),msg=document.getElementById('xp-msg');ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){msg.textContent='Copied';},
+        function(){msg.textContent=ok?'Copied':'Press Ctrl+C to copy';});
+    }else{msg.textContent=ok?'Copied':'Press Ctrl+C to copy';}
+  });
+  document.getElementById('xp-dl').addEventListener('click',function(){
+    var msg=document.getElementById('xp-msg');
+    try{
+      var b=new Blob([document.getElementById('xp-text').value],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lakes-edits.json';
+      document.body.appendChild(a);a.click();a.remove();msg.textContent='Downloaded';
+    }catch(e){msg.textContent='Download blocked - use Copy';}
+  });
+
+  /* ---- map ---- */
+  var LAKES=[["Agara", 12.921396, 77.641487], ["Akshaya Nagara", 12.871838, 77.614012], ["Arekere", 12.883263, 77.598142], ["Avalahalli (Anjanapura)", 12.86495, 77.566581], ["Basapura - 1", 12.868666, 77.644174], ["Basapura - 2", 12.868995, 77.644017], ["Begur", 12.876616, 77.63044], ["Byrasandra", 12.930438, 77.595475], ["Chandrasekharapura", 12.862999, 77.607703], ["Chikka Begur 1", 12.885607, 77.636112], ["Chikka Begur 2", 12.877867, 77.641991], ["Chikka Kamanahalli", 12.848859, 77.602801], ["Chunchagatta", 12.887856, 77.575396], ["Dodda Kamanahalli", 12.855526, 77.604082], ["Dorai Kere", 12.902487, 77.550981], ["G B Palya", 12.896443, 77.6371], ["Gottigere", 12.852968, 77.590094], ["Goudanakera", 12.907798, 77.556391], ["Gubbalala", 12.880777, 77.541087], ["Hosa", 12.884578, 77.664317], ["Hulimavu", 12.871382, 77.60458], ["Iblur", 12.922402, 77.667368], ["IDBI Lt (Subbarayana Kere)", 12.86379, 77.584828], ["ISRO Layout", 12.897819, 77.554552], ["ITI Layout", 12.902071, 77.639471], ["Kalena Agrahara", 12.865397, 77.589875], ["Kaikondrahalli", 12.914112, 77.673685], ["Kasavanahalli", 12.904991, 77.668026], ["Kembathalli", 12.914112, 77.673685], ["Konanakunte", 12.891445, 77.568388], ["Kothanur (Krishna Nagar)", 12.874392, 77.579374], ["Kudlu", 12.892056, 77.655052], ["Kudlu AECS Layout", 12.884178, 77.656279], ["Lakedew", 12.897361, 77.662609], ["Lower Ambalipura", 12.917263, 77.665009], ["Madiwala", 12.907025, 77.616982], ["Mestripalya", 12.932113, 77.626091], ["Mylasandra", 12.857785, 77.622034], ["Parappana Agrahara", 12.879197, 77.66118], ["Puttenahalli", 12.890375, 77.587456], ["Sarakki", 12.899788, 77.579174], ["Singasandra", 12.882487, 77.645437], ["Sompura", 12.874343, 77.498646], ["Somasundarapalya", 12.898663, 77.647843], ["Subramanya", 12.89655, 77.542613], ["Subedeharana", 12.860333, 77.616368], ["Talaghattapura", 12.866933, 77.531327], ["Uttarahalli", 12.908089, 77.541341], ["Yelechenahalli", 12.899646, 77.565537], ["Yelenahalli", 12.866523, 77.614263]];
+  var map=null;
+  function initMap(){
+    var box=document.getElementById('roadmap');if(!box)return;
+    if(!LAKES.length){
+      if(!box.innerHTML.trim())
+        box.innerHTML='<div class="fallback">No lake has a location yet.<br>Add one on the Manage tab.</div>';
+      return;
+    }
+    if(map){map.invalidateSize();return;}
+    if(typeof L==='undefined'){
+      box.innerHTML='<div class="fallback">The map could not load &mdash; it needs a connection to unpkg.com and to OpenStreetMap tiles.<br>The coordinates are listed in the table below.</div>';
+      return;
+    }
+    map=L.map(box,{scrollWheelZoom:false});
+    var esriSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri, Maxar, Earthstar Geographics'});
+  var esriStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
+  var osmStreet=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
+  esriStreet.addTo(map);
+  L.control.layers({'Satellite (Esri)':esriSat,'Street map (Esri)':esriStreet,'Street map (OpenStreetMap)':osmStreet},{},{position:'topright',collapsed:false}).addTo(map);
+  var __te=0;
+  esriStreet.on('tileerror',function(){ if(++__te===4 && map.hasLayer(esriStreet)){ map.removeLayer(esriStreet); osmStreet.addTo(map); } });
+  
+    var pts=[];
+    LAKES.forEach(function(j){
+      var mk=L.marker([j[1],j[2]]).addTo(map);
+      mk.bindPopup('<b>'+j[0]+'</b><br>'+j[1].toFixed(6)+', '+j[2].toFixed(6));
+      mk.bindTooltip(j[0],{direction:'top',offset:[0,-28]});
+      pts.push([j[1],j[2]]);
+    });
+    map.invalidateSize();
+    if(pts.length===1){map.setView(pts[0],15);}
+    else{map.fitBounds(pts,{padding:[45,45]});}
+    setTimeout(function(){map.invalidateSize();map.fitBounds(pts,{padding:[45,45]});},80);
+  }
+
+  /* ---- click to add a location ---- */
+  function parseLatLon(v){
+    var m=/^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(v||'');
+    if(!m)return null;
+    var la=parseFloat(m[1]),lo=parseFloat(m[2]);
+    if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180)return null;
+    return [la,lo];
+  }
+  function setLocation(td,la,lo){
+    var span=td.querySelector('[data-key]');
+    var txt=la.toFixed(6)+', '+lo.toFixed(6);
+    span.textContent=txt;
+    span.setAttribute('data-lat',la.toFixed(6));
+    span.setAttribute('data-lon',lo.toFixed(6));
+    var k=span.getAttribute('data-key');
+    if(k){saved[k]=txt;persist();}
+    var link=td.querySelector('.locadd');if(link)link.textContent='change';
+    var inp=td.querySelector('.locin');if(inp){inp.value='';inp.hidden=true;}
+  }
+  document.addEventListener('click',function(e){
+    var y=e.target.closest&&e.target.closest('button.yn');
+    if(y){
+      var cur=y.getAttribute('data-state')||'unset';
+      var next=YNCYCLE[(YNCYCLE.indexOf(cur)+1)%YNCYCLE.length];
+      y.setAttribute('data-state',next); y.textContent=YNLABEL[next];
+      var k=y.getAttribute('data-key');
+      if(k){saved[k]=next;persist();}
+      return;
+    }
+
+    var a=e.target.closest&&e.target.closest('.locadd');if(!a)return;
+    var td=a.closest('td.loc');if(!td)return;
+    var inp=td.querySelector('.locin');
+    if(inp){inp.hidden=false;setTimeout(function(){inp.focus();},0);}
+  });
+  document.addEventListener('keydown',function(e){
+    var inp=e.target.closest&&e.target.closest('input.locin');if(!inp)return;
+    if(e.key==='Enter'){
+      e.preventDefault();
+      var ll=parseLatLon(inp.value);
+      if(ll){setLocation(inp.closest('td.loc'),ll[0],ll[1]);}
+      else{inp.style.borderColor='#dc2626';inp.title='Expected "lat, lon"';}
+    }else if(e.key==='Escape'){inp.value='';inp.hidden=true;}
+  });
+  document.addEventListener('blur',function(e){
+    var inp=e.target;
+    if(!inp||!inp.classList||!inp.classList.contains('locin'))return;
+    if(inp.value.trim()===''){inp.hidden=true;return;}
+    var ll=parseLatLon(inp.value);
+    if(ll){setLocation(inp.closest('td.loc'),ll[0],ll[1]);}
+  },true);
+
+  /* ---- tabs ---- */
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b);});
+      document.querySelectorAll('.tabpanel').forEach(function(p){
+        p.hidden=p.id!=='tab-'+b.getAttribute('data-tab');
+      });
+      if(b.getAttribute('data-tab')==='map'){initMap();}
+      tally();
+    });
+  });
+
+  applySaved();initSquares();applyDeleted();status();tally();
+})();
+</script>
+
+<script>
+(function(){
+  var ov=document.getElementById('lg-overlay');
+  var open=document.getElementById('legend-open');
+  function show(e){if(e)e.preventDefault();ov.classList.add('open');document.getElementById('lg-close').focus();}
+  function hide(){ov.classList.remove('open');}
+  open.addEventListener('click',show);
+  document.getElementById('lg-close').addEventListener('click',hide);
+  ov.addEventListener('click',function(e){if(e.target===ov)hide();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+  document.querySelectorAll('.lg-tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.lg-tab').forEach(function(x){x.classList.toggle('on',x===b);});
+      document.querySelectorAll('.lg-panel').forEach(function(p){
+        p.hidden=p.id!=='lg-'+b.getAttribute('data-lgtab');
+      });
+    });
+  });
+})();
+</script>
+<script>
+/* the Create JSON pill shows only on tabs that can actually be edited */
+(function(){
+  function editablePanel(){
+    var p=document.querySelector('.tabpanel:not([hidden])')||document.querySelector('.tabpane:not([hidden])');
+    return p;
+  }
+  function hasEdit(p){
+    if(!p) return false;
+    return !!(p.querySelector('[contenteditable][data-key], button[data-key], .imp[data-key], input[data-key], select[data-key]'));
+  }
+  function sync(){
+    var p=editablePanel(), ed=hasEdit(p);
+    var bar=document.querySelector('.exportbar'), tl=document.querySelector('.toolbar');
+    if(bar)bar.style.display=ed?'':'none';
+    if(tl)tl.style.display=ed?'':'none';
+  }
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',sync);});
+  sync();
+})();
+</script>
+<script src="../../../../shared-footer-city.js"></script>
+</body>
+</html>

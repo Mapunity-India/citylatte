@@ -1,0 +1,27 @@
+# City Latte — the cities layer
+
+City Latte is the city layer of the Mapunity work: the national index, and a page for every
+urban local body, with its assets, wards, budgets and officials.
+
+## What is here
+
+- `india.html` — the national index.
+- `sources.html`, `logo-compare.html`, `india-old.html` — reference and archive pages.
+- `<state>/ulbs/` — **419 city pages**, each with its asset pages and, for Bengaluru South, 72 ward
+  pages.
+- `<state>/missions/`, `<state>/panchayats/` — two Karnataka dashboards that are not cities; they are
+  kept here pending a decision.
+- `logos/`, `shared-footer*.js`, `external-link.png` — shared assets.
+- `tools/`, `MANIFEST.json`, `CHANGELOG.md` — the build and release record.
+
+## What is not here
+
+**District Mocha** holds the district layer: 192 district pages, the 12 Meghalaya districts,
+MeghalAI, Regen and Public AI, and the 6 regional dashboards. In future it will carry links back to
+the city pages rather than its own copies of them.
+
+## Known gap
+
+`india.html` still carries its district list — 204 of its 507 data-block links point at district
+pages that now live in District Mocha. They will 404 until the India page is repointed at cities,
+which is a decision not yet taken.

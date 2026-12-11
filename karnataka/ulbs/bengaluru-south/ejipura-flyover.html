@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- ejipura-flyover | built 2026-11-06 09:20 IST -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejipura Flyover | Bengaluru South</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: 'Instrument Serif', Georgia, 'Noto Serif Kannada', serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    --bg: #faf9f7; --ink: #2b2620; --muted: #6b635a; --line: #e8e4de;
+    --accent: #b05529; --accent-soft: #f6e8e0; --card: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.55; }
+  .page{ max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px; }
+
+  .hero { padding: 20px 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 28px; position: relative;margin: 0 0 34px}
+  .hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px;
+    border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+  .eyebrow { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ink);
+    font-family: var(--font-mono); margin-bottom: 6px; font-weight: 700; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(28px,4vw,40px); font-weight: 400;
+    margin: 2px 0; line-height: 1.15; color: var(--accent); }
+  .hero .sub { font-size: 15px; color: var(--muted); }
+  .hero__logo { height: 104px; width: auto; flex-shrink: 0; }
+  @media (max-width: 640px) { .hero { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+    border-radius: 8px; padding: 26px 28px; max-width: 760px; }
+  .panel h2 { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--accent);
+    margin-bottom: 10px; }
+  .panel p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel strong { color: var(--ink); font-weight: 600; }
+  .back { display: inline-block; margin-top: 22px; font-family: var(--font-mono); font-size: 12px;
+    color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  .back:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  .hero__legend{margin:6px 0 0;font-size:13px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Bengaluru South &middot; Projects &middot; Elevated Roads</div>
+      <h1>Ejipura Flyover</h1>
+  <p class="hero__sub">The elevated road at Ejipura, on Intermediate Ring Road.</p>
+    </div>
+    <img class="hero__logo" src="../../../logos/city-latte.png" alt="District Mocha">
+  </div>
+
+  <div class="panel">
+    <h2>What this page will hold</h2>
+    <p>This is the project page for the Ejipura flyover. <strong>It carries no figures yet</strong> &mdash; no
+    length, no span, no outlay, no dates, no list of works &mdash; because none have been given to me, and I
+    will not invent them.</p>
+    <p>An elevated road is not a junction project, so this page cannot be a filtered view of the junctions
+    register the way Suraksha and NCAP are. Tell me what the flyover comprises and the page will be built
+    from the same parts as everything else: its stretch of road, the works on it, and a map. If it is
+    better treated as a work under an existing road &mdash; Ejipura junction sits on Intermediate Ring Road
+    in the register &mdash; say so and I will point it there instead.</p>
+    <p>What the suite already holds that bears on the name: <em>Ejipura junction</em> is in the junctions
+    register, tagged to Intermediate Ring Road and to the Agaram &ndash; Ejipura &ndash; Iblur road, and
+    <em>Intermediate Ring Road</em> has a page of its own with a Map tab.</p>
+  </div>
+
+  <a class="back" href="elevated-roads.html">&larr; Back to Elevated Roads</a>
+</div>
+<script src="../../../shared-footer-city.js"></script>
+</body>
+</html>

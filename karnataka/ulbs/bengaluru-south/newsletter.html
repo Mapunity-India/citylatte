@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- newsletter | built 2026-11-06 09:20 IST -->
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengaluru South &mdash; What your city did this week</title>
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 21px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:nowrap;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:280px;max-width:420px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:6px;padding:6px 12px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:1%;text-align:right;padding-left:4px;padding-right:6px}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 9px;border-radius:4px;opacity:.7}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+
+/* ---- newsletter additions ---- */
+.cards{display:grid;gap:16px;margin:0 0 30px}
+.cards--2{grid-template-columns:1fr 1fr}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.card__k{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;color:var(--accent);margin-bottom:7px}
+.card__t{font-family:var(--font-display);font-size:20px;color:var(--text-bright);line-height:1.15;margin-bottom:8px}
+.card__b{font-size:13.5px;color:var(--text-dim);line-height:1.55}
+.head2{display:flex;align-items:center;gap:11px;margin:38px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.head2 h2{font-family:var(--font-display);font-size:22px;font-weight:400;color:var(--text-bright)}
+.head2 .cnt{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px}
+.head2 svg{flex-shrink:0}
+@media (max-width:700px){.cards--2{grid-template-columns:1fr}}
+  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
+  .hero{padding-right:120px}
+  .hero__legend{margin:6px 0 0;font-size:13px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__eyebrow">Bengaluru South</div>
+    <h1 class="hero__title">What your city did this week</h1>
+  <p class="hero__sub">What the city did this week, from cleanliness drives to consultations.</p>
+  
+  <img class="hero__logo" src="../../../logos/city-latte.png" alt="City Latte">
+</header>
+
+  <div class="cards cards--2">
+    <div class="card">
+      <div class="card__k">Cleanliness &amp; beautification</div>
+      <div class="card__t">Cleaner streets, tidier corners</div>
+      <div class="card__b">Blackspot beautification at Sarakki ward, JP Nagar; an intensive cleaning drive in Jayanagar from 36th Cross to JSS Circle; footpath-encroachment clearance in HSR Layout; beautification at Silk Board junction.</div>
+    </div>
+    <div class="card">
+      <div class="card__k">Public consultations</div>
+      <div class="card__t">The Outer Ring Road</div>
+      <div class="card__b">On 4 October, the Commissioner joined a consultation on the ORR's development, chaired by the Minister for Greater Bengaluru Development &mdash; covering traffic decongestion, road maintenance and the B-SMILE ORR redevelopment project.</div>
+    </div>
+    <div class="card">
+      <div class="card__k">Special drives</div>
+      <div class="card__t">The voter roll</div>
+      <div class="card__b">On-ground ASSD verification in JP Nagar, KSRTC Layout and HSR Layout, plus public-announcement drives in Lakshmi Layout, Munireddy Layout, Singasandra, Hosa Road and CK Nagar.</div>
+    </div>
+    <div class="card">
+      <div class="card__k">Projects</div>
+      <div class="card__t">Works across the city</div>
+      <div class="card__b">Roads, junctions, lakes, parks, signals and metro &mdash; from the Bannerghatta Road works to the six living lakes still to be developed.</div>
+    </div>
+  </div>
+
+  <div class="head2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b05529" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="#b05529" stroke="none"/></svg><h2>Fixing our city, every day</h2><span class="cnt">4,893</span></div>
+
+  <div class="tablewrap"><table class="roads">
+    <thead><tr><th>What it is</th><th>Tickets</th><th>Share</th><th>Where it shows up most</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Encroachment</th><td>2,401</td><td>49%</td><td class="note">Hawkers (830), illegal parking clusters (463)</td></tr>
+      <tr><th scope="row">Solid waste</th><td>1,775</td><td>36%</td><td class="note">Construction &amp; debris dumps (653), dark spots (485)</td></tr>
+      <tr><th scope="row">Pothole</th><td>485</td><td>10%</td><td class="note">Road surface failures across the network</td></tr>
+      <tr><th scope="row">Broken footpath</th><td>202</td><td>4%</td><td class="note">Footpaths pedestrians can no longer use</td></tr>
+      <tr><th scope="row">Unmaintained manholes</th><td>30</td><td>1%</td><td class="note">Open or damaged covers</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note-text">The densest square kilometre sits around <b>12.93, 77.59</b>, carrying 376 tickets &mdash; the heaviest in the city. If you live near there, you already know.</p>
+
+  <div class="head2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b05529" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="10" r="6"/><line x1="9.5" y1="14.5" x2="4" y2="20"/></svg><h2>Spotted something? Report it</h2></div>
+
+  <div class="cards cards--2">
+    <div class="card">
+      <div class="card__k">By SMS</div>
+      <div class="card__t">Text us the spot</div>
+      <div class="card__b">Send the location and what is wrong to <b>[SMS number]</b>. A photo helps. Keep the reply &mdash; it carries your ticket number.</div>
+    </div>
+    <div class="card">
+      <div class="card__k">On the Sahaya app</div>
+      <div class="card__t">Namma Bengaluru (Sahaaya 2.0)</div>
+      <div class="card__b">File it from your phone and track it daily. Available on Android and iOS, from the city's IT wing.</div>
+    </div>
+    <div class="card">
+      <div class="card__k">By calling</div>
+      <div class="card__t">1533 &mdash; the civic helpline</div>
+      <div class="card__b">Call the integrated helpline to log a complaint, and ask for the ticket number by SMS so you can follow it.</div>
+    </div>
+    <div class="card">
+      <div class="card__k">By letter</div>
+      <div class="card__t">Write to the city</div>
+      <div class="card__b">To the Commissioner, Bengaluru South, Jayanagar Zonal Office, Jayanagar, Bengaluru.</div>
+    </div>
+  </div>
+
+  <p class="road__src" style="margin-top:34px"><span class="lbl">Sources</span> City posts via @comm_blr_south (third-party mirror, to be replaced by a direct feed); BSCC ticket data from the city's contracted ticketing system. Figures as supplied &mdash; verify before official use.</p>
+
+</div>
+<script src="../../../shared-footer-city.js"></script>
+</body>
+</html>

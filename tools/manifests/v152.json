@@ -1,0 +1,2566 @@
+{
+"CHANGELOG.md": [
+"1f5cc4d4ce46c8fca14c3f10a4809eccab15a7737684ddf608565b8ccd50f384",
+31879
+],
+"README.md": [
+"171cf43a9c969af745cca0d6a0e8b6cb4d071776b82a2fd9f857739a348ec7fa",
+212922
+],
+"andhra-pradesh/alluri-sitharama-raju.html": [
+"a0340ef139ee4825dc61fea82d3edbb7baebe25f151a4cebc1847bf800538380",
+406595
+],
+"andhra-pradesh/anakapalli.html": [
+"ce306c3c8132680f17e47add6235e58922e3769210ad0b95f88c3e154be681ae",
+218157
+],
+"andhra-pradesh/anantapur.html": [
+"fa437250065b69aa194ed371cb30173933ad7575fbe7a23f632c86aa9861ccc3",
+270449
+],
+"andhra-pradesh/annamayya.html": [
+"5f1bce67f6e715ee438818ae4d2f3ea597a78146405db0349836ee65d6004206",
+313384
+],
+"andhra-pradesh/bapatla.html": [
+"1401511e8571e69eb8dc26233dc76b9bf7c68ac4fed9f3d34c369343b0d6234a",
+229647
+],
+"andhra-pradesh/chittoor.html": [
+"1f7cf83532b1330d8c0cd41d59f007d0ba4f34f305f0abfa727f3a6257dd7374",
+393729
+],
+"andhra-pradesh/east-godavari.html": [
+"2f09c4a68a49acf42d5107ff147623ca16ed333d30e70be7ba1de61af3fe3a7c",
+230055
+],
+"andhra-pradesh/eluru.html": [
+"65bda02f0f7ae43dfe513581b53093890806cf3b4ce8c888541426b710973dd8",
+304914
+],
+"andhra-pradesh/guntur.html": [
+"172fc44c6834b062d372dff732d21bd2e0f21813aa8b4216a72548366cdf8886",
+172001
+],
+"andhra-pradesh/kakinada.html": [
+"114ae7579c4d5cbba972107a5b8a9132e88958d05e36bb8d9488b2c379f18ead",
+227235
+],
+"andhra-pradesh/konaseema.html": [
+"5c091235fba9b4d39a6461501a1828e1fbbcc1a09c124050f493291f0f461c2a",
+204110
+],
+"andhra-pradesh/krishna.html": [
+"e8dbd08621a18978a2e7cc6920c103e8c404467989ff55e3ad05458f5ffcb7d6",
+192466
+],
+"andhra-pradesh/kurnool.html": [
+"15b993cd606be16bbf5cc40a8cbc7f03f9043a68bbc114d41748b3caec572b14",
+223845
+],
+"andhra-pradesh/markapuram.html": [
+"09abde1dac9ef56b92e2685168ad15a4d34a4fd3efc08fd44fe94fd0bc2b5256",
+26364
+],
+"andhra-pradesh/nandyal.html": [
+"a6c9b634508448b1fdcea8d11cd816a9ed8e394eb8b8c010f83e1a06cabb1ecb",
+250438
+],
+"andhra-pradesh/nellore.html": [
+"c4ad61d39b8a63295c97ebe0d7cba3f3b3f7293086748225f3991ce4f982ccf9",
+230580
+],
+"andhra-pradesh/ntr.html": [
+"428640864c4b06cb49696813a8ca0dc680c25e0f81d731116fcb7c6a86df9ada",
+220462
+],
+"andhra-pradesh/palnadu.html": [
+"c754a79ef382c75d6feff1375a07e83b2d58690bd93faf0619d0cafbfcab484c",
+242577
+],
+"andhra-pradesh/parvathipuram-manyam.html": [
+"da47073610fbc7c5ad2311f18fd0d72adf6e69f22997cbfe81c4b1e3efb67a17",
+332317
+],
+"andhra-pradesh/polavaram.html": [
+"3b5847513cf6a8a983d422b8701d01ff604a8dfeb65196fc8e53960319ea2f60",
+26479
+],
+"andhra-pradesh/prakasam.html": [
+"3c67ce4b060dc1e4fbb3828972099db4584532dd4f3e7a37d51e82ee832b15b4",
+310460
+],
+"andhra-pradesh/regions/kg-delta.html": [
+"3ed643d6e47e6815cbde62d1e335e506478c9276b2e8d99f9f34eaf996a94800",
+54674
+],
+"andhra-pradesh/regions/north-coast.html": [
+"c9ceb4e7bd190cac642e0b9472eda1cada5a2ce2a230bedfbae8ad4657a3e3df",
+54099
+],
+"andhra-pradesh/regions/rayalaseema.html": [
+"26f4f001c5e28b0d5b58de9d4bccaab52580ea9fc681f2a405065e55cc80cdd3",
+57231
+],
+"andhra-pradesh/sri-sathya-sai.html": [
+"ac8e41c7f040ae4efae57be33bb6c3aa501208fb92da9360d0703a5c061240b5",
+351476
+],
+"andhra-pradesh/srikakulam.html": [
+"07b1e0ddbc5ccee505d741de0413b673c53e3990a9f2e2e665b55d20bd96a343",
+286834
+],
+"andhra-pradesh/tirupati.html": [
+"8e0beb92b23b20be314b8f2c77be9d89467e76196d66a9002e326dbada8546b0",
+288591
+],
+"andhra-pradesh/ulbs/anantapur/index.html": [
+"fde4c7bb45de99411547a8ac7275aea5ba52a06185246dbfbef119eeb10a0eab",
+83675
+],
+"andhra-pradesh/ulbs/ntr/index.html": [
+"6cc652cdea9d773abab9417ade5e8079ee5bba0fcb59e9cb2cf99de094f723a8",
+22596
+],
+"andhra-pradesh/ulbs/vijayawada/index.html": [
+"97f488e6de09cdc360f331d2e3143b2dd24c47b5441ea81822e1d6a63cd53f5f",
+22631
+],
+"andhra-pradesh/ulbs/visakhapatnam/index.html": [
+"8ee8a45b73b3f2db4efa12b91f891649a283ac92051d8050c8b83176692e476e",
+120132
+],
+"andhra-pradesh/ulbs/visakhapatnam/neighbourhoods.html": [
+"e14243cc24cff1fe27d0605471ac7866b1e1a1c30b39ba2277768956f082bfa9",
+24843
+],
+"andhra-pradesh/ulbs/visakhapatnam/students.html": [
+"9edfef852bfd3396258771b5b13dff5534a01babdd7e7f6f14fb39bab489c52b",
+24850
+],
+"andhra-pradesh/ulbs/visakhapatnam/wards.html": [
+"94270cd2d5cbfbd309f94e9267e6b4ea51193fd7a614afa11b68518699e0a050",
+28119
+],
+"andhra-pradesh/visakhapatnam.html": [
+"84b34d51a7a491241e834f3a7a780f265698dcb37eebe40889e2cdb59c2e4d3f",
+145114
+],
+"andhra-pradesh/vizianagaram.html": [
+"4d071bdcc4606ee8cbc1f102b8accce249fe4a1882f1bbc25832f18ba97838c9",
+260084
+],
+"andhra-pradesh/west-godavari.html": [
+"c905ec8789b23d1ade7492d4321af6d2d02b28447e77f64bf17fb7e62a0c71d4",
+167962
+],
+"andhra-pradesh/ysr-kadapa.html": [
+"08676b7d56849202636a78394e3fde31f8bb004dd62875272966ddbe0010ce57",
+266382
+],
+"archive/states/goa.html": [
+"29027b89d051d95dd4e3a24e39491f12a8c3c329cad8411b57428a4bf8a2e56d",
+13445
+],
+"archive/states/karnataka.html": [
+"8717ab97c3ce337392aec68f60451252283059a1e8b31a9886cf8d38b4a0f5f6",
+29657
+],
+"archive/states/kerala.html": [
+"c22ae1d3cf90560053e2e72ddf62533a0c226f767d230754c1b464b4d79a5ad3",
+17930
+],
+"archive/states/meghalaya.html": [
+"0ee08c9fd228df8edcb747a2be867c9e1475cf754c4a95fae28a5fceebaf5d0e",
+17727
+],
+"archive/states/odisha.html": [
+"4db803d1b8325b8ae690156e703426e1ad58d4419b5f1fac48a82a683f3da9e2",
+23991
+],
+"archive/states/punjab.html": [
+"323b310a4d43ab7ac4771c58d7ba70d8bcccb43de8d808fa3cb07c78bce5aa05",
+20333
+],
+"archive/states/tamilnadu.html": [
+"62163f6caaa7a74cc3091d87dbbe91b17445f8eb0344e1f18009b390e9742694",
+26915
+],
+"bihar/patna.html": [
+"415afb49d74198afc6823b9746924803cb4c7c54f269750b24743a1d3301397f",
+276597
+],
+"bihar/ulbs/patna/index.html": [
+"833a921ede82026d59eac9b4d4655e8a17a15af43fae5e70442ec88f7119248d",
+22606
+],
+"changelog.json": [
+"d2c07757080689c605bf234942c1af3af2acb5ddb096640fd795b5bf6990ae32",
+55555
+],
+"external-link.png": [
+"a7739cc5c60ebcddbbb31de52060f41fbb8232b739c17264900dbd2080446a2f",
+14764
+],
+"goa/north-goa.html": [
+"ea977ec640f0f5713e78ccd380fedd67bcf74fbbde490804c18638a668241eb5",
+27378
+],
+"goa/south-goa.html": [
+"e07176a84c309f9599be5a820453e7eba53b61a0c712ad2ec44a1d72cdfc2457",
+27221
+],
+"goa/ulbs/north-goa/index.html": [
+"6f110d32b04f462ac50b127283c3a30482adb42eee998e8f2701b088d9ec540e",
+22614
+],
+"goa/ulbs/south-goa/index.html": [
+"e47e4186f0924876932bef3aee0e68ee00996da2292f84b2a905ea184667e7f8",
+22614
+],
+"gujarat/amreli.html": [
+"e6dc0d88ac64ea5e664676cf78d2b141c09529c6430db0007c8eab29830e3ffc",
+264144
+],
+"gujarat/bhavnagar.html": [
+"0f9faa86fdaf489def1119090dc48f50d27e91de74d79f18ce263550e909e086",
+188092
+],
+"gujarat/gir-somnath.html": [
+"164b66edd463778cbc9bea5c5905bcc76aa0c6a2212388edca36fb36dcd246ca",
+196018
+],
+"gujarat/junagadh.html": [
+"d1afc9e421da000459387850d4b5acabfa144063ea6dd979ffc8953f9c366188",
+225863
+],
+"gujarat/regions/lion-landscape.html": [
+"fd69b007aaf5ee4759eb61ad784c1c77c114e92485c07e2f78912fc72f538a4d",
+53141
+],
+"india-old.html": [
+"11577e0af4f1594356ac199c88472f01f7d1490b32acbaa2035e40d0015c3052",
+468061
+],
+"india.html": [
+"281b1d1080c2cd78f63784bd3ef1e6450a1cde42a44097cfe98e6944745d19e7",
+473366
+],
+"karnataka/bagalkot.html": [
+"5c814ec5f803cd44c096666b84846b07aa0440826b8caef2537a8e1843a7e628",
+29411
+],
+"karnataka/ballari.html": [
+"581077dd68c4fc4ee2d8272e7bf31b992abbaffc9b2770ed19d393a1b0f9f469",
+29080
+],
+"karnataka/bangalore-rural.html": [
+"90e519bf9795906d44fe265d24d3ad21df4d90890fa61589c0b7b2c7bc32bf08",
+29088
+],
+"karnataka/bangalore-urban-review.html": [
+"86a6ee926592091c8b9f77a9b499f9b1050cc761638c22fd3f5a576d4f5e53fa",
+34548
+],
+"karnataka/bangalore-urban.html": [
+"ce2f02268036cb0068d7773893065ec43fb099fc178f56c65924fd2fe699a39d",
+187686
+],
+"karnataka/bangalore-urban/road-works-sop.html": [
+"23824006abd217a221dfee6a40c28971d30927ddd091c7186a5d8226e2a23770",
+66303
+],
+"karnataka/bangalore-urban/shapefiles/bengaluru-central-corporation-shp.zip": [
+"165aa2ca1b6f1018e7a455a9e97a3cae10e55990e8c3c915c2c8018ef0c9e79c",
+30879
+],
+"karnataka/bangalore-urban/shapefiles/bengaluru-east-corporation-shp.zip": [
+"5fe4d426d89613547eb1a782a576294c5c64d1abd3479f5200b7f06e87ee8558",
+27392
+],
+"karnataka/bangalore-urban/shapefiles/bengaluru-north-corporation-shp.zip": [
+"bf2d2bfe2a00d5443d2f9e8381c341676b7ce271ea2a35b4af1a5d948d2518ec",
+22352
+],
+"karnataka/bangalore-urban/shapefiles/bengaluru-south-corporation-shp.zip": [
+"e5f3b96b4d2e9de76eafe05fc6147054562f2e6eb5cb3dc45ec31bf0eab10902",
+20573
+],
+"karnataka/bangalore-urban/shapefiles/bengaluru-west-corporation-shp.zip": [
+"5051e5dafcbb0c1697498c28fbe837749caaccb75d7fd25e30be408a3815d6f4",
+27039
+],
+"karnataka/bangalore-urban/shapefiles/gba-corporations-shp.zip": [
+"ed0478f877e8c01ce2a222f91e6f7905ae3fe6bd23c929ba617c11dca19a8e1a",
+120387
+],
+"karnataka/bangalore-urban/shapefiles/gba-corporations.geojson": [
+"c98a840db39124ea9b7bf66be35b5fa1d98829e7324f7d21ae60467c0a723420",
+385052
+],
+"karnataka/bangalore-urban/shapefiles/gba-corporations.kml": [
+"2c1ae110d83db0aec69388344d1c393b3808c5b93bb0218084671cc946406c03",
+225429
+],
+"karnataka/belagavi.html": [
+"324f60894f6fb72fad0c15e348b52026e556307beb6d18b8d9eef19253ef4861",
+401155
+],
+"karnataka/bidar.html": [
+"8a197484dd70a8547b9cbef5fc18a23569557afa912cc7872c283905bc64e256",
+29330
+],
+"karnataka/chamarajanagar.html": [
+"2bf14de0ff3e731d4b072ce058f3df0c52a736b46bea2bc8fcae89dbabcc6ac5",
+29316
+],
+"karnataka/chikkaballapura.html": [
+"c09bea008806802ddeb2c84510ef8bdb35c7b388995652079998d8144628f9c0",
+29190
+],
+"karnataka/chikmagalur.html": [
+"ce10ffab24b6ac66ef2db24acf2cee229e41878327e4217b3ebf52eddd7cfefc",
+29259
+],
+"karnataka/chitradurga.html": [
+"de6856db0c77d6d88f0959742665e31f9b80aaa6a696d5413eae3213747fc808",
+29392
+],
+"karnataka/dakshina-kannada.html": [
+"1606b2072425422f3be79e5f8ae5e034bba82adc6a3918138f5a18d969cc58d1",
+271167
+],
+"karnataka/davanagere.html": [
+"0be2820d8ef1023f0a037acda8fa05715e153e45098a5adbabcd170bbf7571db",
+29614
+],
+"karnataka/dharwad.html": [
+"ba62159014e7817918141e180bf5f421902ddd98e9ffca2b3107d4d72cb3d9a9",
+194647
+],
+"karnataka/gadag.html": [
+"f00f401e52b27da814d88406b192c852b6732eb29400adbe93dc7aa359e024b5",
+28814
+],
+"karnataka/hassan.html": [
+"bb24f2756a7806e57cf43b623246ef275095c80e17600d4173c24a6f647668b6",
+29225
+],
+"karnataka/haveri.html": [
+"851470511ebf7665d5020ed7d298b7dc0d7e62a859958915c4de7d4d7f585eae",
+29049
+],
+"karnataka/kalaburagi.html": [
+"84108153d9a9e70b0ca13d8b0e01bbaa7c4c9e7a09132efe099b58758f7de218",
+307609
+],
+"karnataka/kodagu.html": [
+"349bfd084d4915df719f87acbae82d59e0583190ddb3f355194be054abc46775",
+29056
+],
+"karnataka/kolar.html": [
+"0a313cba94dbbd0040986abe8a02d5ab60e43387fccf4fd6e7a1f9c69eaa045f",
+29053
+],
+"karnataka/koppal.html": [
+"6c9b84a9a5bfb04597a5873ad22d38fbe83b34b5c6d684c953106f4d541ed097",
+28355
+],
+"karnataka/mandya.html": [
+"9a17bed1ea51090996d7dba334250bb871bb21f9c3314882464a8e1fdf3bea26",
+28650
+],
+"karnataka/missions/kdem-mangaluru.html": [
+"600b3bd6f7d50c6d117b83dd6bdbcc978821e062ae65229e643dbb2fb76d1cab",
+19872
+],
+"karnataka/missions/kdem-review.html": [
+"a0c72e8e0020512a117cadb5f2298c1f1cebf6495776d6a9d15ce3451dc32591",
+25975
+],
+"karnataka/missions/kdem.html": [
+"81a0caa64ea4e3f6c293b60f152d3f2199711332146a20a07beccbbcf5c5e447",
+169035
+],
+"karnataka/missions/mangaluru-companies.png": [
+"fc578e1e9f00d1ed0702c60c97d0df899f0efd0f75fbb59ff294a7eaebb60b1b",
+222470
+],
+"karnataka/mysuru.html": [
+"93f3834adf794171303a9120382856156535770c5c60889c0665ae247e942331",
+285275
+],
+"karnataka/panchayats/raichur-zp.html": [
+"39e3a8c264b08e2c0cb193422d02b40b4ab5d27b02960b32b308ee21d9ea1029",
+38167
+],
+"karnataka/panchayats/shared-footer.js": [
+"d677e3413a47d34ab90bbdc2c6ec85bfff114e83e3f9b9434de163a5b9470cce",
+1584
+],
+"karnataka/raichur-review.html": [
+"888ef06ee23f73518860b463087b992f419f014c5a61cbab781c199b96b5b8da",
+37373
+],
+"karnataka/raichur.html": [
+"68db6691d44407dfe198e533aebdd9d8e2ea1dcf70a686ee997d2014fcf00581",
+229640
+],
+"karnataka/ramanagara.html": [
+"b63b9e744e51756bf3c6e66a77bd22da027863491da40a57df3c45da7a2901e8",
+28985
+],
+"karnataka/regions/bengaluru-periphery.html": [
+"e43cf1b4fbe78ad8f91ad5ea078f5b6cf2910744090db5def54732a9d080a955",
+212570
+],
+"karnataka/regions/cauvery-heartland.html": [
+"95765bc185eb28e6789d49304c01717f3135c33f5d61f09da4e28f620c80c313",
+213383
+],
+"karnataka/regions/central-plains.html": [
+"12d457910adb05163bcf2e5b59c43f772b8fff24ec610470d05266e65e795c04",
+212538
+],
+"karnataka/regions/kalyana-karnataka-regional-dashboard.html": [
+"1d1c72646990e531dd00d87ab06d4d253039384ec2294c4450183bfaee3799f3",
+201983
+],
+"karnataka/regions/karavali.html": [
+"7747c21ce6e7ef44eded727ba07c933da5798ce7ca2c50f153b63add8cd56c82",
+216193
+],
+"karnataka/regions/kittur-karnataka.html": [
+"ba1a7d5d223e60f5aac227f421c3c1d62862a367f957f5216905c00395ac529c",
+215276
+],
+"karnataka/regions/malnad.html": [
+"66db2820b44165e874c2bd21214159db76e168d8eddea0bbbcafa2ce19da9aab",
+219432
+],
+"karnataka/shivamogga.html": [
+"1aa94e1ef0802cc7346baf558d03438b371fa6d79843123bd45dd7c7c95ed94d",
+30788
+],
+"karnataka/tumkur.html": [
+"bd2555e771c8049516c1826ae52018cedb6803a3fa916053c800e44846f3bbcf",
+355115
+],
+"karnataka/udupi-review.html": [
+"86704d64abc9fcf1027b3752636db3ed0c06fb6831c7b8833147681a5f58b314",
+30109
+],
+"karnataka/udupi.html": [
+"6c28beb71e1eb076441afdf5368499a6792fae65056f738060b67d8bc1dd74d1",
+207923
+],
+"karnataka/ulbs/bagalkot/index.html": [
+"5a621e8de6da35ad4f413c925c2287be6a839e9f6aaba84a3b8584d828879bb0",
+22453
+],
+"karnataka/ulbs/ballari/index.html": [
+"a0290b0fc77fd48700996c9cbe7d1794d3f987ceaffb3fb70ed43e05f4732f92",
+22448
+],
+"karnataka/ulbs/belagavi/assets/junctions.html": [
+"95ab344806254373612537059d9f2942bf52e387c57e44d55866091e639a2583",
+61532
+],
+"karnataka/ulbs/belagavi/assets/lakes.html": [
+"c3af55d4cd31dd0bac8e8131960e44dfa4124485e7beb11872882697b5608e75",
+19151
+],
+"karnataka/ulbs/belagavi/assets/major-roads.html": [
+"7af5889223e1dbbda77b9e4af8f8382aa6415a31049ce578397fc47022c0f4d9",
+18879
+],
+"karnataka/ulbs/belagavi/assets/parks.html": [
+"8a444f87000e7486bcf754cca206179195764197d90a8b4e675ea154de367f85",
+18515
+],
+"karnataka/ulbs/belagavi/index.html": [
+"3b4224689608da7646768825cae5b313905721b2b747f312bc9b39d31292b471",
+52060
+],
+"karnataka/ulbs/belagavi/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/bengaluru-central/assets/clinics.html": [
+"cac706ac722aaa76c1ad3beb59f2c4022094908f1ecbfc2298f4be2ebc225c1a",
+604954
+],
+"karnataka/ulbs/bengaluru-central/assets/junctions.html": [
+"9c874c56d76191bf6d4f5cd1b6dbc437f81ccd4821fb3dca73d4271c0f3b3466",
+522319
+],
+"karnataka/ulbs/bengaluru-central/assets/lakes.html": [
+"294b502c7110fa19d65550e2d6b808c5a2a9e67b0b94f6c342afbd88ffc9c5eb",
+46214
+],
+"karnataka/ulbs/bengaluru-central/assets/major-roads.html": [
+"412efa41b25cafb1eafcd7b9154bc58e1b2873304bb1f2149a9623d02b162b8c",
+26419
+],
+"karnataka/ulbs/bengaluru-central/assets/parks.html": [
+"34330bfed9ddf314ee7f852354b601ef8ace4045c5afef548e843757ecac0e8d",
+501527
+],
+"karnataka/ulbs/bengaluru-central/budget.html": [
+"43199efca6037ca7df419068e289b161abe75b3ba3e213a1a993aab11f9b07e0",
+41277
+],
+"karnataka/ulbs/bengaluru-central/climate.html": [
+"e83aa7772ef0534b563d0e805cac81c65ae1c468f72ae436e3071f9b109237b6",
+26771
+],
+"karnataka/ulbs/bengaluru-central/index.html": [
+"75168876ee3b1d5286eb838cd5f1ee561522f7e60b8b1f3835ca256cdde20f72",
+71701
+],
+"karnataka/ulbs/bengaluru-central/map.html": [
+"9f5e4d339144a6bca251caa3c0d86a52075f50d0fcfd1658c9f23334933ab8ec",
+316401
+],
+"karnataka/ulbs/bengaluru-central/neighbourhoods.html": [
+"6cdd519316d4ede839058a9deb2ad30caf487639371c3b407c719f4911b0b101",
+24851
+],
+"karnataka/ulbs/bengaluru-central/review.html": [
+"bdd0f0717e6cba49d3ad91e2bb2771fc2c56115f9f0057826396ae6d747a08fa",
+40625
+],
+"karnataka/ulbs/bengaluru-central/schemes/schemes.html": [
+"bc75f968012bace0f0afb6b519168b39bc4c0ebd26fdcd27344accbef70d1422",
+23465
+],
+"karnataka/ulbs/bengaluru-central/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/bengaluru-central/students.html": [
+"2afa59dac79c4d0289abdcd2c5d09e91079527554ec6751a78eeb19cbc1263aa",
+24858
+],
+"karnataka/ulbs/bengaluru-central/wards.html": [
+"ca5e4ec5eba0b0c2dee8242ab55d25a391421e86df3889f2258a378af4701cc3",
+38025
+],
+"karnataka/ulbs/bengaluru-central/works/works.html": [
+"adf4991a24d06a40a0df0cb4436c6e0bdfe8a7e3d1d82ba02784806545e93267",
+32305
+],
+"karnataka/ulbs/bengaluru-east/assets/clinics.html": [
+"7a4cf9833e29b2042fe1d893bd463e0b4937c970ffa56452bdf6a1a1c3c98af7",
+484501
+],
+"karnataka/ulbs/bengaluru-east/assets/junctions.html": [
+"5ec63da92aee4f5d2e5bcd13fe8c46d057c44610759ccc81ba589e3bdaf22c5b",
+463843
+],
+"karnataka/ulbs/bengaluru-east/assets/lakes.html": [
+"fd4e3103e3bf841c61576c431357ef9749f77fdf7f573557a3de08400f2b7b07",
+46211
+],
+"karnataka/ulbs/bengaluru-east/assets/major-roads.html": [
+"02f42b1f58744397d5e10dc45d9bc36aa7e72e5f35a79a79eaebd0b399c2f178",
+26416
+],
+"karnataka/ulbs/bengaluru-east/assets/parks.html": [
+"75653934475bf50eb7fd2636b722ed5da19250adc0e47031232db74055d4c34a",
+443048
+],
+"karnataka/ulbs/bengaluru-east/budget.html": [
+"a16942f6db1164c9a9214141ca324c1eae9bb9d0708427a7eb290994542d513d",
+45928
+],
+"karnataka/ulbs/bengaluru-east/climate.html": [
+"bcbc507e552860fe3734e1f6dd80094fe1039d71d6bd9d142dcb9997ea4cf155",
+29541
+],
+"karnataka/ulbs/bengaluru-east/index.html": [
+"93c35fcf5f7bd70bfa8b6a3e336d08dabbfc8f4e430cb47aca0a735a6b03f12a",
+80440
+],
+"karnataka/ulbs/bengaluru-east/map.html": [
+"5e9e8a998de4235cdc4d0e0774fc956550df0150c2eca00228aa7442fec064f8",
+311351
+],
+"karnataka/ulbs/bengaluru-east/neighbourhoods.html": [
+"a020c8e116151b9c60c53326ad0a0dd6bae5ae3c0eb4c013ca9c5d1b1bd1db13",
+24845
+],
+"karnataka/ulbs/bengaluru-east/review.html": [
+"5f545fc7b01c4c26165561392cf91389dd575a067271ad7474fa4affdb61a05c",
+40415
+],
+"karnataka/ulbs/bengaluru-east/schemes/schemes.html": [
+"94f84f87a6d3a51a0aafc893e8e9c14dae93a877d171d08f1bb4d63999290750",
+23226
+],
+"karnataka/ulbs/bengaluru-east/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/bengaluru-east/students.html": [
+"2abd5c9044d7c5afb3f0b88204a159716b63f83485f3ad1bc1d617267929db41",
+24852
+],
+"karnataka/ulbs/bengaluru-east/wards.html": [
+"5e77adadf1e1f1d32c2499fa995e17afde2d4f32d00a53e92b8ce5d9aae338e0",
+33742
+],
+"karnataka/ulbs/bengaluru-east/works/works.html": [
+"33373ade9459f9d8554abebf0e2ef80511825583557e23ff24d799183e3c347e",
+39600
+],
+"karnataka/ulbs/bengaluru-north/assets/clinics.html": [
+"b9ac58fe42ae75767101d971a82e4eca1dde2c64f2aef1777f0b37046d90c534",
+609283
+],
+"karnataka/ulbs/bengaluru-north/assets/junctions.html": [
+"aebe7fe6fbebaed8f3a7acfdf5cebe65c3ad4e23b213e8a723e9c32200877aaa",
+519416
+],
+"karnataka/ulbs/bengaluru-north/assets/lakes.html": [
+"c18793cb2d31a189c35956dad3150e6c4468a5527cdc8f7d818c9ff503bbe3ed",
+46212
+],
+"karnataka/ulbs/bengaluru-north/assets/major-roads.html": [
+"f8f1a2b14600eceb01e2dbff13831121b603d9a26f843cfadeffa38ffe19fbfd",
+26417
+],
+"karnataka/ulbs/bengaluru-north/assets/parks.html": [
+"2686a68b1a801f647fa88bb0a4afd4980f2628108f8bd95ad764e8c36d8c0067",
+498622
+],
+"karnataka/ulbs/bengaluru-north/budget.html": [
+"c8cb0c4371307e2d67b31e965784bd652c03c0decfcf2a207f7d28bd2e35c967",
+53961
+],
+"karnataka/ulbs/bengaluru-north/climate.html": [
+"799d8b35582d5db9fb7df3012292d1fc556a3caf02b5f66c428d6769013a9eac",
+28965
+],
+"karnataka/ulbs/bengaluru-north/index.html": [
+"f5a930066b4e76ccf99f4f1027521e6428ec313f96e2df4aae4739564826108e",
+68156
+],
+"karnataka/ulbs/bengaluru-north/map.html": [
+"e7f77f2e698ddee216f5e6be62fd2cbdbfdc5ec1d14c7fc5d9e5628f8cafe149",
+290754
+],
+"karnataka/ulbs/bengaluru-north/neighbourhoods.html": [
+"795febf0d3ff1cf1296adf76c877cfdbb3bbdcb75bd528c21dbb1e85deb619d7",
+24847
+],
+"karnataka/ulbs/bengaluru-north/review.html": [
+"20135d13b424228ddf190271ea499ff58929d284e8c5112a56501dbc9a49c487",
+40367
+],
+"karnataka/ulbs/bengaluru-north/schemes/schemes.html": [
+"465120a3dfe473df08df1139c59e35b85bc4a5ed4f826054611ff3864b329009",
+26283
+],
+"karnataka/ulbs/bengaluru-north/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/bengaluru-north/students.html": [
+"63081016fee4396d6ece0b70ee4c3729dbbf5696201d09732993262b76e86e38",
+24854
+],
+"karnataka/ulbs/bengaluru-north/wards.html": [
+"2498e576727572447d4969e529f4b32f8e84fa3eb9030528c19c393eecf78c9c",
+40841
+],
+"karnataka/ulbs/bengaluru-north/works/works.html": [
+"c19cc404c1da59b3c2efa04184025abefa2ff4fe8b22e87656cbfe3de2f01675",
+40798
+],
+"karnataka/ulbs/bengaluru-rural/index.html": [
+"4a7387da0f68f8eb477b4b6448a37c3b1fed4fcaa08b0aa9e229e317057d213f",
+22488
+],
+"karnataka/ulbs/bengaluru-south/34-junctions.html": [
+"4beacc3602369dbc947a5ad922e0d875ee527c0c0b934cbb23b3b1ffd111c4f6",
+79172
+],
+"karnataka/ulbs/bengaluru-south/assets/airqual.html": [
+"41071b7d05122abccd214bf402f52aac15a14dc105fefda11d098808c5c88bf2",
+37455
+],
+"karnataka/ulbs/bengaluru-south/assets/bus-stops.html": [
+"bb7922b4250f65e294c880b48dfd2543272477c1a2416e2c9c69a7f97028eeef",
+1861688
+],
+"karnataka/ulbs/bengaluru-south/assets/city-hint.jpg": [
+"c421280ce1d1efd1ec7d58489bd04351a109735814d81a4cc9043fe4dc87960a",
+51053
+],
+"karnataka/ulbs/bengaluru-south/assets/clinics.html": [
+"c0c736bea92fc82f4c06d38d5c02a43a3946cb82191582a74ebc75bbe9f1233a",
+312600
+],
+"karnataka/ulbs/bengaluru-south/assets/elevation.html": [
+"b86eadeae65fcf0ed2d9d3c44f4a55a7753fecf2f33c8aaa691a0da0aa5079c1",
+253811
+],
+"karnataka/ulbs/bengaluru-south/assets/field-data.html": [
+"875eef52fb023a542c46e3e6c2d094b181468ffe0c496a3480d0af5cf0d8342c",
+68258
+],
+"karnataka/ulbs/bengaluru-south/assets/footpaths.html": [
+"5893a78f054f8ac4b6333ba73c485cec28babe148b018a81e405157bc1773aac",
+620197
+],
+"karnataka/ulbs/bengaluru-south/assets/junctions.html": [
+"fc82b9ef5c8a23c473c2a28433b34bd37b423256a52a4bab7f91059cb9a44e3f",
+514666
+],
+"karnataka/ulbs/bengaluru-south/assets/lakes.html": [
+"e99dc79420d088f4363633b4cf750306b8dd5e8d2e86b2ce5139340bd7bbd7a9",
+207043
+],
+"karnataka/ulbs/bengaluru-south/assets/major-roads.html": [
+"3ff948f35b43881155f8679ce1657b67bad3eb9f080465dbae8d6bd257c1c72c",
+272538
+],
+"karnataka/ulbs/bengaluru-south/assets/metro.html": [
+"3d1a8695f229fad445c312c6f1c251dbb0bb500ba6a9c7ba9698dd8780fb6f7c",
+141745
+],
+"karnataka/ulbs/bengaluru-south/assets/parks.html": [
+"46004afe7de7ba15ec5e2d48db843249b23e0f05843835ea63fac556a3566b60",
+549529
+],
+"karnataka/ulbs/bengaluru-south/assets/playgrounds.html": [
+"a9f13305f436f14e3b4f07e6729a80df769ebc2c42e8c368ca009d0ddca0d35c",
+377203
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/10th-main-cosmopolitan.html": [
+"dba8f4319ef227a9cf685990e972d49ff39937441c15fb3c4168894a15b590d2",
+47564
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/11th-main-24th-main.html": [
+"ee36685361dff6914daed410db7a1a18f615ec060e7c8e1eb21937cbd671e2a4",
+47549
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/11th-main-jayanagar.html": [
+"49aed254714f1336a42c8712e0fd354b774e94ee775ab197dd377cd37ffcd371",
+47545
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/14th-main-agara-lake.html": [
+"38e5498b360b90596b911580e92f57eadacee17cdb00be69c00e434fd2c37771",
+47550
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/19th-main-hsr.html": [
+"e990abb31144ccdc25240e5b3748ec1ae1084e5abf6d164549ccd96f18f917f5",
+47515
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/24th-main-jp-nagar.html": [
+"305c2d977d824ac0d8fbf698c492c6d6ab868a8284993a0782913839aa897891",
+52918
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/27th-main-hsr.html": [
+"d3f3579acf8a93ece2854a6fa5e5654af076bdf0e256bbdd98c6ddf045a59e97",
+47515
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/29th-main-btm-2.html": [
+"a1b965970c6aa179a38916a1a15d0e82f90c587dba426c8b2964c31aaea9d9fa",
+47525
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/39th-cross-jayanagar.html": [
+"cf6a42d6994589906be1462d4ba05b221d2fdcaaf6dcfc752a03df2f8a063949",
+47550
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/9th-cross-jp-nagar.html": [
+"8b74f9623d0a231bf61b142d6728d952dab81829ec9675efc8e19259e5f1baa4",
+49179
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/9th-main-jayanagar.html": [
+"013f616db71b3f289d800617e4e557b6d63b163086c593037236a39304eee399",
+47540
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/agaram-ejipura-iblur.html": [
+"240c12a9e1e0ec7a309c00fb5403272f5f4f503ff9847086d313d35c3fd0913d",
+47558
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/anjanapura-main-rd.html": [
+"2f70a820097792563bd0c6de311a3cdfcbe462f093efe62a7b86509f1a110b78",
+47540
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html": [
+"e26c10391a242cd4095cff7c57f2dfd7365ec86c24179c92fbbc943e13ef034b",
+77168
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/begur-road.html": [
+"b82f99b95268dd5474040577c82a5c03526eda42fa4f8d9c14465915d72eb150",
+47500
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/brigade-millennium-rd.html": [
+"9d5aaafba630dd8cc2a9abe2164be0c2cf94d90f9f683bae1e726e3453d21a5d",
+50941
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/chunchagatta-rd.html": [
+"7aeb554d7656726b3acda41cbe35e9ff5a5bdf6915eb96b4e44461e352e9720f",
+47525
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/devarchikkanahalli-rd.html": [
+"30e7249d49b05e8c630fd40ef238adfd964c297183362c993763c19891ea3624",
+47555
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/east-end-main-rd.html": [
+"25ac3661db8b1cb8350688b01d1ce8b0c00f39dbfd4234115fbb6064cde26840",
+49067
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/electronic-city-flyover.html": [
+"530bffe4a4eda69e6fb29e4e07968a1857dc3e40af930a0a550f59a40e4b506a",
+47565
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/gottigere-rd.html": [
+"bcde5665f143f741136b5a0b916d9554b4efaf925f5705d3331c921caf582976",
+47510
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/hosa-rd-kasavanahalli.html": [
+"9f60d60c054ee7192a85e1632948ccae47246404187790b3630a13467ffb12a0",
+47559
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/hosur-road.html": [
+"1ee744de53d0b3ac129048c7c0fa5bd003af8ae7c2b298bad3f3f3d99c9f165a",
+70939
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/hsr-ragigudda-double-decker.html": [
+"5b02db0026cbe12321f98b0749f5826c26ee856971c33d5e03d67c7e9e325a8e",
+47593
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/hulimavu-road.html": [
+"45cb960f7630059c62a70ada6fba96b53f9ebd7cab2ef058e83e626a96f899dd",
+47515
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/intermediate-ring-road.html": [
+"74fd50c2ab435836bd69a2cbffe31efa04ee061e1c7ffc53af48420e5e1618b6",
+56177
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/jambu-savare-dinne-rd.html": [
+"5cdaddbe5a58da4f872ce3c4bc33b13bea3167c20dd2d59b18b507960267630a",
+51015
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/kanakapura-road.html": [
+"ea63f7c4b39bc51b4c2d40d1ab7f3f056016c55c1d7755bc61775df89719bda0",
+67465
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/koramangala-80-ft-rd.html": [
+"a6a8b74021acc5ab987c15c076068d3379889e3a0499cff3bc63fc24614315f5",
+51216
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/kothnur-rd-80-ft-rd.html": [
+"4aa79f90f4e32ff5f4853fbb591e071e0e417f97172a606fa3bef178ce2cd89a",
+52597
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/mangamanapalya-rd.html": [
+"8a4864c2bceb5cce93bde3a16d2668797fb2cecce9ed04999e664acf08bc8402",
+47535
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/marenahalli-road.html": [
+"d4e00289d43a0373a8df530e96d6883ec7342b6753ebdc3a1eba7d7a559fc185",
+52666
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/marigowda-road.html": [
+"bc116ebb34c1a80dcda78572180f4498e920f2e3bc680a7461800a849f7e7b34",
+47520
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/maruthi-nagar-road.html": [
+"4bfc1f172c2b1039b16c6c07f977c7cee9faf062dc01c67ad8cdc44762d8827b",
+47540
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/nice-arc.html": [
+"9d6f38be5b286cea9595732fd75be869f15070c68d014da1d33211aa1186a8d9",
+47490
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/nice-spur.html": [
+"fb9648278fe1ab12738ff3c189e84574f45bd69dafc19ef913323fd1a29090f7",
+47495
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/orange-line-double-decker.html": [
+"d9ec961501c76649db6d64694ae894e078c0126b7c086e2ddb1640b45230cd32",
+47575
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/orr-east.html": [
+"20a9f1e8acf05eeb351c65796a35c708bea47ab2941b0ef6281d8ade8eee8e24",
+51263
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/orr-west.html": [
+"803978902a78d66888ea52379cd27c75914c64c62a2d84baa6fc9e01e65ac5a0",
+56476
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/panduranga-nagar-rd.html": [
+"432f35722f02672cf2717c30588224d23a8e7e0b57e5b37db4225ff05851784a",
+47545
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/peripheral-ring-road.html": [
+"b9ea795234e4e1ca1365e91027b3f7a57cb35101850da3e3781a6f9b15ae15b4",
+47550
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/pipeline-road-ragigudda.html": [
+"b65ac18583daefa3962e6c2c14e7127ccf936f106f2926921da43922925ce1ba",
+41023
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/rv-road.html": [
+"05b711121f1503dd829fa4a3a3614daf43e537a6becbb712942cdd9a36d01a3d",
+47515
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/sarakki-main-rd.html": [
+"a85e9e5f14e1b14d56ba35fb5472d1f7aa8033e490001bb8276d819380395150",
+47525
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/sarjapur-road.html": [
+"3aa2e3e61d58ef05bc21470b70ffb9a91571f83b967ff449627686dbcb2f4055",
+64478
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/satellite-townships-rr.html": [
+"ef98d61b74132a1b865690262a5d58839108ec0d8e900efb0dec520ad819e244",
+47560
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/sir-mv-road-iim.html": [
+"ed750c52ce7e9b563007e986667e14e71f2e684cd82b8a2ab2ee09213b3cf297",
+47529
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/srinivasigulu-rd.html": [
+"60ac90cdd0dded81d8acc8b78b89af64eabd6a3b55d7f0980b5a2ef4c41dac51",
+49254
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/sv-road-d-k-sandra.html": [
+"fd3730fcc40f1b915c2338e1f2e6fd4a28458f6328fe4ab898d92e534455f282",
+47540
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/tippasandra-rd.html": [
+"7b1a7ef80b6bd962720843f63f610629c550a322cfa9f8cf6138e24fe622e448",
+47520
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/turahalli-80-ft-rd.html": [
+"96ed7169b1264c3966c8cbf67039b314c968036382dd3d09cf177744b57e3c93",
+47540
+],
+"karnataka/ulbs/bengaluru-south/assets/roads/venkatapura-road.html": [
+"06255d1872d5cd70cf9ac73a6f8a536e416acfcbac36976a2a8a8a4724a71872",
+47530
+],
+"karnataka/ulbs/bengaluru-south/assets/schools.html": [
+"87180cedb1e09bc18dc2c356a1ab25754cd4e47ea29686ea36e5c057fc2119aa",
+1698311
+],
+"karnataka/ulbs/bengaluru-south/assets/signals.html": [
+"e7de710adfb79d257b878d173a58e5f51fd396c7e67c45fe2671ae07f3087bc6",
+25023
+],
+"karnataka/ulbs/bengaluru-south/assets/storm-drains.html": [
+"91ef1fd27a0ef90107c51d6df8521eb039cfda2848af009688b4df04c74b1336",
+505325
+],
+"karnataka/ulbs/bengaluru-south/assets/streetlights.html": [
+"894c78d7974771b30ac10eea799356814eef37ffb3167f4d87e5aa56e1b20e07",
+18452
+],
+"karnataka/ulbs/bengaluru-south/assets/waste.html": [
+"b41fb74b3066dacb8a5d1fa1064dd1eb258e24520b1c55f460b6ce29d906d3f4",
+283006
+],
+"karnataka/ulbs/bengaluru-south/budget.html": [
+"387f65f51fa9cc190520400797c56554da4e7a6f9b307574afb258473dd79da7",
+42199
+],
+"karnataka/ulbs/bengaluru-south/campaigns.html": [
+"35ab9b528a7253f8bec557ac36d261fb9fd52ec4de24d119a1b013a104302899",
+7569
+],
+"karnataka/ulbs/bengaluru-south/climate.html": [
+"e95c38a88e62be6cba317d35400df28035e1c85f2c5b5f47f0e7b1abae32379d",
+43085
+],
+"karnataka/ulbs/bengaluru-south/ejipura-flyover.html": [
+"65a448dc1284ddd886f1ec47f573f68b6e596237cbd55a5423a2cd2c9532407d",
+6905
+],
+"karnataka/ulbs/bengaluru-south/elevated-roads.html": [
+"be4be5ea5de5fba0012ac923d2fd770a2b43ba7792703a036a28fcd50a72084f",
+7660
+],
+"karnataka/ulbs/bengaluru-south/index.html": [
+"0deb7604ab97e81a6742dd01b3fe2256a1bd37c3c45a8fd4449e6fac9ab8bca3",
+62725
+],
+"karnataka/ulbs/bengaluru-south/map.html": [
+"70969ccc2f22d52ebb7be109241dcca21a05164682015c47a3f9aa60d1eb00c1",
+692969
+],
+"karnataka/ulbs/bengaluru-south/ncap.html": [
+"cca620a4b8b1bc049ec0109ba506ee14d94f8cbd531fcdf6e356e14388aa5e60",
+36864
+],
+"karnataka/ulbs/bengaluru-south/neighbourhoods.html": [
+"3fdfc80a931ff113eb049af4fdfa6a6302409e1dc6a68582d7ca04411e366266",
+24847
+],
+"karnataka/ulbs/bengaluru-south/newsletter.html": [
+"34bd090329efe08e00340799b1c3c9ddb10eb2075a75b9193f228da638626cd3",
+18063
+],
+"karnataka/ulbs/bengaluru-south/projects.html": [
+"3f3dee72b608fa1695136585ddd6d763cc7e875d6e657d2a51ebc1c596e2f487",
+9214
+],
+"karnataka/ulbs/bengaluru-south/review.html": [
+"6ea6e85c2d212c17e619660e560ee4c8dc6e789d3fad96977fa75ed4a8068a6a",
+46323
+],
+"karnataka/ulbs/bengaluru-south/schemes/schemes.html": [
+"ad801555e9a125276cb34c5348abbffd3d57cd938cf701ddaa6e0907e379074b",
+24462
+],
+"karnataka/ulbs/bengaluru-south/standards.html": [
+"63ad5b521a8327210ccf5eed1562071b7cd90caa8978ef680942b20c621d27f7",
+20813
+],
+"karnataka/ulbs/bengaluru-south/students.html": [
+"3c05a1c16778196a0019538b41e402e602d8d2a5365a26737733873434a7fa39",
+24851
+],
+"karnataka/ulbs/bengaluru-south/suraksha-75.html": [
+"f6b99a7e29da3fc642f728889165e1bd01cbb9cb33ecec150a3b28ae937dc04f",
+48924
+],
+"karnataka/ulbs/bengaluru-south/wardone-campaign.html": [
+"0fda7663b922224802265be5185e17855ec0c31020a5ce2f34f04e8a06bffbcd",
+344496
+],
+"karnataka/ulbs/bengaluru-south/wards.html": [
+"ec080bdff0e0c6c3d2600ee15f1f1bd6d45b71341f66fb1ce91f088d5d2f6598",
+46682
+],
+"karnataka/ulbs/bengaluru-south/works/works.html": [
+"469ecd65a76cc3511284beaf91b209b7972b63e40d530b367096779ef235898d",
+31404
+],
+"karnataka/ulbs/bengaluru-west/assets/clinics.html": [
+"b6efbccdd2751bc69dc8eabf9558282fa04ae5f68c59405443a2554d1b1405b8",
+1010252
+],
+"karnataka/ulbs/bengaluru-west/assets/junctions.html": [
+"18e3223fd28b42f3205de1d1db2aae758dba3e66b3670cafee196383c595322d",
+898030
+],
+"karnataka/ulbs/bengaluru-west/assets/lakes.html": [
+"540464456f126033d1c8082b4b631dfd0b3c92ac8ecb97eccd1bf69c75bc9fe1",
+46211
+],
+"karnataka/ulbs/bengaluru-west/assets/major-roads.html": [
+"a59bb2789b304df408811265f3427378d228013254c39a71996b547a7224ccf0",
+26416
+],
+"karnataka/ulbs/bengaluru-west/assets/parks.html": [
+"42e582eb3b7ac43750e215d4c589756ba0caad84fb876ffcbfc8e1362e0ce4fc",
+877235
+],
+"karnataka/ulbs/bengaluru-west/budget.html": [
+"a22897c87addc36863127a330e6143e4388dbc5bbc050194fedbeca6e3ad634e",
+49494
+],
+"karnataka/ulbs/bengaluru-west/climate.html": [
+"10d11c55853477f1f5a08408291d820714c18640f30e66cb7008966bb3f2ba7b",
+26935
+],
+"karnataka/ulbs/bengaluru-west/index.html": [
+"520774ee5510b6f3ead01a1da30a4c276afd7880bc3953d787025f9b9bf6d797",
+93743
+],
+"karnataka/ulbs/bengaluru-west/map.html": [
+"b71fa076c1ec0c47c66afac84309e1f612e65e5d1da4355a5fc4fc662f78b262",
+440725
+],
+"karnataka/ulbs/bengaluru-west/neighbourhoods.html": [
+"3944b994c44f33745cc5c139421eaa369f92340fd95cc986cfff6df9139b6c64",
+24845
+],
+"karnataka/ulbs/bengaluru-west/review.html": [
+"80b7b25a1a290e269bde27cbe64c633eb275079ab9ba3d482452d9044ad7a7fd",
+40347
+],
+"karnataka/ulbs/bengaluru-west/schemes/schemes.html": [
+"b98f187f2c007d1047d5f9bbd759a57b463540cdad5a964770543cec5c3e9bd3",
+22553
+],
+"karnataka/ulbs/bengaluru-west/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/bengaluru-west/students.html": [
+"f78fab24d80edc0d46a5da14018d41151b9d352c85ae80ce87b117aab2c08057",
+24852
+],
+"karnataka/ulbs/bengaluru-west/wards.html": [
+"c7779bb8c9e4a2a64bf6b0c58470be295c521ee2203810b286585bb4d581a4da",
+53822
+],
+"karnataka/ulbs/bengaluru-west/works/works.html": [
+"4bd990b9726516f1a1fdb4fbc7b57dea3df5df654886c81466ef666d09b85ab4",
+42260
+],
+"karnataka/ulbs/bengaluru/index.html": [
+"e533871ec33cd8c11bf7eee640f42e12edb7dbed55ba7d603e1916889cbb4ee0",
+22458
+],
+"karnataka/ulbs/bidar/index.html": [
+"c1f6410608b564976a4b5c09aba331c9531b904f12a87ba46f7efd2e60508a5d",
+22438
+],
+"karnataka/ulbs/chamarajanagar/index.html": [
+"1e67cebcb592ab4b4b77e02564862b4eb419f9907fb5a4a7a92cdbfeef31cb41",
+22483
+],
+"karnataka/ulbs/chikkaballapura/index.html": [
+"4c82ef33207e387c8519bfa1686bf537d5149465b8fab94595bb3010b93bd7ab",
+22488
+],
+"karnataka/ulbs/chikmagalur/index.html": [
+"236a6df180536d116a8c5e1d933cb7813ceb62ec6086c66fc04c7e777c37f2bb",
+22468
+],
+"karnataka/ulbs/chitradurga/index.html": [
+"9a82b0bdb4dea074b3bfd84ddd1fddd5a608d4fbbf797cb1bd703648810fb49e",
+22468
+],
+"karnataka/ulbs/davanagere/index.html": [
+"1c92fc6c5c2dd1cd3670a29898d198560b786bc5328b5945fd171899eb295026",
+22463
+],
+"karnataka/ulbs/dharwad/index.html": [
+"3abd941641774fa9de984dbe9c8c0917eba164876bb4fd0f4787ffeba4060950",
+22448
+],
+"karnataka/ulbs/gadag/index.html": [
+"e90a065029550698261d8d07fdddcfb4aaa938deba96cfa100a4570673749389",
+22438
+],
+"karnataka/ulbs/hassan/index.html": [
+"7963b98768a32a84cf912ff9b97f780cd8659e391902e0f52a79dffc69d2fdd9",
+22443
+],
+"karnataka/ulbs/haveri/index.html": [
+"407b069461ca68132124be945155213e6b4fc0b92b803e558781d196a236a790",
+22443
+],
+"karnataka/ulbs/hubballi-dharwad/assets/junctions.html": [
+"1359113b0e6d9cf8ae058811701b6bdada81440a0314bbc6d9e0ec1f18fdc60e",
+61540
+],
+"karnataka/ulbs/hubballi-dharwad/assets/lakes.html": [
+"9be1202e3999a5acc7e32419b9770b220b104a235d13f911d0756fc4b16e9de0",
+19186
+],
+"karnataka/ulbs/hubballi-dharwad/assets/major-roads.html": [
+"8fee2e8ec7ed6a59e4eb8d7a68c068efeaad98ea80435f8b75124507c9f9c611",
+18872
+],
+"karnataka/ulbs/hubballi-dharwad/assets/parks.html": [
+"a409e2429981529e5f6141ba4149359f212f842b241778e1750319d0b0de1719",
+18523
+],
+"karnataka/ulbs/hubballi-dharwad/index.html": [
+"7f3a475b6696d674de1eb0e313f2662884298c36fbc419507c65736950827def",
+49224
+],
+"karnataka/ulbs/hubballi-dharwad/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/kalaburagi/assets/junctions.html": [
+"289e4ea7c547d2b72ce7c5ffe2d76d0d2c66c0dfec6bbf8a753d9eb3a58a516d",
+61534
+],
+"karnataka/ulbs/kalaburagi/assets/lakes.html": [
+"c246f4d7006f64c43f7ec92f640096e0d34f1b4779f88f1de548dd8c69ca8e07",
+19260
+],
+"karnataka/ulbs/kalaburagi/assets/major-roads.html": [
+"73c528f5d765752a1a6bdfe8fdd5268172d66cc957a8fbf5a0075acd05630741",
+18852
+],
+"karnataka/ulbs/kalaburagi/assets/parks.html": [
+"8caf924176148cb80f357730604d895fec8545bf9e8ae48ea64d4063b3e82855",
+18456
+],
+"karnataka/ulbs/kalaburagi/index.html": [
+"e64835a9c4908f437b6ef124e2c20faeb8aee3ce3e62252b61c2fb4ea476099e",
+49138
+],
+"karnataka/ulbs/kalaburagi/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/karwar/index.html": [
+"58703e50ce16847d0247f7950b8f87a21bf9aacae8737ebb5968fc886c8a6593",
+22443
+],
+"karnataka/ulbs/kodagu/index.html": [
+"9c71c701f77cdd88a7b19cd307a7d08518b7e01b48ccf4ed908169e086af7963",
+22451
+],
+"karnataka/ulbs/kolar/index.html": [
+"8b72bb5b0a75333ff0ef50ee96bdf1a006aa88edcfff6bafd2fec06e8ba86ad8",
+22438
+],
+"karnataka/ulbs/koppal/index.html": [
+"f212ef3b918b93d130ad954ab40e53334563ddc442e5b79f37d3c4c09484bb94",
+22443
+],
+"karnataka/ulbs/mandya/index.html": [
+"c35a8d8f26e69b55224e0161b4873e2d9bdc8a9c3a72652eea30359b2aad7acf",
+22443
+],
+"karnataka/ulbs/mangaluru/assets/junctions.html": [
+"61ad9ab5836c134f7e5a551ed34edf082c133bf1ff075b338dd49a92a5faeca9",
+61533
+],
+"karnataka/ulbs/mangaluru/assets/lakes.html": [
+"e37c3e7aeeae32e3152a1daa87518ff8fef5a5a6407b19021b5f66a466d737d9",
+19157
+],
+"karnataka/ulbs/mangaluru/assets/major-roads.html": [
+"618a5cf57ae209dd91dfd5db63ccbd80cd3c5ad2d3478fc1c2b173f71bb24853",
+18954
+],
+"karnataka/ulbs/mangaluru/assets/parks.html": [
+"1b59e46c7fe7cfa6159e805d1d030de27202962e7359057a82ce019159eb9b42",
+18444
+],
+"karnataka/ulbs/mangaluru/index.html": [
+"a8f82303fec9d9150b064f08ac3896e7af8c8029ec092fafe5bf1a004bad63d1",
+45103
+],
+"karnataka/ulbs/mangaluru/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/mysuru/assets/junctions.html": [
+"5b23760f1477f33148245c86a71e5e9679c80875f6e06ab1565fda18f9ea0e60",
+61530
+],
+"karnataka/ulbs/mysuru/assets/lakes.html": [
+"0ecf2921e26d46fcd741995ae13cc2bd04317f14ea052d422a65b5964c097cd6",
+19199
+],
+"karnataka/ulbs/mysuru/assets/major-roads.html": [
+"f36736fac2914a5d610bb08a78f146a5bc964d8fdedd1f66d226203939a61286",
+18820
+],
+"karnataka/ulbs/mysuru/assets/parks.html": [
+"343dcb7719779c6f8ec8510bcb2cfb345db8b6d236c52ee6c2069a6bf914d972",
+18440
+],
+"karnataka/ulbs/mysuru/index.html": [
+"e920560ccb42842616a21f1c3265d4f4aee1dfa32666a562be7e239781d7f871",
+55610
+],
+"karnataka/ulbs/mysuru/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/raichur/assets/junctions.html": [
+"3cffb3d6d0b71d363cc9b555267bf926273f5f73dc78ddd95f7315c008e264f2",
+61531
+],
+"karnataka/ulbs/raichur/assets/lakes.html": [
+"8b76f09dd59738eb159aef9eed63081668b1067040490e8e1d4723169df3ba73",
+19163
+],
+"karnataka/ulbs/raichur/assets/major-roads.html": [
+"fe2581fa3ce4f2709b630ca8c4368634416c9f83b3d455b641588baece5e836b",
+18968
+],
+"karnataka/ulbs/raichur/assets/parks.html": [
+"8afd3ed89215a496051e40b54e0c793a8fddfa22e3b9c055d1d35eb736951c44",
+18666
+],
+"karnataka/ulbs/raichur/budget.html": [
+"45597d51b98d3f1f0f6632e9178d9041cdd32fe47547127f6fa2e8130cb8932d",
+26067
+],
+"karnataka/ulbs/raichur/index.html": [
+"387921e8dd51422e722904dd5bc82c8bf4c145abacb475d3b8397139b8572087",
+47290
+],
+"karnataka/ulbs/raichur/schemes/schemes.html": [
+"b1aa0d67ab62b81fa1deeea5ddf9bd5ebe506189c53b02aeea0ae18c04faf76c",
+19851
+],
+"karnataka/ulbs/raichur/standards.html": [
+"eb38b6b3e2fbea97b51fb66128a765cb1b0281d058aa9b7b156209dfc240e075",
+18539
+],
+"karnataka/ulbs/raichur/works/works.html": [
+"7f1bad3f581de27eb301bef27e5edbf268b82dd49fcef699e1f7caccecc09329",
+26862
+],
+"karnataka/ulbs/ramanagara/index.html": [
+"51c26682c9e4aeec205ecc4abc177b60a3922c2870647bd49a10e859c9ba867e",
+22463
+],
+"karnataka/ulbs/shared-footer.js": [
+"f8f4f339891cc08d51e8b462e50abf163145066e01ac2c57b53ade8528552f70",
+1681
+],
+"karnataka/ulbs/shivamogga/index.html": [
+"7d9da539f6b2635b532c5840ec9bc2f62057fb0bf01dccd3faaa98e9d786b448",
+22463
+],
+"karnataka/ulbs/tumakuru/index.html": [
+"3183dcdf7c7aac745d80c12bd74788e7a38479cca4089092f4678f3fd745f7a6",
+22453
+],
+"karnataka/ulbs/udupi/index.html": [
+"8ee2e89a16aa2777cdf80f3b5ab6cdd7cfce612723c49f24f3283c2e21a82e5a",
+22945
+],
+"karnataka/ulbs/vijayanagara/index.html": [
+"9b5f7339a577f33b3a55e95b1362b0939d8f769229c953d99d8494ae87574ab3",
+22457
+],
+"karnataka/ulbs/vijayapura/index.html": [
+"c070409acd39d4c486de6eaf65683c12aa917ab0ed6ae1459156f8ea4d5109eb",
+22463
+],
+"karnataka/ulbs/yadgir/index.html": [
+"8683454c43ae8eebe12bae603a6dea77228017abda8f8a4c484984532463a743",
+22443
+],
+"karnataka/uttara-kannada.html": [
+"cd509af5030dd97a80ee067f9f1d2042f65c63b1deb41893d8059ebf7e720688",
+30786
+],
+"karnataka/vijayanagara.html": [
+"134d792481ef80382a04af6d254fbbe9c945045e0f44613b7e21015124a22e14",
+28481
+],
+"karnataka/vijayapura.html": [
+"cd78b1f1193e1abfb9b48269301b7a1bc7f99c5cc10fb4a6897abf8ba5b1691d",
+28265
+],
+"karnataka/yadgir.html": [
+"0a81e556112878ea8fd2d4a4610c1ec1348bb59cbc7d9105714b4ad0c31ff369",
+28384
+],
+"kerala/alappuzha.html": [
+"40a8e09e16ed5f90d35ac5ef7383c776d94bc6783d3004a021c0d61ebb4e7590",
+26557
+],
+"kerala/ernakulam-review.html": [
+"4fff4fb7f847feb154aa066b29665bb25e564ab7ec50cc274243ef1205177fcf",
+30668
+],
+"kerala/ernakulam.html": [
+"5c4d03aff292060649127315c4dbbb4971f495489cc447eb4d5fea79a27eae9c",
+259079
+],
+"kerala/idukki.html": [
+"ca021b3ab1501667d50539abed97dbb83244d4e638469d85caba39f5069a90d4",
+26670
+],
+"kerala/kannur.html": [
+"d5d287a3c5c66b6f5aec0337bfd559c45b63e69ce7114f095243fee29423030d",
+26681
+],
+"kerala/kasaragod.html": [
+"44bae3fa4988c638e3060fd63cc87a77e164d89a5dbd5bdb3a8b515e5dd13dcd",
+26633
+],
+"kerala/kollam.html": [
+"ee8da7c445f60697546d330b029e3c3c69e340fa1ad881f4859a6308b74b8163",
+26742
+],
+"kerala/kottayam.html": [
+"3608b8b8afd1b0976f08cb5f340979e43dcb1e8870ae69d3fad090c64074e4db",
+26758
+],
+"kerala/kozhikode.html": [
+"5b73a7539d286a9429158643036ba58ef2c72e349071fe83f2e64c9f36c45aab",
+26850
+],
+"kerala/malappuram.html": [
+"917bfc7a833905e264e48abc7f591e2cccdd82dfbef05de267cb45f41a37c40a",
+26686
+],
+"kerala/palakkad.html": [
+"e11d216f9309ec4c7b1b8d87b3cd8a3ab1ff3ea6c9fa1a3c1d415a75ae1de700",
+26986
+],
+"kerala/pathanamthitta.html": [
+"a3f7bdcecc2c0e1231bd5feb57d99f25750e1acc01bb4f47f58ebb210ae64193",
+26560
+],
+"kerala/thiruvananthapuram.html": [
+"603c631b5cc9fb175b9ddd94679516bf86e9223dc1828f47596d2eaa2945d01e",
+181515
+],
+"kerala/thrissur.html": [
+"e35b6dd072add7ca32cb4b23878a1efe94972befda7dd765791377c4943d5da4",
+26915
+],
+"kerala/ulbs/alappuzha/index.html": [
+"3d1afa2d3510935ce158166402df6446c4c445513dc8f16069f5fa7b29e83622",
+22626
+],
+"kerala/ulbs/ernakulam/index.html": [
+"c2eb13e4f809926dd842398b772228c451e2a0df75b6b7e31aeece9e2fa5db72",
+156909
+],
+"kerala/ulbs/ernakulam/neighbourhoods.html": [
+"6de533d3752f29814ee9c6a6935e1e9ea1d1aac79a7f0c734e24c0d5ba1665b7",
+24827
+],
+"kerala/ulbs/ernakulam/students.html": [
+"b23ba8a013fefaf0d721d7e0e792e1499ce130fdb910a1fc22f2ef7e8d823efd",
+24834
+],
+"kerala/ulbs/ernakulam/wards.html": [
+"7c940ae01e716687703130af8e84a46c68589f0fd0bb1a28dfa8409e0780dc6a",
+23444
+],
+"kerala/ulbs/idukki/index.html": [
+"ad0f96f82039065f7d11870b9f39631c25b85530a749a6a6772c69892179055d",
+22627
+],
+"kerala/ulbs/kannur/index.html": [
+"ff21e1a11a80c53c7f066cb95db6f30331cb2f49ba1fa89403b1f43c3db6a0e9",
+22611
+],
+"kerala/ulbs/kasaragod/index.html": [
+"cb63174ec5065951d3cbacc488269d506bab1c2c275f5b68a54627ee799de552",
+22626
+],
+"kerala/ulbs/kollam/index.html": [
+"4a6b5d2acd877dd209f05c1475d56095b9ce6535b7fbd97ebf7b96110c718873",
+22611
+],
+"kerala/ulbs/kottayam/index.html": [
+"4461582a83d7c1209156cfa099d1f0e3893017985d31636d723bec512a40cb7e",
+22621
+],
+"kerala/ulbs/kozhikode/index.html": [
+"6ad50c2f63b294a2011d511aa09797d00934d6c5921602e768235c379f5b0a17",
+22626
+],
+"kerala/ulbs/malappuram/index.html": [
+"17b768283dff22a5a4172d5afb7e93a93a4c7c90a36d7da6c083c6c929401d0e",
+22631
+],
+"kerala/ulbs/palakkad/index.html": [
+"549cdebc7859cd8cc5c05c4de7d54194072ac356b236e0a8b66635c4fbe2d7bc",
+22621
+],
+"kerala/ulbs/pathanamthitta/index.html": [
+"894b968edd24070bd5ea6d59f7ae8756a6e705aa1467ef59232bf2a6da19c670",
+22651
+],
+"kerala/ulbs/thiruvananthapuram/index.html": [
+"979fca9f3df34974ccb37ca885888422a1fce82967963a9783e7ceac5221dbd1",
+22671
+],
+"kerala/ulbs/thrissur/index.html": [
+"3f882d1f14ec265ba849e2783bb32abccb27b86e1cdf8dac8e9c396097645d84",
+22621
+],
+"kerala/ulbs/wayanad/index.html": [
+"c1ec41f74c148ad9e4caa4dc5539c68134d82ac444d6e111b71cb8623ae058c2",
+22620
+],
+"kerala/wayanad.html": [
+"aa8ec9ba0aab6479bb7099afa5a7a6c9e504ad104baa0a8ed7b93daacb538343",
+26702
+],
+"logo-compare.html": [
+"c5d81b0d1accc8710328036a1aaed0fb51923ffe02b835042c1fbdb3189e7dd6",
+4270
+],
+"logos/city-latte-cup.png": [
+"2722a1e669a599859b49a8e5361d6e0a90fd983568f11ab5e241d72dde30a125",
+45413
+],
+"logos/city-latte-mark.png": [
+"0fd74864d4a5dc6a3879c104b357a0e1743b661d0e91ed1ee1231dd16b9434d7",
+34494
+],
+"logos/city-latte-previous.png": [
+"f28bfd61007e43338598883fbd6be5d3097796212b228ec1b8cc141da515e7e2",
+124760
+],
+"logos/city-latte.png": [
+"e6dd6ab3618b927d45b052250082ff9909316cdbc40c4ded627336807de54fbc",
+51826
+],
+"logos/citylatte.png": [
+"31c7c43f409a48c40501b752e373c42e12fdb95d475e953d7b63ab70faf956a6",
+20485
+],
+"logos/dmocha-mark.png": [
+"0670cefa086656f8a945d6fc3630629dfd3eb4b7bad90cb0ac5b8bc2410f0826",
+24967
+],
+"logos/dmocha.jpg": [
+"d9ef1282faed1f4bbc96d6baad1766ff9efaf76e097a8eb8a5ade1867c97b7d9",
+13377
+],
+"logos/gramkaapi.png": [
+"fd05b74a5f3168faafa449097ca348e70f84d1375f183f1a09f54ee7b6cabe09",
+22593
+],
+"logos/placeholder.svg": [
+"086da443405f9b648d5eefaf5aeec071e681c731b84b44dfdb28eeea2d10f983",
+319
+],
+"logos/publicai.png": [
+"d43402cd6bb6f38a3d7e6cc88257b4d712613d011bbc36ef57f91b387273105d",
+82353
+],
+"logos/regen-mark.svg": [
+"0c6c4af7e3a74ab2c00a4da25c9f7d97b64364c3c83c48848681174af1125bc9",
+401
+],
+"logos/resilience-mark.svg": [
+"8bc6ed5e9cfba0bfe287d540bdf0580ba5423a11ea286da12e49cb8329898437",
+499
+],
+"maharashtra/nagpur.html": [
+"7f88519a000137f68f15dcbb3508b6db92b0c62cb16d6312f4c203f251109aab",
+342731
+],
+"maharashtra/nashik.html": [
+"47803a68b070cd676c17a8c6b6933f2e67708483ff03e1b5309d3ecb992dde7e",
+427694
+],
+"maharashtra/pune.html": [
+"157a10b7d6f52309c60aff9d6b7c09b1d77478153e0109e27b79750edcbca013",
+402504
+],
+"maharashtra/ulbs/nagpur/index.html": [
+"66c5c3f03437b30f6565eb5d706b854e50e3feb18cf21f52332bf354603815a5",
+22611
+],
+"maharashtra/ulbs/nashik/index.html": [
+"4f4fec05bacdc9b6d2f7fccfc4276e677e206faeeddae59b69cb4b97ab331ef8",
+22611
+],
+"maharashtra/ulbs/pimpri-chinchwad/index.html": [
+"8c55985bd62ab1451c334992ff5ab0572dfa6f93a3957e4c2aa3dd6847024ac3",
+22661
+],
+"maharashtra/ulbs/pune/index.html": [
+"f9955a756ddf76d384d4fc709c2303acdf3248a1d0630122355b39e64a4bd754",
+23867
+],
+"maharashtra/ulbs/pune/neighbourhoods.html": [
+"52101a02e0446728f3f0bb18c88430694396a9eb81c1153cdc940e42eba8b3ab",
+24825
+],
+"maharashtra/ulbs/pune/students.html": [
+"4a49bf4ebafde2b99bdf7eb7c397b90c26a8e4b655a4d83618df1fd2e1060e94",
+24832
+],
+"meghalaya/east-garo-hills.html": [
+"e9ecf5e2d409bca0d0f3c37c7bc38bfcbb545a29facebe56e9dce58a0c98957c",
+24535
+],
+"meghalaya/east-jaintia-hills.html": [
+"13ec3299ddd8a0755ada429ba8add9b105690bd58163b06731b26a26fd303cf7",
+25446
+],
+"meghalaya/east-khasi-hills.html": [
+"152d1c2ea20de39f81c959dd92844323d7a4430b3ff89ca48c48ae1831787d7c",
+26404
+],
+"meghalaya/eastern-west-khasi-hills.html": [
+"aa9027331de1654fd983d9fd0277c3d502e31a217de303a1baf9f238620ac43c",
+25164
+],
+"meghalaya/north-garo-hills.html": [
+"425b3b15f032ee7ad9bf5dd66df85f2ba0460f51959ff0d44787e83b2690df0c",
+24720
+],
+"meghalaya/ri-bhoi-review.html": [
+"c8524bc7e6d0aa96f63b12b185fce83052e36110a57bbe04ae5eb71ed709cff2",
+33337
+],
+"meghalaya/ri-bhoi.html": [
+"da802bbd35409257b2272998f1233c3ce1924ec9b4271aad20581079e3c60e81",
+26974
+],
+"meghalaya/south-garo-hills.html": [
+"d37b3fb25aa0f5cb649b915b475ec47d5be8f53203c99f73cd4878e5f501f695",
+24648
+],
+"meghalaya/south-west-garo-hills.html": [
+"bbf66a5f8614f12abf9411bdc2040c8549719e81d2542cc2b2b2702551671d3d",
+24656
+],
+"meghalaya/south-west-khasi-hills.html": [
+"3f5d4cfdb7cf3e8084c80ba2fabb8232c8e23ffab2be2a473ff708b633dc0c99",
+24960
+],
+"meghalaya/ulbs/east-garo-hills/index.html": [
+"16375e39040de14a8c15759c3a917ca6eabdd3a4cdde07f2659a5dacc1f0eff2",
+22644
+],
+"meghalaya/ulbs/east-jaintia-hills/index.html": [
+"1b94f40d29531c1084ee5bb285dbce9824d914a9339ce79039ab4cdcf97a4128",
+22639
+],
+"meghalaya/ulbs/east-khasi-hills/index.html": [
+"968eefd6ad42c3f918550363ec2896bea1b34760dcdaf8ee30e1bc33ab4a9c8f",
+22629
+],
+"meghalaya/ulbs/eastern-west-khasi-hills/index.html": [
+"2474e2003a04162f8c7431313d828c045da8dc9d328750b3012bc6151b64062b",
+22633
+],
+"meghalaya/ulbs/north-garo-hills/index.html": [
+"0fca9bc58f29f42a083615a69dfeffe2b9edb355c12dc2f5330383e10f7e5a3e",
+22641
+],
+"meghalaya/ulbs/ri-bhoi/index.html": [
+"64726653f9b1fb7885eeb081bf175fa39f0e8645aa203a74fc37e47f483f5f65",
+22616
+],
+"meghalaya/ulbs/south-garo-hills/index.html": [
+"ee535f6a6db32542874001d955b597918e1d8dfe6731918880d88592b1145643",
+22629
+],
+"meghalaya/ulbs/south-west-garo-hills/index.html": [
+"2f30f43b2cff89ec3bbcc56c83106fc48994c1dc1af003b59bdbea1cbf788954",
+22626
+],
+"meghalaya/ulbs/south-west-khasi-hills/index.html": [
+"919659c9e0ebb57877c32689adeb1024ec3448fa87905516191b4c2d233feb7f",
+22639
+],
+"meghalaya/ulbs/west-garo-hills/index.html": [
+"703fa8b47e10cd264342705a9ebbdf657e436e16d10378b7fa8332d68abbca9c",
+22612
+],
+"meghalaya/ulbs/west-jaintia-hills/index.html": [
+"8c4e810fcd6980bdf7fc8eb68dab9d58a552158d1b0fd40faa173caa3060d6eb",
+22619
+],
+"meghalaya/ulbs/west-khasi-hills/index.html": [
+"c29697dadb0b8051f465e2c473ced8f91998ae9c5e22f984f57126aeb2840d2e",
+22633
+],
+"meghalaya/west-garo-hills.html": [
+"d74df612de0ab1a24d8fe9b083223576653d11b9c4a659957699a7382cfcd1a8",
+25218
+],
+"meghalaya/west-jaintia-hills.html": [
+"705e7b7e01c7baee1afd3e261a2b3ba9d349f38a31aeac0eebd385f7759355ab",
+26019
+],
+"meghalaya/west-khasi-hills.html": [
+"d694ff14152e1e5ab9409c72ef32aa130a0c0c8eef7f3363849a43dc2c897af0",
+25209
+],
+"odisha/anugul.html": [
+"d9e98b7d328ad42f6db2d70a48fb7ce6449d257142a16dfcfc8510eef9b3520e",
+29436
+],
+"odisha/balangir.html": [
+"b40203078c560fc0ef9ac803061df6fa726c328c46c601a776878e368b993c3c",
+28969
+],
+"odisha/baleshwar.html": [
+"794be26687311ee226629613e9403daed4e94c2c34a360d35d454b0981af150e",
+28565
+],
+"odisha/bargarh.html": [
+"e9eba237d2bbcb4ad85b023db2687a0998e339d32a5ba39d878a638bb92ef756",
+28241
+],
+"odisha/baudh.html": [
+"9d8235281eb5d8cf7f84194d97158692866209724583c731cc6a5598c8a0d888",
+27609
+],
+"odisha/bhadrak.html": [
+"ba88b8ceb4d357208fad518d2e14024f4d30c8072e870f808ee61ce74d4b7bdb",
+27960
+],
+"odisha/cuttack.html": [
+"09f7319ed9bb41c285179c4fbae0a0f7d398b0da2959d8a0d7e7c129fd1d4250",
+292022
+],
+"odisha/debagarh.html": [
+"1be77868531c67ea62c7a2ab217286f3d055b4dab636d84bd385f4ad7e52f454",
+27183
+],
+"odisha/dhenkanal.html": [
+"9529e1d5c3c2c18da663028ff103e5bd1409e9fda9d3ea1d570ec4e845a181b6",
+27836
+],
+"odisha/gajapati.html": [
+"baa980ebf4134f6d08148f19545e0eec9bea996daa2d177a5e5c600f32c95089",
+27833
+],
+"odisha/ganjam.html": [
+"6fdf93fa07c8a8b1b344525ba1ed80d0e2313899d17b13331d388a3e5f2d1e48",
+27975
+],
+"odisha/jagatsinghapur.html": [
+"0428b7d4b766e62072c842522998461acf2416a9313d3e66fc85eeba187b3910",
+138638
+],
+"odisha/jajapur.html": [
+"ae37d9f7fd0003d88ba6cdb8a3ed345d424ba0cdd3303f0b272fd4c5b30b73f9",
+27661
+],
+"odisha/jharsuguda.html": [
+"601def60961f2f2c2b45b72eb1f8950b2a26727a13228a3d027ed8ba90ad8710",
+27330
+],
+"odisha/kalahandi.html": [
+"edf656f78193bd60e337eaed8c9f39a3e0af9931404801b83b4a8b67bf0181fd",
+27819
+],
+"odisha/kandhamal.html": [
+"1f7c7ca31682498c6ccf509e45a2bd516deaa90b7fc0a06f2af1a2b7d0a1c5c7",
+27472
+],
+"odisha/kendrapara.html": [
+"573242658dfafb3b4c9abfc3370887d229eaea947314f9455669359b5a5650cb",
+27256
+],
+"odisha/kendujhar.html": [
+"c712a3b81016c98e18c5e2f1d64ea639553522af8ba7521d2dce22f7866cf765",
+27806
+],
+"odisha/khordha.html": [
+"6571e43c53f678920fba0235c555c412eafea2c2cc3c3f66020eed19b238a278",
+299205
+],
+"odisha/koraput.html": [
+"35170c6c50892cafe3df6d5c6312a561bc89d57740001a56c5be6dd15159cb05",
+28593
+],
+"odisha/malkangiri.html": [
+"6afeac20c0b428b5fa4538ea22138b96fdbefa989ba7587ef3236084aebf8747",
+27660
+],
+"odisha/mayurbhanj.html": [
+"4c398bf4ffebc5e91159e5ae203c0e9052949bea29429fc8fe421e2e530555b1",
+29588
+],
+"odisha/nabarangapur.html": [
+"6ee943f72c1f2f16fed35688f91b719a00f3c0f0eab2712e78f986a41beb594e",
+28754
+],
+"odisha/nayagarh.html": [
+"a509f27afda35138f1466aefba7d8abde74636bdeba2b09046ed1ba309b2c702",
+28409
+],
+"odisha/nuapada.html": [
+"9ef48568bc1d4a96526acd1b3aecdb700f06b71246cc3b8c59b02124e4bea6fe",
+28365
+],
+"odisha/puri.html": [
+"f64937f904eb38ac3bb69265634eb9ba4e2ca51961e08a9032d2b7e3d2fb9ce5",
+219505
+],
+"odisha/rayagada.html": [
+"7aadcc670d2c829b2bf89ed630bd468ea16a3c8e5396e03c2b158c8b97715eef",
+28261
+],
+"odisha/regions/koraput-plateau.html": [
+"95aa77b12f4706c0a7ac760e6fb32bf0711ce7de58926ecd240a41bb3390b9f5",
+53555
+],
+"odisha/regions/mahanadi-delta.html": [
+"0d2df6490dcf416d4cd1ea6343e64d4355fffad225a0595fcd9c7d84ec48457a",
+682573
+],
+"odisha/sambalpur.html": [
+"b0439b32c4be0d2f7f25b379660223effa5054980a24b15c0131661579181506",
+28318
+],
+"odisha/subarnapur.html": [
+"3924f8bdbfa800cdd09f5d65c0df1511f66ecf6eb914bdf550c9e94ee0f37b90",
+28287
+],
+"odisha/sundargarh.html": [
+"b8fd0a4950752140e18568fa5227183bfd8cdba578e295b13fa99f3d4e0570f8",
+28381
+],
+"odisha/ulbs/angul/index.html": [
+"2d74433fbdc29020c33afe237e05c73cc1484604d914c9b677836d7447a51b80",
+22606
+],
+"odisha/ulbs/balangir/index.html": [
+"007970ee81743b80af953499b083f1645d05174a5fe73a3206f601aa28f76894",
+22621
+],
+"odisha/ulbs/baleshwar/index.html": [
+"42610d06f9b8517e3aae80750a4769fcd65bfa2379b06049a4fce6e0f7d90aaa",
+22626
+],
+"odisha/ulbs/bargarh/index.html": [
+"176479fac372f26091af57b2e18887ee9a279489de09744c45390237ba8e18a0",
+22616
+],
+"odisha/ulbs/bhadrak/index.html": [
+"57bfb927c012bdce4e88714cc70f5f37b791b2a11d7e50626a0e5a25cdc45a63",
+22616
+],
+"odisha/ulbs/bhubaneswar/index.html": [
+"c9cef7344a76a8b8361e4baa3b8351292a84102957a49e770d6fe30d4fe21bc2",
+23902
+],
+"odisha/ulbs/bhubaneswar/neighbourhoods.html": [
+"e63782012151293ff6831ae08812b211e58fe5eb4f41affd46add899bb7485d1",
+24839
+],
+"odisha/ulbs/bhubaneswar/students.html": [
+"476f8db74cdccb5c23590268eb65cdd75936b4fba100c2e5d5259049b54a100c",
+24846
+],
+"odisha/ulbs/boudh/index.html": [
+"76861039155a1c696a45d17dc42793bfaf95a7843e166e9c2c04c76250903302",
+22606
+],
+"odisha/ulbs/cuttack/index.html": [
+"39c2263617ce214f60c956350fe9eae5287b726c034f15f91188638b5aae8ef8",
+22616
+],
+"odisha/ulbs/debagarh/index.html": [
+"e747578c12340deca00dbdd338d6cbf8a9c7a90be14934e13ee9ca5cfe2c8ebc",
+22621
+],
+"odisha/ulbs/dhenkanal/index.html": [
+"d52b6347da99a24eb6cbb090ff608192fbd3d90c9c07976399ae14b3a32f92ad",
+22626
+],
+"odisha/ulbs/gajapati/index.html": [
+"29709bc61d6c787cfd1079adfa3e4c4b607f092cdaac3d8269fede10c3c140aa",
+22645
+],
+"odisha/ulbs/ganjam/index.html": [
+"3dbf780f28ebc6e9560a1932d9ec072c6be5fd0cc7deec248c620df5beb0d0ac",
+22627
+],
+"odisha/ulbs/jajpur/index.html": [
+"c63ce6abf836430e7830da4dfa10a71a972c8714040e59f8bc659706c5d14851",
+22611
+],
+"odisha/ulbs/jharsuguda/index.html": [
+"4e2c13f3dd963d03230539dfb8241224a7097d9fb3fe9c8a1077e5967da3eb84",
+22631
+],
+"odisha/ulbs/kalahandi/index.html": [
+"065ffd51ff3806328946b60e3dddfb1617c9db64e15790045c20f1e1f216759e",
+22638
+],
+"odisha/ulbs/kandhamal/index.html": [
+"ca2233b9baf9d4b2761dd44a0b2b11041593480226818c401753578ae6db2f12",
+22622
+],
+"odisha/ulbs/kendrapara/index.html": [
+"3f7830b7c33e09e0a691d2e968fd0c8dab1074ba0cc88c398cf81a7a1ff311dc",
+22631
+],
+"odisha/ulbs/kendujhar/index.html": [
+"e9f4847ead316bdef612ee44eca63207b5361391fe97558fa1f70354e199bd2c",
+22626
+],
+"odisha/ulbs/koraput/index.html": [
+"8c0bdba2dd5dcd0f6b4816afb5e6c446a4aa3d4570370b4983d59ad7491657ae",
+22616
+],
+"odisha/ulbs/malkangiri/index.html": [
+"09b58da5806160192a3d58d1b917d3467afac922c26b81f5c1da73113a831e24",
+22631
+],
+"odisha/ulbs/mayurbhanj/index.html": [
+"e60fd5e7324fd8a77dd485367bfb0a173d5d63b964ce7724a3721e544b169e10",
+22623
+],
+"odisha/ulbs/nabarangapur/index.html": [
+"90605f9e8fa0baa9a7015331057e0138d128b85408c314371d1789da47358933",
+22641
+],
+"odisha/ulbs/nayagarh/index.html": [
+"e9db26f1a997812a7dd8b99029298b469e90a6e7c571faf2ccf99f3d6547d8b4",
+22621
+],
+"odisha/ulbs/nuapada/index.html": [
+"f9b53ea421f7cf5fd3c7af5f945dbcf06cdd9c276c9657d5e967731f7b60cabe",
+22616
+],
+"odisha/ulbs/paradip/index.html": [
+"3450dc610e0df73c5788d9d947eadac2c68a0f255ad254d62cd53c6dbce18cd6",
+22616
+],
+"odisha/ulbs/puri/index.html": [
+"262e16c2d0465c4fbcb0b2715b127624335d7abeb132b47978ff27ead27a1c58",
+22601
+],
+"odisha/ulbs/rayagada/index.html": [
+"a0350d621baafb70da1427e4cc759edaab75b8f311275bc6b97c6e66aaa35348",
+22621
+],
+"odisha/ulbs/sambalpur/index.html": [
+"fd514a778f377a773a9345d1c81d6e660f2e5e7265d3d79831c461c5b6a5d38e",
+22626
+],
+"odisha/ulbs/subarnapur-sonepur/index.html": [
+"9a503288b0f77a8a57d485812a4e2b123b7935ad4c39d71e7254cbfdf9553923",
+22681
+],
+"odisha/ulbs/sundargarh/index.html": [
+"7c5bd4ef17a715dd23541568bca7d8eded2bb0a6406ac43f4b7f3aff3e0b61a7",
+22631
+],
+"publicai.html": [
+"19409fb144cfcff7a422c35d4e525f56aa1586661643bae0a179d85603776991",
+152877
+],
+"punjab/amritsar.html": [
+"b2a029b85627c7fca8a14e67a243f1be73f81ae4c17dc1afeb52722bd1c45801",
+28725
+],
+"punjab/barnala.html": [
+"a1893241eb1896803b54af66d63f300057e310be83401809ad9e784c26f2ce17",
+27370
+],
+"punjab/bathinda.html": [
+"dcccb41cbc63a0fb0d295e2b42f1eb1c31b51524a9859f23e93df7086095fcb9",
+28172
+],
+"punjab/faridkot.html": [
+"aa682adf7c32075da075b006102356caf1dde2ba93f9e651ddde52b350595115",
+27116
+],
+"punjab/fatehgarh-sahib.html": [
+"f53d9980f60084d6028bcc369618f4da89ac440154ed199921c4a70510158d67",
+27622
+],
+"punjab/firozpur.html": [
+"9241acb25732b64c74068821dd95dc8575784ac26e01effbf7a1605071e3ed5c",
+27114
+],
+"punjab/gurdaspur.html": [
+"4070c2bf514368bdc1dc2dfca2bc433d2708df0d5f67e5f5e2b2764ff0c58ba2",
+27573
+],
+"punjab/hoshiarpur.html": [
+"704a28c1e54d385b0de70b1fecdba975eba150112416d8a19809d335d3a48b21",
+27489
+],
+"punjab/jalandhar.html": [
+"7e7866316372b345b0ad477858ee704506cf3aadb7bbe08546840d7f0cc12bd5",
+27566
+],
+"punjab/kapurthala.html": [
+"b7f577faa67b520f79769a1ba6def099a2a7b5e5166b00590c8875a16f2bff51",
+27633
+],
+"punjab/ludhiana.html": [
+"82fd8cf19229487629c0ab6dcde01a4d2ba4a1f8efcb123007327c2cd76795b9",
+220379
+],
+"punjab/mansa.html": [
+"24c4d70203036231900d3609a851b47ca3e0684953fa5ef4e61485d77ac6285d",
+28144
+],
+"punjab/moga.html": [
+"52d0537dbef0fe62329be2313533fb4bd02ff5f3d3448788f5e1a00dd765a086",
+27833
+],
+"punjab/muktsar.html": [
+"446af0a332240eeb86bccd469b0230c2b8d590855cf0a300925cb0deaa914cf4",
+27793
+],
+"punjab/patiala.html": [
+"e75ed37c8b01d23e89743ceb3c715a2f555d055260ef89ce76e42e5e822b46be",
+27689
+],
+"punjab/rupnagar.html": [
+"8c32b3e8170bb844f0e5eb9b63d19d1ac0b285a4f90756d35ef25909bb62885f",
+27810
+],
+"punjab/sangrur.html": [
+"0896116b3cc324dcaf0786d461eb6d2cb75a94ef987aa814a3f64ee4c0663f27",
+27495
+],
+"punjab/sas-nagar-mohali.html": [
+"492256cc3abeb3dfd8f7db72e2df7725e133c59ca8f964870de61017af2c6e4e",
+27805
+],
+"punjab/shaheed-bhagat-singh-nagar.html": [
+"7c92bfc9b4559ff838e39512b4fb00f2b0cf415868a15701e23205e48acdd7cc",
+27572
+],
+"punjab/tarn-taran.html": [
+"9ea164564e7036e4538c14f1fcc624bcfaabf84ce76ab581fd2565aa4ff1253b",
+27676
+],
+"punjab/ulbs/amritsar/index.html": [
+"24bd0f723116c6781ce6da60234f598dc1d4ea32bb53c0a89ec9179856d8b7ea",
+22621
+],
+"punjab/ulbs/barnala/index.html": [
+"a62acf0ab1d6a91a6a4530b4107970e785c7a065159639bcd97f8e321bcfd1f3",
+22616
+],
+"punjab/ulbs/bathinda/index.html": [
+"c01fbca8e7de7376660ab9ff4f0ae237304bac578c6f15a8b9aa58a1849cb7d1",
+22621
+],
+"punjab/ulbs/faridkot/index.html": [
+"98e14587026b171715eafd517d592ed29797e122aca8de2f27df3ad5bffe613c",
+22621
+],
+"punjab/ulbs/fatehgarh-sahib/index.html": [
+"7cb6824c7408836fc9b07a1a27d8f8ad3f04e883a015fe320e89e7dabb0fa49c",
+22656
+],
+"punjab/ulbs/firozpur/index.html": [
+"c2c818fb355f75e8f8a45ab9bb6d5fab61caba60d91587c74b42627161dac746",
+22621
+],
+"punjab/ulbs/gurdaspur/index.html": [
+"2392026f672fc95011ecf8edb7e62e30b668bec86881652c7e3fad2514190d32",
+22626
+],
+"punjab/ulbs/hoshiarpur/index.html": [
+"f4d845a5bf3d82bfcee13c916b53a5ede45a63df4aa7e8193bbdbb3f3fc3e52d",
+22631
+],
+"punjab/ulbs/jalandhar/index.html": [
+"d21fcf371f3efdf526188cdb639682ee75feb932926b2902081db0969242fe71",
+22626
+],
+"punjab/ulbs/kapurthala/index.html": [
+"e043e3ae10b2fc3ec8732f8b8cc05bebff539becff14bb1c8156e0520f7b425a",
+22631
+],
+"punjab/ulbs/khanna/index.html": [
+"5851c77474cfa3f2e9c55fb8e1c44c9be3f2ff6cc2d97caa050c391ea0d7ef2b",
+22655
+],
+"punjab/ulbs/ludhiana/index.html": [
+"1f9ba38d2afd75a29b45b9bd1c11c75e3ca6bb3e1d7040bcd78e310a121bb075",
+22621
+],
+"punjab/ulbs/mansa/index.html": [
+"1a71a4863fe3fe37052d38ff9c057d0c5c9628776b26c98a466f85054cffe925",
+22606
+],
+"punjab/ulbs/moga/index.html": [
+"f0a59e717fa3ed19c1adedab01b30782298cd903bc6836614cb284c3bc489628",
+22601
+],
+"punjab/ulbs/patiala/index.html": [
+"66435d62ef2e7c274de0606e63805abf6e5215fd971e2dfb6dadf95fbcec3394",
+22616
+],
+"punjab/ulbs/rupnagar/index.html": [
+"e7b47761cd337607535c93c38620feb3498f2f9385af41f60a8450302c52b6a2",
+22621
+],
+"punjab/ulbs/sangrur/index.html": [
+"a1feb891583687b8d732519bbfe13dcdd10e0e5af071470e71b22bab2a254fa3",
+22616
+],
+"punjab/ulbs/sas-nagar-mohali/index.html": [
+"fe763edb62265e03ba16e2271c561a64e4fb8aa3863ae4c1ed9f8430a087ba14",
+22671
+],
+"punjab/ulbs/shaheed-bhagat-singh-nagar/index.html": [
+"73bc5cec22f76b7de1a072d004973659b74cffd35f59e781ca3e3d6063e2cfaa",
+22711
+],
+"punjab/ulbs/sri-muktsar-sahib/index.html": [
+"97f503a277e615689173c7e20ef9502a437a2fb51425e3b56d254a497718ddab",
+22666
+],
+"punjab/ulbs/tarn-taran/index.html": [
+"86bdc645687154b6f9d011c328bb9f53dffebf502f72e1830732f479933baf8b",
+22631
+],
+"regen.html": [
+"ca4123ad9858626bba66f790fe4e7f92931ab50e0ab484c4a2cb73f977deb926",
+438630
+],
+"resilience/data/active.json": [
+"8c8a6d8a1a73caef00f255f9c93f67aaad7f6c918fa34b1d49b495a78d4f5993",
+109
+],
+"resilience/data/akvan-track.csv": [
+"ef1561ea7574cf24efc5dbb57e0c73a5c9ed20dc40b018afb6e9ef0f16208c7d",
+1947
+],
+"resilience/data/observations.json": [
+"7a3f3f98e6191dec4890cbc9f6498112b9e49655ec899ef5ad68d123f68b7916",
+3970
+],
+"resilience/data/satellite/bay-2026-11-16-ir.jpg": [
+"2ba77745f8f3d81782574571f390f40cce7914db84e4e3198e793385e24821ec",
+116218
+],
+"resilience/data/satellite/bay-2026-11-16-viirs.jpg": [
+"f194aaabf44f9471c80a49851ea916b3da93e08586fcfbbfe722eb989f889318",
+168284
+],
+"resilience/data/satellite/bay-2026-11-16.jpg": [
+"e6c4e7fba2fa83d8638c5441847654d93886ba022e0290c38998c94417e78bf0",
+152450
+],
+"resilience/data/satellite/bay-2026-11-17-insat-ir.jpg": [
+"cf053138faa951f92cc12ab0a13b9a51c66bd12f4745c1411e357ee7120c315e",
+163561
+],
+"resilience/data/satellite/latest.json": [
+"3d13e93616fa8a6551dc3e43ebea78b1064374070bf53b509a19a0797e289d57",
+206
+],
+"resilience/events/akvan.html": [
+"7295890dc09641ca4aee9495ed35cf9b8805044a223deaf8dfdc77a81fc12289",
+278428
+],
+"resilience/events/arnab.html": [
+"f5c083dec149a583831ec44666459b4b473504b51ed4b34f87e6b90db1d3e1c7",
+273605
+],
+"resilience/events/el-nino.html": [
+"39f97cd9729d05a34a5131dc40f17d04493c02ebd346bb81d9ee255d02d66926",
+74130
+],
+"resilience/events/murasu.html": [
+"84ad3e523daf52d3f762c39de28f129376026f94c9f35bcbd550d9587a90466f",
+274149
+],
+"resilience/index.html": [
+"edfeb7e5bf580596ffe3d586a6aed270412aea9b8ec319a61803c9c4845d671d",
+878838
+],
+"resilience/tools/README.md": [
+"85dc889b67f0a6e0b87063f20881949aef52874de97ded7a7e7db7b8a6fbead6",
+4947
+],
+"resilience/tools/export_track.py": [
+"41b426b5f05bc35dabca9d5a70cca2f2c3e23556abc3ff303340e989f9c6f985",
+1995
+],
+"resilience/tools/fetch_image.py": [
+"c14a87dd20317709426b9503fa3b1741481d233a9ece33b5e71770a3a94c6527",
+3116
+],
+"resilience/tools/fetch_position.py": [
+"0a0f43cb9b3e228e40ceeed91705b906e6232057c9cd3ca8f06c480cd890cea9",
+14170
+],
+"shared-footer-city.js": [
+"b384913b9ea749b53e4de77d7f861af03da72153d871fcb388270eb7b74fcb69",
+1843
+],
+"shared-footer-region.js": [
+"c1b280b4cfac83774244c6b0378969216a72026032e54dce254704a76b898462",
+1906
+],
+"shared-footer.js": [
+"a323b194be4025f750ef1946849631682bea7d9dce5d01767c9617ad567fc179",
+1796
+],
+"sources.html": [
+"2b23e87b91b71189266c0a2c7e0caed5de0dfcbb88d8b795600656859dc8bdc6",
+6933
+],
+"tamilnadu/ariyalur.html": [
+"1bcacb6e57a5d9e43fcc62a3b38bf248aee889cacddd4271b64bb3f5ddb3af04",
+26333
+],
+"tamilnadu/chengalpattu.html": [
+"e0acea6bdbad6b972c179056e460aa3492ad7459a3e8aef91e7bd4ee6b440109",
+26725
+],
+"tamilnadu/chennai.html": [
+"5ef543c6ac7f67d937f9dc85b268ff41a383d1948245f9455c318c0346a6abc1",
+27224
+],
+"tamilnadu/coimbatore.html": [
+"e2e4fc8c95d3016eeb7af17a15011bd11e77608026dbce757fc984cf5604fb2d",
+26846
+],
+"tamilnadu/cuddalore.html": [
+"7694c11aa13c68da6c722539e2fad31a033c2a8e8d6b4aec101ad7b7bf382667",
+27345
+],
+"tamilnadu/dharmapuri.html": [
+"a6518f271d8db5ebaf239afb4be3c9c8a11f3538260be53541fee7c357dcfcbe",
+26224
+],
+"tamilnadu/dindigul.html": [
+"ba7fd68c7ca822c0d227ef9229742531738db08a0313239702bec3682d48d4da",
+26867
+],
+"tamilnadu/erode.html": [
+"2593a47a61cccd2d9cb5c727ab67f8ee15d5149baa9cd340807795a97f950c11",
+26611
+],
+"tamilnadu/kallakurichi.html": [
+"9f707ebcc3285274e9457398f98c9a5acc474370717509dcd4f67ae919811955",
+26677
+],
+"tamilnadu/kancheepuram.html": [
+"9046db56017a061eeefba9980602abf5d870da7e2eaa9e1ac334d7bb2807610a",
+26671
+],
+"tamilnadu/kanyakumari.html": [
+"65429309c79de369cf6cd5a1d58d8129e8831b952b1275368df841c901d92560",
+27274
+],
+"tamilnadu/karur.html": [
+"4f9666aa716414026a580fdd1f25cc5ce3aaecbc6d880d849231ea82b48d3c21",
+26717
+],
+"tamilnadu/krishnagiri.html": [
+"50e71ac0e915c40aa794ca6c9e038a9a57c605e82bf5616797081cee57583a42",
+26133
+],
+"tamilnadu/madurai.html": [
+"a90982f6a5def6c460e5cdbfff00ca618c64e86719f4838df717dcd481a5c25a",
+273148
+],
+"tamilnadu/mayiladuthurai.html": [
+"8807d5c66d9666893452ec62bed02a3edda0afd4b244ea0da34e72ebf767287f",
+26636
+],
+"tamilnadu/nagapattinam.html": [
+"17b2c72099c464505ae915a97254fe567a95875a718212d3c87fe58f9a0be68a",
+26888
+],
+"tamilnadu/namakkal.html": [
+"bcc12af37053497bbd7c8e4c1518273af2262c6552a3aadda582b238eef82fbb",
+27149
+],
+"tamilnadu/nilgiris.html": [
+"dbf29454f7473da7c34f013c77a6685de0ecf66c06a20bfc7c30a24a2c1769ff",
+26366
+],
+"tamilnadu/perambalur.html": [
+"59b6188f0ceb9fe8c44790b16f196ea7b059754477072e1caa612d9d92f11e04",
+26151
+],
+"tamilnadu/pudukkottai.html": [
+"e21f003a1db47946deb2ad7e4045eaa4f624c19996dc3d0e5e164ba7af636a84",
+26403
+],
+"tamilnadu/ramanathapuram.html": [
+"3b198189ba24cd6f2c371695031e1563ea403e911dcf64bf5779e6e0b3a9442a",
+27462
+],
+"tamilnadu/ranipet.html": [
+"30604e876af99b9e491b760f4c99a9cc16ad690c6437ec93b8930ce4dda88f46",
+26545
+],
+"tamilnadu/regions/cauvery-delta.html": [
+"9ef0e0a0388543e8f4c7178a265815413ae8322632f5bff2651f8e7833b40b0b",
+49855
+],
+"tamilnadu/salem.html": [
+"68e6c25efd57e3d8040d65abf731a4e505bafe6a0120e90d341afa6359de2e85",
+27221
+],
+"tamilnadu/sivaganga.html": [
+"fa79b8cd98f51b7f05f5749846fd719a1618b31ac1034428c12229643349aa41",
+27592
+],
+"tamilnadu/tenkasi.html": [
+"6fc99850cbab86550741c3cab15f6007a1ad20a4de854349fa1955250352a26c",
+26808
+],
+"tamilnadu/thanjavur.html": [
+"d8074061fbd35568671655a829dd2d39d61e6279b00ae5b474a398558011f8e7",
+27167
+],
+"tamilnadu/theni.html": [
+"db70c2ed9c08b5969ce1aedf1a279d86b3a0321ebdc0dcaaa4df5f0f6828029a",
+26179
+],
+"tamilnadu/thoothukudi.html": [
+"3287892a1dd23a0f72eb299496f0847bd61f76aa37ddc82c8ac8f4cf6315ef79",
+27726
+],
+"tamilnadu/tiruchirappalli.html": [
+"2bb2c2c150625ddae24d8fbdbba7b004077b0a205359eaa76f7958e012588300",
+27641
+],
+"tamilnadu/tirunelveli.html": [
+"a92a9f3e6d2253e9ad24699dd9022f221d7a431703bd22155a490e326cb532a8",
+27152
+],
+"tamilnadu/tirupathur.html": [
+"9ce31b31b56bf3f557fa6ae01f810a23974464f156c39aaa6f8e35a0e4cdaad6",
+26366
+],
+"tamilnadu/tiruppur.html": [
+"c2c0d7c714a0f9fb27746e7f4a0fbde4d47b29f6d24459e76dae8e497f3274c7",
+26675
+],
+"tamilnadu/tiruvallur.html": [
+"9d2ec724e0981a6e19968af51c9873bb646de386459b6048be45401bd39383f7",
+26852
+],
+"tamilnadu/tiruvannamalai.html": [
+"110d1f403fee5a37d657165f8f9c00f55fdb445ef0f2c135f079b63a2f6e00ac",
+26534
+],
+"tamilnadu/tiruvarur.html": [
+"1e0f5e97c83bc40567fc54108f89151527fac14345fc7283d6f0439ea285e693",
+26528
+],
+"tamilnadu/ulbs/ariyalur/index.html": [
+"4e60379dd56d813ef2a67d711771e71d46d338a84df76c111849bf54e9b96cba",
+22621
+],
+"tamilnadu/ulbs/chengalpattu/index.html": [
+"472d413918c7d72b322637c7a9433207b638890cbc61eeac7dba9f9883da9e88",
+22641
+],
+"tamilnadu/ulbs/chennai/index.html": [
+"0f3feb1669cb4b9061005de9ecfe10f0e951e2c90faceacceb74c95391b7c9ae",
+22616
+],
+"tamilnadu/ulbs/coimbatore/index.html": [
+"d56a7e3041efc3139c992d8bb266c7e0ed904f8921f9ca3d8498cf0eb4d7c81b",
+22631
+],
+"tamilnadu/ulbs/cuddalore/index.html": [
+"75d953bd4f0040a89fc4ae0d55a544f6c303be608f905084dbc3bc34efaa4a83",
+22626
+],
+"tamilnadu/ulbs/dharmapuri/index.html": [
+"a3f6a66ae2218488fdf1266adae86884cabb73dbe2b720e34575884232ab9d39",
+22631
+],
+"tamilnadu/ulbs/dindigul/index.html": [
+"0b04443557880fa8a97a7df367d90a00929f78a98d05a03d666ac09813d6ab18",
+22621
+],
+"tamilnadu/ulbs/erode/index.html": [
+"7a6f34eb85738d01af31e695b7a59b37dfde57755acbb30d42a2d9106d6ecfd7",
+22606
+],
+"tamilnadu/ulbs/kallakurichi/index.html": [
+"0ca65826c6b8e43707bd872d34a2733031d40db8d67e9085b9a6c7c9606a6dd3",
+22641
+],
+"tamilnadu/ulbs/kancheepuram/index.html": [
+"93fea86688d0149fbacc3cf1eae6b1d26fdee7a16fa356abda9916d618a64bf3",
+22641
+],
+"tamilnadu/ulbs/karur/index.html": [
+"51577582f2591b7adecdfaf874b871c705290d4709a3f89ecd245f1c67fd9348",
+22606
+],
+"tamilnadu/ulbs/krishnagiri/index.html": [
+"0d2fadcc92e9eaebccffd58011fcd0f4a20d40ac1ff1b6f55b95bb90bb260430",
+22636
+],
+"tamilnadu/ulbs/madurai/index.html": [
+"8055b025d255b783b3eaff59afae0a8bc4752cedc70709c0763539092545f01d",
+22616
+],
+"tamilnadu/ulbs/mayiladuthurai/index.html": [
+"cbf8a934e60ca97f62baed7e5b32325df8d33b66161d20168f790db2bad02025",
+22651
+],
+"tamilnadu/ulbs/nagapattinam/index.html": [
+"3c7f82318adb09c1885bc9ffc794413b5e24707411a663c8fa052a352730b86d",
+22641
+],
+"tamilnadu/ulbs/nagercoil/index.html": [
+"fcc7f19ab13950c0466f800e89da2795cfae8ec76351ceab722c8f69c3628886",
+22626
+],
+"tamilnadu/ulbs/namakkal/index.html": [
+"bf00b4c9f99a2b7c34906a08ba98c5bf1957e109ad35fbe8d0620fbb07dd6e5c",
+22621
+],
+"tamilnadu/ulbs/perambalur/index.html": [
+"39a2f874ed481da8d025519d02ca70c2f1f4a5d063d6d61bc02caa395409396d",
+22631
+],
+"tamilnadu/ulbs/pudukkottai/index.html": [
+"8e99c5d33d38ecd5c7763bacecd9a788b8ec3b58a538870dd1ebfc1e049b3445",
+22636
+],
+"tamilnadu/ulbs/ramanathapuram/index.html": [
+"a72061ac4c68239a2951c5cbc909cfc02a0cf1e70a231216209d2c5c23481a63",
+22651
+],
+"tamilnadu/ulbs/ranipet/index.html": [
+"740e6e4006949b9a32e799513b33a3275f6f20f39d6ec4d7e945d3cbe72b76dd",
+22616
+],
+"tamilnadu/ulbs/salem/index.html": [
+"27158f487be90bf58ec7a295b57fdf7bf7d5bc2c74e44106008407caa5628feb",
+22606
+],
+"tamilnadu/ulbs/sivaganga/index.html": [
+"98dfa26fc149ead9caff2c2655b11972e3a6ee42c241ba4dde261110aebc660a",
+22626
+],
+"tamilnadu/ulbs/tenkasi/index.html": [
+"708a790bfeb58bd22d1d02b9902d8d61fe3cf5c28fece57679425ef16d9751ad",
+22616
+],
+"tamilnadu/ulbs/thanjavur/index.html": [
+"82aa70b4a8a0f326660124f0a937ebf4e25fab1022ccea5108b932bc604cfbb7",
+22626
+],
+"tamilnadu/ulbs/theni/index.html": [
+"8ecd02b86616ccf901fdbb1d6498bac599577fe939876117153d4daee24395fb",
+22606
+],
+"tamilnadu/ulbs/thoothukudi/index.html": [
+"a81f7402914fa8aca0ea5b470182bd52a46527417caaa3e3f5dda792dd9d9ea5",
+22636
+],
+"tamilnadu/ulbs/tiruchirappalli/index.html": [
+"b6ff37e031c9ab49935782b2f58c0c554f26541bdecac230b2dc02378a0b357e",
+22656
+],
+"tamilnadu/ulbs/tirunelveli/index.html": [
+"09101de44d803ee9a91f714ca8dd0f14efe37af027e7b8775f3071453d4342fd",
+22636
+],
+"tamilnadu/ulbs/tirupathur/index.html": [
+"7037b4191d51218495eb8461d1059082cbfd6b69b25dcb4d26ec95b37747c211",
+22631
+],
+"tamilnadu/ulbs/tiruppur/index.html": [
+"0914840d3082cfa906ba4e2016993321f098f0dee5de887f0fd090388fc3be25",
+22621
+],
+"tamilnadu/ulbs/tiruvallur/index.html": [
+"001746b99672161d46a30cd94d0b7a88a81e007d0dfc8ae7199454812f82dbcb",
+22631
+],
+"tamilnadu/ulbs/tiruvannamalai/index.html": [
+"f38b03f054a6e66e81c5642eaf401784f1a2efdfa5417cc6c4615ef92f9b7377",
+22651
+],
+"tamilnadu/ulbs/tiruvarur/index.html": [
+"a129e25f71b83d40e7af3acdd25fec77dda4c2b3a3e79ea7c7fad5bc9c5317b8",
+22626
+],
+"tamilnadu/ulbs/udhagamandalam/index.html": [
+"94002d5f2c6d228f7a111e1551a21164ccd854e90553652e3a7fe5f6498cf2d7",
+22651
+],
+"tamilnadu/ulbs/vellore/index.html": [
+"00cc68d1f0bd90e393e609b3a0f9eddc889ad53b0a93516758dcf8ee1a89a012",
+22616
+],
+"tamilnadu/ulbs/villupuram/index.html": [
+"9c5bc739e2cbb35a83fe6da50c97ace12f99fe9df586da94bd981aad84226959",
+22631
+],
+"tamilnadu/ulbs/virudhunagar/index.html": [
+"8873ba8b306b505af9fadce79937a05a3cddf6069747dee87102957e14293a95",
+22641
+],
+"tamilnadu/vellore.html": [
+"0e48deaec3379b88e4ca83f6ac7bd3f51009eb9de8a31e5923630039de42f295",
+27027
+],
+"tamilnadu/villupuram.html": [
+"a5905c58f674c4aed126aa61beecff859abb489d44a0f72a7cb98df6285f3351",
+26943
+],
+"tamilnadu/virudhunagar.html": [
+"2f00ab3eb4e42dbdb58a7ae44ffb1771de5ca4eaa63ffadab15e179aebf57e60",
+27395
+],
+"tools/changelog_archive.py": [
+"74db85331996b74364b328eb75845c3e377b50bbee78e376ef038c9413a5b4ea",
+4656
+],
+"tools/manifest.py": [
+"6a00f966f1f64f10035c7d76eed5a34a60cb3ca16a8bb79f7e1541bc0198eeea",
+5736
+],
+"tools/manifests/v147.json": [
+"3b901da58881aa1917272d821374e0db96573ec77266395eef95cb54b6064c65",
+76093
+],
+"tools/manifests/v148.json": [
+"a55b4be3c03241fa0d90ebaa72afa393de9cf1eb0cd28b2e6a0f52872327ac52",
+76367
+],
+"tools/manifests/v149.json": [
+"ba4b71832cb3e139a60c01579530e7b97cedd02fed34d13162ae72ada59bdf1b",
+76594
+],
+"tools/manifests/v150.json": [
+"6c4ff4f9ac80a9c83a3f95ad98022c85c1e5374b2802f4951c4db734fbf2c28b",
+76731
+],
+"tools/manifests/v151.json": [
+"321af73043f43841bd45c7a5a099de802e9fc344e35ff5ddf5a1455d6dbf9fd8",
+75598
+],
+"tools/manifests/v152.json": [
+"70de4ba54bdb05ba03c452971c9e05841e95766dfd8b2607b1724343a28e245d",
+69205
+],
+"tools/patch.py": [
+"1775fd711a5be4de356e0f997d60684776d8ff8bcd5316c178b5745693e2a195",
+3111
+],
+"uttar-pradesh/hardoi.html": [
+"9073b29c954620982e246b7b1fcd36d88dac93a866042c77e8d508c5a1ec9a05",
+27693
+],
+"uttar-pradesh/lucknow.html": [
+"8002045def945437d5c30d550b32d74bd95a2817515cb261af60675c56c33613",
+217072
+],
+"uttar-pradesh/muzaffarnagar.html": [
+"1a0c79b15703b70e234e0d1f149fe0eb4a08814168afa8664f6a529c715bee74",
+206899
+],
+"uttar-pradesh/ulbs/hardoi/index.html": [
+"968fb0c6f76cbf7d335b328ceafccb27656f000d300146c1b41500be1a14c68f",
+22611
+],
+"uttar-pradesh/ulbs/lucknow/index.html": [
+"798c3404542e8c1ea64d4c81c90e60b01c0b19111dff41e5ca42f19db4d97650",
+22616
+],
+"uttar-pradesh/ulbs/muzaffarnagar/index.html": [
+"27dd2cf9eeb5241c6e91bd3ff2fa406ef22d1a831739f0460ed5907dd59f0354",
+22646
+],
+"uttarakhand/dehradun.html": [
+"23784449606ee7e25769cd5184c6f9b2718a02aa720b4d5cd89361c748543b87",
+309436
+],
+"uttarakhand/ulbs/dehradun/index.html": [
+"d0fb876a10796a28e3dff52f95c62531e8f602e5cf6d839255027a6078b3cb3d",
+22621
+],
+"verify_changelog.py": [
+"d1c2268ba010b217ababa707754177758bd67b081a5fd4051eafa9656cc97f14",
+3016
+],
+"work-so-far-letter.docx": [
+"52ff295b415eb7800a35c9724ddcceee4dd158c4f8d70e6f2b1b160d559f930f",
+11454
+]
+}

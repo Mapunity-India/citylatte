@@ -1,0 +1,830 @@
+[
+ {
+  "id": "bg-standard",
+  "date": "2026-11-10",
+  "change": "Page background #faf9f7 on every page",
+  "scope": "all pages",
+  "check": {
+   "type": "contains",
+   "pattern": "--bg: #faf9f7",
+   "min": 500
+  }
+ },
+ {
+  "id": "hero-text",
+  "date": "2026-11-10",
+  "change": "Standfirst DM Sans 16px upright #2b2620, title 40px Instrument Serif, on both .hero and .header templates",
+  "scope": "all hero pages",
+  "check": {
+   "type": "contains",
+   "pattern": "hero text: one set of settings",
+   "min": 570
+  }
+ },
+ {
+  "id": "hero-terracotta",
+  "date": "2026-11-10",
+  "change": "Hero title in terracotta",
+  "scope": "all hero pages",
+  "check": {
+   "type": "contains",
+   "pattern": "the hero title in terracotta",
+   "min": 570
+  }
+ },
+ {
+  "id": "accent-one-value",
+  "date": "2026-11-10",
+  "change": "One accent, #b05529 (the more orange #c2410c retired)",
+  "scope": "all pages",
+  "check": {
+   "type": "absent",
+   "pattern": "--accent: #c2410c"
+  }
+ },
+ {
+  "id": "hero-gap-30",
+  "date": "2026-11-10",
+  "change": "Hero margin 30px and first block's own top padding stripped",
+  "scope": "all hero pages",
+  "check": {
+   "type": "contains",
+   "pattern": "the first block under the hero starts 30px",
+   "min": 570
+  }
+ },
+ {
+  "id": "band-10px",
+  "date": "2026-11-10",
+  "change": "Colour band 10px total everywhere (Karnataka two-tone, tricolour elsewhere)",
+  "scope": "all hero pages",
+  "check": {
+   "type": "band10",
+   "min": 560
+  }
+ },
+ {
+  "id": "logo-heights",
+  "date": "2026-11-10",
+  "change": "District Mocha and City Latte marks 104px, Re Gen mark 80px",
+  "scope": "all hero pages",
+  "check": {
+   "type": "contains",
+   "pattern": "logo heights: 104px for the two marks",
+   "min": 570
+  }
+ },
+ {
+  "id": "no-hero-tint",
+  "date": "2026-11-10",
+  "change": "Radial tint behind the hero removed",
+  "scope": "regions, missions",
+  "check": {
+   "type": "absent",
+   "pattern": "background:radial-gradient(ellipse at 30% 0%"
+  }
+ },
+ {
+  "id": "separator-rows",
+  "date": "2026-11-10",
+  "change": "Section rules on their own grid row, between card rows",
+  "scope": "district and map pages",
+  "check": {
+   "type": "contains",
+   "pattern": "section rules on their own grid row",
+   "min": 180
+  }
+ },
+ {
+  "id": "footers",
+  "date": "2026-11-10",
+  "change": "Standard footer on every page, by family; per-page source line removed from footers",
+  "scope": "all pages",
+  "check": {
+   "type": "footers",
+   "minCity": 160,
+   "minRegion": 14,
+   "minDistrict": 210
+  }
+ },
+ {
+  "id": "sources-doc",
+  "date": "2026-11-10",
+  "change": "Sources summarised in sources.html as Data Sources, 18 source families",
+  "scope": "sources.html",
+  "check": {
+   "type": "contains",
+   "pattern": "Data Sources",
+   "paths": [
+    "sources.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "map-teal",
+  "date": "2026-11-10",
+  "change": "District maps rebuilt to the card's aspect, teal boundary with white halo, filling the frame",
+  "scope": "52 map pages",
+  "check": {
+   "type": "contains",
+   "pattern": "#0e6e5a",
+   "min": 50
+  }
+ },
+ {
+  "id": "map-row-compact",
+  "date": "2026-11-10",
+  "change": "Map row at 239px, three equal centred sections in each baseline card, label and year on one line",
+  "scope": "54 map pages",
+  "check": {
+   "type": "contains",
+   "pattern": "the map row is compact",
+   "min": 53
+  }
+ },
+ {
+  "id": "map-gap-16",
+  "date": "2026-11-10",
+  "change": "Top row gaps 16px, matching the rows below",
+  "scope": "54 map pages",
+  "check": {
+   "type": "contains",
+   "pattern": ".toprow3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px",
+   "min": 53
+  }
+ },
+ {
+  "id": "map-first-rule",
+  "date": "2026-11-10",
+  "change": "Rule between the map row and the first card row",
+  "scope": "54 map pages",
+  "check": {
+   "type": "contains",
+   "pattern": "the rule between the map row",
+   "min": 53
+  }
+ },
+ {
+  "id": "band-outlier",
+  "date": "2026-11-10",
+  "change": "Region pages' 2/6/2 white-core band replaced with the standard tricolour",
+  "scope": "7 region pages",
+  "check": {
+   "type": "absent",
+   "pattern": "height:6px; border-top:2px solid #E88B1A"
+  }
+ },
+ {
+  "id": "hero-padding-32",
+  "date": "2026-11-10",
+  "change": "India and Re Gen index heroes at 32px top padding, 157px tall, matching the district template",
+  "scope": "india.html, regen.html",
+  "check": {
+   "type": "regex",
+   "pattern": "padding:\\s*32px|padding-top:\\s*32px",
+   "paths": [
+    "india.html",
+    "regen.html"
+   ],
+   "min": 2
+  }
+ },
+ {
+  "id": "sources-band-bleed",
+  "date": "2026-11-10",
+  "change": "Sources page band bleeds 24px past the content, as on other pages",
+  "scope": "sources.html",
+  "check": {
+   "type": "contains",
+   "pattern": "left:-24px;right:-24px;bottom:0;height:2px",
+   "paths": [
+    "sources.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "community-pages",
+  "date": "2026-11-10",
+  "change": "Neighbourhoods and Students pages in nine cities",
+  "scope": "ulbs",
+  "check": {
+   "type": "count_files",
+   "glob": "*/ulbs/*/neighbourhoods.html",
+   "min": 9
+  }
+ },
+ {
+  "id": "ludhiana-map",
+  "date": "2026-11-15",
+  "change": "Ludhiana district page gets the map row: fitted ESRI map with teal boundary, baseline split into two cards of three",
+  "scope": "punjab/ludhiana.html",
+  "check": {
+   "type": "contains",
+   "pattern": "aria-label=\"Ludhiana district\"",
+   "paths": [
+    "punjab/ludhiana.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "ernakulam-map",
+  "date": "2026-11-15",
+  "change": "Ernakulam district page gets the map row: fitted ESRI map with teal boundary, baseline split into two cards of three",
+  "scope": "kerala/ernakulam.html",
+  "check": {
+   "type": "contains",
+   "pattern": "aria-label=\"Ernakulam district\"",
+   "paths": [
+    "kerala/ernakulam.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "publicai-resilience-card",
+  "date": "2026-11-15",
+  "change": "publicai gains a fourth tool card linking to Resilience; the scale grid runs four across, two at 1100px and one at 640px",
+  "scope": "publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "tool__logo--resilience",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "resilience-mark",
+  "date": "2026-11-15",
+  "change": "A Resilience mark (logos/resilience-mark.svg) drawn for the card, and the card text widened to cover the vulnerability layers as well as live events",
+  "scope": "publicai.html, logos/resilience-mark.svg",
+  "check": {
+   "type": "contains",
+   "pattern": "resilience-mark.svg",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "resilience-mark-spiral"
+ },
+ {
+  "id": "publicai-current-latte",
+  "date": "2026-11-15",
+  "change": "publicai City Latte card pointed at logos/city-latte.png, the current mark, replacing an older embedded copy. The card later moved to a cropped cup from that file (latte-cup-crop)",
+  "scope": "publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "city-latte",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "resilience-mark-v2",
+  "date": "2026-11-15",
+  "change": "Resilience mark redrawn as a wave over a firm baseline: the stress and what stands in the way. Replaced the spiral and arrow, whose arrow read as a download. The drawing was then rescaled to centre in its box (resilience-mark-centred)",
+  "scope": "logos/resilience-mark.svg, publicai.html, resilience/index.html",
+  "check": {
+   "type": "contains",
+   "pattern": "resilience-mark.svg",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "resilience-mark-spiral"
+ },
+ {
+  "id": "resilience-mark-centred",
+  "date": "2026-11-15",
+  "change": "Resilience mark redrawn to fill and centre in its box, so it aligns with the word beside it. The four-card row was also stopped from overflowing, which had pushed the last card past the edge. The cards are now equal width (publicai-equal-cards), which keeps that fix",
+  "scope": "logos/resilience-mark.svg, publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "resilience-mark.svg",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "resilience-mark-spiral"
+ },
+ {
+  "id": "resilience-mark-lanes",
+  "date": "2026-11-15",
+  "change": "Resilience mark gains a line above the wave, so the wave sits inside two bounds: the turbulence, and the lane that holds it. The upper line was later brought to the same weight as the lower one (resilience-mark-equal-lines)",
+  "scope": "logos/resilience-mark.svg, publicai.html, resilience/index.html",
+  "check": {
+   "type": "contains",
+   "pattern": "stroke-width=\"5.2\"",
+   "paths": [
+    "logos/resilience-mark.svg"
+   ],
+   "min": 1
+  },
+  "superseded_by": "resilience-mark-spiral"
+ },
+ {
+  "id": "resilience-mark-equal-lines",
+  "date": "2026-11-15",
+  "change": "Resilience mark: the upper bound now matches the lower one in weight and colour, so the wave sits in a channel of two equal edges",
+  "scope": "logos/resilience-mark.svg, publicai.html, resilience/index.html",
+  "check": {
+   "type": "absent",
+   "pattern": "opacity=\"0.62\"",
+   "paths": [
+    "logos/resilience-mark.svg"
+   ],
+   "min": 0
+  },
+  "superseded_by": "resilience-mark-spiral"
+ },
+ {
+  "id": "resilience-mark-even-gaps",
+  "date": "2026-11-15",
+  "change": "Resilience mark: the wave clears the upper and lower bounds by the same amount, with the whole mark centred in its box. The upper gap was then opened by two further units on request (publicai-no-crumbs)",
+  "scope": "logos/resilience-mark.svg, publicai.html, resilience/index.html",
+  "check": {
+   "type": "contains",
+   "pattern": "aria-label=\"Resilience\"",
+   "paths": [
+    "logos/resilience-mark.svg"
+   ],
+   "min": 1
+  },
+  "superseded_by": "resilience-mark-spiral"
+ },
+ {
+  "id": "publicai-no-crumbs",
+  "date": "2026-11-15",
+  "change": "The four tool cards on publicai lose their crumbs, so each opens with its mark and name; the resilience mark's upper gap widened by two units, the whole mark kept centred",
+  "scope": "publicai.html, logos/resilience-mark.svg",
+  "check": {
+   "type": "absent",
+   "pattern": "tool__crumb",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 0
+  }
+ },
+ {
+  "id": "resilience-card-text",
+  "date": "2026-11-15",
+  "change": "Resilience card text on publicai rewritten: a picture of the country's climate stresses, and a tracker of events that threaten to overwhelm",
+  "scope": "publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "threaten to overwhelm",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "regen-card-tighten",
+  "date": "2026-11-15",
+  "change": "Re Gen card on publicai: the word together dropped from the closing sentence",
+  "scope": "publicai.html",
+  "check": {
+   "type": "absent",
+   "pattern": "districts together",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 0
+  }
+ },
+ {
+  "id": "resilience-card-stakes",
+  "date": "2026-11-15",
+  "change": "Resilience card on publicai now names what is at stake: events that threaten to overwhelm infrastructure, lives and livelihoods",
+  "scope": "publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "infrastructure, lives and livelihoods",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "latte-cup-crop",
+  "date": "2026-11-15",
+  "change": "City Latte card uses a cropped cup without the wordmark (logos/city-latte-cup.png); the full lockup stays untouched for the city pages",
+  "scope": "publicai.html, logos/city-latte-cup.png",
+  "check": {
+   "type": "contains",
+   "pattern": "city-latte-cup.png",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "publicai-equal-cards",
+  "date": "2026-11-15",
+  "change": "The four tool cards on publicai are equal width, with the primary card's name and body brought to the same size as the others so the names sit on one line",
+  "scope": "publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "repeat(4,minmax(0,1fr))",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "latte-logo-height",
+  "date": "2026-11-15",
+  "change": "City Latte cup on publicai set to the same 56px height as the District Mocha mark",
+  "scope": "publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "tool__logo--latte{height:56px",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "resilience-mark-rotated",
+  "date": "2026-11-16",
+  "change": "Resilience mark rotated 90 degrees, so the wave runs vertically between its two bounds; it now sits in the hero on the right at 104px, bottom-aligned with the text, as the District Mocha and City Latte marks do",
+  "scope": "logos/resilience-mark.svg, resilience/index.html, publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "rotate(90 32 32)",
+   "paths": [
+    "logos/resilience-mark.svg"
+   ],
+   "min": 1
+  },
+  "superseded_by": "resilience-mark-spiral"
+ },
+ {
+  "id": "resilience-mark-spiral",
+  "date": "2026-11-16",
+  "change": "The resilience mark goes back to the spiral: two broken rings with the eye at the centre and an arrow beneath, at 104px in the hero and square again, which suits the other marks better than the rotated wave did",
+  "scope": "logos/resilience-mark.svg, resilience/index.html, resilience/events/akvan.html, publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "M32 8a24 24 0 1 0 24 24",
+   "paths": [
+    "logos/resilience-mark.svg"
+   ],
+   "min": 1
+  },
+  "superseded_by": "resilience-mark-arrow-out"
+ },
+ {
+  "id": "resilience-mark-arrow-out",
+  "date": "2026-11-16",
+  "change": "The arrow in the resilience mark now leaves through the gap in the two rings, pointing north-east, so the mark reads as a way out rather than a downward pointer",
+  "scope": "logos/resilience-mark.svg, resilience/index.html, resilience/events/akvan.html, publicai.html",
+  "check": {
+   "type": "contains",
+   "pattern": "M34.5 29.5L50 14",
+   "paths": [
+    "logos/resilience-mark.svg"
+   ],
+   "min": 1
+  },
+  "superseded_by": "resilience-mark-arrows"
+ },
+ {
+  "id": "changelog-archive",
+  "date": "2026-11-16",
+  "change": "The changelog is mirrored to an archive outside the tree, and the verifier reads that archive to catch a rollback the in-tree checks cannot see; a prune mode trims the tree copy only once entries are archived",
+  "scope": "tools/changelog_archive.py, verify_changelog.py",
+  "check": {
+   "type": "contains",
+   "pattern": "missing from the tree",
+   "paths": [
+    "../verify_changelog.py"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "drop-resilience-duplicate",
+  "date": "2026-11-16",
+  "change": "The stale duplicate resilience/resilience.html removed; the folder now holds one page, index.html, and nothing linked to the copy",
+  "scope": "resilience/",
+  "check": {
+   "type": "count_files",
+   "glob": "resilience/resilience.html",
+   "min": 0
+  }
+ },
+ {
+  "id": "india-regions-live",
+  "date": "2026-11-16",
+  "change": "The india page now leads with a Regions card spanning the districts and cities, the map a fifth taller, the region covering the selected district in green, shaded heads, and a shortened note. The previous page is kept as india-old.html",
+  "scope": "india.html, india-old.html",
+  "check": {
+   "type": "contains",
+   "pattern": "var REGIONS",
+   "paths": [
+    "india.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "india-regions-experiment",
+  "date": "2026-11-16",
+  "change": "Renamed to india-regions-live when the experiment was promoted to india.html",
+  "scope": "india.html",
+  "superseded_by": "india-regions-live",
+  "check": {
+   "type": "contains",
+   "pattern": "var REGIONS",
+   "paths": [
+    "india.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "india-standfirst",
+  "date": "2026-11-16",
+  "change": "The india page standfirst names bioregions alongside districts and cities, matching the Regions card",
+  "scope": "india.html",
+  "check": {
+   "type": "contains",
+   "pattern": "districts, bioregions and cities across India",
+   "paths": [
+    "india.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "india-regions-info",
+  "date": "2026-11-16",
+  "change": "The information link to regen.html is the last pill in the Regions row: a terracotta disc with a white i, 24px against the 28.8px pills, so the solid fill does not make it read as the tallest thing in the row",
+  "scope": "india.html",
+  "check": {
+   "type": "contains",
+   "pattern": "chip--info",
+   "paths": [
+    "india.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "footers-band-audit",
+  "date": "2026-11-16",
+  "change": "Every page footer audited against the band rule: 93 Karnataka pages keep the two-tone, and 140 pages outside Karnataka that were carrying it now carry the tricolour. After the change, 305 pages outside Karnataka are tricolour and none is wrong",
+  "scope": "suite-wide",
+  "check": {
+   "type": "contains",
+   "pattern": "border-top:2px solid #E88B1A",
+   "paths": [
+    "india.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "metro-manage-one-row-per-station",
+  "date": "2026-11-17",
+  "change": "On the Bengaluru South metro Manage tab each station now appears once. A station serving two lines, RV Road on Green and Yellow for instance, shows both lines in its Line cell and its other records are hidden. Renaming, ticking interchange or deleting applies to every record of that station, and the line tabs are untouched",
+  "scope": "karnataka/ulbs/bengaluru-south/assets/metro.html",
+  "check": {
+   "type": "contains",
+   "pattern": "mergeStations",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/assets/metro.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "metro-name-fixes-nov17",
+  "date": "2026-11-17",
+  "change": "Two station names corrected from the JSON: JP Nagar 4th Phase becomes N S Palya - JP Nagar 4th Phase and Tavarekere becomes S G Palya. The rename was applied to both records of the interchange, Pink and Orange, so it stays one station, and to the station array that labels the map",
+  "scope": "karnataka/ulbs/bengaluru-south/assets/metro.html",
+  "check": {
+   "type": "contains",
+   "pattern": "N S Palya - JP Nagar 4th Phase",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/assets/metro.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "manifest-store-in-tree",
+  "date": "2026-11-17",
+  "change": "The manifest of every zip is now kept inside the tree at tools/manifests, pruned to the last twenty, so any release can be diffed against any other and the history travels with the archive instead of living only in a sandbox that resets",
+  "scope": "tools/manifests/",
+  "check": {
+   "type": "contains",
+   "pattern": "tools', 'manifests'",
+   "paths": [
+    "tools/manifest.py"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "patch-zips",
+  "date": "2026-11-17",
+  "change": "patch.py cuts an archive of only what changed since a named release: the changed and new files at repo-root paths, a DELETED.txt when something has been removed, and an APPLY.txt naming the base. The first one runs from v151 to v152 in 724 KB against 17 MB for the whole suite",
+  "scope": "tools/patch.py",
+  "check": {
+   "type": "contains",
+   "pattern": "APPLY.txt",
+   "paths": [
+    "tools/patch.py"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "footer-width-sweep",
+  "date": "2026-11-17",
+  "change": "The shared footer ran to the window edge on 152 pages, because the script that writes it sat outside the page container and .footer carried no width of its own. Every one now has .footer with the page's own max-width and centred margins, so the footer lines up with the content above it. Checked at 1400 pixels: page and footer both 70 to 1330 on the Bengaluru South climate plan",
+  "scope": "suite-wide, 152 pages",
+  "check": {
+   "type": "contains",
+   "pattern": ".footer{max-width:",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/climate.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "resilience-own-site-paths",
+  "date": "2026-11-18",
+  "change": "The resilience folder is now its own site, so every path is relative to it: the mark has moved to resilience/logos/resilience-mark.svg, the pages reach it as logos/... from the root and ../logos/... from events, the satellite frames as ../data/satellite/..., and the event pages link back to ../index.html. The image tool writes the new paths. publicai's Resilience card now points at https://resilience.mapunity.com",
+  "scope": "resilience/, publicai.html, resilience/tools/fetch_image.py",
+  "check": {
+   "type": "contains",
+   "pattern": "href=\"https://resilience.mapunity.com\"",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "dm-suite-without-resilience",
+  "date": "2026-11-18",
+  "change": "Resilience has left District Mocha. The folder is gone from the suite, the pages and their record now live in their own project with their own releases, and the 111 changelog entries that described them are marked as moved rather than lost. publicai still carries the card, pointing at resilience.mapunity.com",
+  "scope": "suite root, changelog.json, verify_changelog.py",
+  "check": {
+   "type": "absent",
+   "pattern": "resilience/index.html",
+   "paths": [
+    "publicai.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "bannerghatta-bills-tab",
+  "date": "2026-11-19",
+  "change": "Bannerghatta Road carries the corporation's bill payment process as a Bills tab: eight stages from bill raised to paid, taken from the GBA process flow, each a square that records not reached, in progress or complete, with the agency, the claimed, certified and paid amounts, and a gate. The gate reads the Works tab for the same row and turns terracotta when a bill has moved past PMC certification while checklist items for that work are still open",
+  "scope": "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html",
+  "check": {
+   "type": "contains",
+   "pattern": "data-tab=\"bills\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "bannerghatta-one-row-works-and-bills"
+ },
+ {
+  "id": "bannerghatta-bills-columns",
+  "date": "2026-11-19",
+  "change": "The Bills table in Bannerghatta Road is laid out with a colgroup: the eight stage squares sit 26 pixels apart instead of spreading across the width, the three money columns take 152 pixels each, and a rule between PAID and stage 1 separates the amounts from the process. Stage eight reads Released, not Paid, so the word is not used twice for two different facts",
+  "scope": "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html",
+  "check": {
+   "type": "contains",
+   "pattern": "table-layout:fixed",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "bannerghatta-one-row-works-and-bills"
+ },
+ {
+  "id": "bannerghatta-gate-moved-to-works",
+  "date": "2026-11-19",
+  "change": "The gate has left the Bills tab. The eight bill stages now sit in the Works tab beside the checklist for the same work, under a Bill stages heading, and the flag beside them reads n open in terracotta when a bill has passed PMC certification while checklist items are still open. The Bills tab keeps the agency, the claimed, certified and paid amounts, and a Stage reached cell that reads from the Works tab, so the claim sits beside the evidence rather than in a separate table",
+  "scope": "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html",
+  "check": {
+   "type": "contains",
+   "pattern": "Bill stages",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "bannerghatta-one-row-works-and-bills"
+ },
+ {
+  "id": "bannerghatta-one-row-works-and-bills",
+  "date": "2026-11-19",
+  "change": "Works and Bills are one tab again, one long row per work: the segment, the work and the slab, then the eight checklist squares, the tests, NCR and DLP evidence, then the eight bill stages, the claimed, certified and paid amounts stacked in one cell, and a flag at the end that turns terracotta when the bill is past PMC certification while checklist items are still open. The Bills tab is gone and the stage key sits above the table",
+  "scope": "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html",
+  "check": {
+   "type": "contains",
+   "pattern": "Bill stages",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "bannerghatta-stage-names-as-headers",
+  "date": "2026-11-19",
+  "change": "The bill stages are named in the column headings, Bill raised, PMC, AE/AEE, EE, IFMS, Pending, DCF and Released, so the numbered key above the table is gone. One row still carries the whole work: the checklist, the evidence, the eight named stages, the amounts and the flag",
+  "scope": "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"stghead",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "bannerghatta-stage-head-baseline",
+  "date": "2026-11-19",
+  "change": "The bill stage headings sit on the same baseline as the checklist headings: the rule still carried vertical-align bottom from the earlier layout, and its top padding differed. Both are fixed and the result is measured rather than assumed, the text tops of SUBG and BILL RAISED both at 343 pixels",
+  "scope": "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html",
+  "check": {
+   "type": "contains",
+   "pattern": "padding:9px 2px 4px",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "dm-suite-v161",
+  "date": "2026-11-19",
+  "change": "Full archive v161 for District Mocha, cut from the suite as it stands with no resilience paths in it. 863 entries, 16 MB, including Bannerghatta Road with the merged works and bills row. The one resilience file left is logos/resilience-mark.png, which publicai uses for its card, so it belongs to this site rather than to the other project",
+  "scope": "suite",
+  "check": {
+   "type": "contains",
+   "pattern": "bannerghatta-one-row-works-and-bills",
+   "paths": [
+    "changelog.json"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "south-sanitation",
+  "date": "2026-11-20",
+  "change": "Bengaluru South gains a Sanitation card and page. Of the 613 public toilets in BBMP's own KML layer, 126 fall inside the South corporation boundary, spread over 51 of the 72 wards. The limits were applied by point in polygon rather than by ward number, because the KML carries the older BBMP ward numbering, and each toilet was then matched to the current ward it falls inside. The page gives the counts, the ward table and a map; it does not claim anything about condition, because the source carries no name, type, seat count or working status",
+  "scope": "karnataka/ulbs/bengaluru-south/index.html, karnataka/ulbs/bengaluru-south/assets/sanitation.html",
+  "check": {
+   "type": "contains",
+   "pattern": "assets/sanitation.html",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/index.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "south-map-toilets",
+  "date": "2026-11-20",
+  "change": "The map file carries a Public toilets layer: the 126 points inside the corporation limits, in teal so they do not read as parks or junctions, off by default like the other asset layers, with a toggle that sits after Playgrounds and links to the sanitation page. The popup names the ward, because the source gives no name for any of them",
+  "scope": "karnataka/ulbs/bengaluru-south/map.html",
+  "check": {
+   "type": "contains",
+   "pattern": "ly-toilets",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/map.html"
+   ],
+   "min": 1
+  }
+ }
+]

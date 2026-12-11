@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ward 22 &middot; S.G Palya &mdash; Bengaluru South</title>
+<style>
+:root{--font-display:'Instrument Serif',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;
+--font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;--bg:#faf9f7;--surface:#fff;--surface-warm:#f5f0ec;
+--border:rgba(0,0,0,0.09);--border-bright:rgba(0,0,0,0.18);--text:#1c1917;--text-dim:#78716c;
+--text-bright:#0c0a09;--accent:#b05529;--accent-dim:rgba(176,85,41,0.09);--sage:#65a30d;--amber:#d97706;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+
+.ward{max-width:1190px;margin:0 auto;padding:0 24px 40px}
+.hero{position:relative;padding:44px 120px 21px 0;margin:0 0 18px}
+.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-top:4px solid #E9B422;border-bottom:4px solid #B3212D;background:rgba(0,0,0,0.12)}
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;line-height:1.55;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 6px}
+.hero__title{font-family:var(--font-display);font-size:40px;font-weight:400;line-height:1.15;color:var(--accent);margin:2px 0}
+.hero__sub{font-family:var(--font-body);font-size:16px;line-height:1.55;color:#2b2620;margin:0}
+.hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
+.wfoot{position:relative;height:2px;margin:18px 0 0}
+.wfoot::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;border-top:2px solid #E9B422;border-bottom:2px solid #B3212D;background:rgba(0,0,0,0.12)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:stretch}
+.row2__map{display:flex;flex-direction:column;min-width:0}
+.row2__table{min-width:0;display:flex;flex-direction:column;height:460px}
+.wmap{position:relative;flex:1;min-height:380px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-warm)}
+.wardlabel{background:rgba(176,85,41,.92);border:0;color:#fff;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:5px;box-shadow:none}
+.wardlabel::before{display:none}
+.tabbar{display:flex;gap:8px;margin:0 0 12px}
+.tab{flex:1 1 0;min-width:0;padding:8px 10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;border:1px solid #cf9f20;background:#E9B422;color:#111;padding:8px 8px;cursor:pointer;border-radius:8px 8px 0 0}
+.tab:hover{background:#f0c34c}
+.tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+.tab.on:hover{background:#B3212D}
+.tab--icon{flex:0 0 44px;padding:8px 0;display:inline-flex;align-items:center;justify-content:center}
+.tab[data-tab="profile"]{flex-grow:.75}
+.tab[data-tab="amenities"]{flex-grow:1.25}
+.tab--icon svg{width:15px;height:15px;display:block}
+.tab--icon:hover{background:#f0c34c}
+.tab--icon.busy{background:#B3212D;border-color:#9a1c26;color:#fff;cursor:progress}
+.tab--icon.busy svg{animation:spin 1s linear infinite}
+body.gif-capture .tab--icon.busy{background:#E9B422;border-color:#cf9f20;color:#111}
+body.gif-capture .tab--icon svg{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tabpanel[hidden]{display:none}
+.tabpanel{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.wtab{width:100%;border-collapse:collapse;font-size:14.5px}
+.wtab th{text-align:left;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface-warm);white-space:nowrap}
+.wtab td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45}
+.wtab tr:last-child td{border-bottom:0}
+.wtab td:first-child{font-weight:600;color:var(--text-bright)}
+.wtab th + th,.wtab td + td{border-left:1px dotted rgba(0,0,0,.20)}
+.row2 .wtab th,.row2 .wtab td{padding:8px 11px}
+.row2 .wtab{font-size:13.5px}
+.row2 .wtab--glance{table-layout:fixed}
+.row2 .wtab--glance th:nth-child(1),.row2 .wtab--glance td:nth-child(1){width:33%}
+.row2 .wtab--glance th:nth-child(2),.row2 .wtab--glance td:nth-child(2){width:21%}
+.row2 .wtab--glance th:nth-child(3),.row2 .wtab--glance td:nth-child(3){width:24%}
+.row2 .wtab--glance th:nth-child(4),.row2 .wtab--glance td:nth-child(4){width:22%}
+.row2 .wtab--glance td:nth-child(2),.row2 .wtab--glance td:nth-child(3){white-space:nowrap}
+.row2 .wtab--glance th{white-space:normal;line-height:1.35}
+.tbd{display:inline-block;font-family:var(--font-mono);font-size:11px;color:#a16207;background:rgba(217,119,6,.10);border:1px dashed rgba(217,119,6,.45);border-radius:5px;padding:1px 7px;white-space:nowrap}
+.warddesc{padding:16px 2px 4px}
+.warddesc p{font-size:14.5px;line-height:1.6;margin:0 0 10px;max-width:95ch;color:var(--text)}
+@media (max-width:1000px){.row2{grid-template-columns:1fr}.row2__table{height:auto}}
+@media (max-width:900px){.hero{padding-right:0}.hero__logo{position:static;height:64px;margin-top:12px;display:block}}
+
+</style>
+</head>
+<body>
+<div class="ward">
+<header class="hero">
+  <div class="hero__eyebrow">Bengaluru South City Corporation</div>
+  <h1 class="hero__title">S.G Palya</h1>
+  <p class="hero__sub">Ward #22</p>
+  <img class="hero__logo" src="../../../../logos/city-latte.png" alt="City Latte">
+</header>
+
+<section class="wsec wsec--flush"><div class="row2">
+  <div class="row2__map"><div class="wmap" id="wardmap"></div></div>
+  <div class="row2__table"><div class="tabbar"><button class="tab on" data-tab="profile">Profile</button><button class="tab" data-tab="amenities">Infra and amenities</button><button class="tab" data-tab="contacts">Public officials</button><button class="tab tab--icon" id="tab-download" title="Download this ward&rsquo;s GIF" aria-label="Download this ward&rsquo;s GIF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></button></div><div class="tabpanel" id="tab-profile"><div class="tablewrap"><table class="wtab wtab--glance"><thead><tr><th>Measure</th><th>Ward 22</th><th>Median</th><th>Rank</th></tr></thead><tbody><tr><td>Area (sq km)</td><td>1.24</td><td>1.25</td><td>37</td></tr><tr><td>Elevation range (m)</td><td>897&ndash;913</td><td>901</td><td>&mdash;</td></tr><tr><td>Population</td><td><span class="tbd">to gather</span></td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div><div class="warddesc"><p>Ward 22 sits in Bengaluru South City Corporation and shares boundaries with 7 wards: N.A.L Layout, Lakkasandra, Chikka Adugodi, Abdul Kalam Nagar, Jayanagar East, Tilak Nagara and New Tavarekere. Its assembly constituency is B.T.M Layout (172) and its parliamentary constituency Bangalore South.</p><p>Three metro stations lie within a kilometre of the boundary: Tavarekere (on the boundary), Dairy Circle (on the boundary) and BTM Layout (909 m). No lake lies inside the ward, but one is within a kilometre of it.</p></div></div><div class="tabpanel" id="tab-amenities" hidden><div class="tablewrap"><table class="wtab wtab--glance"><thead><tr><th>Measure</th><th>Ward 22</th><th>Median</th><th>Rank</th></tr></thead><tbody><tr><td>Road length (km)</td><td>32.08</td><td>33.75</td><td>40</td></tr><tr><td>Roads &gt; 40ft (km)</td><td>4.15 (13%)</td><td>5.42 (17%)</td><td>48 / 52</td></tr><tr><td>Bus stops</td><td>7</td><td>9</td><td>51</td></tr><tr><td>Parks, in / near</td><td>2 / 26</td><td>1.5 / 16</td><td>25</td></tr><tr><td>Playgrounds, in / near</td><td>2 / 10</td><td>1 / 8</td><td>14</td></tr><tr><td>Lakes, in / near</td><td>0 / 1</td><td>0 / 2</td><td>&mdash;</td></tr><tr><td>Public toilets</td><td>0</td><td>1</td><td>&mdash;</td></tr><tr><td>Schools, private / public</td><td>12 / 4</td><td>7 / 2</td><td></td></tr><tr><td>Namma Clinics / UPHCs</td><td>&mdash;</td><td>1</td><td></td></tr></tbody></table></div></div><div class="tabpanel" id="tab-contacts" hidden><div class="tablewrap"><table class="wtab wtab--contacts"><thead><tr><th>Role</th><th>Organisation</th><th>Current holder</th></tr></thead><tbody><tr><td>Commissioner</td><td>Municipal Corporation</td><td>K N Ramesh</td></tr><tr><td>Commissioner</td><td>Commissionerate of Police</td><td>C Vamsi Krishna</td></tr></tbody></table></div></div></div>
+</div></section>
+
+<script type="application/json" id="ward-payload">{
+ "ward": 22,
+ "name": "S.G Palya",
+ "corporation": "Bengaluru South City Corporation",
+ "assembly_constituency": {
+  "name": "B.T.M Layout",
+  "number": 172
+ },
+ "parliamentary_constituency": "Bangalore South",
+ "profile": [
+  {
+   "measure": "Area (sq km)",
+   "ward": "1.24",
+   "median": "1.25",
+   "rank": "37"
+  },
+  {
+   "measure": "Elevation range (m)",
+   "ward": "897–913",
+   "median": "901",
+   "rank": "—"
+  },
+  {
+   "measure": "Population",
+   "ward": "to gather",
+   "median": "—",
+   "rank": "—"
+  }
+ ],
+ "infra": [
+  {
+   "measure": "Road length (km)",
+   "ward": "32.08",
+   "median": "33.75",
+   "rank": "40"
+  },
+  {
+   "measure": "Roads > 40ft (km)",
+   "ward": "4.15 (13%)",
+   "median": "5.42 (17%)",
+   "rank": "48 / 52"
+  },
+  {
+   "measure": "Bus stops",
+   "ward": "7",
+   "median": "9",
+   "rank": "51"
+  },
+  {
+   "measure": "Parks, in / near",
+   "ward": "2 / 26",
+   "median": "1.5 / 16",
+   "rank": "25"
+  },
+  {
+   "measure": "Playgrounds, in / near",
+   "ward": "2 / 10",
+   "median": "1 / 8",
+   "rank": "14"
+  },
+  {
+   "measure": "Lakes, in / near",
+   "ward": "0 / 1",
+   "median": "0 / 2",
+   "rank": "—"
+  },
+  {
+   "measure": "Public toilets",
+   "ward": "0",
+   "median": "1",
+   "rank": "—"
+  },
+  {
+   "measure": "Schools, private / public",
+   "ward": "12 / 4",
+   "median": "7 / 2",
+   "rank": ""
+  },
+  {
+   "measure": "Namma Clinics / UPHCs",
+   "ward": "—",
+   "median": "1",
+   "rank": ""
+  }
+ ],
+ "officials": [
+  {
+   "role": "Commissioner",
+   "organisation": "Municipal Corporation",
+   "holder": "K N Ramesh"
+  },
+  {
+   "role": "Commissioner",
+   "organisation": "Commissionerate of Police",
+   "holder": "C Vamsi Krishna"
+  }
+ ],
+ "neighbours": [
+  "N.A.L Layout",
+  "Lakkasandra",
+  "Chikka Adugodi",
+  "Abdul Kalam Nagar",
+  "Jayanagar East",
+  "Tilak Nagara",
+  "New Tavarekere"
+ ],
+ "metro": [
+  {
+   "station": "Tavarekere",
+   "metres": 8
+  },
+  {
+   "station": "Dairy Circle",
+   "metres": 27
+  },
+  {
+   "station": "BTM Layout",
+   "metres": 909
+  }
+ ],
+ "description": [
+  "Ward 22 sits in Bengaluru South City Corporation and shares boundaries with 7 wards: N.A.L Layout, Lakkasandra, Chikka Adugodi, Abdul Kalam Nagar, Jayanagar East, Tilak Nagara and New Tavarekere. Its assembly constituency is B.T.M Layout (172) and its parliamentary constituency Bangalore South.",
+  "Three metro stations lie within a kilometre of the boundary: Tavarekere (on the boundary), Dairy Circle (on the boundary) and BTM Layout (909 m). No lake lies inside the ward, but one is within a kilometre of it."
+ ],
+ "note": "Generated from City Latte ward data. Rows marked to gather are not yet collected."
+}</script>
+
+<footer class="wfoot" aria-hidden="true"></footer>
+</div>
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('.tab');
+    var panels = document.querySelectorAll('.tabpanel');
+    var dl = document.getElementById('tab-download');
+    if (dl) {
+      dl.addEventListener('click', async function (ev) {
+        ev.preventDefault();
+        if (dl.dataset.busy) return;
+        dl.dataset.busy = '1';
+        dl.classList.add('busy');
+        var label = dl.getAttribute('aria-label');
+        dl.setAttribute('aria-label', 'Making the GIF…');
+        try {
+          await window.loadGifLibs();
+          var blob = await window.makeWardGif({ width: 500, delay: 5000 });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 's.g-palya-ward.gif';
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        } catch (err) {
+          /* the libraries could not be loaded: hand over the data instead */
+          var data = document.getElementById('ward-payload').textContent;
+          var a2 = document.createElement('a');
+          a2.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+          a2.download = 's.g-palya-ward.gif'.replace(/\.gif$/, '.json');
+          document.body.appendChild(a2);
+          a2.click();
+          setTimeout(function () { URL.revokeObjectURL(a2.href); a2.remove(); }, 1500);
+        } finally {
+          delete dl.dataset.busy;
+          dl.classList.remove('busy');
+          dl.setAttribute('aria-label', label);
+        }
+      });
+    }
+    tabs.forEach(function (t) {
+      if (t.id === 'tab-download') return;
+      t.addEventListener('click', function () {
+        var id = t.getAttribute('data-tab');
+        tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
+        panels.forEach(function (p) { p.hidden = p.id !== 'tab-' + id; });
+      });
+    });
+  })();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../assets/wards-data.js"></script>
+<script src="../assets/ward-map.js"></script>
+<script src="../assets/gifmaker.js"></script>
+<script>
+  if (typeof L === 'undefined') {
+    document.getElementById('wardmap').innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--font-mono);' +
+      'font-size:12px;color:#78716c;text-align:center;padding:24px">The map could not load — it needs a ' +
+      'connection to unpkg.com and to map tiles.</div>';
+  } else {
+    buildWardMap({ el: '#wardmap', ward: "S.G Palya", wardNo: 22 });
+  }
+</script>
+</body>
+</html>

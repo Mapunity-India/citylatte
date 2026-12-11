@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<!-- airqual | built 2026-11-10 10:24 IST -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Quality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 23px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:nowrap;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:280px;max-width:420px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:6px;padding:6px 12px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:1%;text-align:right;padding-left:4px;padding-right:6px}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 9px;border-radius:4px;opacity:.7}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+table.roads th.ty,table.roads td.ty{text-align:center;width:56px;padding-left:4px;padding-right:4px}
+table.roads td.ty input{cursor:pointer;width:15px;height:15px}
+table.roads th.ty{font-size:9px;white-space:normal;line-height:1.25}
+/* ---- air-quality additions ---- */
+table.roads th.num,table.roads td.num{text-align:center;width:54px;font-variant-numeric:tabular-nums}
+table.roads td.num.dim{color:var(--text-dim)}
+.aq{font-family:var(--font-display);font-size:20px;line-height:1}
+.aq.good{color:var(--sage)}.aq.sat{color:var(--amber)}.aq.mod{color:var(--red)}.aq.none{color:var(--text-dim);font-size:13px;font-family:var(--font-mono)}
+.bd{font-family:var(--font-mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;padding:2px 6px;border-radius:9px;white-space:nowrap}
+.bd.good{color:var(--sage);background:rgba(101,163,13,0.12)}
+.bd.sat{color:var(--amber);background:rgba(217,119,6,0.12)}
+.bd.mod{color:var(--red);background:rgba(220,38,38,0.12)}
+.bd.none{color:var(--text-dim);background:rgba(0,0,0,0.05)}
+.prov{font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:var(--text-dim);margin-left:8px}
+
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+#tb-export{background:#111;color:#fff;border-color:#111;min-width:150px}
+
+  /* ---- one row: status, counters, then the Create JSON pill; one gap to the tabs ---- */
+  .exportbar { display: flex; align-items: center; gap: 10px; justify-content: flex-start;
+    flex-wrap: nowrap; margin: 16px 0 0; }
+  .exportbar .tb-status { margin-right: auto; }
+  .exportbar .tb-counts { margin-left: auto; margin-right: 8px; flex: 0 0 auto; }
+  .tabbar { margin: 18px 0 18px; }
+  .tabs { margin: 18px 0 0; }
+  .tabbar{display:flex;gap:6px;margin:0 0 16px}
+  .tab{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+    border:1px solid #cf9f20;background:#E9B422;color:#111;padding:6px 13px;cursor:pointer;border-radius:6px 6px 0 0}
+  .tab:hover{background:#f0c34c}
+  .tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+  .livebar{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+  .livebar__when{font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
+  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:24px}
+  .hero{padding-right:120px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+
+
+
+
+
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__eyebrow">Bengaluru South</div>
+    <h1 class="hero__title">Air Quality</h1>
+    <p class="hero__sub">Latest readings from the air-quality stations inside the city</p>
+  
+  <img class="hero__logo" src="../../../../logos/city-latte.png" alt="City Latte">
+</header>
+
+  <div class="exportbar"><span class="tb-status" id="tb-status"></span>
+    <button class="tb" id="tb-export">Create JSON</button></div>
+
+  
+
+  <div class="tabbar">
+    <button class="tab on" data-tab="snapshot">Snapshot</button>
+    <button class="tab" data-tab="live">Live</button>
+  <button class="tab" data-tab="baseline">Ward baseline</button>
+  </div>
+  <div class="tabpanel" id="tab-snapshot">
+  <div class="note">
+    <strong>Snapshot.</strong> Seven air-quality stations fall inside Bengaluru South &mdash; three
+    CPCB reference monitors and four Airnet (CSTEP) sensors, located by point-in-polygon against the city
+    boundary. The readings below are Mugilu&rsquo;s latest, as of <strong>19 October 2026, 21:45 IST</strong>.
+    <strong>Silk Board</strong> is the worst in the city at AQI 189 (moderate); the rest read good to
+    satisfactory. PM and gases in &micro;g/m&sup3;, CO in mg/m&sup3;.
+  </div>
+  <div class="tablewrap"><table class="roads">
+    <thead><tr><th>Station</th><th class="num">AQI</th><th class="num">Band</th>
+      <th class="num" title="PM2.5, ug/m3">PM2.5</th><th class="num" title="PM10, ug/m3">PM10</th>
+      <th class="num" title="NO2, ug/m3">NO2</th><th class="num" title="SO2, ug/m3">SO2</th>
+      <th class="num" title="CO, mg/m3">CO</th><th class="num" title="Ozone, ug/m3">O3</th>
+      <th class="num" title="NH3, ug/m3">NH3</th><th class="num" title="Years of life lost, AQLI">YLL</th>
+      <th>Note</th></tr></thead>
+    <tbody>
+      <tr data-row="cpcb-1556"><th scope="row">Jayanagar 5th Block<span class="prov">cpcb</span></th><td class="num"><span class="aq sat">91</span></td><td class="num"><span class="bd sat">satisfactory</span></td><td class="num">37</td><td class="num">91</td><td class="num">16.4</td><td class="num">2.7</td><td class="num">0.89</td><td class="num dim">&mdash;</td><td class="num">2.2</td><td class="num">3.14</td><td class="note" contenteditable="true" data-key="cpcb-1556::note" data-ph="[note]"></td></tr>
+      <tr data-row="cpcb-162"><th scope="row">BTM Layout<span class="prov">cpcb</span></th><td class="num"><span class="aq sat">78</span></td><td class="num"><span class="bd sat">satisfactory</span></td><td class="num">16.21</td><td class="num">77.95</td><td class="num">15.39</td><td class="num">9.03</td><td class="num dim">&mdash;</td><td class="num">16.37</td><td class="num">10.42</td><td class="num">1.10</td><td class="note" contenteditable="true" data-key="cpcb-162::note" data-ph="[note]"></td></tr>
+      <tr data-row="cpcb-1558"><th scope="row">Silk Board<span class="prov">cpcb</span></th><td class="num"><span class="aq mod">189</span></td><td class="num"><span class="bd mod">moderate</span></td><td class="num">29</td><td class="num">234</td><td class="num">42.7</td><td class="num">11.4</td><td class="num">0.7</td><td class="num">11.54</td><td class="num">12.9</td><td class="num">2.35</td><td class="note" contenteditable="true" data-key="cpcb-1558::note" data-ph="[note]"></td></tr>
+      <tr data-row="airnet-2142"><th scope="row">JP Nagar 2nd phase<span class="prov">airnet</span></th><td class="num"><span class="aq none">&mdash;</span></td><td class="num"><span class="bd none">unknown</span></td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="note" contenteditable="true" data-key="airnet-2142::note" data-ph="[note]"></td></tr>
+      <tr data-row="airnet-12095"><th scope="row">JP nagar 7th phase<span class="prov">airnet</span></th><td class="num"><span class="aq good">15</span></td><td class="num"><span class="bd good">good</span></td><td class="num">9.22</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num">0.41</td><td class="note" contenteditable="true" data-key="airnet-12095::note" data-ph="[note]"></td></tr>
+      <tr data-row="airnet-2141"><th scope="row">AECS C Block, Begur<span class="prov">airnet</span></th><td class="num"><span class="aq sat">100</span></td><td class="num"><span class="bd sat">satisfactory</span></td><td class="num">30.82</td><td class="num">99.56</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num">2.53</td><td class="note" contenteditable="true" data-key="airnet-2141::note" data-ph="[note]"></td></tr>
+      <tr data-row="airnet-2144"><th scope="row">Kaikondrahalli<span class="prov">airnet</span></th><td class="num"><span class="aq good">37</span></td><td class="num"><span class="bd good">good</span></td><td class="num">22</td><td class="num">24.73</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num">1.67</td><td class="note" contenteditable="true" data-key="airnet-2144::note" data-ph="[note]"></td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="road__src"><span class="lbl">Sources</span> Mugilu (mugilu.live), mirroring CPCB and Airnet (CSTEP) air-quality data. Station locations tested against the GBA 2025 city boundary. Readings are a snapshot and refresh hourly; Mugilu is informational only.</p>
+
+  <div class="xpanel" id="xpanel" hidden>
+    <div class="xpanel__box">
+      <div class="xpanel__head">
+        <span>Your notes &mdash; copy the text below</span>
+        <button class="tb" id="xp-close">Close</button>
+      </div>
+      <textarea id="xp-text" spellcheck="false"></textarea>
+      <div class="xpanel__foot">
+        <button class="tb" id="xp-copy">Copy</button>
+        <button class="tb" id="xp-dl">Download .json</button>
+        <span class="xpanel__msg" id="xp-msg"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="tabpanel" id="tab-live" hidden>
+    <div class="livebar">
+      <button class="tb" id="aq-refresh">Refresh</button>
+      <span class="livebar__when" id="aq-when">Not fetched yet</span>
+    </div>
+    <div class="tablewrap">
+      <table class="roads">
+        <thead><tr><th>Station</th><th class="num">AQI</th><th class="num">PM2.5</th><th class="num">PM10</th>
+        <th class="num">NO2</th><th class="num">SO2</th><th class="num">CO</th><th class="num">O3</th><th class="num">Reading</th></tr></thead>
+        <tbody id="aq-live-rows">
+          <tr><td colspan="9" class="dim">Open the Live tab to fetch current readings.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:18px">
+      <strong>Where these come from.</strong> The Live tab finds the nearest CPCB or Airnet monitor to each of the seven stations through <a href="https://mugilu.live" target="_blank" rel="noopener">mugilu</a>, straight from your browser, and shows that monitor&rsquo;s own reading and timestamp. Only monitors that reported in the last three hours appear, so a station that drops out disappears rather than showing a stale number. AQI is CPCB&rsquo;s method, 0 to 500. PM and gases in &micro;g/m&sup3;, CO in mg/m&sup3;. Source: CPCB / Airnet (CSTEP) via mugilu.</div>
+  </div>
+<div class="tabpanel" id="tab-baseline" hidden>
+<p class="note">NOTF publishes a ward-level climate baseline for Bengaluru&rsquo;s 369 wards, interpolated from KSPCB monitors. For South&rsquo;s 72 wards the PM2.5 figure varies by ward, from 38.4 to 51.5 &micro;g/m&sup3;, averaging 44.6. The values are interpolated rather than measured at the ward, with a stated confidence of 73%. The dataset&rsquo;s other metrics &mdash; PM10, canopy, segregation, water coverage &mdash; are city averages applied uniformly and are not reproduced here as ward figures.</p>
+<div class="tablewrap"><table class="roads reg">
+<thead><tr><th>Ward</th><th>Ward name</th><th>PM2.5 (&micro;g/m&sup3;)</th></tr></thead>
+<tbody><tr data-row="wb-52"><td class="km">52</td><td class="wname">Talagattapura</td><td class="km">51.5</td></tr><tr data-row="wb-15"><td class="km">15</td><td class="wname">Shakambarinagara</td><td class="km">51.3</td></tr><tr data-row="wb-56"><td class="km">56</td><td class="wname">Doresanipalya</td><td class="km">51.3</td></tr><tr data-row="wb-2"><td class="km">2</td><td class="wname">Kadirenahalli</td><td class="km">51.2</td></tr><tr data-row="wb-22"><td class="km">22</td><td class="wname">S.G Palya</td><td class="km">51.2</td></tr><tr data-row="wb-62"><td class="km">62</td><td class="wname">Devarachikkanahalli</td><td class="km">50.8</td></tr><tr data-row="wb-23"><td class="km">23</td><td class="wname">Lakkasandra</td><td class="km">50.7</td></tr><tr data-row="wb-54"><td class="km">54</td><td class="wname">Kengal Hanumanthaiah South</td><td class="km">50.6</td></tr><tr data-row="wb-20"><td class="km">20</td><td class="wname">Madiwala</td><td class="km">50.5</td></tr><tr data-row="wb-70"><td class="km">70</td><td class="wname">Iblur</td><td class="km">50.5</td></tr><tr data-row="wb-46"><td class="km">46</td><td class="wname">Yelachenahalli</td><td class="km">50.2</td></tr><tr data-row="wb-6"><td class="km">6</td><td class="wname">Gowdanapalya</td><td class="km">49.0</td></tr><tr data-row="wb-26"><td class="km">26</td><td class="wname">Ejipura</td><td class="km">48.3</td></tr><tr data-row="wb-68"><td class="km">68</td><td class="wname">Mangammana Palya</td><td class="km">48.3</td></tr><tr data-row="wb-24"><td class="km">24</td><td class="wname">A Adugodi</td><td class="km">47.9</td></tr><tr data-row="wb-37"><td class="km">37</td><td class="wname">Yelenahalli</td><td class="km">47.5</td></tr><tr data-row="wb-69"><td class="km">69</td><td class="wname">Hosapalya</td><td class="km">47.5</td></tr><tr data-row="wb-19"><td class="km">19</td><td class="wname">New Tavarekere</td><td class="km">47.4</td></tr><tr data-row="wb-27"><td class="km">27</td><td class="wname">Sri Lakshmi Devi Ward</td><td class="km">47.0</td></tr><tr data-row="wb-38"><td class="km">38</td><td class="wname">Doddakammanahalli</td><td class="km">46.9</td></tr><tr data-row="wb-42"><td class="km">42</td><td class="wname">RBI Layout</td><td class="km">46.9</td></tr><tr data-row="wb-5"><td class="km">5</td><td class="wname">Kane Muneshwara Ward</td><td class="km">46.7</td></tr><tr data-row="wb-53"><td class="km">53</td><td class="wname">Jaraganahalli</td><td class="km">46.6</td></tr><tr data-row="wb-58"><td class="km">58</td><td class="wname">Arakere</td><td class="km">46.1</td></tr><tr data-row="wb-10"><td class="km">10</td><td class="wname">Abdul Kalam Nagar</td><td class="km">46.0</td></tr><tr data-row="wb-33"><td class="km">33</td><td class="wname">Naganathapura</td><td class="km">45.9</td></tr><tr data-row="wb-35"><td class="km">35</td><td class="wname">Vishwapriya Nagara</td><td class="km">45.7</td></tr><tr data-row="wb-48"><td class="km">48</td><td class="wname">Vasanthapura</td><td class="km">45.7</td></tr><tr data-row="wb-29"><td class="km">29</td><td class="wname">Kormangala West</td><td class="km">45.6</td></tr><tr data-row="wb-30"><td class="km">30</td><td class="wname">Jakkasandra</td><td class="km">45.5</td></tr><tr data-row="wb-34"><td class="km">34</td><td class="wname">Chikkathoguru</td><td class="km">45.4</td></tr><tr data-row="wb-17"><td class="km">17</td><td class="wname">N.S Palya</td><td class="km">45.3</td></tr><tr data-row="wb-50"><td class="km">50</td><td class="wname">Sarvabhouma Nagar</td><td class="km">45.0</td></tr><tr data-row="wb-61"><td class="km">61</td><td class="wname">Kodi Chikkanahalli</td><td class="km">44.9</td></tr><tr data-row="wb-12"><td class="km">12</td><td class="wname">Pattabhirama Nagara</td><td class="km">44.7</td></tr><tr data-row="wb-64"><td class="km">64</td><td class="wname">Hongasandra</td><td class="km">44.7</td></tr><tr data-row="wb-9"><td class="km">9</td><td class="wname">N.A.L Layout</td><td class="km">44.5</td></tr><tr data-row="wb-11"><td class="km">11</td><td class="wname">Jayanagar East</td><td class="km">44.4</td></tr><tr data-row="wb-40"><td class="km">40</td><td class="wname">Anjanapura</td><td class="km">44.4</td></tr><tr data-row="wb-63"><td class="km">63</td><td class="wname">Bommanahalli</td><td class="km">44.3</td></tr><tr data-row="wb-44"><td class="km">44</td><td class="wname">Harinagar</td><td class="km">43.8</td></tr><tr data-row="wb-65"><td class="km">65</td><td class="wname">Garvebavi Palya</td><td class="km">43.8</td></tr><tr data-row="wb-41"><td class="km">41</td><td class="wname">Kothanur</td><td class="km">43.4</td></tr><tr data-row="wb-25"><td class="km">25</td><td class="wname">National Games Village</td><td class="km">43.3</td></tr><tr data-row="wb-16"><td class="km">16</td><td class="wname">Sarakki</td><td class="km">43.1</td></tr><tr data-row="wb-47"><td class="km">47</td><td class="wname">Chandranagara</td><td class="km">43.0</td></tr><tr data-row="wb-36"><td class="km">36</td><td class="wname">Beguru</td><td class="km">42.7</td></tr><tr data-row="wb-7"><td class="km">7</td><td class="wname">Byrasandra</td><td class="km">42.6</td></tr><tr data-row="wb-71"><td class="km">71</td><td class="wname">Agara</td><td class="km">42.6</td></tr><tr data-row="wb-60"><td class="km">60</td><td class="wname">Bilekahalli</td><td class="km">42.4</td></tr><tr data-row="wb-45"><td class="km">45</td><td class="wname">Konanakunte</td><td class="km">41.9</td></tr><tr data-row="wb-13"><td class="km">13</td><td class="wname">Marenahalli South</td><td class="km">41.7</td></tr><tr data-row="wb-3"><td class="km">3</td><td class="wname">Yarab nagar</td><td class="km">41.5</td></tr><tr data-row="wb-51"><td class="km">51</td><td class="wname">Subramanyapura</td><td class="km">41.5</td></tr><tr data-row="wb-4"><td class="km">4</td><td class="wname">Banashankari Temple Ward</td><td class="km">41.4</td></tr><tr data-row="wb-8"><td class="km">8</td><td class="wname">Tilak Nagara</td><td class="km">41.3</td></tr><tr data-row="wb-59"><td class="km">59</td><td class="wname">Vijaya Bank Layout</td><td class="km">41.3</td></tr><tr data-row="wb-39"><td class="km">39</td><td class="wname">Gottigere</td><td class="km">41.1</td></tr><tr data-row="wb-18"><td class="km">18</td><td class="wname">Viswamanava Kuvempu Ward</td><td class="km">40.7</td></tr><tr data-row="wb-21"><td class="km">21</td><td class="wname">Chikka Adugodi</td><td class="km">40.5</td></tr><tr data-row="wb-1"><td class="km">1</td><td class="wname">Padmanabhanagara</td><td class="km">40.1</td></tr><tr data-row="wb-28"><td class="km">28</td><td class="wname">Kormangala East</td><td class="km">39.8</td></tr><tr data-row="wb-14"><td class="km">14</td><td class="wname">J.P Nagar</td><td class="km">39.7</td></tr><tr data-row="wb-55"><td class="km">55</td><td class="wname">Puttenahalli</td><td class="km">39.5</td></tr><tr data-row="wb-32"><td class="km">32</td><td class="wname">Kudlu</td><td class="km">39.3</td></tr><tr data-row="wb-67"><td class="km">67</td><td class="wname">Bandepalya</td><td class="km">39.3</td></tr><tr data-row="wb-49"><td class="km">49</td><td class="wname">Uttarahalli</td><td class="km">39.2</td></tr><tr data-row="wb-66"><td class="km">66</td><td class="wname">Singasandra</td><td class="km">39.2</td></tr><tr data-row="wb-72"><td class="km">72</td><td class="wname">HSR Layout</td><td class="km">39.2</td></tr><tr data-row="wb-43"><td class="km">43</td><td class="wname">Bheereshwara Nagar</td><td class="km">38.8</td></tr><tr data-row="wb-57"><td class="km">57</td><td class="wname">Hulimavu</td><td class="km">38.8</td></tr><tr data-row="wb-31"><td class="km">31</td><td class="wname">Kasavanahalli</td><td class="km">38.4</td></tr></tbody>
+</table></div>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='airqual-v1';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));status();}catch(e){}}
+  function status(){var n=Object.keys(saved).length;var el=document.getElementById('tb-status');if(el)el.textContent=n?(n+' note'+(n>1?'s':'')+' saved'):'';}
+  function wire(c){var k=c.getAttribute('data-key');if(saved[k]!==undefined)c.textContent=saved[k];
+    c.addEventListener('input',function(){if(this.textContent.trim()==='')this.innerHTML='';saved[this.getAttribute('data-key')]=this.textContent;persist();});
+    c.addEventListener('blur',function(){saved[this.getAttribute('data-key')]=this.textContent;persist();});}
+  function wireAll(){var c=document.querySelectorAll('[data-key]');for(var i=0;i<c.length;i++)wire(c[i]);}
+  wireAll();status();
+  document.getElementById('tb-export').addEventListener('click',function(){
+    var p={file:'airqual.html',key:KEY,exported_at:new Date().toISOString(),notes:saved};
+    var ta=document.getElementById('xp-text');ta.value=JSON.stringify(p,null,2);
+    document.getElementById('xpanel').hidden=false;document.getElementById('xp-msg').textContent='';ta.focus();ta.select();
+  });
+  document.getElementById('xp-close').addEventListener('click',function(){document.getElementById('xpanel').hidden=true;});
+  document.getElementById('xp-copy').addEventListener('click',function(){
+    var ta=document.getElementById('xp-text'),msg=document.getElementById('xp-msg');ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){msg.textContent='Copied';},function(){msg.textContent=ok?'Copied':'Press Ctrl+C to copy';});}
+    else{msg.textContent=ok?'Copied':'Press Ctrl+C to copy';}
+  });
+  document.getElementById('xp-dl').addEventListener('click',function(){
+    var msg=document.getElementById('xp-msg');
+    try{var b=new Blob([document.getElementById('xp-text').value],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='airqual-edits.json';
+      document.body.appendChild(a);a.click();a.remove();msg.textContent='Downloaded';
+    }catch(e){msg.textContent='Download blocked - use Copy';}
+  });
+})();
+</script>
+<script>
+/* the Create JSON pill shows only on tabs that can actually be edited */
+(function(){
+  function editablePanel(){
+    var p=document.querySelector('.tabpanel:not([hidden])')||document.querySelector('.tabpane:not([hidden])');
+    return p;
+  }
+  function hasEdit(p){
+    if(!p) return false;
+    return !!(p.querySelector('[contenteditable][data-key], button[data-key], .imp[data-key], input[data-key], select[data-key]'));
+  }
+  function sync(){
+    var p=editablePanel(), ed=hasEdit(p);
+    var bar=document.querySelector('.exportbar'), tl=document.querySelector('.toolbar');
+    if(bar)bar.style.display=ed?'':'none';
+    if(tl)tl.style.display=ed?'':'none';
+  }
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',sync);});
+  sync();
+})();
+</script>
+<script>
+var AQ_STATIONS = [["Jayanagar 5th Block", 12.9196037, 77.583381], ["BTM Layout", 12.9140008, 77.6102821], ["Silk Board", 12.9168164, 77.6223685], ["JP Nagar 2nd phase", 12.9118413, 77.5905671], ["JP nagar 7th phase", 12.9118423, 77.5870665], ["Kaikondrahalli", 12.9138348, 77.6775268], ["AECS C Block, Begur", 12.8860236, 77.649435]];
+function band(a){ return a<=50?'good':a<=100?'satisfactory':a<=200?'moderate':a<=300?'poor':a<=400?'very poor':'severe'; }
+function fetchLive(){
+    var rows=document.getElementById('aq-live-rows');
+    var when=document.getElementById('aq-when');
+    when.textContent='Fetching\u2026';
+    var URL='https://mugilu.live/near?lat=12.912&lon=77.62&n=50&ref=district-mocha';
+    fetch(URL).then(function(r){ return r.json(); }).then(function(d){
+      var list=(d&&d.stations)||[];
+      function dist(a,b,c,e){ var R=6371, dLat=(c-a)*Math.PI/180, dLon=(e-b)*Math.PI/180;
+        var x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+        return 2*R*Math.asin(Math.sqrt(x)); }
+      var html='';
+      AQ_STATIONS.forEach(function(s){
+        var best=null, bd=99;
+        list.forEach(function(m){ var k=dist(s[1],s[2],m.lat,m.lon); if(k<bd){bd=k;best=m;} });
+        if(!best || bd>3){ html+='<tr><td>'+s[0]+'</td><td colspan="8" class="dim">no monitor within 3 km reporting in the last three hours</td></tr>'; return; }
+        var p=best.pollutants||{};
+        var aq=(best.aqi==null)?'&mdash;':Math.round(best.aqi);
+        var bd2=(best.band||'').toLowerCase();
+        var cls= bd2==='good'?'good' : (bd2==='satisfactory')?'sat' : (bd2==='moderate'||bd2==='poor'||bd2==='very poor'||bd2==='severe')?'mod' : '';
+        var tstr=best.ts?new Date(best.ts).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}):'&mdash;';
+        html+='<tr><td>'+s[0]+'<div class="dim" style="font-size:10px">'+best.name+' &middot; '+bd.toFixed(1)+' km</div></td>'+
+          '<td class="num"><span class="aq '+cls+'">'+aq+'</span></td>'+
+          ['pm25','pm10','no2','so2','co','o3'].map(function(k){
+            var v=p[k];
+            return '<td class="num">'+(v==null?'&mdash;':(k==='co'?Number(v).toFixed(2):Math.round(v)))+'</td>';
+          }).join('')+
+          '<td class="num dim">'+tstr+'</td></tr>';
+      });
+      rows.innerHTML=html;
+      when.textContent='Fetched '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Kolkata'})+' IST \u00b7 CPCB / Airnet via mugilu';
+    }).catch(function(){
+      rows.innerHTML='<tr><td colspan="9" class="dim">Could not reach mugilu.live from this browser.</td></tr>';
+      when.textContent='Fetch failed';
+    });
+  }
+document.getElementById('aq-refresh').addEventListener('click', fetchLive);
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on',x===b); });
+    document.querySelectorAll('.tabpanel').forEach(function(p){ p.hidden = p.id !== 'tab-' + b.getAttribute('data-tab'); });
+    if(b.getAttribute('data-tab')==='live' && !document.getElementById('aq-live-rows').dataset.loaded){
+      document.getElementById('aq-live-rows').dataset.loaded='1'; fetchLive();
+    }
+  });
+});
+</script><script src="../../../../shared-footer-city.js"></script>
+</body>
+</html>

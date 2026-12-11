@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<!-- wards | built 2026-11-06 09:20 IST -->
+<!-- wards | built 2026-11-02 13:54 IST -->
+<!-- wards | built 2026-11-02 13:47 IST -->
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wards &mdash; Bengaluru South</title>
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 21px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:nowrap;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:200px;max-width:360px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:6px;padding:6px 12px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:1%;text-align:right;padding-left:4px;padding-right:6px}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 9px;border-radius:4px;opacity:.7}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+table.roads th.ty,table.roads td.ty{text-align:center;width:56px;padding-left:4px;padding-right:4px}
+/* every column but the ward name is centred — the note column stays left, it is prose */
+table.roads td.km,table.roads td.blank,table.roads td.sch{text-align:center}
+table.roads td[data-key$="::pop"]{text-align:center}
+table.roads th:nth-child(n+2):not(.note){text-align:center}
+table.roads td.ty input{cursor:pointer;width:15px;height:15px}
+table.roads th.ty{font-size:9px;white-space:normal;line-height:1.25}
+/* ---- register pages ---- */
+table.roads.reg{width:100%}
+table.roads.reg th[scope=row]{width:27%;white-space:normal;overflow-wrap:anywhere}
+table.roads.reg td.tag{width:150px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim)}
+table.roads.reg td.note{min-width:220px}
+
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+#tb-export{background:#111;color:#fff;border-color:#111;min-width:150px}
+  td.clin{font-family:var(--font-mono);font-size:12px;text-align:center}
+table.roads.reg th:nth-child(5),table.roads.reg td:nth-child(5){min-width:104px}
+table.roads.reg th:nth-child(6),table.roads.reg td:nth-child(6){min-width:110px}
+table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
+  .tabbar{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .tab{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    border:1px solid #cf9f20;background:#E9B422;color:#111;padding:10px 20px;cursor:pointer;border-radius:8px 8px 0 0}
+  .tab:hover{background:#f0c34c}
+  .tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+  .tab.on:hover{background:#B3212D}
+  .tabpanel[hidden]{display:none}
+  table.notes-tbl th[scope=row]{width:34%}
+  table.notes-tbl td.note{min-width:420px}
+  .wnum-h{width:52px}
+  td.wnum{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);text-align:center;width:52px}
+  td.wname{font-family:var(--font-display);font-size:16px;color:var(--text-bright)}
+  table.notes-tbl td.wname{width:30%}
+  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
+  .hero{padding-right:120px}
+  .hero__legend{margin:6px 0 0;font-size:13px}
+</style>
+
+<style>
+.standfirst{font-size:13.5px;color:var(--muted);max-width:860px;line-height:1.6;margin:0 0 18px}
+.sumstrip{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.sumstrip__item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 16px;min-width:118px}
+.sumstrip__val{font-family:var(--font-display);font-size:25px;color:var(--ink);line-height:1.1}
+.sumstrip__lbl{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.reg th:nth-child(1),.reg td:nth-child(1){min-width:250px}
+.reg td.km{font-family:var(--font-mono);font-size:13px;text-align:right;white-space:nowrap}
+.reg th:nth-child(2),.reg td:nth-child(2){min-width:104px}
+.reg th:nth-child(3),.reg td:nth-child(3){min-width:120px}
+.reg td.sch{font-family:var(--font-mono);font-size:13px;text-align:right;white-space:nowrap}
+.reg th:nth-child(4),.reg td:nth-child(4){width:96px}
+.reg th:nth-child(5),.reg td:nth-child(5){min-width:132px}
+.reg th:nth-child(6),.reg td:nth-child(6){width:120px}
+.reg th.note,.reg td.note{width:20%}
+.reg th:nth-child(1),.reg td:nth-child(1){min-width:0;width:52px}
+.reg th:nth-child(2){min-width:220px}
+.reg thead th{text-align:center}
+.reg thead th:nth-child(2),.notes-tbl thead th:nth-child(2){text-align:left}
+.notes-tbl th:nth-child(2){min-width:220px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+.wname a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(176,85,41,.35)}
+.wname a:hover{border-bottom-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__eyebrow">Bengaluru South</div>
+    <h1 class="hero__title">Wards</h1>
+  <p class="hero__sub">Every ward in the city, with its area, road length, schools and clinics.</p>
+  
+  <img class="hero__logo" src="../../../logos/city-latte.png" alt="City Latte">
+</header>
+
+  <div class="exportbar"><button class="tb" id="tb-export">Create JSON</button></div>
+
+  
+
+  <div class="tabbar">
+      <button class="tab on" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="notes">Notes</button>
+    </div>
+
+    <div class="tabpanel" id="tab-overview">
+    <div class="tablewrap"><table class="roads reg">
+    <thead><tr><th class="wnum-h">#</th><th>Name</th><th>Area (sq km)</th><th>Road length (km)</th><th>40+ FT</th><th>Schools (pvt / pub)</th><th>Clinics</th></tr></thead>
+    <tbody>
+      <tr data-row="w-1"><td class="wnum">1</td><td class="wname"><a href="wards/padmanabhanagara.html">Padmanabhanagara</a></td><td class="km">0.90</td><td class="km">27.20</td><td class="km">7.20</td><td class="sch">5 / 1</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-2"><td class="wnum">2</td><td class="wname"><a href="wards/kadirenahalli.html">Kadirenahalli</a></td><td class="km">0.65</td><td class="km">20.90</td><td class="km">4.00</td><td class="sch">4 / 4</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-3"><td class="wnum">3</td><td class="wname"><a href="wards/kumaraswamy-layout.html">Kumaraswamy Layout</a></td><td class="km">0.28</td><td class="km">8.70</td><td class="km">1.06</td><td class="sch">8 / 2</td><td class="clin">1</td></tr>
+      <tr data-row="w-4"><td class="wnum">4</td><td class="wname"><a href="wards/banashankari-temple-ward.html">Banashankari Temple Ward</a></td><td class="km">0.40</td><td class="km">11.64</td><td class="km">1.45</td><td class="sch">3 / 4</td><td class="clin">1</td></tr>
+      <tr data-row="w-5"><td class="wnum">5</td><td class="wname"><a href="wards/kane-muneshwara-ward.html">Kane Muneshwara Ward</a></td><td class="km">1.13</td><td class="km">35.61</td><td class="km">7.74</td><td class="sch">7 / 2</td><td class="clin">1</td></tr>
+      <tr data-row="w-6"><td class="wnum">6</td><td class="wname"><a href="wards/gowdanapalya.html">Gowdanapalya</a></td><td class="km">0.91</td><td class="km">29.35</td><td class="km">6.49</td><td class="sch">7 / 3</td><td class="clin">2</td></tr>
+      <tr data-row="w-7"><td class="wnum">7</td><td class="wname"><a href="wards/byrasandra.html">Byrasandra</a></td><td class="km">1.14</td><td class="km">28.01</td><td class="km">6.40</td><td class="sch">12 / 3</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-8"><td class="wnum">8</td><td class="wname"><a href="wards/tilak-nagara.html">Tilak Nagara</a></td><td class="km">1.01</td><td class="km">28.01</td><td class="km">5.06</td><td class="sch">8 / 8</td><td class="clin">1</td></tr>
+      <tr data-row="w-9"><td class="wnum">9</td><td class="wname"><a href="wards/n.a.l-layout.html">N.A.L Layout</a></td><td class="km">0.34</td><td class="km">12.73</td><td class="km">1.29</td><td class="sch">5 / 1</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-10"><td class="wnum">10</td><td class="wname"><a href="wards/abdul-kalam-nagar.html">Abdul Kalam Nagar</a></td><td class="km">0.41</td><td class="km">13.33</td><td class="km">2.52</td><td class="sch">7 / 1</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-11"><td class="wnum">11</td><td class="wname"><a href="wards/jayanagar-east.html">Jayanagar East</a></td><td class="km">0.46</td><td class="km">13.73</td><td class="km">2.44</td><td class="sch">8 / 2</td><td class="clin">1</td></tr>
+      <tr data-row="w-12"><td class="wnum">12</td><td class="wname"><a href="wards/pattabhirama-nagara.html">Pattabhirama Nagara</a></td><td class="km">1.50</td><td class="km">38.00</td><td class="km">13.35</td><td class="sch">9 / 2</td><td class="clin">1</td></tr>
+      <tr data-row="w-13"><td class="wnum">13</td><td class="wname"><a href="wards/marenahalli-south.html">Marenahalli South</a></td><td class="km">0.76</td><td class="km">26.16</td><td class="km">2.84</td><td class="sch">3 / 1</td><td class="clin">1</td></tr>
+      <tr data-row="w-14"><td class="wnum">14</td><td class="wname"><a href="wards/j.p-nagar.html">J.P Nagar</a></td><td class="km">1.27</td><td class="km">35.80</td><td class="km">7.03</td><td class="sch">9 / 5</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-15"><td class="wnum">15</td><td class="wname"><a href="wards/shakambarinagara.html">Shakambarinagara</a></td><td class="km">1.72</td><td class="km">44.75</td><td class="km">11.04</td><td class="sch">5 / 0</td><td class="clin">1</td></tr>
+      <tr data-row="w-16"><td class="wnum">16</td><td class="wname"><a href="wards/sarakki.html">Sarakki</a></td><td class="km">0.68</td><td class="km">22.40</td><td class="km">3.72</td><td class="sch">6 / 4</td><td class="clin">1</td></tr>
+      <tr data-row="w-17"><td class="wnum">17</td><td class="wname"><a href="wards/n.s-palya.html">N.S Palya</a></td><td class="km">0.72</td><td class="km">25.41</td><td class="km">1.68</td><td class="sch">5 / 3</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-18"><td class="wnum">18</td><td class="wname"><a href="wards/viswamanava-kuvempu-ward.html">Viswamanava Kuvempu Ward</a></td><td class="km">1.39</td><td class="km">41.23</td><td class="km">6.13</td><td class="sch">4 / 2</td><td class="clin">3</td></tr>
+      <tr data-row="w-19"><td class="wnum">19</td><td class="wname"><a href="wards/new-tavarekere.html">New Tavarekere</a></td><td class="km">0.55</td><td class="km">18.89</td><td class="km">3.62</td><td class="sch">5 / 2</td><td class="clin">4</td></tr>
+      <tr data-row="w-20"><td class="wnum">20</td><td class="wname"><a href="wards/madiwala.html">Madiwala</a></td><td class="km">0.69</td><td class="km">23.25</td><td class="km">4.42</td><td class="sch">8 / 4</td><td class="clin">2</td></tr>
+      <tr data-row="w-21"><td class="wnum">21</td><td class="wname"><a href="wards/chikka-adugodi.html">Chikka Adugodi</a></td><td class="km">0.71</td><td class="km">22.58</td><td class="km">2.37</td><td class="sch">3 / 1</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-22"><td class="wnum">22</td><td class="wname"><a href="wards/s.g-palya.html">S.G Palya</a></td><td class="km">1.24</td><td class="km">32.08</td><td class="km">4.15</td><td class="sch">12 / 4</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-23"><td class="wnum">23</td><td class="wname"><a href="wards/lakkasandra.html">Lakkasandra</a></td><td class="km">0.69</td><td class="km">19.65</td><td class="km">2.38</td><td class="sch">1 / 0</td><td class="clin">1</td></tr>
+      <tr data-row="w-24"><td class="wnum">24</td><td class="wname"><a href="wards/a-adugodi.html">A Adugodi</a></td><td class="km">1.74</td><td class="km">40.56</td><td class="km">8.60</td><td class="sch">10 / 2</td><td class="clin">1</td></tr>
+      <tr data-row="w-25"><td class="wnum">25</td><td class="wname"><a href="wards/national-games-village.html">National Games Village</a></td><td class="km">0.51</td><td class="km">16.50</td><td class="km">3.40</td><td class="sch">3 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-26"><td class="wnum">26</td><td class="wname"><a href="wards/ejipura.html">Ejipura</a></td><td class="km">0.51</td><td class="km">16.19</td><td class="km">0.26</td><td class="sch">3 / 1</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-27"><td class="wnum">27</td><td class="wname"><a href="wards/sri-lakshmi-devi-ward.html">Sri Lakshmi Devi Ward</a></td><td class="km">0.72</td><td class="km">22.89</td><td class="km">4.86</td><td class="sch">6 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-28"><td class="wnum">28</td><td class="wname"><a href="wards/kormangala-east.html">Kormangala East</a></td><td class="km">2.28</td><td class="km">57.86</td><td class="km">15.44</td><td class="sch">9 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-29"><td class="wnum">29</td><td class="wname"><a href="wards/kormangala-west.html">Kormangala West</a></td><td class="km">2.44</td><td class="km">52.34</td><td class="km">10.57</td><td class="sch">3 / 4</td><td class="clin">1</td></tr>
+      <tr data-row="w-30"><td class="wnum">30</td><td class="wname"><a href="wards/jakkasandra.html">Jakkasandra</a></td><td class="km">0.79</td><td class="km">25.48</td><td class="km">2.64</td><td class="sch">5 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-31"><td class="wnum">31</td><td class="wname"><a href="wards/kasavanahalli.html">Kasavanahalli</a></td><td class="km">7.68</td><td class="km">135.88</td><td class="km">25.89</td><td class="sch">5 / 4</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-32"><td class="wnum">32</td><td class="wname"><a href="wards/kudlu.html">Kudlu</a></td><td class="km">3.35</td><td class="km">72.46</td><td class="km">9.99</td><td class="sch">12 / 1</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-33"><td class="wnum">33</td><td class="wname"><a href="wards/naganathapura.html">Naganathapura</a></td><td class="km">3.35</td><td class="km">67.58</td><td class="km">3.51</td><td class="sch">9 / 3</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-34"><td class="wnum">34</td><td class="wname"><a href="wards/chikkathoguru.html">Chikkathoguru</a></td><td class="km">5.78</td><td class="km">90.33</td><td class="km">11.75</td><td class="sch">12 / 4</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-35"><td class="wnum">35</td><td class="wname"><a href="wards/vishwapriya-nagara.html">Vishwapriya Nagara</a></td><td class="km">2.33</td><td class="km">52.65</td><td class="km">4.97</td><td class="sch">8 / 3</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-36"><td class="wnum">36</td><td class="wname"><a href="wards/beguru.html">Beguru</a></td><td class="km">2.89</td><td class="km">53.82</td><td class="km">9.19</td><td class="sch">2 / 4</td><td class="clin">1</td></tr>
+      <tr data-row="w-37"><td class="wnum">37</td><td class="wname"><a href="wards/yelenahalli.html">Yelenahalli</a></td><td class="km">5.03</td><td class="km">98.00</td><td class="km">17.78</td><td class="sch">14 / 5</td><td class="clin">1</td></tr>
+      <tr data-row="w-38"><td class="wnum">38</td><td class="wname"><a href="wards/doddakammanahalli.html">Doddakammanahalli</a></td><td class="km">4.88</td><td class="km">71.88</td><td class="km">11.14</td><td class="sch">10 / 5</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-39"><td class="wnum">39</td><td class="wname"><a href="wards/gottigere.html">Gottigere</a></td><td class="km">2.06</td><td class="km">51.83</td><td class="km">6.12</td><td class="sch">4 / 3</td><td class="clin">1</td></tr>
+      <tr data-row="w-40"><td class="wnum">40</td><td class="wname"><a href="wards/anjanapura.html">Anjanapura</a></td><td class="km">12.15</td><td class="km">239.97</td><td class="km">48.06</td><td class="sch">14 / 7</td><td class="clin">1</td></tr>
+      <tr data-row="w-41"><td class="wnum">41</td><td class="wname"><a href="wards/kothanur.html">Kothanur</a></td><td class="km">3.45</td><td class="km">86.56</td><td class="km">13.28</td><td class="sch">10 / 3</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-42"><td class="wnum">42</td><td class="wname"><a href="wards/rbi-layout.html">RBI Layout</a></td><td class="km">2.02</td><td class="km">55.86</td><td class="km">4.41</td><td class="sch">10 / 0</td><td class="clin">1</td></tr>
+      <tr data-row="w-43"><td class="wnum">43</td><td class="wname"><a href="wards/bheereshwara-nagar.html">Bheereshwara Nagar</a></td><td class="km">0.83</td><td class="km">24.46</td><td class="km">3.13</td><td class="sch">6 / 2</td><td class="clin">1</td></tr>
+      <tr data-row="w-44"><td class="wnum">44</td><td class="wname"><a href="wards/harinagar.html">Harinagar</a></td><td class="km">1.77</td><td class="km">46.18</td><td class="km">7.28</td><td class="sch">11 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-45"><td class="wnum">45</td><td class="wname"><a href="wards/konanakunte.html">Konanakunte</a></td><td class="km">1.64</td><td class="km">39.58</td><td class="km">6.64</td><td class="sch">10 / 4</td><td class="clin">1</td></tr>
+      <tr data-row="w-46"><td class="wnum">46</td><td class="wname"><a href="wards/yelachenahalli.html">Yelachenahalli</a></td><td class="km">0.92</td><td class="km">25.35</td><td class="km">4.77</td><td class="sch">12 / 4</td><td class="clin">1</td></tr>
+      <tr data-row="w-47"><td class="wnum">47</td><td class="wname"><a href="wards/chandranagara.html">Chandranagara</a></td><td class="km">0.61</td><td class="km">23.92</td><td class="km">4.76</td><td class="sch">9 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-48"><td class="wnum">48</td><td class="wname"><a href="wards/vasanthapura.html">Vasanthapura</a></td><td class="km">1.58</td><td class="km">43.85</td><td class="km">7.34</td><td class="sch">14 / 1</td><td class="clin">2</td></tr>
+      <tr data-row="w-49"><td class="wnum">49</td><td class="wname"><a href="wards/uttarahalli.html">Uttarahalli</a></td><td class="km">2.15</td><td class="km">51.81</td><td class="km">8.28</td><td class="sch">14 / 4</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-50"><td class="wnum">50</td><td class="wname"><a href="wards/sarvabhouma-nagar.html">Sarvabhouma Nagar</a></td><td class="km">1.02</td><td class="km">29.45</td><td class="km">3.51</td><td class="sch">6 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-51"><td class="wnum">51</td><td class="wname"><a href="wards/subramanyapura.html">Subramanyapura</a></td><td class="km">7.70</td><td class="km">159.41</td><td class="km">32.95</td><td class="sch">12 / 5</td><td class="clin">1</td></tr>
+      <tr data-row="w-52"><td class="wnum">52</td><td class="wname"><a href="wards/talagattapura.html">Talagattapura</a></td><td class="km">18.05</td><td class="km">307.45</td><td class="km">61.23</td><td class="sch">20 / 6</td><td class="clin">1</td></tr>
+      <tr data-row="w-53"><td class="wnum">53</td><td class="wname"><a href="wards/jaraganahalli.html">Jaraganahalli</a></td><td class="km">0.86</td><td class="km">19.17</td><td class="km">2.07</td><td class="sch">11 / 1</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-54"><td class="wnum">54</td><td class="wname"><a href="wards/kengal-hanumanthaiah-south.html">Kengal Hanumanthaiah South</a></td><td class="km">0.83</td><td class="km">25.03</td><td class="km">1.91</td><td class="sch">5 / 0</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-55"><td class="wnum">55</td><td class="wname"><a href="wards/puttenahalli.html">Puttenahalli</a></td><td class="km">1.04</td><td class="km">31.88</td><td class="km">4.98</td><td class="sch">7 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-56"><td class="wnum">56</td><td class="wname"><a href="wards/doresanipalya.html">Doresanipalya</a></td><td class="km">2.69</td><td class="km">51.85</td><td class="km">8.68</td><td class="sch">6 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-57"><td class="wnum">57</td><td class="wname"><a href="wards/hulimavu.html">Hulimavu</a></td><td class="km">1.33</td><td class="km">33.54</td><td class="km">4.77</td><td class="sch">7 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-58"><td class="wnum">58</td><td class="wname"><a href="wards/arakere.html">Arakere</a></td><td class="km">1.26</td><td class="km">32.92</td><td class="km">8.08</td><td class="sch">9 / 2</td><td class="clin">1</td></tr>
+      <tr data-row="w-59"><td class="wnum">59</td><td class="wname"><a href="wards/vijaya-bank-layout.html">Vijaya Bank Layout</a></td><td class="km">4.23</td><td class="km">93.02</td><td class="km">15.59</td><td class="sch">10 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-60"><td class="wnum">60</td><td class="wname"><a href="wards/bilekahalli.html">Bilekahalli</a></td><td class="km">2.30</td><td class="km">43.77</td><td class="km">8.15</td><td class="sch">7 / 3</td><td class="clin">1</td></tr>
+      <tr data-row="w-61"><td class="wnum">61</td><td class="wname"><a href="wards/kodi-chikkanahalli.html">Kodi Chikkanahalli</a></td><td class="km">1.13</td><td class="km">32.64</td><td class="km">3.02</td><td class="sch">5 / 1</td><td class="clin">2</td></tr>
+      <tr data-row="w-62"><td class="wnum">62</td><td class="wname"><a href="wards/devarachikkanahalli.html">Devarachikkanahalli</a></td><td class="km">1.19</td><td class="km">33.96</td><td class="km">4.45</td><td class="sch">11 / 3</td><td class="clin">2</td></tr>
+      <tr data-row="w-63"><td class="wnum">63</td><td class="wname"><a href="wards/bommanahalli.html">Bommanahalli</a></td><td class="km">0.88</td><td class="km">28.89</td><td class="km">2.58</td><td class="sch">13 / 2</td><td class="clin">1</td></tr>
+      <tr data-row="w-64"><td class="wnum">64</td><td class="wname"><a href="wards/hongasandra.html">Hongasandra</a></td><td class="km">0.50</td><td class="km">17.69</td><td class="km">2.66</td><td class="sch">5 / 0</td><td class="clin">1</td></tr>
+      <tr data-row="w-65"><td class="wnum">65</td><td class="wname"><a href="wards/garvebavi-palya.html">Garvebavi Palya</a></td><td class="km">1.23</td><td class="km">38.81</td><td class="km">5.79</td><td class="sch">12 / 0</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-66"><td class="wnum">66</td><td class="wname"><a href="wards/singasandra.html">Singasandra</a></td><td class="km">1.90</td><td class="km">41.76</td><td class="km">11.04</td><td class="sch">2 / 3</td><td class="clin">1</td></tr>
+      <tr data-row="w-67"><td class="wnum">67</td><td class="wname"><a href="wards/bandepalya.html">Bandepalya</a></td><td class="km">1.76</td><td class="km">49.91</td><td class="km">10.75</td><td class="sch">6 / 2</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-68"><td class="wnum">68</td><td class="wname"><a href="wards/mangammana-palya.html">Mangammana Palya</a></td><td class="km">0.59</td><td class="km">18.48</td><td class="km">2.29</td><td class="sch">9 / 1</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-69"><td class="wnum">69</td><td class="wname"><a href="wards/hosapalya.html">Hosapalya</a></td><td class="km">1.31</td><td class="km">31.72</td><td class="km">5.04</td><td class="sch">6 / 1</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-70"><td class="wnum">70</td><td class="wname"><a href="wards/iblur.html">Iblur</a></td><td class="km">2.79</td><td class="km">49.81</td><td class="km">7.43</td><td class="sch">2 / 6</td><td class="clin">1</td></tr>
+      <tr data-row="w-71"><td class="wnum">71</td><td class="wname"><a href="wards/agara.html">Agara</a></td><td class="km">1.85</td><td class="km">53.16</td><td class="km">11.90</td><td class="sch">6 / 3</td><td class="blank">&mdash;</td></tr>
+      <tr data-row="w-72"><td class="wnum">72</td><td class="wname"><a href="wards/hsr-layout.html">HSR Layout</a></td><td class="km">2.66</td><td class="km">61.80</td><td class="km">17.26</td><td class="sch">12 / 1</td><td class="blank">&mdash;</td></tr>
+    </tbody>
+  </table></div>
+    </div>
+
+    <div class="tabpanel" id="tab-notes" hidden>
+    <div class="tablewrap"><table class="roads notes-tbl">
+      <thead><tr><th class="wnum-h">#</th><th>Name</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="wnum">1</td><td class="wname">Padmanabhanagara</td><td class="note" contenteditable="true" data-key="w-1::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">2</td><td class="wname">Kadirenahalli</td><td class="note" contenteditable="true" data-key="w-2::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">3</td><td class="wname">Kumaraswamy Layout</td><td class="note" contenteditable="true" data-key="w-3::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">4</td><td class="wname">Banashankari Temple Ward</td><td class="note" contenteditable="true" data-key="w-4::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">5</td><td class="wname">Kane Muneshwara Ward</td><td class="note" contenteditable="true" data-key="w-5::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">6</td><td class="wname">Gowdanapalya</td><td class="note" contenteditable="true" data-key="w-6::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">7</td><td class="wname">Byrasandra</td><td class="note" contenteditable="true" data-key="w-7::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">8</td><td class="wname">Tilak Nagara</td><td class="note" contenteditable="true" data-key="w-8::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">9</td><td class="wname">N.A.L Layout</td><td class="note" contenteditable="true" data-key="w-9::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">10</td><td class="wname">Abdul Kalam Nagar</td><td class="note" contenteditable="true" data-key="w-10::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">11</td><td class="wname">Jayanagar East</td><td class="note" contenteditable="true" data-key="w-11::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">12</td><td class="wname">Pattabhirama Nagara</td><td class="note" contenteditable="true" data-key="w-12::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">13</td><td class="wname">Marenahalli South</td><td class="note" contenteditable="true" data-key="w-13::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">14</td><td class="wname">J.P Nagar</td><td class="note" contenteditable="true" data-key="w-14::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">15</td><td class="wname">Shakambarinagara</td><td class="note" contenteditable="true" data-key="w-15::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">16</td><td class="wname">Sarakki</td><td class="note" contenteditable="true" data-key="w-16::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">17</td><td class="wname">N.S Palya</td><td class="note" contenteditable="true" data-key="w-17::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">18</td><td class="wname">Viswamanava Kuvempu Ward</td><td class="note" contenteditable="true" data-key="w-18::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">19</td><td class="wname">New Tavarekere</td><td class="note" contenteditable="true" data-key="w-19::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">20</td><td class="wname">Madiwala</td><td class="note" contenteditable="true" data-key="w-20::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">21</td><td class="wname">Chikka Adugodi</td><td class="note" contenteditable="true" data-key="w-21::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">22</td><td class="wname">S.G Palya</td><td class="note" contenteditable="true" data-key="w-22::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">23</td><td class="wname">Lakkasandra</td><td class="note" contenteditable="true" data-key="w-23::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">24</td><td class="wname">A Adugodi</td><td class="note" contenteditable="true" data-key="w-24::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">25</td><td class="wname">National Games Village</td><td class="note" contenteditable="true" data-key="w-25::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">26</td><td class="wname">Ejipura</td><td class="note" contenteditable="true" data-key="w-26::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">27</td><td class="wname">Sri Lakshmi Devi Ward</td><td class="note" contenteditable="true" data-key="w-27::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">28</td><td class="wname">Kormangala East</td><td class="note" contenteditable="true" data-key="w-28::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">29</td><td class="wname">Kormangala West</td><td class="note" contenteditable="true" data-key="w-29::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">30</td><td class="wname">Jakkasandra</td><td class="note" contenteditable="true" data-key="w-30::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">31</td><td class="wname">Kasavanahalli</td><td class="note" contenteditable="true" data-key="w-31::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">32</td><td class="wname">Kudlu</td><td class="note" contenteditable="true" data-key="w-32::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">33</td><td class="wname">Naganathapura</td><td class="note" contenteditable="true" data-key="w-33::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">34</td><td class="wname">Chikkathoguru</td><td class="note" contenteditable="true" data-key="w-34::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">35</td><td class="wname">Vishwapriya Nagara</td><td class="note" contenteditable="true" data-key="w-35::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">36</td><td class="wname">Beguru</td><td class="note" contenteditable="true" data-key="w-36::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">37</td><td class="wname">Yelenahalli</td><td class="note" contenteditable="true" data-key="w-37::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">38</td><td class="wname">Doddakammanahalli</td><td class="note" contenteditable="true" data-key="w-38::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">39</td><td class="wname">Gottigere</td><td class="note" contenteditable="true" data-key="w-39::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">40</td><td class="wname">Anjanapura</td><td class="note" contenteditable="true" data-key="w-40::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">41</td><td class="wname">Kothanur</td><td class="note" contenteditable="true" data-key="w-41::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">42</td><td class="wname"><a href="wards/rbi-layout.html">RBI Layout</a></td><td class="note" contenteditable="true" data-key="w-42::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">43</td><td class="wname">Bheereshwara Nagar</td><td class="note" contenteditable="true" data-key="w-43::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">44</td><td class="wname">Harinagar</td><td class="note" contenteditable="true" data-key="w-44::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">45</td><td class="wname">Konanakunte</td><td class="note" contenteditable="true" data-key="w-45::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">46</td><td class="wname">Yelachenahalli</td><td class="note" contenteditable="true" data-key="w-46::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">47</td><td class="wname">Chandranagara</td><td class="note" contenteditable="true" data-key="w-47::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">48</td><td class="wname">Vasanthapura</td><td class="note" contenteditable="true" data-key="w-48::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">49</td><td class="wname">Uttarahalli</td><td class="note" contenteditable="true" data-key="w-49::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">50</td><td class="wname">Sarvabhouma Nagar</td><td class="note" contenteditable="true" data-key="w-50::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">51</td><td class="wname">Subramanyapura</td><td class="note" contenteditable="true" data-key="w-51::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">52</td><td class="wname">Talagattapura</td><td class="note" contenteditable="true" data-key="w-52::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">53</td><td class="wname">Jaraganahalli</td><td class="note" contenteditable="true" data-key="w-53::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">54</td><td class="wname">Kengal Hanumanthaiah South</td><td class="note" contenteditable="true" data-key="w-54::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">55</td><td class="wname"><a href="wards/puttenahalli.html">Puttenahalli</a></td><td class="note" contenteditable="true" data-key="w-55::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">56</td><td class="wname"><a href="wards/doresanipalya.html">Doresanipalya</a></td><td class="note" contenteditable="true" data-key="w-56::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">57</td><td class="wname">Hulimavu</td><td class="note" contenteditable="true" data-key="w-57::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">58</td><td class="wname">Arakere</td><td class="note" contenteditable="true" data-key="w-58::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">59</td><td class="wname">Vijaya Bank Layout</td><td class="note" contenteditable="true" data-key="w-59::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">60</td><td class="wname">Bilekahalli</td><td class="note" contenteditable="true" data-key="w-60::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">61</td><td class="wname">Kodi Chikkanahalli</td><td class="note" contenteditable="true" data-key="w-61::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">62</td><td class="wname">Devarachikkanahalli</td><td class="note" contenteditable="true" data-key="w-62::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">63</td><td class="wname">Bommanahalli</td><td class="note" contenteditable="true" data-key="w-63::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">64</td><td class="wname">Hongasandra</td><td class="note" contenteditable="true" data-key="w-64::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">65</td><td class="wname">Garvebavi Palya</td><td class="note" contenteditable="true" data-key="w-65::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">66</td><td class="wname">Singasandra</td><td class="note" contenteditable="true" data-key="w-66::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">67</td><td class="wname">Bandepalya</td><td class="note" contenteditable="true" data-key="w-67::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">68</td><td class="wname">Mangammana Palya</td><td class="note" contenteditable="true" data-key="w-68::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">69</td><td class="wname">Hosapalya</td><td class="note" contenteditable="true" data-key="w-69::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">70</td><td class="wname">Iblur</td><td class="note" contenteditable="true" data-key="w-70::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">71</td><td class="wname">Agara</td><td class="note" contenteditable="true" data-key="w-71::note" data-ph="[add a note]"></td></tr>
+        <tr><td class="wnum">72</td><td class="wname">HSR Layout</td><td class="note" contenteditable="true" data-key="w-72::note" data-ph="[add a note]"></td></tr>
+      </tbody>
+    </table></div>
+    </div></div>
+
+</div>
+<script>
+var KEY='wards-v1';
+var edits={};
+try{ edits=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ edits={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(edits)); }catch(e){} }
+function status(t){ var el=document.getElementById('tb-status'); if(el){ el.textContent=t; setTimeout(function(){el.textContent='';},1800);} }
+function count(){
+  var n=0;
+  document.querySelectorAll('tr[data-row]').forEach(function(tr){
+    var c=tr.querySelector('td.note');
+    if(c && c.textContent.trim()) n++;
+  });
+  var el=document.getElementById('c-filled'); if(el) el.textContent=n;
+}
+document.querySelectorAll('[contenteditable]').forEach(function(cell){
+  var k=cell.getAttribute('data-key');
+  if(edits[k]!==undefined) cell.textContent=edits[k];
+  cell.addEventListener('blur',function(){ edits[k]=cell.textContent; save(); count(); status('Saved'); });
+});
+document.getElementById('tb-export').addEventListener('click',function(){
+  var rows=Array.prototype.map.call(document.querySelectorAll('#tab-notes tbody tr'),function(tr){
+    return {ward:tr.querySelector('td.wname').textContent.trim(),
+            note:tr.querySelector('td.note').textContent.trim()};
+  });
+  var out={city:"Bengaluru South",generated:new Date().toISOString(),wards:rows};
+  var a=document.createElement('a');
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(out,null,2));
+  a.download='wards.json'; a.click(); status('JSON created');
+});
+count();
+
+(function(){
+  var bar=document.querySelector('.exportbar');
+  function sync(){
+    var active=document.querySelector('.tab.on').getAttribute('data-tab');
+    document.querySelectorAll('.tabpanel').forEach(function(p){p.hidden = p.id!=='tab-'+active;});
+    if(bar) bar.style.display = (active==='notes') ? '' : 'none';
+  }
+  document.querySelectorAll('.tabbar .tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tabbar .tab').forEach(function(x){x.classList.toggle('on',x===b);});
+      sync();
+    });
+  });
+  sync();
+})();
+</script>
+<script src="../../../shared-footer-city.js"></script>
+</body>
+</html>

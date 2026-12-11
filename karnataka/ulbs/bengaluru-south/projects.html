@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- projects | built 2026-11-06 09:20 IST -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Bengaluru South</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: 'Instrument Serif', Georgia, 'Noto Serif Kannada', serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    --bg: #faf9f7; --ink: #2b2620; --muted: #6b635a; --line: #e8e4de;
+    --accent: #b05529; --accent-soft: #f6e8e0; --card: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.55; }
+  .page{ max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px; }
+
+  .hero { padding: 20px 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 28px; position: relative;margin: 0 0 34px}
+  .hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px;
+    border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+  .eyebrow { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ink);
+    font-family: var(--font-mono); margin-bottom: 6px; font-weight: 700; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(28px,4vw,40px); font-weight: 400;
+    margin: 2px 0; line-height: 1.15; color: var(--accent); }
+  .hero .sub { font-size: 15px; color: var(--muted); }
+  .hero__logo { height: 104px; width: auto; flex-shrink: 0; }
+  @media (max-width: 640px) { .hero { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+    border-radius: 8px; padding: 26px 28px; max-width: 760px; }
+  .panel h2 { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--accent);
+    margin-bottom: 10px; }
+  .panel p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel strong { color: var(--ink); font-weight: 600; }
+  .camp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 26px; }
+  @media (max-width: 900px) { .camp-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .camp-grid { grid-template-columns: 1fr; } }
+  .hub-card { display:block; text-decoration:none; color:inherit; background:var(--tint,var(--card));
+    border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    transition:border-color .15s ease, background .15s ease; }
+  .hub-card:hover { border-color: var(--accent); }
+  .hub-card__head { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+  .hub-card__name { display:block; font-family:var(--font-display); font-size:24px; color:var(--ink); line-height:1.2; }
+  .hub-card__note { display:block; font-size:12.5px; color:var(--muted); line-height:1.45; margin-top:3px; }
+  .hub-card__icon { flex:0 0 auto; width:22px; height:22px; color:var(--ink); }
+  .back { display: inline-block; margin-top: 22px; font-family: var(--font-mono); font-size: 12px;
+    color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  .back:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  .hint { font-size: 13px; color: var(--muted); max-width: 720px; margin: 0 0 4px; }
+  .hero__legend{margin:6px 0 0;font-size:13px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Bengaluru South</div>
+      <h1>Projects</h1>
+  <p class="hero__sub">The major projects the city is delivering, and the works inside them.</p>
+    </div>
+    <img class="hero__logo" src="../../../logos/city-latte.png" alt="District Mocha">
+  </div>
+
+  <div class="camp-grid">
+    <a class="hub-card" href="suraksha-75.html" style="--tint:#eaeef4">
+      <span class="hub-card__head"><span class="hub-card__name">Suraksha 75</span>
+      <svg class="hub-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h6l2 2h8v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+        <path d="M4 7V5a1 1 0 0 1 1-1h4l2 2"/></svg></span>
+      <span class="hub-card__note">Junction improvement at eleven junctions</span></a>
+      <a class="hub-card" href="34-junctions.html" style="--tint:#eaeef4">
+      <span class="hub-card__head"><span class="hub-card__name">34 Junctions</span>
+      <svg class="hub-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h6l2 2h8v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+        <path d="M4 7V5a1 1 0 0 1 1-1h4l2 2"/></svg></span>
+      <span class="hub-card__note">Junction improvement at the listed junctions</span></a>
+
+    <a class="hub-card" href="ncap.html" style="--tint:#eaf1e8">
+      <span class="hub-card__head"><span class="hub-card__name">NCAP</span>
+      <svg class="hub-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21c0-6 3-10 8-12-1 7-4 10-8 12z"/>
+        <path d="M12 21C8 19 5 16 4 9c5 2 8 6 8 12z"/></svg></span>
+      <span class="hub-card__note">National Climate Action Plan &mdash; junction works at five junctions</span></a>
+
+    <a class="hub-card" href="elevated-roads.html" style="--tint:#f4eee6">
+      <span class="hub-card__head"><span class="hub-card__name">Elevated Roads</span>
+      <svg class="hub-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 15h18"/><path d="M6 15V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6"/>
+        <path d="M9 15v4"/><path d="M15 15v4"/></svg></span>
+      <span class="hub-card__note">Elevated road projects, flyover by flyover</span></a>
+  </div>
+
+  <p class="hint">Three projects. Each project is a set of works and schemes, and its page shows only
+  the items in it, read from the registers.</p>
+
+  <a class="back" href="index.html">&larr; Back to the city index</a>
+</div>
+<script src="../../../shared-footer-city.js"></script>
+</body>
+</html>

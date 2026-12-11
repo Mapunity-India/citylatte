@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road Works &mdash; Standard Operating Procedure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:980px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 22px;border-bottom:1px solid var(--border-bright);position:relative}
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 8px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+
+/* ---- sections ---- */
+.sec{margin:44px 0 0}
+.sec__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:6px}
+.sec__title{font-family:var(--font-display);font-size:30px;font-weight:400;color:var(--text-bright);line-height:1.1;margin-bottom:8px}
+.sec__intro{font-size:14.5px;color:var(--text);max-width:74ch;margin-bottom:20px}
+
+/* ---- principle cards ---- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.card .num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:6px}
+.card h3{font-family:var(--font-display);font-size:21px;font-weight:400;color:var(--text-bright);margin-bottom:8px;line-height:1.15}
+.card p{font-size:13.5px;color:var(--text)}
+
+/* ---- chips ---- */
+.chip{display:inline-block;font-family:var(--font-mono);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 9px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--sage{background:var(--sage-dim);color:#3f6212}
+.chip--amber{background:var(--amber-dim);color:#92400e}
+
+/* ---- lifecycle stages ---- */
+.stage{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin-bottom:14px}
+.stage__head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.stage__id{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1px}
+.stage__title{font-family:var(--font-display);font-size:23px;font-weight:400;color:var(--text-bright);line-height:1.15}
+.stage__tags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.stage dl{display:grid;grid-template-columns:128px 1fr;gap:7px 16px}
+.stage dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim);padding-top:3px}
+.stage dd{font-size:13.5px;color:var(--text)}
+
+/* ---- tables ---- */
+.tablewrap{overflow-x:auto;margin:0 0 10px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 12px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads tr:hover td{background:var(--surface-warm)}
+table.roads td.k{font-family:var(--font-display);font-size:16px;color:var(--text-bright)}
+table.roads td.hold{font-family:var(--font-mono);font-size:12px;color:var(--accent)}
+
+.footnote{font-size:12.5px;color:var(--text-dim);margin-top:8px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .stage dl{grid-template-columns:1fr;gap:2px 0}
+  .stage dt{padding-top:8px}
+}
+/* ---- inspection additions ---- */
+.cat{margin:22px 0 0}
+.cat h3{font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--text-bright);margin-bottom:8px}
+.clist{margin:0 0 6px 20px}
+.clist li{font-size:13.5px;margin-bottom:5px;color:var(--text)}
+.tick{list-style:none;margin:0;padding:0}
+.tick li{font-size:13.5px;margin-bottom:7px;padding-left:22px;position:relative;color:var(--text)}
+.tick li::before{content:'\2610';position:absolute;left:0;top:0;color:var(--accent);font-size:15px}
+.footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--border);font-size:13px;line-height:1.6;color:var(--text-dim);max-width:980px;margin-left:auto;margin-right:auto}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+.hero::after,.header::after{content:'';position:absolute;left:-24px;right:-24px;bottom:0;height:2px;border-top:4px solid #E9B422;border-bottom:4px solid #B3212D;background:rgba(0,0,0,0.12)}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:980px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__eyebrow">Standard Operating Procedure &middot; Road Works</div>
+    <h1 class="hero__title">Road Works</h1>
+    <p class="hero__sub">How new construction and maintenance deliver durable, high-quality roads</p>
+  </header>
+
+  <div class="note">
+    <strong>Purpose and scope.</strong> This procedure sets out how every road work in the corporation&rsquo;s
+    network &mdash; new construction, reconstruction and maintenance &mdash; is planned, executed, recorded,
+    verified and paid for, so that what is built lasts and is of high quality. It applies to all main, arterial
+    and sub-arterial roads, and to the contractors, engineers and supervisors who work on them. It rests on
+    three principles &mdash; <strong>unalterable digital proof</strong>, <strong>outcome-based financial
+    incentives</strong> and <strong>distributed verification</strong>. Records created under this procedure feed
+    the road-quality sheets, which in turn populate the review dashboards. Sections 3 to 8 set out the quality-inspection regime that applies while the work is under way: the value slabs that scale the checks, the hold points, the critical checks by work type, the testing frequencies, and the non-conformance procedure.
+  </div>
+
+  <!-- ============ 1. principles ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 1</div>
+    <h2 class="sec__title">The three principles</h2>
+    <p class="sec__intro">Every step below is designed to serve one or more of these three ideas. They are what
+      make the process self-enforcing rather than dependent on goodwill.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Unalterable digital proof</h3>
+        <p>Every record &mdash; a condition observation, a test result, a photograph, a sign-off &mdash; is written
+          once and sealed. Each entry carries a fingerprint of the one before it, so a record cannot be altered or
+          back-dated without the change becoming visible. The seal is anchored daily to a public timestamp, fixing
+          the whole history in time.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Outcome-based financial incentives</h3>
+        <p>Contractors are paid against measured outcomes &mdash; surface condition, drainage, defects &mdash; not
+          against work claimed. Retention, bonus and penalty follow those outcomes, and a defects-liability period
+          keeps the risk of early failure with the builder.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Distributed verification</h3>
+        <p>No single party certifies quality. AI road surveys, citizen and ward-committee reports, and official
+          inspection each produce independent evidence. A claim is accepted only when the independent sources
+          agree.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. lifecycle ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 2</div>
+    <h2 class="sec__title">The works lifecycle</h2>
+    <p class="sec__intro">Six stages, from planning to renewal. For each, the record it produces is what feeds the
+      sheets and, in turn, the dashboards.</p>
+
+    <div class="stage">
+      <div class="stage__head">
+        <span class="stage__id">S1</span>
+        <span class="stage__title">Plan and design</span>
+        <span class="stage__tags"><span class="chip">Proof</span></span>
+      </div>
+      <dl>
+        <dt>What happens</dt><dd>The road is divided into segments between junctions. A Detailed Project Report fixes the design, the contract scope for each junction and segment, and the outcome thresholds the finished road must meet.</dd>
+        <dt>What is recorded</dt><dd>Road and segment register (IDs, chainage, length); the contract scope per junction and segment; the DPR and design drawings; target outcome thresholds.</dd>
+        <dt>Principle served</dt><dd>The contract scope becomes the baseline that all later evidence and payment are judged against.</dd>
+        <dt>Feeds</dt><dd>The roads register; the road-quality record&rsquo;s junctions and segments tabs.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="stage__head">
+        <span class="stage__id">S2</span>
+        <span class="stage__title">Pre-work baseline</span>
+        <span class="stage__tags"><span class="chip">Proof</span></span>
+      </div>
+      <dl>
+        <dt>What happens</dt><dd>Before any work begins, the existing condition is measured and photographed along the whole stretch, by AI survey and by manual inspection.</dd>
+        <dt>What is recorded</dt><dd>Baseline condition per segment &mdash; surface, footpath, drains and the standard checks; geotagged photographs; the survey date.</dd>
+        <dt>Principle served</dt><dd>Sealed at the outset, so the &ldquo;before&rdquo; cannot be restated later to excuse a result.</dd>
+        <dt>Feeds</dt><dd>The segment rows of the road-quality record.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="stage__head">
+        <span class="stage__id">S3</span>
+        <span class="stage__title">Execution</span>
+        <span class="stage__tags"><span class="chip">Proof</span><span class="chip chip--sage">Verify</span></span>
+      </div>
+      <dl>
+        <dt>What happens</dt><dd>Work proceeds to the contract scope. Materials and layer-wise work are tested and witnessed as they are done.</dd>
+        <dt>What is recorded</dt><dd>Material test certificates; compaction and layer checks; stage photographs; quantities; the contractor&rsquo;s submissions.</dd>
+        <dt>Principle served</dt><dd>Each submission is sealed as proof, while AI and independent observers keep watching.</dd>
+        <dt>Feeds</dt><dd>The junction and segment rows; the works register.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="stage__head">
+        <span class="stage__id">S4</span>
+        <span class="stage__title">Completion and outcome measurement</span>
+        <span class="stage__tags"><span class="chip chip--amber">Incentive</span><span class="chip chip--sage">Verify</span></span>
+      </div>
+      <dl>
+        <dt>What happens</dt><dd>On completion the road is measured against the outcome thresholds &mdash; not merely against the quantities claimed.</dd>
+        <dt>What is recorded</dt><dd>Outcome scores (evenness, defects, drainage, walkability); as-built drawings; the completion certificate.</dd>
+        <dt>Principle served</dt><dd>The measured outcome &mdash; confirmed by independent sources &mdash; releases the completion payment.</dd>
+        <dt>Feeds</dt><dd>The segment rows; the payment register.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="stage__head">
+        <span class="stage__id">S5</span>
+        <span class="stage__title">Defects-liability (warranty) period</span>
+        <span class="stage__tags"><span class="chip chip--amber">Incentive</span><span class="chip chip--sage">Verify</span></span>
+      </div>
+      <dl>
+        <dt>What happens</dt><dd>For a fixed period after completion the road is monitored. Any defect that appears is the contractor&rsquo;s to fix, at their own cost.</dd>
+        <dt>What is recorded</dt><dd>Periodic condition checks; defect reports from the AI survey and from the public; response and repair records.</dd>
+        <dt>Principle served</dt><dd>Retention and bond stay held, under a continuous independent watch.</dd>
+        <dt>Feeds</dt><dd>The segment rows; the defect log.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="stage__head">
+        <span class="stage__id">S6</span>
+        <span class="stage__title">Monitoring and renewal</span>
+        <span class="stage__tags"><span class="chip chip--amber">Incentive</span><span class="chip chip--sage">Verify</span></span>
+      </div>
+      <dl>
+        <dt>What happens</dt><dd>After the warranty, condition surveys continue on a cycle. Renewal is triggered by measured decline, not by the calendar alone.</dd>
+        <dt>What is recorded</dt><dd>The condition trend per segment; renewal decisions and the basis for them.</dd>
+        <dt>Principle served</dt><dd>Past outcome performance sets the contractor&rsquo;s standing for future work.</dd>
+        <dt>Feeds</dt><dd>The review dashboards.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 3. value slabs ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 3</div>
+    <h2 class="sec__title">Quality proportionate to value</h2>
+    <p class="sec__intro">Quality effort is scaled to the value and risk of the work &mdash; a &#8377;30 lakh footpath repair and a &#8377;50 crore grade separator cannot follow the same procedure. Every work falls into one of six slabs by sanctioned cost, and each slab inherits the requirements of the slabs below it and adds its own.</p>
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th>Slab (sanctioned cost)</th><th>Design basis</th><th>QAP approval</th><th>Testing set-up</th><th>Independent audit</th><th>DLP</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Below &#8377;50 L</td><td>GBA standard type design + checklist</td><td>Generic QAP</td><td>Subdivision mobile field kit</td><td>TPQA: random 5% of works a year</td><td class="hold">2 years</td></tr>
+        <tr><td class="k">&#8377;50&ndash;100 L</td><td>Type design, site-adapted</td><td>Work-specific QAP</td><td>Field kit at site on critical days</td><td>TPQA: random 10%</td><td class="hold">3 years (roads)</td></tr>
+        <tr><td class="k">&#8377;100&ndash;200 L</td><td>Site investigation + design note</td><td>Approved by EE</td><td>Site lab container</td><td>TPQA: random 25%</td><td class="hold">3 years</td></tr>
+        <tr><td class="k">&#8377;200&ndash;500 L</td><td>Design by design cell / consultant</td><td>Approved by QC Wing</td><td>Site lab mandatory</td><td>TPQA: all works, minimum 3 visits</td><td class="hold">3&ndash;5 years</td></tr>
+        <tr><td class="k">&#8377;500&ndash;1000 L</td><td>Design proof-checked by an empanelled institution</td><td>QAP + method statements</td><td>Full site lab</td><td>TPQA: all works, monthly</td><td class="hold">5 years</td></tr>
+        <tr><td class="k">Above &#8377;1000 L</td><td>Proof-checked + TAC review; PMC engaged</td><td>QAP + method statements, PMC-approved</td><td>Full site lab, NABL-accredited or equivalent</td><td>Continuous, through the PMC</td><td class="hold">5 years or as per design</td></tr>
+      </tbody>
+    </table></div>
+    <p class="footnote">Each estimate carries a separate line for quality-control testing &mdash; 0.5% of cost in the lowest slab, rising to 1.5% in the highest. Every work, whatever its slab, carries a public display board with a QR code.</p>
+  </section>
+
+  <!-- ============ 4. hold points ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 4</div>
+    <h2 class="sec__title">Hold points &mdash; where work stops for inspection</h2>
+    <p class="sec__intro">A hold point is a stage beyond which work cannot proceed without written approval from the engineer. They are the moments where quality is either captured or lost.</p>
+    <div class="cards">
+      <div class="card"><h3>The hold points</h3><p>Subgrade &middot; sub-base &middot; base &middot; prime / tack coat &middot; each bituminous layer &middot; reinforcement before concreting &middot; formwork &middot; joints.</p></div>
+      <div class="card"><h3>The rule</h3><p>Each hold point is approved in the QC app before the next stage begins. A failed test at a hold point stops work on that element, and an open NCR blocks the next running bill for that work.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. critical checks ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 5</div>
+    <h2 class="sec__title">Critical checks by work type</h2>
+    <p class="sec__intro">These are the checks that most often separate a durable asset from a failed one. Each is a hold point unless marked otherwise.</p>
+    <div class="cat"><h3>Bituminous roads &mdash; resurfacing and new</h3>
+      <ul class="clist">
+        <li>Milling to the specified depth before overlay; no overlay on a failed base or over potholes without repair.</li>
+        <li>Surface cleaned by mechanical broom and air blower; tack coat at the specified rate, allowed to break.</li>
+        <li>Mix temperature checked at the plant, on arrival and at laying; loads outside the range rejected.</li>
+        <li>Sensor paver and vibratory / pneumatic rollers; compaction verified by cores for density and thickness.</li>
+        <li>Binder content and gradation by extraction test; evenness by 3 m straight edge or bump integrator.</li>
+        <li>Camber and kerb-level matching so water reaches the drain inlets; manhole covers raised to finished level.</li>
+      </ul>
+    </div>
+    <div class="cat"><h3>White-topping and CC roads</h3>
+      <ul class="clist">
+        <li>Approved mix design (IS 10262); RMC from an empanelled plant with batch printouts.</li>
+        <li>Slump at site for every truck; cubes and beams for compressive and flexural strength.</li>
+        <li>Dowel and tie bars at the correct position and alignment; joints cut within the specified window and sealed.</li>
+        <li>Curing for the full specified period; no traffic before strength is achieved.</li>
+        <li>Utility ducts and cross-ducts laid before concreting, so the slab is never cut later.</li>
+      </ul>
+    </div>
+    <div class="cat"><h3>Footpaths and pedestrian infrastructure</h3>
+      <ul class="clist">
+        <li>Clear walking width maintained; obstructions (poles, transformers, cabinets) moved to the furniture zone.</li>
+        <li>Kerb height, ramp gradients and tactile paving as per IRC:SP:117; continuous level across property entrances.</li>
+        <li>Base compaction and bedding-sand thickness before laying pavers; paver strength per IS 15658.</li>
+        <li>Edge restraints and joint filling; no loose pavers at completion.</li>
+      </ul>
+    </div>
+    <div class="cat"><h3>Storm water drains</h3>
+      <ul class="clist">
+        <li>Invert levels surveyed and verified against design before and after construction; continuous fall to the outfall.</li>
+        <li>Concrete grade and cover to reinforcement checked; weep holes and expansion joints as designed.</li>
+        <li>Silt removed and debris cleared before handover; inlets from the road connected and functional.</li>
+      </ul>
+    </div>
+    <div class="cat"><h3>Utility road-cut restoration (all agencies)</h3>
+      <ul class="clist">
+        <li>Restoration to the same specification and layers as the original road, not a patch of lower grade.</li>
+        <li>Trench backfill compacted in layers; restoration charges and performance security collected in advance.</li>
+      </ul>
+    </div>
+    <p class="footnote">The same framework covers the corporation&rsquo;s other civil works &mdash; buildings, bridges, flyovers, underpasses and skywalks &mdash; with their own hold points and tests (reinforcement sign-off before every pour, waterproofing by ponding test, pile integrity and load tests, prestressing records for every cable).</p>
+  </section>
+
+  <!-- ============ 6. testing ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 6</div>
+    <h2 class="sec__title">Testing and sampling</h2>
+    <p class="sec__intro">The frequencies below are indicative minimums for corporation works; where MoRTH Section 900, IRC:SP:112 or the relevant IS prescribes a higher frequency, that governs.</p>
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th>Material / activity</th><th>Key tests</th><th>Indicative minimum frequency</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Concrete (all works)</td><td>Slump; cube compressive strength (7 and 28 day)</td><td>Slump every transit mixer; cubes per the IS 456 sampling table</td></tr>
+        <tr><td class="k">PQC / white-topping</td><td>Flexural strength (beams), cubes, thickness</td><td>As per IRC:15 / IRC:SP:76, at least every day&rsquo;s pour</td></tr>
+        <tr><td class="k">Reinforcement steel</td><td>Mill certificate; tensile, bend, mass per metre (IS 1786)</td><td>Every lot, plus an independent site sample per lot</td></tr>
+        <tr><td class="k">Cement</td><td>Mill certificate; setting time, strength</td><td>Every consignment</td></tr>
+        <tr><td class="k">Aggregates</td><td>Gradation, flakiness / elongation, impact value, water absorption (IS 2386)</td><td>Every new source, and periodically per quantity</td></tr>
+        <tr><td class="k">Subgrade / GSB / WMM</td><td>Field density (sand replacement / core cutter), moisture, CBR</td><td>Density per layer, area-based as per MoRTH Section 900</td></tr>
+        <tr><td class="k">Bituminous mix</td><td>Temperature, binder content and gradation (extraction), Marshall properties</td><td>Temperature every truck; extraction at least twice per day of laying</td></tr>
+        <tr><td class="k">Bituminous layer (finished)</td><td>Cores for density and thickness; surface evenness</td><td>Area-based as per MoRTH; evenness continuous with a 3 m straight edge</td></tr>
+        <tr><td class="k">Paver blocks</td><td>Compressive strength, water absorption, dimensions (IS 15658)</td><td>Per lot, as per the IS 15658 sampling</td></tr>
+        <tr><td class="k">Precast items (pipes, kerbs, covers)</td><td>Load / strength test, dimensions</td><td>Per lot, plus the manufacturer&rsquo;s certificate</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><strong>Sample integrity.</strong> Samples are collected in the presence of the AE and the contractor&rsquo;s representative, sealed, labelled with a QR tag and a geo-tagged photograph, and the chain of custody is recorded in the QC app. Labs are empanelled on rate contract with randomised allocation, so the contractor cannot choose the lab. A failed test triggers an NCR the same day and a hold on further work in that element.</div>
+  </section>
+
+  <!-- ============ 7. non-conformance ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 7</div>
+    <h2 class="sec__title">Non-conformance &mdash; the NCR and its consequences</h2>
+    <p class="sec__intro">Every failed test or inspection must end in one of three recorded outcomes: rectify, remove and replace, or accept at a reduced rate with technical justification.</p>
+    <ol class="clist">
+      <li>The AE, EE or QC Wing issues an NCR in the app, with a photograph and the test reference; work on that element stops.</li>
+      <li>The contractor proposes rectification within 3 working days.</li>
+      <li>The EE (or the SE for structural elements) approves the method; the QC Wing verifies closure by re-test.</li>
+      <li>Open NCRs block the next running bill for that work.</li>
+    </ol>
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th>Finding</th><th>Consequence</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Minor deficiency (finish, minor dimensional)</td><td>Rectification at contractor cost</td></tr>
+        <tr><td class="k">Test failure within the tolerance band</td><td>Acceptance at a reduced rate, as specified in the contract</td></tr>
+        <tr><td class="k">Test failure beyond tolerance / thickness deficiency</td><td>Removal and replacement; recovery of testing cost</td></tr>
+        <tr><td class="k">Repeated failures (3 NCRs on one work)</td><td>Notice; adverse entry in the contractor quality rating</td></tr>
+        <tr><td class="k">Serious or deliberate defects</td><td>Forfeiture of security, debarment under KTPP rules, and vigilance referral</td></tr>
+        <tr><td class="k">Officer certifying without tests</td><td>Disciplinary action as per service rules</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ============ 8. inspection records ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 8</div>
+    <h2 class="sec__title">Inspection records</h2>
+    <p class="sec__intro">Two documents carry the inspection: a one-page checklist for every site visit, and a certificate that no bill passes without.</p>
+    <div class="cat"><h3>Field inspection checklist &mdash; one page per visit</h3>
+      <ul class="tick">
+        <li>Display board with QR code in place</li>
+        <li>Approved drawings and QAP available at site</li>
+        <li>Contractor&rsquo;s site engineer / supervisor present</li>
+        <li>Materials from approved sources with certificates</li>
+        <li>Hold-point approvals recorded for completed layers</li>
+        <li>Tests due for this stage done and uploaded</li>
+        <li>Traffic management and worker safety arrangements adequate</li>
+        <li>Drainage and levels as per design</li>
+        <li>Open NCRs reviewed and status noted</li>
+      </ul>
+    </div>
+    <div class="note" style="margin-top:18px"><strong>Quality certificate for bill payment.</strong> &ldquo;Certified that the quantities claimed in this bill have been executed as per approved drawings and specifications; all tests required under the QAP for these quantities have been conducted and passed; and no NCR is open on the billed items.&rdquo; Signed: AE &middot; AEE &middot; EE &middot; QC Wing (where applicable by slab).</div>
+  </section>
+
+  <!-- ============ 9. data model ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 9</div>
+    <h2 class="sec__title">What gets recorded, and where it flows</h2>
+    <p class="sec__intro">The record produced at each stage is held in a sheet and rolls up into a dashboard. This
+      is the chain that turns field work into high-level review.</p>
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th>Record</th><th>Captured by</th><th>Held in</th><th>Rolls up to</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Road &amp; segment register</td><td>Corporation</td><td>Roads sheet</td><td>Network dashboard</td></tr>
+        <tr><td class="k">Junction contract scope</td><td>Corporation</td><td>Road-quality record &mdash; Junctions</td><td>Road scorecard</td></tr>
+        <tr><td class="k">Segment baseline &amp; checks</td><td>AI survey + inspection</td><td>Road-quality record &mdash; Segments</td><td>Road scorecard</td></tr>
+        <tr><td class="k">Material &amp; layer tests</td><td>Contractor, witnessed</td><td>Works register</td><td>Compliance dashboard</td></tr>
+        <tr><td class="k">Outcome scores</td><td>Third-party auditor + AI</td><td>Road-quality record &mdash; Segments</td><td>Payment dashboard</td></tr>
+        <tr><td class="k">Defect reports</td><td>Public + AI survey</td><td>Defect log</td><td>Defect dashboard</td></tr>
+        <tr><td class="k">Payment status</td><td>Finance</td><td>Payment register</td><td>Payment dashboard</td></tr>
+      </tbody>
+    </table></div>
+    <p class="footnote">The road-quality record is the per-road sheet already in use (junctions with their contract
+      scope, segments with their standard checks). The registers and dashboards are built from it.</p>
+  </section>
+
+  <!-- ============ 10. payment ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 10</div>
+    <h2 class="sec__title">Payment against outcomes</h2>
+    <p class="sec__intro">Money is the lever that makes the process stick. Payment is tied to measured results, and
+      a slice is held back long enough to matter.</p>
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th>Milestone</th><th>Released when</th><th>Held back</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Mobilisation advance</td><td>On start, against a bank guarantee</td><td class="hold">small</td></tr>
+        <tr><td class="k">Interim payments</td><td>Against verified, sealed work</td><td class="hold">&mdash;</td></tr>
+        <tr><td class="k">Completion payment</td><td>When the outcome thresholds are met</td><td class="hold">&mdash;</td></tr>
+        <tr><td class="k">Retention</td><td>After the defects-liability period, against a clean record</td><td class="hold">5&ndash;10%</td></tr>
+        <tr><td class="k">Bonus</td><td>For exceeding the durability thresholds</td><td class="hold">&mdash;</td></tr>
+        <tr><td class="k">Penalty / rework</td><td>On early failure</td><td class="hold">from retention or bond</td></tr>
+      </tbody>
+    </table></div>
+    <p class="footnote">Exact percentages and the length of the defects-liability period are set per contract; the
+      principle is that the last, largest tranche clears only once the road has proved itself.</p>
+  </section>
+
+  <!-- ============ 11. verification ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 11</div>
+    <h2 class="sec__title">Distributed verification</h2>
+    <p class="sec__intro">Five independent streams of evidence. None of them is trusted alone.</p>
+    <div class="cards">
+      <div class="card"><h3>AI road survey</h3><p>The machine-readable condition record &mdash; surface, footpath, drains, defects &mdash; produced on a fixed cycle.</p></div>
+      <div class="card"><h3>Citizens &amp; resident associations</h3><p>Defect and condition reports through the public channel, with photographs and location.</p></div>
+      <div class="card"><h3>Ward committees</h3><p>Periodic inspection of the roads in their ward, as part of the standard ward review.</p></div>
+      <div class="card"><h3>Official engineer</h3><p>Witnessing tests, verifying quantities and signing off each stage.</p></div>
+      <div class="card"><h3>Third-party auditor</h3><p>Independent measurement of the outcome scores that release payment.</p></div>
+    </div>
+    <div class="note" style="margin-top:18px">
+      <strong>Reconciliation rule.</strong> A defect or a claim is confirmed when two independent sources agree
+      &mdash; or when the AI survey and one human inspection agree. Where sources disagree, the item goes to a
+      review panel, and the disagreement itself is recorded. Every input is sealed as it arrives, so the trail of
+      who reported what, and when, is permanent.
+    </div>
+  </section>
+
+  <!-- ============ 12. roles ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 12</div>
+    <h2 class="sec__title">Roles and responsibilities</h2>
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Corporation</td><td>Owns the register, sets the outcome thresholds, releases payments and publishes the dashboards.</td></tr>
+        <tr><td class="k">Contractor</td><td>Executes to scope, submits evidence as work proceeds, and carries the defects-liability risk.</td></tr>
+        <tr><td class="k">Supervising engineer</td><td>Witnesses tests, verifies quantities and signs off each stage.</td></tr>
+        <tr><td class="k">Third-party auditor</td><td>Measures the outcomes independently of both the corporation and the contractor.</td></tr>
+        <tr><td class="k">Citizens &amp; ward committees</td><td>Report defects and conditions through the public channel.</td></tr>
+        <tr><td class="k">AI survey system</td><td>Produces the machine-readable condition record on a fixed cycle.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ============ 13. dashboard ============ -->
+  <section class="sec">
+    <div class="sec__label">Section 13</div>
+    <h2 class="sec__title">What high-level review sees</h2>
+    <p class="sec__intro">The dashboards summarise the record; they do not replace it. A reviewer should be able to
+      judge a road, and a contractor, at a glance.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Per road</h3>
+        <p>Share of segments meeting the outcome threshold; open defects and their age; payment released against
+          payment held; warranty status.</p>
+      </div>
+      <div class="card">
+        <h3>Across the network</h3>
+        <p>The compliance rate, the roads falling behind, and a contractor league table ranked by outcome.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer class="footer"><div style="display:flex;align-items:flex-start;gap:24px;">
+  <div style="flex:1;min-width:0;">
+    <strong>Sources:</strong> GBA &mdash; SOP and Best Practices for Quality of Works (draft, October 2026, Technical Wing, Bengaluru South City Corporation); the corporation&rsquo;s Major Roads register and junctions register; and the road-quality record. A process document, not a data publication.<br><br>
+    <p>District Mocha is an AI-powered research project to aid governance and administration at the district level in India. It draws data from a number of public sources &mdash; the the 2011 count, NITI Aayog reports, reports of various state and Central commissions, statutory publications including Budgets, and other official records. The goal of the project is to enable rapid familiarity with a district&rsquo;s development agenda (for citizens and officials alike) and to provide persistence across administrations in pursuing development goals.</p>
+    <p style="margin-top:8px;font-size:11px;opacity:0.7;">Verify before official use &middot; Part of the India District Development Dashboard suite</p>
+  </div>
+  <img src="data:image/jpeg;base64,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" alt="District Mocha" style="height:72px;width:auto;flex-shrink:0;margin-top:4px;mix-blend-mode:multiply;">
+</div></footer>
+<script src="../../shared-footer.js"></script>
+</body>
+</html>

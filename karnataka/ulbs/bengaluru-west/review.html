@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bengaluru West — Budget Review | City Latte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --bg: #faf9f7; --surface: #fff; --surface-warm: #f5f0ec;
+  --border: rgba(0,0,0,0.09); --border-bright: rgba(0,0,0,0.18);
+  --text: #1c1917; --text-dim: #78716c; --text-bright: #0c0a09;
+  --accent: #b05529; --accent-dim: rgba(176,85,41,0.09);
+  --sage: #65a30d; --sage-dim: rgba(101,163,13,0.1);
+  --amber: #d97706; --amber-dim: rgba(217,119,6,0.1);
+  --red: #dc2626; --red-dim: rgba(220,38,38,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: var(--font-body); background: var(--bg); color: var(--text);
+  line-height: 1.5; overflow-wrap: break-word;
+}
+
+/* ---- HEADER ---- */
+.header {
+  max-width: 1190px; margin: 0 auto; padding: 32px 24px 30px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+}
+.header__logo { width: 130px; height: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0; }
+.header__text { min-width: 0; }
+@media (max-width: 640px) { .header { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .header__logo { width: 88px; } }
+
+.header__eyebrow {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent);
+  margin-bottom: 8px;
+}
+.header__title {
+  font-family: var(--font-display); font-size: 38px; font-weight: 400;
+  line-height: 1.05; color: var(--text-bright); margin-bottom: 4px;
+}
+.header__sub {
+  font-family: var(--font-display); font-style: italic; font-size: 17px;
+  color: var(--text-dim);
+}
+
+/* ---- 8-CARD GRID ---- */
+.grid {
+  max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+/* Card spanning */
+.card--baseline { grid-column: 1 / -1; grid-row: 1; }
+.card--strengths { grid-column: 1 / 3; grid-row: 2; }
+.card--challenges { grid-column: 3 / 5; grid-row: 2; }
+.card--opportunities { grid-column: 5 / 7; grid-row: 2; }
+.card--goals { grid-column: 1 / 3; grid-row: 3; }
+.card--programs { grid-column: 3 / 5; grid-row: 3; }
+.card--industries { grid-column: 5 / 7; grid-row: 3; }
+.card--roles { grid-column: 1 / -1; grid-row: 4; }
+
+/* ---- CARD ---- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  animation: fadeUp 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+.card__head {
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.card__dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.card__dot--sage { background: var(--sage); }
+.card__dot--red { background: var(--red); }
+.card__dot--accent { background: var(--accent); }
+.card__dot--amber { background: var(--amber); }
+.card__dot--neutral { background: var(--text-dim); }
+.card__title {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--text-bright);
+}
+.card__body {
+  padding: 14px 18px; flex: 1; overflow-y: auto;
+}
+.card--scroll .card__body { max-height: 380px; }
+
+/* ---- BASELINE ---- */
+.baseline-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+}
+.baseline-item {
+  text-align: center; padding: 8px 4px;
+}
+.baseline-item__val {
+  font-size: 23px; font-weight: 700; color: var(--text-bright);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.baseline-item__val small { font-size: 14px; font-weight: 500; }
+.baseline-item__label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim);
+  margin-top: 4px;
+}
+.baseline-item__year {
+  display: inline-block; font-family: var(--font-mono); font-size: 9px;
+  font-weight: 500; color: var(--accent); background: var(--accent-dim);
+  padding: 1px 5px; border-radius: 3px; margin-top: 3px;
+  letter-spacing: 0.3px;
+}
+.baseline-item__delta {
+  font-family: var(--font-mono); font-size: 10px; margin-top: 2px; color: var(--red);
+}
+.baseline-item__delta--good { color: var(--sage); }
+
+/* ---- LIST ITEMS ---- */
+.item {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.item:last-child { border-bottom: none; }
+.item__title {
+  font-size: 14px; font-weight: 600; color: var(--text-bright);
+  line-height: 1.3; margin-bottom: 2px;
+}
+.item__desc {
+  font-size: 13px; color: var(--text-dim); line-height: 1.45;
+}
+
+/* ---- GOALS ---- */
+.goal-row {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.goal-row:last-child { border-bottom: none; }
+.goal__headline {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  color: var(--red); line-height: 1.3;
+}
+.goal__headline .arrow { color: inherit; }
+.goal__headline .target { color: inherit; }
+.goal__desc { font-size: 13px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
+
+/* ---- PROGRAMS ---- */
+.prog-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.prog-row:last-child { border-bottom: none; }
+.prog__name { font-size: 14px; font-weight: 600; color: var(--text-bright); line-height: 1.3; margin-bottom: 5px; }
+.prog__meta { display: flex; align-items: center; gap: 10px; }
+.prog__status {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+  line-height: 1.35; white-space: normal;
+}
+.prog__bar {
+  width: 70px; height: 5px; background: var(--surface-warm);
+  border-radius: 3px; overflow: hidden; flex-shrink: 0;
+}
+.prog__bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.prog__bar-fill--high { background: var(--sage); }
+.prog__bar-fill--mid { background: var(--amber); }
+
+/* ---- INDUSTRIES ---- */
+.ind-row {
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.ind-row:last-child { border-bottom: none; }
+.ind__top {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+}
+.ind__name { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+.ind__badge {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; padding: 2px 7px;
+  border-radius: 4px;
+}
+.ind__badge--highest { background: var(--sage-dim); color: var(--sage); }
+.ind__badge--high { background: var(--accent-dim); color: var(--accent); }
+.ind__badge--med-high { background: var(--amber-dim); color: var(--amber); }
+.ind__stats { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 3px; }
+.ind__note { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+
+/* ---- ROLES ---- */
+.roles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.role-item {
+  padding: 10px 12px; background: var(--surface-warm); border-radius: 8px;
+}
+.role__name {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent);
+  margin-bottom: 4px;
+}
+.role__action { font-size: 13px; color: var(--text); line-height: 1.4; }
+
+/* ---- FOOTER ---- */
+.footer { position:relative; 
+  max-width: 1190px; margin: 0 auto; padding: 28px 24px 40px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);
+  line-height: 1.7;
+}
+.footer::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; border-top:2px solid #E9B422; border-bottom:2px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+/* ---- ANIMATION ---- */
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; } }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card--baseline { grid-column: 1 / -1; grid-row: auto; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries { grid-column: auto; grid-row: auto; }
+  .card--roles { grid-column: 1 / -1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: repeat(3, 1fr); }
+  .roles-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries,
+  .card--roles { grid-column: 1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: 1fr 1fr; }
+  .roles-grid { grid-template-columns: 1fr; }
+}
+html,body{overflow-x:hidden}
+
+/* ---- review checklist (standalone) ---- */
+.progress-strip { display:flex; align-items:stretch; gap:14px; margin:18px 0 26px; }
+.progress-track { flex:1; height:8px; border-radius:4px; background:var(--surface-warm); overflow:hidden; }
+.progress-fill { height:100%; width:0%; background:var(--accent); border-radius:4px; transition:width .3s; }
+.progress-count { font-family:var(--font-mono); font-size:12px; color:var(--text-dim); white-space:nowrap; }
+.btn-print { font-family:var(--font-mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.2px;
+  color:#fff; background:#333; border:1px solid #333; border-radius:6px;
+  padding:8px 14px; cursor:pointer; flex:1 1 0; min-width:0; text-align:center; line-height:1.35; }
+.btn-print:hover { background:#4a4a4a; border-color:#4a4a4a; }
+.btn-status { display:flex; align-items:center; font-family:var(--font-mono); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.6px; border-radius:6px; padding:8px 14px; }
+.btn-status--track { flex:1 1 0; background:#333; padding:10px 14px; }
+.btn-status--track .progress-track { background:#fff; }
+.btn-status--track .progress-fill { background:#333; }
+.btn-status--count { flex:1 1 0; min-width:0; background:#333; color:#fff; justify-content:center; }
+.btn-status .progress-count { color:inherit; font-size:10px; }
+.review-group { margin-bottom:26px; }
+.review-group__ask { font-family:var(--font-mono); font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:1.6px; color:var(--accent); margin-bottom:8px; }
+.check-item { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; background:var(--surface);
+  border:1px solid var(--border); border-radius:10px; margin-bottom:8px; }
+.check-item input[type=checkbox] { width:18px; height:18px; margin-top:2px; accent-color:var(--accent);
+  cursor:pointer; flex-shrink:0; }
+.check-item .q { flex:1; min-width:0; }
+.check-item .q-text { font-size:14px; color:var(--text); line-height:1.55; }
+.check-item.done .q-text { color:var(--text-dim); text-decoration:line-through; }
+.check-item .q-meta { font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim); margin-top:4px; }
+.check-item input[type=text] { width:100%; margin-top:8px; font-family:var(--font-body); font-size:12.5px;
+  color:var(--text); background:transparent; border:none; border-bottom:1px dashed var(--border); padding:4px 2px; outline:none; }
+.check-item input[type=text]:focus { border-bottom-color:var(--accent); }
+.q-sub { display:flex; gap:10px; align-items:flex-start; margin-top:9px; }
+.q-sub__box { width:15px; height:15px; margin-top:2px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; }
+.q-subtext { font-size:13px; color:var(--text); line-height:1.5; }
+.check-item.done .q-subtext { color:var(--text-dim); }
+.q-subq input[type=text] { margin-top:5px; }
+.review-note { font-family:var(--font-mono); font-size:11px; color:var(--text-dim); line-height:1.7;
+  border-top:1px solid var(--border); margin-top:34px; padding-top:14px; }
+@media print {
+  .btn-print { display:none; }
+  .check-item { break-inside:avoid; }
+  .check-item.done .q-text { -webkit-print-color-adjust:exact; }
+}
+.check-item .q-text ul { margin:7px 0 0 16px; padding:0; }
+.check-item .q-text li { margin:3px 0; }
+/* ---- Karnataka state colours ---- */
+.header { border-bottom: none; position: relative; }
+.header::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+/* ---- companion registers ---- */
+.companions{max-width:1190px;margin:0 auto;padding:18px 24px 0}
+.companions__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.6px;color:var(--text-dim);margin:0 0 10px}
+.companions__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.companions__card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--border-bright);border-radius:10px;padding:13px 15px;transition:border-color .15s ease,background .15s ease}
+a.companions__card:hover{border-color:var(--accent);background:var(--accent-dim)}
+.companions__name{display:block;font-family:var(--font-display);font-size:18px;color:var(--text-bright);line-height:1.2}
+.companions__note{display:block;font-size:12px;color:var(--text-dim);line-height:1.45;margin-top:3px}
+.companions__arrow{display:block;font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-top:6px}
+.companions__card.is-missing{border-style:dashed;background:transparent}
+.companions__card.is-missing .companions__name{color:var(--text-dim)}
+.companions__card.is-missing .companions__note{opacity:.65}
+.companions__tag{display:block;font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);margin-top:6px}
+@media (max-width:1024px){.companions__grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:820px){.companions__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.companions__grid{grid-template-columns:1fr}}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+</style>
+
+<body>
+<div class="page">
+
+<header class="header">
+  <div class="header__text">
+    <div class="header__eyebrow">City Latte &middot; Greater Bengaluru Authority &middot; Karnataka</div>
+    <h1 class="header__title">Bengaluru West City Review</h1>
+    
+  </div>
+  <img class="header__logo" src="../../../logos/dmocha.jpg" alt="District Mocha">
+</header>
+
+<div class="companions">
+  <p class="companions__label">Companion registers</p>
+  <div class="companions__grid">
+    <span class="companions__card is-missing"><span class="companions__name">Roads</span><span class="companions__note">Every main road in the city, with its length and notes</span><span class="companions__tag">Not yet built</span></span>
+    <span class="companions__card is-missing"><span class="companions__name">Parks</span><span class="companions__note">Every park, with its ongoing and past works</span><span class="companions__tag">Not yet built</span></span>
+    <span class="companions__card is-missing"><span class="companions__name">Lakes</span><span class="companions__note">Every lake, with its area and the fencing, walk-path and sewage-free checks</span><span class="companions__tag">Not yet built</span></span>
+    <span class="companions__card is-missing"><span class="companions__name">Signals</span><span class="companions__note">Traffic signals &mdash; field and sensor-based observations</span><span class="companions__tag">Not yet built</span></span>
+    <a class="companions__card" href="assets/junctions.html"><span class="companions__name">Junctions</span><span class="companions__note">Every junction, and the improvement works contracted at each</span><span class="companions__arrow">&rarr;</span></a>
+    <span class="companions__card is-missing"><span class="companions__name">Air Quality</span><span class="companions__note">Latest readings from the air-quality stations inside the city</span><span class="companions__tag">Not yet built</span></span>
+    <span class="companions__card is-missing"><span class="companions__name">Violations map</span><span class="companions__note">Road violations on the main-road network &mdash; camera and AI tickets, mapped</span><span class="companions__tag">Not yet built</span></span>
+    <span class="companions__card is-missing"><span class="companions__name">Metro</span><span class="companions__note">Every metro station in the city, with its ongoing and past works</span><span class="companions__tag">Not yet built</span></span>
+  </div>
+</div>
+
+<div class="grid">
+<section class="card card--baseline" style="--i:0">
+  <div class="card__body">
+    <div class="progress-strip">
+      <button class="btn-print" id="btn-import">Import answers</button>
+      <div class="btn-status btn-status--track">
+        <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+      </div>
+      <div class="btn-status btn-status--count">
+        <div class="progress-count" id="pcount">0 of 28 reviewed</div>
+      </div>
+      <button class="btn-print" id="btn-export">Export answers</button>
+      <input type="file" id="imp-file" accept=".json" style="display:none">
+    </div>
+<div class="review-group">
+<div class="review-group__ask">Core Budget &mdash; four to review</div>
+<div class="check-item" id="ci1">
+<input type="checkbox" id="c1" aria-label="review item 1">
+<div class="q">
+<div class="q-text">What's the status of expected revenues &mdash; both own revenues as well as grants from FCs? Publish collections to-date against targets, and grants received, on the 1st of each month.</div>
+<div class="q-meta">Own sources ₹3,311.54 Cr · State grants ₹1,196.72 Cr · GoI grants ₹224.56 Cr · ask the Finance section</div>
+<input type="text" id="n1" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci2">
+<input type="checkbox" id="c2" aria-label="review item 2">
+<div class="q">
+<div class="q-text">How much of the ₹2,834.68 Cr development works budget is tendered, awarded and on the ground today? Publish the tendered, awarded and completed value of works on the 5th of each month.</div>
+<div class="q-meta">59.9% of expenditure · ASICS ₹667.74 Cr + CMIDS ₹317.25 Cr · ask the Engineering section</div>
+<input type="text" id="n2" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci3">
+<input type="checkbox" id="c3" aria-label="review item 3">
+<div class="q">
+<div class="q-text">Put all 112 ward lists of works online with their ward committees. Publish every ward's work updates on the 15th of each month.</div>
+<div class="q-meta">₹1.50 Cr capital + ₹75 L maintenance per ward · ask the Council</div>
+<input type="text" id="n3" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci4">
+<input type="checkbox" id="c4" aria-label="review item 4">
+<div class="q">
+<div class="q-text">What does the ₹322.00 Cr solid waste management line buy per month across the 112 wards, and at what cost per tonne? Publish tonnage collected and processed, ward-wise, on the 10th of each month.</div>
+<div class="q-meta">₹300 Cr SWM organisation + ₹25 Cr mechanical sweepers · ask the Health / SWM section</div>
+<input type="text" id="n4" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+<div class="review-group">
+<div class="review-group__ask">Citizen-Watchable Goals &mdash; nine to check on the street</div>
+<div class="check-item" id="ci5">
+<input type="checkbox" id="c5" aria-label="review item 5">
+<div class="q">
+<div class="q-text"><strong>Roads and drains</strong> &mdash; How much of the road network is actually pothole-free today?
+<ul>
+<li>Special Infrastructure Capital Support Scheme — arterial and sub-arterial major roads (Goal 91, ₹667.74 Cr)</li>
+<li>CM's Infrastructure Development Scheme — 174.49 km of ward roads (Goal 93, ₹317.25 Cr)</li>
+<li>Widening of main and sub-main roads to reduce congestion (Goal 92, ₹8.00 Cr)</li>
+<li>Master Plan road widenings — Ittamadu, Kurubarahalli, Mahalakshmipura, Hanumanth Nagar, Herohalli, Thyagarajanagar, Hosakerehalli and Katriguppe (Goal 19)</li>
+<li>Jalasiri (World Bank / ADB) — retaining walls, culverts and SWD flood control in Rajarajeshwari Nagar and Dasarahalli zones (Goal 90)</li>
+<li>New bridge replacing the dilapidated Vidyanagar drain bridge, Ward 39 (Goal 97, ₹1.00 Cr)</li>
+</ul>
+Publish the pothole-free status of the road network on the 20th of each month.</div>
+<div class="q-meta">Goals 19, 90–93, 97 · ₹1,000 Cr of road programmes</div>
+<input type="text" id="n5" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci6">
+<input type="checkbox" id="c6" aria-label="review item 6">
+<div class="q">
+<div class="q-text"><strong>Pedestrians</strong> &mdash; Where has construction actually started?
+<ul>
+<li>Beautification of 175 junctions; 500 km of pedestrian paths and 100 skywalks over three years — this year's share (Goal 94, ₹50 Cr)</li>
+<li>Skywalks at 50 public-demand locations, funded by advertising on the skywalks (Goal 10)</li>
+<li>QR codes on all road nameplates — citizen services and the officers behind them (Goal 102)</li>
+</ul>
+Publish the status of each footpath, junction and skywalk work on the 25th of each month.</div>
+<div class="q-meta">Goals 10, 94, 102 · ₹50 Cr this year</div>
+<input type="text" id="n6" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci7">
+<input type="checkbox" id="c7" aria-label="review item 7">
+<div class="q">
+<div class="q-text"><strong>Lakes</strong> &mdash; What has visibly changed this year?
+<ul>
+<li>49 lakes across eight assembly constituencies — rejuvenation and biodiversity (Goal 55)</li>
+<li>8 lakes in development from 2025-26 — ₹3 Cr of works done, the rest this year (Goal 57, ₹14.50 Cr)</li>
+<li>Yediyur and Chikkallasandra — clearing encroachments, desilting and phased development (Goal 60, ₹5.00 Cr)</li>
+<li>Chain-link fencing; Brand Bengaluru development of 3 lakes completed (Goals 56, 58, ₹16.25 Cr)</li>
+<li>Aerators, bio-enzymes, digital water-quality equipment, sluice gates and CCTVs (Goal 59)</li>
+</ul>
+Publish the works status of each lake on the 20th of each month.</div>
+<div class="q-meta">Goals 55–60 · ₹16.25 Cr development and fencing</div>
+<input type="text" id="n7" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci8">
+<input type="checkbox" id="c8" aria-label="review item 8">
+<div class="q">
+<div class="q-text"><strong>Health facilities</strong> &mdash; What is the completion status of each facility?
+<ul>
+<li>6 of 15 hospitals upgraded under Brand Bengaluru — Srirampura Referral, Azadnagar, Nandini Layout, Palace Guttahalli, Moodalapalya and M.C. Layout (Goal 76, ₹95.73 Cr programme)</li>
+<li>50-bed maternity and children's hospital, Yeshwanthpur constituency (Goal 115, ₹20.00 Cr)</li>
+<li>Jayadeva Institute of Cardiology regional centre at Govindarajanagar (Goal 80, ₹25.00 Cr)</li>
+<li>Central Clinical Command Center and 28 smart virtual clinics, extended to 20 more centers (Goal 78, ₹4.00 Cr)</li>
+<li>44 UPHCs and 77 Namma Clinics under National Health Mission programs (Goal 77)</li>
+<li>3 referral, 11 maternity and 1 multi-specialty hospital — free care (Goal 75)</li>
+</ul>
+Publish the status of every health facility on the 10th of each month.</div>
+<div class="q-meta">Goals 75–80, 115 · ₹95.73 Cr programme</div>
+<input type="text" id="n8" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci9">
+<input type="checkbox" id="c9" aria-label="review item 9">
+<div class="q">
+<div class="q-text"><strong>Green cover and streetlights</strong> &mdash; How many are in the ground, and where is the survival audit?
+<ul>
+<li>496 parks — maintenance, development and wire fencing (Goal 47, ₹57.02 Cr)</li>
+<li>Miyawaki forests with native species in each constituency (Goal 48, ₹1.00 Cr)</li>
+<li>Rainwater harvesting units in 20 parks (Goal 51, ₹2.00 Cr)</li>
+<li>Specially-abled-friendly parks, pet parks and senior-citizen libraries (Goal 49)</li>
+<li>1,12,119 sodium streetlights to LED — about 65.95% electricity savings (Goal 104)</li>
+<li>Rooftop solar at 5 crematoria and city buildings (Goal 103, ₹2.00 Cr)</li>
+</ul>
+Publish planting and survival numbers on the 20th of each month.</div>
+<div class="q-meta">Goals 47–54, 103, 104 · 496 parks · 1.12 lakh streetlights</div>
+<input type="text" id="n9" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci10">
+<input type="checkbox" id="c10" aria-label="review item 10">
+<div class="q">
+<div class="q-text"><strong>Constituency landmarks</strong> &mdash; Which are tendered and on the ground?
+<ul>
+<li>Kempegowda Bhavan, Hampinagar (Goal 101, ₹25.00 Cr)</li>
+<li>Dr. Rajkumar Kalakshetra, Rajajinagar (Goal 112, ₹5.00 Cr)</li>
+<li>A.N.K. Community Hall opposite Yediyur Lake (₹26.50 Cr) and Kari Sandra Maternity Hospital (₹12.00 Cr) (Goal 88)</li>
+<li>Sports building at Chennamanakere Layout — skating track and shooting centre (Goal 87, ₹11.30 Cr)</li>
+<li>Shopping building for street vendors at Vijayanagar Market; 215-foot flagpole at Chandra Layout (Goal 85)</li>
+<li>Observation tower at Kumaraswamy Park (Goal 113, ₹3.00 Cr)</li>
+</ul>
+Publish the tender and construction status of each landmark on the 25th of each month.</div>
+<div class="q-meta">Goals 85–88, 101–114 · ask the Engineering section</div>
+<input type="text" id="n10" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci11">
+<input type="checkbox" id="c11" aria-label="review item 11">
+<div class="q">
+<div class="q-text"><strong>Street-level sanitation</strong> &mdash; Which blackspots are actually clear?
+<ul>
+<li>4,754 pourakarmikas cleaning roads, drains and public places daily (Goal 29)</li>
+<li>Mechanical sweepers — purchase plus one rental sweeper per assembly constituency (Goal 30, ₹25.00 Cr)</li>
+<li>10 transfer stations, one per constituency, with BSWML (Goal 32)</li>
+<li>Tender-based parking in markets; 10 towing vehicles with the traffic police (Goals 98, 99)</li>
+</ul>
+Publish ward-wise collection and blackspot status on the 10th of each month.</div>
+<div class="q-meta">Goals 29–32, 98, 99 · ₹322 Cr in total</div>
+<input type="text" id="n11" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci12">
+<input type="checkbox" id="c12" aria-label="review item 12">
+<div class="q">
+<div class="q-text"><strong>Animals</strong> &mdash; Where is each operating from?
+<ul>
+<li>Shelter with 500-dog capacity and an ABC centre for 200 surgeries (Goal 83, ₹2.00 Cr)</li>
+<li>ABC and anti-rabies programs in all wards (Goal 81, ₹1.12 Cr)</li>
+<li>Model Animal Husbandry wards; pet-friendly parks per constituency (Goal 82)</li>
+</ul>
+Publish shelter intake and ABC surgery numbers on the 10th of each month.</div>
+<div class="q-meta">Goals 81–83 · ₹3.12 Cr</div>
+<input type="text" id="n12" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci13">
+<input type="checkbox" id="c13" aria-label="review item 13">
+<div class="q">
+<div class="q-text"><strong>Schools</strong> &mdash; Which of these have reached the students?
+<ul>
+<li>8,205 students in 28 kindergarten, 5 primary, 10 high schools, 5 PU, 1 degree and 1 PG colleges (Goal 61)</li>
+<li>5 Smart Schools (Goal 68, ₹1.00 Cr)</li>
+<li>3-day Karnataka Darshana educational tours for high school students (Goal 67, ₹2.00 Cr)</li>
+<li>Digital boards; SDMC and CDC training by the Azim Premji Foundation (Goal 62)</li>
+<li>Shuchi — free sanitary pads and incinerators (Goal 71)</li>
+<li>CBSE public school in Srirampura with Bharatiya Vidya Bhavan (Goal 65)</li>
+</ul>
+Publish school-wise delivery status on the 10th of each month.</div>
+<div class="q-meta">Goals 61–74 · ₹44.35 Cr total</div>
+<input type="text" id="n13" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+<div class="review-group">
+<div class="review-group__ask">Beneficiary-Verified Goals &mdash; three to ask the affected</div>
+<div class="check-item" id="ci14">
+<input type="checkbox" id="c14" aria-label="review item 14">
+<div class="q">
+<div class="q-text"><strong>Welfare delivery</strong> &mdash; How many beneficiaries in each scheme have actually been paid this year?
+<ul>
+<li>Welfare programs across SC/ST, pourakarmikas, backward classes, minorities, EWS, women and specially-abled persons (Goal 33, ₹334.99 Cr)</li>
+<li>Single-house scheme — ₹5 lakh each; Amrita Mahotsava ₹5 lakh for landless buyers (Goal 34, ₹71.64 Cr)</li>
+<li>Health programs, fee reimbursement, laptops, skill training, electric two-wheelers, sewing machines (Goal 37, ₹47.17 Cr)</li>
+<li>Adapted two-wheelers and electric wheelchairs; Sarathi autos and cars (Goal 36, ₹23.34 Cr)</li>
+<li>E-vending vehicles for street vendors, with vending zones (Goals 38, ₹13.35 Cr)</li>
+</ul>
+Publish beneficiary payments, scheme by scheme, on the 1st of each month.</div>
+<div class="q-meta">Goals 33–39 · ₹490.45 Cr of programmes · beneficiaries know if they were paid</div>
+<input type="text" id="n14" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci15">
+<input type="checkbox" id="c15" aria-label="review item 15">
+<div class="q">
+<div class="q-text"><strong>The pourakarmika package</strong> &mdash; What has been delivered to the sanitation-worker workforce?
+<ul>
+<li>4,754 pourakarmikas on daily cleaning duty (Goal 29)</li>
+<li>Welfare grants covering pourakarmikas' families (Goal 33, ₹334.99 Cr)</li>
+<li>Single-house scheme — ₹5 lakh assistance for housing (Goal 34)</li>
+<li>Laptops for children, electric two-wheelers for women workers, skill training (Goal 37)</li>
+</ul>
+Publish the package's delivery status on the 10th of each month.</div>
+<div class="q-meta">Goals 29, 33–37 · the union can verify</div>
+<input type="text" id="n15" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci16">
+<input type="checkbox" id="c16" aria-label="review item 16">
+<div class="q">
+<div class="q-text"><strong>Citizen interfaces</strong> &mdash; Which are live, and how many citizens have used each?
+<ul>
+<li>Digital media and social networks; Facebook, X and an e-newsletter (Goals 40–42)</li>
+<li>Contactless digital permissions — halls, rentals, leases, stadium and film-shooting bookings (Goal 4)</li>
+<li>Digital asset survey with GIS maps and a public portal (Goal 7)</li>
+<li>B-Khata to A-Khata conversion under the state decision (Goal 2, ₹563.00 Cr)</li>
+<li>New e-Khata accounts with online document submission (Goal 3, ₹18.00 Cr)</li>
+</ul>
+Publish usage counts for each interface on the 1st of each month.</div>
+<div class="q-meta">Goals 2–7, 40–42 · ₹563 Cr conversion drive</div>
+<input type="text" id="n16" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+<div class="review-group">
+<div class="review-group__ask">Administration-Only Goals &mdash; three for internal review</div>
+<div class="check-item" id="ci17">
+<input type="checkbox" id="c17" aria-label="review item 17">
+<div class="q">
+<div class="q-text"><strong>Revenue instruments</strong> &mdash; What is the run-rate on each revenue instrument?
+<ul>
+<li>Revenue collection target of ₹1,964.60 Cr (Goal 1)</li>
+<li>Premium FAR revenue under the new government policy (Goal 21, ₹380.00 Cr)</li>
+<li>Urban Planning approvals and e-Swathu single-site plans (Goal 20, ₹254.20 Cr)</li>
+<li>Single Window Approval system (Goal 22, ₹200.00 Cr)</li>
+<li>Private commercial advertisements under the Advertisement Rules 2025 (Goal 9, ₹116.00 Cr)</li>
+</ul>
+Publish collections against each projection on the 1st of each month.</div>
+<div class="q-meta">Goals 1, 9, 20–22 · ₹1,964.60 Cr target · ask the Finance section</div>
+<input type="text" id="n17" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci18">
+<input type="checkbox" id="c18" aria-label="review item 18">
+<div class="q">
+<div class="q-text"><strong>Internal systems</strong> &mdash; Which internal systems are operational, and what do their dashboards show?
+<ul>
+<li>IT Cell and Integrated Command and Control Center under the G.B.A. (Goal 28, ₹6.00 Cr)</li>
+<li>Cadre and Recruitment finalization and vacancy filling (Goal 24)</li>
+<li>Attendance-management application (Goal 27)</li>
+<li>122 computers and 83 printers for revenue inspectors and e-Office (Goal 5)</li>
+<li>TDR cell and the online TDR/DRC marketplace (Goals 11, 12, 15)</li>
+<li>Staff transfers per government guidelines, through counselling (Goal 26)</li>
+</ul>
+Publish system usage and uptime on the 5th of each month.</div>
+<div class="q-meta">Goals 5, 11, 12, 15, 24–28 · internal dashboards</div>
+<input type="text" id="n18" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci19">
+<input type="checkbox" id="c19" aria-label="review item 19">
+<div class="q">
+<div class="q-text"><strong>Land, planning and transport</strong> &mdash; Where does each stand?
+<ul>
+<li>Land acquisition reserve — widening, circle development, multi-level parking (Goal 13, ₹20.00 Cr)</li>
+<li>Master Plan preparation share through the G.B.A. (Goal 23, ₹5.50 Cr)</li>
+<li>Revised master plan jointly with the four other cities (Goal 18)</li>
+<li>Chain-link fencing of vacant plots against encroachment (Goal 8, ₹5.00 Cr)</li>
+<li>Multi-level car parking; tender-based parking in markets (Goals 98, 100)</li>
+<li>Transit-Oriented Development at Goraguntepalya (Goal 96, ₹2.00 Cr)</li>
+</ul>
+Publish the acquisition and TDR register on the 25th of each month.</div>
+<div class="q-meta">Goals 8, 13, 18, 23, 96, 98, 100 · ask the Planning section</div>
+<input type="text" id="n19" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+    <script src="../shared-footer.js"></script>
+  </div>
+</section>
+</div>
+
+<script>
+(function() {
+  var N = 19;
+  var KEY = 'review-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  function save() { try { saved._updated = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  function refresh() {
+    var done = 0;
+    for (var i = 1; i <= N; i++) {
+      var c = document.getElementById('c' + i);
+      var row = document.getElementById('ci' + i);
+      if (c.checked) { row.classList.add('done'); done++; } else { row.classList.remove('done'); }
+    }
+    document.getElementById('pfill').style.width = (done / N * 100) + '%';
+    document.getElementById('pcount').textContent = done + ' of ' + N + ' reviewed';
+  }
+  for (var i = 1; i <= N; i++) {
+    (function(i) {
+      var c = document.getElementById('c' + i);
+      var n = document.getElementById('n' + i);
+      var subs = document.querySelectorAll('#ci' + i + ' .q-sub__box');
+      c.checked = !!saved['c' + i];
+      if (n) {
+        n.value = saved['n' + i] || '';
+        n.addEventListener('input', function() {
+          try { saved['n' + i] = n.value; save(); } catch(e) {}
+        });
+      }
+      c.addEventListener('change', function() {
+        try { saved['c' + i] = c.checked; save(); } catch(e) {}
+        for (var k = 0; k < subs.length; k++) {
+          subs[k].checked = c.checked;
+          try { saved[subs[k].id] = c.checked; } catch(e) {}
+        }
+        save()
+        refresh();
+      });
+      for (var k = 0; k < subs.length; k++) {
+        (function(sb) {
+          sb.checked = !!saved[sb.id];
+          var note = document.getElementById('t' + sb.id.slice(1));
+          if (note) {
+            note.value = saved[note.id] || '';
+            note.addEventListener('input', function() {
+              try { saved[note.id] = note.value; save(); } catch(e) {}
+            });
+          }
+          sb.addEventListener('change', function() {
+            try { saved[sb.id] = sb.checked; } catch(e) {}
+            var all = true;
+            for (var m2 = 0; m2 < subs.length; m2++) { if (!subs[m2].checked) { all = false; break; } }
+            c.checked = all && subs.length > 0;
+            saved['c' + i] = c.checked;
+            save()
+            refresh();
+          });
+        })(subs[k]);
+      }
+    })(i);
+  }
+  function btn(id) { return document.getElementById(id); }
+  if (btn('btn-export')) btn('btn-export').addEventListener('click', function() {
+    var payload = { city: 'Bengaluru West', file: 'review.html', key: KEY,
+                    exported_at: new Date().toISOString(), answers: saved };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'review-answers.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  if (btn('btn-import') && btn('imp-file')) btn('btn-import').addEventListener('click', function() { btn('imp-file').click(); });
+  if (btn('imp-file')) btn('imp-file').addEventListener('change', function() {
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function() {
+      try {
+        var data = JSON.parse(r.result);
+        if (data && data.key === KEY && data.answers && typeof data.answers === 'object') {
+          localStorage.setItem(KEY, JSON.stringify(data.answers));
+          location.reload();
+        } else { alert('This file does not look like a Bengaluru West review export'); }
+      } catch (e) { alert('Could not read that file.'); }
+    };
+    r.readAsText(f);
+  });
+  refresh();
+})();
+</script>
+
+</div>
+</body>
+</html>

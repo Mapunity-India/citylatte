@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turahalli 80 Ft Rd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 28px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads{table-layout:fixed}
+table.roads th[scope=row]{white-space:normal!important;line-height:1.3}
+
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row][contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:nowrap;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:280px;max-width:420px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{align-items:center;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{display:inline-flex;align-items:center;justify-content:center;height:32px;box-sizing:border-box;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:999px;padding:0 18px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:64px;text-align:center;padding-left:8px;padding-right:8px;
+  border-left:1px solid var(--border-bright);
+  position:sticky;right:0;background:var(--bg)}
+table.roads tr:hover td.rowdel{background:var(--surface-warm)}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 4px;border-radius:4px;opacity:.7;white-space:nowrap}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+table.roads th.ty,table.roads td.ty{text-align:center;width:38px;padding-left:4px;padding-right:4px}
+table.roads td.ty input{cursor:pointer;width:15px;height:15px}
+table.roads th.ty{font-size:9px}
+table.roads td.ty.na input[type=checkbox]{-webkit-appearance:none;appearance:none;width:15px;height:15px;background:#c2bdb7;border:1px solid #c2bdb7;border-radius:3px;cursor:default;opacity:.6}
+.reg .reg th.ty,.reg td.ty{width:26px;padding-left:2px;padding-right:2px}
+table.roads td.focus{width:354px;min-width:354px;max-width:354px;font-size:12px;line-height:1.4;white-space:normal;overflow:visible;border-left:2px solid var(--accent)}
+table.roads th.focus{border-left:2px solid var(--accent)}
+
+/* ---- legend ---- */
+.legend-link{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:12px;letter-spacing:.4px;
+  color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);cursor:pointer}
+.legend-link:hover{color:var(--text-bright);border-bottom-color:var(--text-bright)}
+.lg-overlay{position:fixed;inset:0;background:rgba(12,10,9,.45);display:none;align-items:center;justify-content:center;
+  padding:24px;z-index:60}
+.lg-overlay.open{display:flex}
+.lg-box{background:var(--surface);border-radius:14px;max-width:640px;width:100%;max-height:84vh;overflow:auto;
+  padding:26px 28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.lg-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:4px}
+.lg-title{font-family:var(--font-display);font-size:26px;color:var(--text-bright)}
+.lg-close{border:none;background:none;font-size:24px;line-height:1;color:var(--text-dim);cursor:pointer;padding:0 4px}
+.lg-close:hover{color:var(--accent)}
+.lg-sub{font-size:13px;color:var(--text-dim);margin-bottom:18px;line-height:1.5}
+.lg-grid{display:grid;grid-template-columns:78px 1fr;gap:10px 16px;align-items:baseline}
+.lg-k{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--text-bright)}
+.lg-v{font-size:13.5px;color:var(--text);line-height:1.45}
+.lg-v.tbc{color:var(--text-dim);font-style:italic}
+.lg-note{margin-top:18px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--text-dim);line-height:1.5}
+@media (max-width:560px){ .lg-grid{grid-template-columns:64px 1fr} }
+
+
+/* ---- improvement state: needed (terracotta) / done (green) / not needed (grey) ---- */
+.imp{display:inline-block;width:15px;height:15px;padding:0;border-radius:3px;cursor:pointer;
+  border:1px solid transparent;background:transparent}
+.imp[data-state="needed"]{background:#b05529;border-color:#8f4520}
+.imp[data-state="done"]{background:#65a30d;border-color:#4d7c0f}
+.imp[data-state="notneeded"]{background:#d6d3d1;border-color:#b8b3ae}
+/* the fourth state, and the read-only squares the road pages inherit from here */
+.imp[data-state="ongoing"]{background:#E9B422;border-color:#C99A1E}
+.imp.ro{cursor:default}
+.imp.ro:hover{outline:none}
+.imp:hover{outline:2px solid rgba(0,0,0,.18);outline-offset:1px}
+.statekey{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 16px;font-family:var(--font-mono);
+  font-size:11px;color:var(--text-dim);align-items:center}
+.statekey span{display:inline-flex;align-items:center;gap:6px}
+.statekey i{width:13px;height:13px;border-radius:3px;display:inline-block}
+.statekey b{color:var(--text)}
+.st-sum{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.st-sum div{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 14px;
+  font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
+.st-sum b{font-family:var(--font-display);font-size:20px;color:var(--text-bright);margin-right:6px}
+
+
+/* ---- tabs ---- */
+.tabbar{display:flex;gap:8px;margin:0 0 18px}
+.tab{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+  border:1px solid #cf9f20;background:#E9B422;color:#111;padding:10px 20px;cursor:pointer;
+  border-radius:8px 8px 0 0}
+.tab:hover{background:#f0c34c}
+.tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+.tab.on:hover{background:#B3212D}
+.tabpanel[hidden]{display:none}
+/* tab 2 — name (absorbs the slack) and the five squares */
+#tab-other table.other th:nth-child(n+2):nth-child(-n+6),#tab-other table.other td:nth-child(n+2):nth-child(-n+6){width:64px}
+table.other td.fc-ro{font-size:12px;color:var(--text-dim);line-height:1.4}
+table.other{table-layout:fixed}
+
+.lg-tabbar{display:flex;gap:6px;margin:0 0 16px}
+.lg-tab{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  border:1px solid #cf9f20;background:#E9B422;color:#111;padding:6px 13px;cursor:pointer;border-radius:6px 6px 0 0}
+.lg-tab:hover{background:#f0c34c}
+.lg-tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+.lg-tab.on:hover{background:#B3212D}
+.lg-panel[hidden]{display:none}
+
+.lg-states{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:20px 0 0;padding-top:14px;
+  border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
+.lg-states span{display:inline-flex;align-items:center;gap:7px}
+.lg-states i{width:14px;height:14px;border-radius:3px;display:inline-block}
+
+.tb-counts{display:inline-flex;gap:7px;align-items:center;margin-left:auto;margin-right:10px}
+.tb-count{display:inline-flex;align-items:center;gap:6px;height:32px;box-sizing:border-box;font-family:var(--font-mono);font-size:11px;letter-spacing:.4px;color:var(--text-dim);background:var(--surface);border:1px solid #111;border-radius:999px;padding:0 12px;cursor:default;user-select:none}
+.tb-count b{font-family:var(--font-display);font-size:15px;font-weight:400;color:var(--text-bright)}
+.tb-count i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.tb-count[data-k="needed"]{background:#f8ece7;border-color:#111}
+.tb-count[data-k="done"]{background:#eff4e7;border-color:#111}
+
+#tb-export{background:#111;color:#fff;border-color:#111}
+#tb-export:hover{background:#000;border-color:#000;color:#fff}
+.tb-count[data-k="notneeded"]{background:#f2f0ee;border-color:#111}
+
+.sw{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #111}
+.lg-grid--states{align-items:start}
+.lg-grid--states .lg-k{display:flex;align-items:center;justify-content:flex-end}
+.lg-grid--states .lg-v{padding-top:1px}
+
+table.roads{table-layout:fixed}
+table.roads th[scope=row]{white-space:normal!important;line-height:1.3}
+/* tab 1 — name (absorbs the slack) and the thirteen squares */
+   Scoped to #tab-engg: both tables carry .roads, and unscoped rules bled across. */
+#tab-engg table.roads th:nth-child(n+2):nth-child(-n+14),#tab-engg table.roads td:nth-child(n+2):nth-child(-n+14){width:36px}
+table.roads th.ty{white-space:normal;font-size:10px;line-height:1.2;letter-spacing:.2px;padding-left:2px;padding-right:2px}
+
+/* ---- notes tab ---- */
+#tab-notes table.roads th:nth-child(1),#tab-notes table.roads td:nth-child(1){width:300px}
+table.roads td.note{font-size:13px;line-height:1.45;white-space:normal;color:var(--text);border-left:2px solid var(--accent)}
+table.roads th.note-h{border-left:2px solid var(--accent)}
+
+/* ---- add and remove tab ---- */
+.editnote{font-size:13px;color:var(--text-dim);margin:0 0 18px;line-height:1.55;max-width:640px}
+#tab-edit table.roads th:nth-child(1),#tab-edit table.roads td:nth-child(1){width:auto}
+#tab-edit table.roads th:nth-child(2),#tab-edit table.roads td:nth-child(2){width:170px;white-space:normal;line-height:1.4}
+#tab-edit table.roads th:nth-child(3),#tab-edit table.roads td:nth-child(3){width:150px;white-space:normal}
+#tab-edit table.roads th:nth-child(4),#tab-edit table.roads td:nth-child(4){width:150px;white-space:normal}
+#tab-edit table.roads th:nth-child(5),#tab-edit table.roads td:nth-child(5){width:64px}
+
+table.roads td.loc{font-family:var(--font-mono);font-size:11px;color:var(--text);white-space:nowrap;
+  border-left:2px solid var(--accent)}
+table.roads th.loc-h{border-left:2px solid var(--accent)}
+/* latitude over longitude, so the column stays narrow */
+.coords .lat,.coords .lon{display:block;line-height:1.35;white-space:nowrap}
+.coords:empty::before{content:'[no location]';color:var(--text-dim);font-style:italic;white-space:nowrap}
+table.roads td.loc .unver{display:block;margin:3px 0 0;font-size:8.5px}
+table.roads td.loc .locadd{display:inline-block;margin:4px 0 0}
+
+.locadd{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;
+  color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);margin-left:8px;white-space:nowrap}
+.locadd:hover{color:var(--text-bright);border-bottom-color:var(--text-bright)}
+input.locin{font-family:var(--font-mono);font-size:11px;border:1px solid var(--accent);border-radius:4px;
+  padding:3px 6px;width:132px;margin-left:8px;outline:none;background:#fff;color:var(--text)}
+input.locin[hidden]{display:none}
+.unver{font-family:var(--font-mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+  color:#92400e;background:var(--amber-dim);border-radius:20px;padding:2px 7px;margin-left:8px}
+table.roads td.roads-of{border-left:2px solid var(--accent);position:relative;white-space:normal}
+.roadpick{position:relative}
+.chips{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}
+/* one tag per line in the Manage columns, with the picker beneath them */
+td.roads-of .chips,td.proj .chips{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+td.roads-of input.roadin,td.proj input.projin{display:block;margin:5px 0 0}
+.chip-road{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10.5px;
+  background:var(--accent-dim);color:#7c3a12;border-radius:20px;padding:2px 4px 2px 9px;white-space:nowrap}
+.chip-road button{border:none;background:none;color:#7c3a12;cursor:pointer;font-size:12px;line-height:1;padding:0 3px;opacity:.65}
+.chip-road button:hover{opacity:1;color:var(--red)}
+input.roadin{font-family:var(--font-mono);font-size:11px;border:1px dashed var(--border-bright);border-radius:20px;
+  background:transparent;color:var(--text);padding:2px 9px;width:78px;outline:none}
+input.roadin:focus{border-style:solid;border-color:var(--accent);width:130px}
+.roadmenu{position:fixed;z-index:200;background:#fff;border:1px solid var(--border-bright);
+  border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.14);max-height:220px;overflow:auto;min-width:220px}
+.roadmenu[hidden]{display:none}
+.roadmenu div{font-family:var(--font-mono);font-size:11.5px;padding:7px 12px;cursor:pointer;color:var(--text)}
+.roadmenu div:hover,.roadmenu div.sel{background:var(--surface-warm);color:var(--accent)}
+table.roads th.roads-h{border-left:2px solid var(--accent)}
+table.roads td.proj{border-left:2px solid var(--accent);position:relative;white-space:normal}
+table.roads th.proj-h{border-left:2px solid var(--accent)}
+input.projin{font-family:var(--font-mono);font-size:11px;border:1px dashed var(--border-bright);border-radius:20px;
+  background:transparent;color:var(--text);padding:2px 9px;width:86px;outline:none}
+input.projin:focus{border-style:solid;border-color:var(--accent);width:120px}
+.projmenu{position:fixed;z-index:200;background:#fff;border:1px solid var(--border-bright);border-radius:8px;
+  box-shadow:0 10px 28px rgba(0,0,0,.14);max-height:220px;overflow:auto;min-width:200px}
+.projmenu[hidden]{display:none}
+.projmenu div{font-family:var(--font-mono);font-size:11.5px;padding:7px 12px;cursor:pointer;color:var(--text)}
+.projmenu div:hover,.projmenu div.sel{background:var(--surface-warm);color:var(--accent)}
+
+/* ---- undo toast ---- */
+.undo-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,200%);z-index:70;
+  display:flex;align-items:center;gap:16px;background:#111;color:#fff;border-radius:999px;
+  padding:11px 12px 11px 22px;box-shadow:0 12px 34px rgba(0,0,0,.3);transition:transform .22s ease;
+  font-size:13px;max-width:92vw}
+.undo-toast.show{transform:translate(-50%,0)}
+.undo-toast__text{color:#e8e4df}
+.undo-toast__text b{color:#fff;font-weight:600}
+.undo-toast__btn{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.6px;
+  text-transform:uppercase;border:1px solid #fff;background:transparent;color:#fff;
+  border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap}
+.undo-toast__btn:hover{background:#fff;color:#111}
+
+.exportbar{display:flex;justify-content:flex-end;margin:12px 0 0}
+.exportbar:has(#tb-export[style*="display: none"]){display:none}
+
+  /* ---- one row: status, counters, then the Create JSON pill; one gap to the tabs ---- */
+  .exportbar { display: flex; align-items: center; gap: 10px; justify-content: flex-start;
+    flex-wrap: nowrap; margin: 16px 0 0; }
+  .exportbar .tb-status { margin-right: auto; }
+  .exportbar .tb-counts { margin-left: auto; margin-right: 8px; flex: 0 0 auto; }
+  .tabbar { margin: 18px 0 18px; }
+  .tabs { margin: 18px 0 0; }
+  .roadmap{position:relative;height:520px;border:1px solid var(--border-bright);border-radius:12px;margin:0 0 20px;background:var(--surface-warm)}
+  .fallback{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;
+    font-family:var(--font-mono);font-size:12px;color:var(--text-dim);line-height:1.6}
+  .jpin{display:block;width:11px;height:11px;border-radius:50%;background:#b05529;border:2px solid #fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,.35);box-sizing:border-box}
+
+/* ---- this page ---- */
+a.nomap{display:inline-block;vertical-align:middle;margin-left:7px;color:var(--accent);opacity:.7;text-decoration:none}
+a.nomap:hover{opacity:1;color:var(--text-bright)}
+a.nomap svg{width:13px;height:13px;display:block}
+.roadmap{position:relative;height:460px;border:1px solid var(--border-bright);border-radius:12px;margin:0 0 20px;background:var(--surface-warm)}
+.roadmap .fallback{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;
+  font-family:var(--font-mono);font-size:12px;color:var(--text-dim);line-height:1.6}
+.mapwarn{position:absolute;left:12px;right:12px;bottom:12px;z-index:500;background:#fff;border:1px solid var(--border-bright);
+  border-radius:8px;padding:10px 14px;font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);line-height:1.5}
+.mapnote{font-size:12.5px;color:var(--text-dim);margin:0 0 14px;line-height:1.5}
+table.roads td.coord{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim)}
+table.roads td.noloc{font-size:12px;color:var(--text-dim);font-style:italic}
+#tab-map table.roads th:nth-child(1),#tab-map table.roads td:nth-child(1){width:auto}
+#tab-map table.roads th:nth-child(2),#tab-map table.roads td:nth-child(2){width:250px}
+/* the status absorbs the slack so the pills and the JSON button sit together at the right */
+.tb-status{margin-right:auto}
+table.roads td.empty{color:var(--text-dim);font-style:italic;font-size:13px;padding:16px 10px}
+#tab-junctions table.roads th:nth-child(1),#tab-junctions table.roads td:nth-child(1){width:300px}
+#tab-junctions table.roads th:nth-child(n+2):nth-child(-n+14),#tab-junctions table.roads td:nth-child(n+2):nth-child(-n+14){width:36px}
+#tab-segments table.roads th:nth-child(1),#tab-segments table.roads td:nth-child(1){width:300px}
+#tab-segments table.roads th:nth-child(2),#tab-segments table.roads td:nth-child(2){width:110px}
+#tab-segments table.roads th:nth-child(n+3):nth-child(-n+8),#tab-segments table.roads td:nth-child(n+3):nth-child(-n+8){width:56px}
+#tab-works table.roads th:nth-child(1),#tab-works table.roads td:nth-child(1){width:190px}
+#tab-works table.roads th:nth-child(2),#tab-works table.roads td:nth-child(2){width:170px}
+#tab-works table.roads th:nth-child(3),#tab-works table.roads td:nth-child(3){width:90px}
+#tab-works table.roads th:nth-child(n+4):nth-child(-n+11),#tab-works table.roads td:nth-child(n+4):nth-child(-n+11){width:34px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="hero__eyebrow">Bengaluru South &middot; Major Roads</div>
+    <h1 class="hero__title">Turahalli 80 Ft Rd</h1>
+    <p class="hero__sub">Record of Public Works</p>
+  </header>
+
+  <div class="exportbar"><span class="tb-status" id="tb-status"></span>
+    <span class="tb-counts" aria-live="polite">
+      <span class="tb-count" data-k="needed" title="Needed"><i style="background:#b05529"></i><b id="tc-needed">0</b></span>
+      <span class="tb-count" data-k="done" title="Done through works"><i style="background:#65a30d"></i><b id="tc-done">0</b></span>
+      <span class="tb-count" data-k="notneeded" title="Not needed"><i style="background:#d6d3d1"></i><b id="tc-not">0</b></span>
+    </span>
+    <button class="tb" id="tb-export" data-editable-only>Create JSON</button></div>
+
+<div class="tabbar">
+  <button class="tab on" data-tab="junctions">Junctions</button>
+  <button class="tab" data-tab="segments">Segments</button>
+  <button class="tab" data-tab="works">Works</button>
+  <button class="tab" data-tab="map">Map</button>
+</div>
+
+<div class="tabpanel" id="tab-junctions">
+  <div class="tablewrap"><table class="roads">
+    <thead><tr><th>Junction</th><th>Junction</th></tr></thead>
+    <tbody>
+            <tr><th scope="row" class="empty">No junctions assigned to this road yet — assign them in the junctions register, in the Roads column, and rebuild this page.</th></tr>
+    </tbody></table></div>
+</div>
+
+
+  <div class="tabpanel" id="tab-segments" hidden>
+<div class="tablewrap"><table class="roads">
+    <thead><tr><th>Segment</th><th class="ty">Length</th><th class="ty">EV</th><th class="ty">COM</th><th class="ty">LAN</th><th class="ty">WAL</th><th class="ty">WID</th><th class="ty">BUR</th></tr></thead>
+    <tbody>
+      <tr data-row="seg-1"><th scope="row" contenteditable="true" data-key="seg-1::name" data-ph="[segment]"></th><td contenteditable="true" data-key="seg-1::len" data-ph="[length]"></td><td class="ty"><span class="imp ro" data-key="seg-1::ev" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-1::com" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-1::lan" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-1::wal" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-1::wid" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-1::bur" data-state="needed" title="Needed"></span></td></tr>
+      <tr data-row="seg-2"><th scope="row" contenteditable="true" data-key="seg-2::name" data-ph="[segment]"></th><td contenteditable="true" data-key="seg-2::len" data-ph="[length]"></td><td class="ty"><span class="imp ro" data-key="seg-2::ev" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-2::com" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-2::lan" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-2::wal" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-2::wid" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-2::bur" data-state="needed" title="Needed"></span></td></tr>
+      <tr data-row="seg-3"><th scope="row" contenteditable="true" data-key="seg-3::name" data-ph="[segment]"></th><td contenteditable="true" data-key="seg-3::len" data-ph="[length]"></td><td class="ty"><span class="imp ro" data-key="seg-3::ev" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-3::com" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-3::lan" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-3::wal" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-3::wid" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-3::bur" data-state="needed" title="Needed"></span></td></tr>
+      <tr data-row="seg-4"><th scope="row" contenteditable="true" data-key="seg-4::name" data-ph="[segment]"></th><td contenteditable="true" data-key="seg-4::len" data-ph="[length]"></td><td class="ty"><span class="imp ro" data-key="seg-4::ev" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-4::com" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-4::lan" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-4::wal" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-4::wid" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-4::bur" data-state="needed" title="Needed"></span></td></tr>
+      <tr data-row="seg-5"><th scope="row" contenteditable="true" data-key="seg-5::name" data-ph="[segment]"></th><td contenteditable="true" data-key="seg-5::len" data-ph="[length]"></td><td class="ty"><span class="imp ro" data-key="seg-5::ev" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-5::com" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-5::lan" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-5::wal" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-5::wid" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="seg-5::bur" data-state="needed" title="Needed"></span></td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="tabpanel" id="tab-works" hidden>
+<div class="tablewrap"><table class="roads">
+    <thead><tr><th>Segment</th><th>Work</th><th class="ty">Slab</th><th class="ty">SUBG</th><th class="ty">SUBB</th><th class="ty">BASE</th><th class="ty">TACK</th><th class="ty">LAY</th><th class="ty">REINF</th><th class="ty">FORM</th><th class="ty">JNT</th><th class="ty">Tests</th><th class="ty">NCR</th><th class="ty">DLP</th></tr></thead>
+    <tbody>
+      <tr data-row="wrk-1"><th scope="row" contenteditable="true" data-key="wrk-1::name" data-ph="[segment]"></th><td contenteditable="true" data-key="wrk-1::work" data-ph="[work]"></td><td contenteditable="true" data-key="wrk-1::slab" data-ph="[slab]"></td><td class="ty"><span class="imp ro" data-key="wrk-1::subg" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-1::subb" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-1::base" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-1::tack" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-1::lay" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-1::reinf" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-1::form" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-1::jnt" data-state="needed" title="Needed"></span></td><td contenteditable="true" data-key="wrk-1::tests" data-ph="[to fill]"></td><td contenteditable="true" data-key="wrk-1::ncr" data-ph="[to fill]"></td><td contenteditable="true" data-key="wrk-1::dlp" data-ph="[to fill]"></td></tr>
+      <tr data-row="wrk-2"><th scope="row" contenteditable="true" data-key="wrk-2::name" data-ph="[segment]"></th><td contenteditable="true" data-key="wrk-2::work" data-ph="[work]"></td><td contenteditable="true" data-key="wrk-2::slab" data-ph="[slab]"></td><td class="ty"><span class="imp ro" data-key="wrk-2::subg" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-2::subb" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-2::base" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-2::tack" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-2::lay" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-2::reinf" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-2::form" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-2::jnt" data-state="needed" title="Needed"></span></td><td contenteditable="true" data-key="wrk-2::tests" data-ph="[to fill]"></td><td contenteditable="true" data-key="wrk-2::ncr" data-ph="[to fill]"></td><td contenteditable="true" data-key="wrk-2::dlp" data-ph="[to fill]"></td></tr>
+      <tr data-row="wrk-3"><th scope="row" contenteditable="true" data-key="wrk-3::name" data-ph="[segment]"></th><td contenteditable="true" data-key="wrk-3::work" data-ph="[work]"></td><td contenteditable="true" data-key="wrk-3::slab" data-ph="[slab]"></td><td class="ty"><span class="imp ro" data-key="wrk-3::subg" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-3::subb" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-3::base" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-3::tack" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-3::lay" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-3::reinf" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-3::form" data-state="needed" title="Needed"></span></td><td class="ty"><span class="imp ro" data-key="wrk-3::jnt" data-state="needed" title="Needed"></span></td><td contenteditable="true" data-key="wrk-3::tests" data-ph="[to fill]"></td><td contenteditable="true" data-key="wrk-3::ncr" data-ph="[to fill]"></td><td contenteditable="true" data-key="wrk-3::dlp" data-ph="[to fill]"></td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="tabpanel" id="tab-map" hidden>
+    <div class="roadmap" id="roadmap"></div>
+<div class="tablewrap"><table class="roads">
+    <thead><tr><th>Junction</th><th>Latitude, longitude</th></tr></thead>
+    <tbody>
+      <tr><td class="noloc">No junction on this road has a location yet &mdash; add one on the junctions register, Manage tab, and rebuild this page.</td><td></td></tr>
+    </tbody></table></div>
+  </div>
+</div>
+
+<div class="xpanel" id="xpanel" hidden>
+  <div class="xpanel__box">
+    <div class="xpanel__head">
+      <span>Your edits &mdash; copy the text below</span>
+      <button class="tb" id="xp-close">Close</button>
+    </div>
+    <textarea id="xp-text" spellcheck="false"></textarea>
+    <div class="xpanel__foot">
+      <button class="tb" id="xp-copy">Copy</button>
+      <button class="tb" id="xp-dl">Download .json</button>
+      <span class="xpanel__msg" id="xp-msg"></span>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var KEY='road-turahalli-80-ft-rd-v1';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  var CYCLE=['needed','done','notneeded'];
+  var LABEL={needed:'Needed',done:'Done through works',notneeded:'Not needed'};
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));status();}catch(e){}}
+  function status(){var n=Object.keys(saved).length;
+    var el=document.getElementById('tb-status');if(el)el.textContent=n?(n+' edit'+(n>1?'s':'')+' saved'):'';}
+  function paint(b,v){b.setAttribute('data-state',v);b.title=LABEL[v]||'Needed';}
+  function initSquares(){
+    document.querySelectorAll('.imp').forEach(function(b){
+      var k=b.getAttribute('data-key'),v=saved[k];
+      if(CYCLE.indexOf(v)<0)v=b.getAttribute('data-state')||'needed';
+      paint(b,v);
+    });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.imp');if(!b)return;
+    if(b.tagName!=='BUTTON')return;  /* read-only squares carry the same class */
+    var k=b.getAttribute('data-key'),cur=b.getAttribute('data-state');
+    var next=CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
+    paint(b,next);saved[k]=next;persist();tally();
+  });
+  document.addEventListener('input',function(e){
+    var c=e.target.closest&&e.target.closest('[contenteditable][data-key]');if(!c)return;
+    if(c.textContent.trim()==='')c.innerHTML='';
+    saved[c.getAttribute('data-key')]=c.textContent;persist();
+  });
+  document.addEventListener('blur',function(e){
+    var c=e.target;
+    if(!c||!c.hasAttribute||!c.hasAttribute('data-key')||!c.hasAttribute('contenteditable'))return;
+    saved[c.getAttribute('data-key')]=c.textContent;persist();
+  },true);
+  function tally(){
+    var panel=document.querySelector('.tabpanel:not([hidden])');
+    var pills=document.querySelector('.tb-counts');
+    if(pills)pills.style.display=(!panel||!panel.querySelector('.imp'))?'none':'';
+    var c={needed:0,done:0,notneeded:0};
+    if(panel){panel.querySelectorAll('.imp').forEach(function(b){
+      var v=b.getAttribute('data-state');if(c[v]!==undefined)c[v]++;});}
+    var m={needed:'tc-needed',done:'tc-done',notneeded:'tc-not'};
+    Object.keys(m).forEach(function(k){var el=document.getElementById(m[k]);if(el)el.textContent=c[k];});
+  }
+  /* ---- map ---- */
+  var JUNCS=[];
+  var map=null;
+  function initMap(){
+    var box=document.getElementById('roadmap');if(!box)return;
+    if(!JUNCS.length){
+      if(!box.innerHTML.trim())
+        box.innerHTML='<div class="fallback">No junction on this road has a location yet.<br>Add one on the junctions register, Manage tab, and rebuild this page.</div>';
+      return;
+    }
+    if(map){map.invalidateSize();return;}
+    if(typeof L==='undefined'){
+      box.innerHTML='<div class="fallback">The map could not load &mdash; it needs a connection to unpkg.com and to OpenStreetMap tiles.<br>The coordinates are listed in the table below.</div>';
+      return;
+    }
+    map=L.map(box,{scrollWheelZoom:false});
+    var esriSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri, Maxar, Earthstar Geographics'});
+  var esriStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
+  var osmStreet=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
+  esriStreet.addTo(map);
+  L.control.layers({'Satellite (Esri)':esriSat,'Street map (Esri)':esriStreet,'Street map (OpenStreetMap)':osmStreet},{},{position:'topright',collapsed:false}).addTo(map);
+  var __te=0;
+  esriStreet.on('tileerror',function(){ if(++__te===4 && map.hasLayer(esriStreet)){ map.removeLayer(esriStreet); osmStreet.addTo(map); } });
+    var pts=[];
+    JUNCS.forEach(function(j){
+      var mk=L.marker([j[1],j[2]]).addTo(map);
+      mk.bindPopup('<b>'+j[0]+'</b><br>'+j[1].toFixed(6)+', '+j[2].toFixed(6));
+      mk.bindTooltip(j[0],{direction:'top',offset:[0,-28]});
+      pts.push([j[1],j[2]]);
+    });
+    map.invalidateSize();
+    if(pts.length===1){map.setView(pts[0],15);}
+    else{map.fitBounds(pts,{padding:[45,45]});}
+    setTimeout(function(){map.invalidateSize();
+      if(pts.length===1){map.setView(pts[0],15);}else{map.fitBounds(pts,{padding:[45,45]});}},80);
+  }
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b);});
+      document.querySelectorAll('.tabpanel').forEach(function(p){
+        p.hidden=p.id!=='tab-'+b.getAttribute('data-tab');});
+      if(b.getAttribute('data-tab')==='map'){initMap();}
+      /* Create JSON only where there is something to export. The Junctions tab is
+         read-only (the register owns those marks) and the Map tab has no cells at all,
+         so a button there invites an export that changes nothing. */
+      var editable=['segments','works'];
+      var xp=document.getElementById('tb-export');
+      if(xp) xp.style.display=(editable.indexOf(b.getAttribute('data-tab'))<0)?'none':'';
+      tally();
+    });
+  });
+  document.getElementById('tb-export').addEventListener('click',function(){
+    var p={file:'turahalli-80-ft-rd.html',key:KEY,exported_at:new Date().toISOString(),cells:saved};
+    var ta=document.getElementById('xp-text');ta.value=JSON.stringify(p,null,2);
+    document.getElementById('xpanel').hidden=false;document.getElementById('xp-msg').textContent='';
+    ta.focus();ta.select();
+  });
+  document.getElementById('xp-close').addEventListener('click',function(){document.getElementById('xpanel').hidden=true;});
+  document.getElementById('xp-copy').addEventListener('click',function(){
+    var ta=document.getElementById('xp-text'),msg=document.getElementById('xp-msg');ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){msg.textContent='Copied';},
+        function(){msg.textContent=ok?'Copied':'Press Ctrl+C to copy';});
+    }else{msg.textContent=ok?'Copied':'Press Ctrl+C to copy';}
+  });
+  document.getElementById('xp-dl').addEventListener('click',function(){
+    var msg=document.getElementById('xp-msg');
+    try{var b=new Blob([document.getElementById('xp-text').value],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='turahalli-80-ft-rd-edits.json';
+      document.body.appendChild(a);a.click();a.remove();msg.textContent='Downloaded';
+    }catch(e){msg.textContent='Download blocked - use Copy';}
+  });
+  document.querySelectorAll('[contenteditable][data-key]').forEach(function(c){
+    var k=c.getAttribute('data-key');
+    if(saved[k]!==undefined&&typeof saved[k]!=='boolean')c.textContent=saved[k];
+  });
+  initSquares();status();tally();
+  /* the Junctions tab is the one open at load and it is read-only, so no export */
+  (function(){var xp=document.getElementById('tb-export');
+    var on=document.querySelector('.tab.on');
+    if(xp&&on) xp.style.display=(['segments','works'].indexOf(on.getAttribute('data-tab'))<0)?'none':'';})();
+})();
+</script>
+<script src="../../../../../shared-footer-city.js"></script>
+</body>
+</html>

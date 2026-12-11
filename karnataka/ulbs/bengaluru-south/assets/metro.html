@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<!-- metro register | built 2026-11-06 09:20 IST | 47 stations -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 23px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+table.roads th:first-child,table.roads td:first-child{width:240px}
+table.roads th.ty,table.roads td.ty{width:auto}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:normal;line-height:1.3;max-width:210px;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:280px;max-width:420px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{display:inline-flex;align-items:center;justify-content:center;height:32px;box-sizing:border-box;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:999px;padding:0 18px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+#tb-export{min-width:150px;background:#111;color:#fff;border-color:#111}
+#tb-export:hover{background:#000;border-color:#000;color:#fff}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:64px;text-align:center;padding-left:8px;padding-right:8px;border-left:1px solid var(--border-bright)}
+table.roads .grp-start{border-left:1px solid var(--border-bright)}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 9px;border-radius:4px;opacity:.7}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+.rowdel__btn.armed{color:#fff;background:var(--red);opacity:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 0;border-bottom:1px solid var(--border-bright)}
+.tab{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+  border:1px solid #cf9f20;background:#E9B422;color:#111;padding:10px 20px;cursor:pointer;border-radius:8px 8px 0 0;margin-bottom:-1px}
+.tab:hover{background:#f0c34c}
+.tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+.tab.on:hover{background:#B3212D}
+.tab .n{font-family:var(--font-mono);font-size:10px;color:rgba(0,0,0,.55);margin-left:6px;letter-spacing:1px}
+.tab.on .n{color:rgba(255,255,255,.78)}
+.tabpane[hidden]{display:none}
+.tabpane{margin-top:20px}
+/* ---- multimodal-integration tick columns ---- */
+table.roads th.ty,table.roads td.ty{text-align:center;padding-left:4px;padding-right:4px}
+/* colour carries the state, as the squares do elsewhere: terracotta = needed,
+   green = done through works. No tick — the fill is the answer. */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;cursor:pointer;width:17px;height:17px;
+  box-sizing:border-box;border:1px solid rgba(0,0,0,.16);border-radius:4px;
+  background-color:#b05529;position:relative;vertical-align:middle;margin:0}
+input[type=checkbox]:hover{background-color:#c26436}
+input[type=checkbox]:focus-visible{outline:2px solid #111;outline-offset:2px}
+input[type=checkbox]:checked{background-color:#2f6b4f;border-color:rgba(0,0,0,.2)}
+input[type=checkbox]:checked:hover{background-color:#37795a}
+table.roads th.ty{font-size:11px;letter-spacing:.3px;white-space:normal;line-height:1.25}
+table.roads th.grp{text-align:center;letter-spacing:1.4px}
+table.roads thead tr:first-child th{border-bottom:1px solid var(--border)}
+
+/* ---- Manage tab ---- */
+.rowtools{margin:16px 0 10px}
+.rowtools button{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.4px;
+  border:1px dashed var(--border-bright);background:transparent;color:var(--accent);
+  border-radius:999px;padding:7px 16px;cursor:pointer}
+.rowtools button:hover{background:var(--accent-dim);border-style:solid}
+table.roads.manage{table-layout:auto}
+table.roads.manage th[scope=row]{width:260px;white-space:normal;font-size:15px}
+table.roads.manage td.line select{font-family:var(--font-mono);font-size:11px;padding:3px 6px;
+  border:1px solid var(--border-bright);border-radius:6px;background:var(--surface);color:var(--text)}
+table.roads.manage td.ic-cell{text-align:center;width:110px}
+table.roads.manage td.ic-cell input[type=checkbox]{background-color:#fff;border:2px solid #111}
+table.roads.manage td.ic-cell input[type=checkbox]:checked{background-color:#111}
+table.roads.manage th.ic-h{border-left:1px solid var(--border-bright)}
+table.roads.manage td.ic-cell{border-left:1px solid var(--border-bright)}
+table.roads.manage td.loc{font-family:var(--font-mono);font-size:11px;white-space:nowrap;width:190px;padding-top:8px;padding-bottom:8px}
+.coords .lat,.coords .lon{display:block;line-height:1.35;white-space:nowrap}
+.coords:empty::before{content:'[no location]';color:var(--text-dim);font-style:italic}
+.locadd{display:block;width:max-content;margin-top:5px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.4px;
+  text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.locadd:hover{color:var(--text-bright);border-bottom-color:var(--text-bright)}
+input.locin{font-family:var(--font-mono);font-size:11px;margin-top:4px;padding:3px 7px;width:150px;
+  border:1px solid var(--accent);border-radius:6px;background:#fff;color:var(--text)}
+
+.roadmap{position:relative;height:520px;border:1px solid var(--border-bright);border-radius:12px;
+  margin:16px 0 20px;background:var(--surface-warm)}
+.roadmap .fallback{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;
+  text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);line-height:1.6}
+.m-wrap{background:none;border:none}
+.m-pin{display:block;width:13px;height:13px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);box-sizing:border-box}
+.leaflet-tooltip{font-family:var(--font-mono);font-size:10.5px;padding:2px 6px}
+.mapwarn{position:absolute;left:12px;right:12px;bottom:12px;z-index:500;background:#fff;
+  border:1px solid var(--border-bright);border-radius:8px;padding:10px 14px;font-family:var(--font-mono);
+  font-size:11.5px;color:var(--text-dim);line-height:1.5}
+table.roads td.coord{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim)}
+
+/* ---- legend ---- */
+.legend-link{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:12px;letter-spacing:.4px;
+  color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);cursor:pointer}
+.legend-link:hover{color:var(--text-bright);border-bottom-color:var(--text-bright)}
+.lg-overlay{position:fixed;inset:0;background:rgba(12,10,9,.45);display:none;align-items:center;justify-content:center;
+  padding:24px;z-index:60}
+.lg-overlay.open{display:flex}
+.lg-box{background:var(--surface);border-radius:14px;max-width:620px;width:100%;max-height:84vh;overflow:auto;
+  padding:26px 28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.lg-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:4px}
+.lg-title{font-family:var(--font-display);font-size:26px;color:var(--text-bright)}
+.lg-close{border:none;background:none;font-size:24px;line-height:1;color:var(--text-dim);cursor:pointer;padding:0 4px}
+.lg-close:hover{color:var(--accent)}
+.lg-sub{font-size:13px;color:var(--text-dim);margin-bottom:18px;line-height:1.5}
+.lg-grid{display:grid;grid-template-columns:78px 1fr;gap:10px 16px;align-items:baseline}
+.lg-k{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--text-bright)}
+.lg-v{font-size:13.5px;color:var(--text);line-height:1.45}
+.lg-note{margin-top:18px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--text-dim);line-height:1.5}
+table.roads th.ic::after{content:'interchange';font-family:var(--font-mono);font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);background:var(--accent-dim);border-radius:10px;padding:2px 7px;margin-left:8px;white-space:nowrap;vertical-align:1px}
+
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+#tb-export{background:#111;color:#fff;border-color:#111;min-width:150px}
+
+  /* ---- one row: status, counters, then the Create JSON pill; one gap to the tabs ---- */
+  .exportbar { display: flex; align-items: center; gap: 10px; justify-content: flex-start;
+    flex-wrap: nowrap; margin: 16px 0 0; }
+  .exportbar .tb-status { margin-right: auto; }
+  .exportbar .tb-counts { margin-left: auto; margin-right: 8px; flex: 0 0 auto; }
+  .tabbar { margin: 18px 0 18px; }
+  .tabs { margin: 18px 0 0; }
+  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:24px}
+  .hero{padding-right:120px}
+  .hero__legend{margin:6px 0 0;font-size:13px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+.linelist{font-family:var(--font-mono);font-size:11px;letter-spacing:.3px;color:#2b2620}
+tr.station-dup{display:none}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+
+
+
+
+
+
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__eyebrow">Bengaluru South</div>
+    <h1 class="hero__title">Metro</h1>
+  <p class="hero__sub"><a class="legend-link" id="legend-open" href="#">Legend &mdash; what the column headings mean</a></p>
+  
+  <img class="hero__logo" src="../../../../logos/city-latte.png" alt="City Latte">
+</header>
+
+  <div class="exportbar"><span class="tb-status" id="tb-status"></span>
+    <button class="tb" id="tb-export">Create JSON</button></div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="green" role="tab">Green</button>
+    <button class="tab" data-tab="yellow" role="tab">Yellow</button>
+    <button class="tab" data-tab="pink" role="tab">Pink</button>
+    <button class="tab" data-tab="blue" role="tab">Blue</button>
+    <button class="tab" data-tab="orange" role="tab">Orange</button>
+    <button class="tab" data-tab="map" role="tab">Map</button>
+    <button class="tab" data-tab="manage" role="tab">Manage</button>
+  </div>
+
+  <section class="tabpane" id="pane-orange" hidden role="tabpanel">
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th rowspan="2">Station</th><th colspan="5" class="grp">Multimodal Integration</th><th colspan="2" class="grp grp-start">Inside</th><th rowspan="2" class="rowdel">Delete</th></tr><tr><th class="ty" title="Autos &amp; taxis">AUTX</th><th class="ty" title="Buses">BUS</th><th class="ty" title="Footpaths">FOOT</th><th class="ty" title="Cycles">CYC</th><th class="ty" title="Cars &amp; bikes">CARBK</th><th class="ty grp-start" title="Lifts and escalators working">LFT</th><th class="ty" title="No step-free route from street to platform">NOSTEP</th></tr></thead>
+      <tbody>
+        <tr data-row="orange-jp-nagar-4th-phase"><th scope="row" class="ic" title="Interchange with the Pink Line" contenteditable="true" data-key="orange-jp-nagar-4th-phase::name">N S Palya - JP Nagar 4th Phase</th><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-4th-phase::autx"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-4th-phase::bus"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-4th-phase::foot"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-4th-phase::cyc"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-4th-phase::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="orange-jp-nagar-4th-phase::lft"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-4th-phase::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-jp-nagar-4th-phase" title="Delete row">&times;</button></td></tr>
+        <tr data-row="orange-jaya-prakash-nagar"><th scope="row" class="ic" title="Interchange with the Green Line" contenteditable="true" data-key="orange-jaya-prakash-nagar::name">Jaya Prakash Nagar</th><td class="ty"><input type="checkbox" data-key="orange-jaya-prakash-nagar::autx"></td><td class="ty"><input type="checkbox" data-key="orange-jaya-prakash-nagar::bus"></td><td class="ty"><input type="checkbox" data-key="orange-jaya-prakash-nagar::foot"></td><td class="ty"><input type="checkbox" data-key="orange-jaya-prakash-nagar::cyc"></td><td class="ty"><input type="checkbox" data-key="orange-jaya-prakash-nagar::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="orange-jaya-prakash-nagar::lft"></td><td class="ty"><input type="checkbox" data-key="orange-jaya-prakash-nagar::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-jaya-prakash-nagar" title="Delete row">&times;</button></td></tr>
+        <tr data-row="orange-dwarka-nagar"><th scope="row" contenteditable="true" data-key="orange-dwarka-nagar::name">Dwarka Nagar</th><td class="ty"><input type="checkbox" data-key="orange-dwarka-nagar::autx"></td><td class="ty"><input type="checkbox" data-key="orange-dwarka-nagar::bus"></td><td class="ty"><input type="checkbox" data-key="orange-dwarka-nagar::foot"></td><td class="ty"><input type="checkbox" data-key="orange-dwarka-nagar::cyc"></td><td class="ty"><input type="checkbox" data-key="orange-dwarka-nagar::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="orange-dwarka-nagar::lft"></td><td class="ty"><input type="checkbox" data-key="orange-dwarka-nagar::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-dwarka-nagar" title="Delete row">&times;</button></td></tr>
+        <tr data-row="orange-hosakerahalli"><th scope="row" contenteditable="true" data-key="orange-hosakerahalli::name">Hosakerahalli</th><td class="ty"><input type="checkbox" data-key="orange-hosakerahalli::autx"></td><td class="ty"><input type="checkbox" data-key="orange-hosakerahalli::bus"></td><td class="ty"><input type="checkbox" data-key="orange-hosakerahalli::foot"></td><td class="ty"><input type="checkbox" data-key="orange-hosakerahalli::cyc"></td><td class="ty"><input type="checkbox" data-key="orange-hosakerahalli::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="orange-hosakerahalli::lft"></td><td class="ty"><input type="checkbox" data-key="orange-hosakerahalli::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-hosakerahalli" title="Delete row">&times;</button></td></tr>
+        <tr data-row="orange-kamakya-bus-depot"><th scope="row" contenteditable="true" data-key="orange-kamakya-bus-depot::name">Kamakya Bus Depot</th><td class="ty"><input type="checkbox" data-key="orange-kamakya-bus-depot::autx"></td><td class="ty"><input type="checkbox" data-key="orange-kamakya-bus-depot::bus"></td><td class="ty"><input type="checkbox" data-key="orange-kamakya-bus-depot::foot"></td><td class="ty"><input type="checkbox" data-key="orange-kamakya-bus-depot::cyc"></td><td class="ty"><input type="checkbox" data-key="orange-kamakya-bus-depot::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="orange-kamakya-bus-depot::lft"></td><td class="ty"><input type="checkbox" data-key="orange-kamakya-bus-depot::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-kamakya-bus-depot" title="Delete row">&times;</button></td></tr>
+        <tr data-row="orange-kadirenahalli"><th scope="row" contenteditable="true" data-key="orange-kadirenahalli::name">Kadirenahalli</th><td class="ty"><input type="checkbox" data-key="orange-kadirenahalli::autx"></td><td class="ty"><input type="checkbox" data-key="orange-kadirenahalli::bus"></td><td class="ty"><input type="checkbox" data-key="orange-kadirenahalli::foot"></td><td class="ty"><input type="checkbox" data-key="orange-kadirenahalli::cyc"></td><td class="ty"><input type="checkbox" data-key="orange-kadirenahalli::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="orange-kadirenahalli::lft"></td><td class="ty"><input type="checkbox" data-key="orange-kadirenahalli::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-kadirenahalli" title="Delete row">&times;</button></td></tr>
+        <tr data-row="orange-jp-nagar-5th-phase"><th scope="row" contenteditable="true" data-key="orange-jp-nagar-5th-phase::name">JP Nagar 5th Phase</th><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-5th-phase::autx"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-5th-phase::bus"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-5th-phase::foot"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-5th-phase::cyc"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-5th-phase::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="orange-jp-nagar-5th-phase::lft"></td><td class="ty"><input type="checkbox" data-key="orange-jp-nagar-5th-phase::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-jp-nagar-5th-phase" title="Delete row">&times;</button></td></tr>
+      </tbody></table></div>
+    <div class="rowtools"><button data-addrow="Orange Line">+ Add station</button></div>
+  </section>
+
+  <section class="tabpane" id="pane-green" role="tabpanel">
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th rowspan="2">Station</th><th colspan="5" class="grp">Multimodal Integration</th><th colspan="2" class="grp grp-start">Inside</th><th rowspan="2" class="rowdel">Delete</th></tr><tr><th class="ty" title="Autos &amp; taxis">AUTX</th><th class="ty" title="Buses">BUS</th><th class="ty" title="Footpaths">FOOT</th><th class="ty" title="Cycles">CYC</th><th class="ty" title="Cars &amp; bikes">CARBK</th><th class="ty grp-start" title="Lifts and escalators working">LFT</th><th class="ty" title="No step-free route from street to platform">NOSTEP</th></tr></thead>
+      <tbody>
+        <tr data-row="green-national-college"><th scope="row" contenteditable="true" data-key="green-national-college::name">National College</th><td class="ty"><input type="checkbox" data-key="green-national-college::autx"></td><td class="ty"><input type="checkbox" data-key="green-national-college::bus"></td><td class="ty"><input type="checkbox" data-key="green-national-college::foot"></td><td class="ty"><input type="checkbox" data-key="green-national-college::cyc"></td><td class="ty"><input type="checkbox" data-key="green-national-college::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-national-college::lft"></td><td class="ty"><input type="checkbox" data-key="green-national-college::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-national-college" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-lalbagh"><th scope="row" contenteditable="true" data-key="green-lalbagh::name">Lalbagh</th><td class="ty"><input type="checkbox" data-key="green-lalbagh::autx"></td><td class="ty"><input type="checkbox" data-key="green-lalbagh::bus"></td><td class="ty"><input type="checkbox" data-key="green-lalbagh::foot"></td><td class="ty"><input type="checkbox" data-key="green-lalbagh::cyc"></td><td class="ty"><input type="checkbox" data-key="green-lalbagh::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-lalbagh::lft"></td><td class="ty"><input type="checkbox" data-key="green-lalbagh::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-lalbagh" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-south-end-circle"><th scope="row" contenteditable="true" data-key="green-south-end-circle::name">South End Circle</th><td class="ty"><input type="checkbox" data-key="green-south-end-circle::autx"></td><td class="ty"><input type="checkbox" data-key="green-south-end-circle::bus"></td><td class="ty"><input type="checkbox" data-key="green-south-end-circle::foot"></td><td class="ty"><input type="checkbox" data-key="green-south-end-circle::cyc"></td><td class="ty"><input type="checkbox" data-key="green-south-end-circle::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-south-end-circle::lft"></td><td class="ty"><input type="checkbox" data-key="green-south-end-circle::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-south-end-circle" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-jayanagar"><th scope="row" contenteditable="true" data-key="green-jayanagar::name">Jayanagar</th><td class="ty"><input type="checkbox" data-key="green-jayanagar::autx"></td><td class="ty"><input type="checkbox" data-key="green-jayanagar::bus"></td><td class="ty"><input type="checkbox" data-key="green-jayanagar::foot"></td><td class="ty"><input type="checkbox" data-key="green-jayanagar::cyc"></td><td class="ty"><input type="checkbox" data-key="green-jayanagar::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-jayanagar::lft"></td><td class="ty"><input type="checkbox" data-key="green-jayanagar::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-jayanagar" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-rv-road"><th scope="row" class="ic" title="Interchange with the Yellow Line" contenteditable="true" data-key="green-rv-road::name">RV Road</th><td class="ty"><input type="checkbox" data-key="green-rv-road::autx"></td><td class="ty"><input type="checkbox" data-key="green-rv-road::bus"></td><td class="ty"><input type="checkbox" data-key="green-rv-road::foot"></td><td class="ty"><input type="checkbox" data-key="green-rv-road::cyc"></td><td class="ty"><input type="checkbox" data-key="green-rv-road::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-rv-road::lft"></td><td class="ty"><input type="checkbox" data-key="green-rv-road::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-rv-road" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-banashankari"><th scope="row" contenteditable="true" data-key="green-banashankari::name">Banashankari</th><td class="ty"><input type="checkbox" data-key="green-banashankari::autx"></td><td class="ty"><input type="checkbox" data-key="green-banashankari::bus"></td><td class="ty"><input type="checkbox" data-key="green-banashankari::foot"></td><td class="ty"><input type="checkbox" data-key="green-banashankari::cyc"></td><td class="ty"><input type="checkbox" data-key="green-banashankari::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-banashankari::lft"></td><td class="ty"><input type="checkbox" data-key="green-banashankari::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-banashankari" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-jaya-prakash-nagar"><th scope="row" class="ic" title="Interchange with the Orange Line" contenteditable="true" data-key="green-jaya-prakash-nagar::name">Jaya Prakash Nagar</th><td class="ty"><input type="checkbox" data-key="green-jaya-prakash-nagar::autx"></td><td class="ty"><input type="checkbox" data-key="green-jaya-prakash-nagar::bus"></td><td class="ty"><input type="checkbox" data-key="green-jaya-prakash-nagar::foot"></td><td class="ty"><input type="checkbox" data-key="green-jaya-prakash-nagar::cyc"></td><td class="ty"><input type="checkbox" data-key="green-jaya-prakash-nagar::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-jaya-prakash-nagar::lft"></td><td class="ty"><input type="checkbox" data-key="green-jaya-prakash-nagar::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-jaya-prakash-nagar" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-yelachenahalli"><th scope="row" contenteditable="true" data-key="green-yelachenahalli::name">Yelachenahalli</th><td class="ty"><input type="checkbox" data-key="green-yelachenahalli::autx"></td><td class="ty"><input type="checkbox" data-key="green-yelachenahalli::bus"></td><td class="ty"><input type="checkbox" data-key="green-yelachenahalli::foot"></td><td class="ty"><input type="checkbox" data-key="green-yelachenahalli::cyc"></td><td class="ty"><input type="checkbox" data-key="green-yelachenahalli::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-yelachenahalli::lft"></td><td class="ty"><input type="checkbox" data-key="green-yelachenahalli::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-yelachenahalli" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-konanakunte-cross"><th scope="row" contenteditable="true" data-key="green-konanakunte-cross::name">Konanakunte Cross</th><td class="ty"><input type="checkbox" data-key="green-konanakunte-cross::autx"></td><td class="ty"><input type="checkbox" data-key="green-konanakunte-cross::bus"></td><td class="ty"><input type="checkbox" data-key="green-konanakunte-cross::foot"></td><td class="ty"><input type="checkbox" data-key="green-konanakunte-cross::cyc"></td><td class="ty"><input type="checkbox" data-key="green-konanakunte-cross::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-konanakunte-cross::lft"></td><td class="ty"><input type="checkbox" data-key="green-konanakunte-cross::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-konanakunte-cross" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-doddakallasandra"><th scope="row" contenteditable="true" data-key="green-doddakallasandra::name">Doddakallasandra</th><td class="ty"><input type="checkbox" data-key="green-doddakallasandra::autx"></td><td class="ty"><input type="checkbox" data-key="green-doddakallasandra::bus"></td><td class="ty"><input type="checkbox" data-key="green-doddakallasandra::foot"></td><td class="ty"><input type="checkbox" data-key="green-doddakallasandra::cyc"></td><td class="ty"><input type="checkbox" data-key="green-doddakallasandra::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-doddakallasandra::lft"></td><td class="ty"><input type="checkbox" data-key="green-doddakallasandra::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-doddakallasandra" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-vajarahalli"><th scope="row" contenteditable="true" data-key="green-vajarahalli::name">Vajarahalli</th><td class="ty"><input type="checkbox" data-key="green-vajarahalli::autx"></td><td class="ty"><input type="checkbox" data-key="green-vajarahalli::bus"></td><td class="ty"><input type="checkbox" data-key="green-vajarahalli::foot"></td><td class="ty"><input type="checkbox" data-key="green-vajarahalli::cyc"></td><td class="ty"><input type="checkbox" data-key="green-vajarahalli::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-vajarahalli::lft"></td><td class="ty"><input type="checkbox" data-key="green-vajarahalli::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-vajarahalli" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-thalaghattapura"><th scope="row" contenteditable="true" data-key="green-thalaghattapura::name">Thalaghattapura</th><td class="ty"><input type="checkbox" data-key="green-thalaghattapura::autx"></td><td class="ty"><input type="checkbox" data-key="green-thalaghattapura::bus"></td><td class="ty"><input type="checkbox" data-key="green-thalaghattapura::foot"></td><td class="ty"><input type="checkbox" data-key="green-thalaghattapura::cyc"></td><td class="ty"><input type="checkbox" data-key="green-thalaghattapura::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-thalaghattapura::lft"></td><td class="ty"><input type="checkbox" data-key="green-thalaghattapura::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-thalaghattapura" title="Delete row">&times;</button></td></tr>
+        <tr data-row="green-silk-institute"><th scope="row" contenteditable="true" data-key="green-silk-institute::name">Silk Institute</th><td class="ty"><input type="checkbox" data-key="green-silk-institute::autx"></td><td class="ty"><input type="checkbox" data-key="green-silk-institute::bus"></td><td class="ty"><input type="checkbox" data-key="green-silk-institute::foot"></td><td class="ty"><input type="checkbox" data-key="green-silk-institute::cyc"></td><td class="ty"><input type="checkbox" data-key="green-silk-institute::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="green-silk-institute::lft"></td><td class="ty"><input type="checkbox" data-key="green-silk-institute::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-silk-institute" title="Delete row">&times;</button></td></tr>
+      </tbody></table></div>
+    <div class="rowtools"><button data-addrow="Green Line">+ Add station</button></div>
+  </section>
+
+  <section class="tabpane" id="pane-yellow" hidden role="tabpanel" hidden>
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th rowspan="2">Station</th><th colspan="5" class="grp">Multimodal Integration</th><th colspan="2" class="grp grp-start">Inside</th><th rowspan="2" class="rowdel">Delete</th></tr><tr><th class="ty" title="Autos &amp; taxis">AUTX</th><th class="ty" title="Buses">BUS</th><th class="ty" title="Footpaths">FOOT</th><th class="ty" title="Cycles">CYC</th><th class="ty" title="Cars &amp; bikes">CARBK</th><th class="ty grp-start" title="Lifts and escalators working">LFT</th><th class="ty" title="No step-free route from street to platform">NOSTEP</th></tr></thead>
+      <tbody>
+        <tr data-row="yellow-rv-road"><th scope="row" class="ic" title="Interchange with the Green Line" contenteditable="true" data-key="yellow-rv-road::name">RV Road</th><td class="ty"><input type="checkbox" data-key="yellow-rv-road::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-rv-road::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-rv-road::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-rv-road::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-rv-road::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-rv-road::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-rv-road::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-rv-road" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-ragigudda"><th scope="row" contenteditable="true" data-key="yellow-ragigudda::name">Ragigudda</th><td class="ty"><input type="checkbox" data-key="yellow-ragigudda::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-ragigudda::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-ragigudda::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-ragigudda::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-ragigudda::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-ragigudda::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-ragigudda::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-ragigudda" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-jayadeva-hospital"><th scope="row" class="ic" title="Interchange with the Pink Line" contenteditable="true" data-key="yellow-jayadeva-hospital::name">Jayadeva Hospital</th><td class="ty"><input type="checkbox" data-key="yellow-jayadeva-hospital::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-jayadeva-hospital::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-jayadeva-hospital::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-jayadeva-hospital::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-jayadeva-hospital::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-jayadeva-hospital::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-jayadeva-hospital::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-jayadeva-hospital" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-btm-layout"><th scope="row" contenteditable="true" data-key="yellow-btm-layout::name">BTM Layout</th><td class="ty"><input type="checkbox" data-key="yellow-btm-layout::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-btm-layout::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-btm-layout::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-btm-layout::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-btm-layout::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-btm-layout::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-btm-layout::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-btm-layout" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-central-silk-board"><th scope="row" class="ic" title="Interchange with the Blue Line" contenteditable="true" data-key="yellow-central-silk-board::name">Central Silk Board</th><td class="ty"><input type="checkbox" data-key="yellow-central-silk-board::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-central-silk-board::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-central-silk-board::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-central-silk-board::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-central-silk-board::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-central-silk-board::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-central-silk-board::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-central-silk-board" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-bommanahalli"><th scope="row" contenteditable="true" data-key="yellow-bommanahalli::name">Bommanahalli</th><td class="ty"><input type="checkbox" data-key="yellow-bommanahalli::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-bommanahalli::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-bommanahalli::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-bommanahalli::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-bommanahalli::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-bommanahalli::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-bommanahalli::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-bommanahalli" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-hongasandra"><th scope="row" contenteditable="true" data-key="yellow-hongasandra::name">Hongasandra</th><td class="ty"><input type="checkbox" data-key="yellow-hongasandra::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-hongasandra::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-hongasandra::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-hongasandra::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-hongasandra::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-hongasandra::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-hongasandra::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-hongasandra" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-kudlu-gate"><th scope="row" contenteditable="true" data-key="yellow-kudlu-gate::name">Kudlu Gate</th><td class="ty"><input type="checkbox" data-key="yellow-kudlu-gate::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-kudlu-gate::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-kudlu-gate::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-kudlu-gate::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-kudlu-gate::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-kudlu-gate::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-kudlu-gate::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-kudlu-gate" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-singasandra"><th scope="row" contenteditable="true" data-key="yellow-singasandra::name">Singasandra</th><td class="ty"><input type="checkbox" data-key="yellow-singasandra::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-singasandra::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-singasandra::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-singasandra::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-singasandra::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-singasandra::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-singasandra::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-singasandra" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-hosa-road"><th scope="row" contenteditable="true" data-key="yellow-hosa-road::name">Hosa Road</th><td class="ty"><input type="checkbox" data-key="yellow-hosa-road::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-hosa-road::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-hosa-road::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-hosa-road::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-hosa-road::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-hosa-road::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-hosa-road::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-hosa-road" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-beratena-agrahara"><th scope="row" contenteditable="true" data-key="yellow-beratena-agrahara::name">Beratena Agrahara</th><td class="ty"><input type="checkbox" data-key="yellow-beratena-agrahara::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-beratena-agrahara::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-beratena-agrahara::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-beratena-agrahara::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-beratena-agrahara::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-beratena-agrahara::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-beratena-agrahara::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-beratena-agrahara" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-infosys-foundation-konappana-agrahara"><th scope="row" contenteditable="true" data-key="yellow-infosys-foundation-konappana-agrahara::name">Infosys Foundation Konappana Agrahara</th><td class="ty"><input type="checkbox" data-key="yellow-infosys-foundation-konappana-agrahara::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-infosys-foundation-konappana-agrahara::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-infosys-foundation-konappana-agrahara::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-infosys-foundation-konappana-agrahara::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-infosys-foundation-konappana-agrahara::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-infosys-foundation-konappana-agrahara::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-infosys-foundation-konappana-agrahara::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-infosys-foundation-konappana-agrahara" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-electronic-city"><th scope="row" contenteditable="true" data-key="yellow-electronic-city::name">Electronic City</th><td class="ty"><input type="checkbox" data-key="yellow-electronic-city::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-electronic-city::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-electronic-city::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-electronic-city::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-electronic-city::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-electronic-city::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-electronic-city::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-electronic-city" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-huskur-road"><th scope="row" contenteditable="true" data-key="yellow-huskur-road::name">Huskur Road</th><td class="ty"><input type="checkbox" data-key="yellow-huskur-road::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-huskur-road::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-huskur-road::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-huskur-road::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-huskur-road::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-huskur-road::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-huskur-road::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-huskur-road" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-biocon-hebbagodi"><th scope="row" contenteditable="true" data-key="yellow-biocon-hebbagodi::name">Biocon Hebbagodi</th><td class="ty"><input type="checkbox" data-key="yellow-biocon-hebbagodi::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-biocon-hebbagodi::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-biocon-hebbagodi::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-biocon-hebbagodi::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-biocon-hebbagodi::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-biocon-hebbagodi::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-biocon-hebbagodi::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-biocon-hebbagodi" title="Delete row">&times;</button></td></tr>
+        <tr data-row="yellow-delta-electronics-bommasandra"><th scope="row" contenteditable="true" data-key="yellow-delta-electronics-bommasandra::name">Delta Electronics Bommasandra</th><td class="ty"><input type="checkbox" data-key="yellow-delta-electronics-bommasandra::autx"></td><td class="ty"><input type="checkbox" data-key="yellow-delta-electronics-bommasandra::bus"></td><td class="ty"><input type="checkbox" data-key="yellow-delta-electronics-bommasandra::foot"></td><td class="ty"><input type="checkbox" data-key="yellow-delta-electronics-bommasandra::cyc"></td><td class="ty"><input type="checkbox" data-key="yellow-delta-electronics-bommasandra::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="yellow-delta-electronics-bommasandra::lft"></td><td class="ty"><input type="checkbox" data-key="yellow-delta-electronics-bommasandra::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-delta-electronics-bommasandra" title="Delete row">&times;</button></td></tr>
+      </tbody></table></div>
+    <div class="rowtools"><button data-addrow="Yellow Line">+ Add station</button></div>
+  </section>
+
+  <section class="tabpane" id="pane-blue" hidden role="tabpanel" hidden>
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th rowspan="2">Station</th><th colspan="5" class="grp">Multimodal Integration</th><th colspan="2" class="grp grp-start">Inside</th><th rowspan="2" class="rowdel">Delete</th></tr><tr><th class="ty" title="Autos &amp; taxis">AUTX</th><th class="ty" title="Buses">BUS</th><th class="ty" title="Footpaths">FOOT</th><th class="ty" title="Cycles">CYC</th><th class="ty" title="Cars &amp; bikes">CARBK</th><th class="ty grp-start" title="Lifts and escalators working">LFT</th><th class="ty" title="No step-free route from street to platform">NOSTEP</th></tr></thead>
+      <tbody>
+        <tr data-row="blue-ibbaluru"><th scope="row" contenteditable="true" data-key="blue-ibbaluru::name">Ibbaluru</th><td class="ty"><input type="checkbox" data-key="blue-ibbaluru::autx"></td><td class="ty"><input type="checkbox" data-key="blue-ibbaluru::bus"></td><td class="ty"><input type="checkbox" data-key="blue-ibbaluru::foot"></td><td class="ty"><input type="checkbox" data-key="blue-ibbaluru::cyc"></td><td class="ty"><input type="checkbox" data-key="blue-ibbaluru::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="blue-ibbaluru::lft"></td><td class="ty"><input type="checkbox" data-key="blue-ibbaluru::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="blue-ibbaluru" title="Delete row">&times;</button></td></tr>
+        <tr data-row="blue-agara"><th scope="row" contenteditable="true" data-key="blue-agara::name">Agara</th><td class="ty"><input type="checkbox" data-key="blue-agara::autx"></td><td class="ty"><input type="checkbox" data-key="blue-agara::bus"></td><td class="ty"><input type="checkbox" data-key="blue-agara::foot"></td><td class="ty"><input type="checkbox" data-key="blue-agara::cyc"></td><td class="ty"><input type="checkbox" data-key="blue-agara::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="blue-agara::lft"></td><td class="ty"><input type="checkbox" data-key="blue-agara::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="blue-agara" title="Delete row">&times;</button></td></tr>
+        <tr data-row="blue-central-silk-board"><th scope="row" class="ic" title="Interchange with the Yellow Line" contenteditable="true" data-key="blue-central-silk-board::name">Central Silk Board</th><td class="ty"><input type="checkbox" data-key="blue-central-silk-board::autx"></td><td class="ty"><input type="checkbox" data-key="blue-central-silk-board::bus"></td><td class="ty"><input type="checkbox" data-key="blue-central-silk-board::foot"></td><td class="ty"><input type="checkbox" data-key="blue-central-silk-board::cyc"></td><td class="ty"><input type="checkbox" data-key="blue-central-silk-board::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="blue-central-silk-board::lft"></td><td class="ty"><input type="checkbox" data-key="blue-central-silk-board::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="blue-central-silk-board" title="Delete row">&times;</button></td></tr>
+        <tr data-row="blue-hsr-layout"><th scope="row" contenteditable="true" data-key="blue-hsr-layout::name">HSR Layout</th><td class="ty"><input type="checkbox" data-key="blue-hsr-layout::autx"></td><td class="ty"><input type="checkbox" data-key="blue-hsr-layout::bus"></td><td class="ty"><input type="checkbox" data-key="blue-hsr-layout::foot"></td><td class="ty"><input type="checkbox" data-key="blue-hsr-layout::cyc"></td><td class="ty"><input type="checkbox" data-key="blue-hsr-layout::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="blue-hsr-layout::lft"></td><td class="ty"><input type="checkbox" data-key="blue-hsr-layout::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="blue-hsr-layout" title="Delete row">&times;</button></td></tr>
+      </tbody></table></div>
+    <div class="rowtools"><button data-addrow="Blue Line">+ Add station</button></div>
+  </section>
+
+  <section class="tabpane" id="pane-pink" hidden role="tabpanel" hidden>
+    <div class="tablewrap"><table class="roads">
+      <thead><tr><th rowspan="2">Station</th><th colspan="5" class="grp">Multimodal Integration</th><th colspan="2" class="grp grp-start">Inside</th><th rowspan="2" class="rowdel">Delete</th></tr><tr><th class="ty" title="Autos &amp; taxis">AUTX</th><th class="ty" title="Buses">BUS</th><th class="ty" title="Footpaths">FOOT</th><th class="ty" title="Cycles">CYC</th><th class="ty" title="Cars &amp; bikes">CARBK</th><th class="ty grp-start" title="Lifts and escalators working">LFT</th><th class="ty" title="No step-free route from street to platform">NOSTEP</th></tr></thead>
+      <tbody>
+        <tr data-row="pink-dairy-circle"><th scope="row" contenteditable="true" data-key="pink-dairy-circle::name">Dairy Circle</th><td class="ty"><input type="checkbox" data-key="pink-dairy-circle::autx"></td><td class="ty"><input type="checkbox" data-key="pink-dairy-circle::bus"></td><td class="ty"><input type="checkbox" data-key="pink-dairy-circle::foot"></td><td class="ty"><input type="checkbox" data-key="pink-dairy-circle::cyc"></td><td class="ty"><input type="checkbox" data-key="pink-dairy-circle::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="pink-dairy-circle::lft"></td><td class="ty"><input type="checkbox" data-key="pink-dairy-circle::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-dairy-circle" title="Delete row">&times;</button></td></tr>
+        <tr data-row="pink-tavarekere"><th scope="row" contenteditable="true" data-key="pink-tavarekere::name">S G Palya</th><td class="ty"><input type="checkbox" data-key="pink-tavarekere::autx"></td><td class="ty"><input type="checkbox" data-key="pink-tavarekere::bus"></td><td class="ty"><input type="checkbox" data-key="pink-tavarekere::foot"></td><td class="ty"><input type="checkbox" data-key="pink-tavarekere::cyc"></td><td class="ty"><input type="checkbox" data-key="pink-tavarekere::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="pink-tavarekere::lft"></td><td class="ty"><input type="checkbox" data-key="pink-tavarekere::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-tavarekere" title="Delete row">&times;</button></td></tr>
+        <tr data-row="pink-jayadeva-hospital"><th scope="row" class="ic" title="Interchange with the Yellow Line" contenteditable="true" data-key="pink-jayadeva-hospital::name">Jayadeva Hospital</th><td class="ty"><input type="checkbox" data-key="pink-jayadeva-hospital::autx"></td><td class="ty"><input type="checkbox" data-key="pink-jayadeva-hospital::bus"></td><td class="ty"><input type="checkbox" data-key="pink-jayadeva-hospital::foot"></td><td class="ty"><input type="checkbox" data-key="pink-jayadeva-hospital::cyc"></td><td class="ty"><input type="checkbox" data-key="pink-jayadeva-hospital::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="pink-jayadeva-hospital::lft"></td><td class="ty"><input type="checkbox" data-key="pink-jayadeva-hospital::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-jayadeva-hospital" title="Delete row">&times;</button></td></tr>
+        <tr data-row="pink-jp-nagar-4th-phase"><th scope="row" class="ic" title="Interchange with the Orange Line" contenteditable="true" data-key="pink-jp-nagar-4th-phase::name">N S Palya - JP Nagar 4th Phase</th><td class="ty"><input type="checkbox" data-key="pink-jp-nagar-4th-phase::autx"></td><td class="ty"><input type="checkbox" data-key="pink-jp-nagar-4th-phase::bus"></td><td class="ty"><input type="checkbox" data-key="pink-jp-nagar-4th-phase::foot"></td><td class="ty"><input type="checkbox" data-key="pink-jp-nagar-4th-phase::cyc"></td><td class="ty"><input type="checkbox" data-key="pink-jp-nagar-4th-phase::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="pink-jp-nagar-4th-phase::lft"></td><td class="ty"><input type="checkbox" data-key="pink-jp-nagar-4th-phase::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-jp-nagar-4th-phase" title="Delete row">&times;</button></td></tr>
+        <tr data-row="pink-bilekahalli-iim-b"><th scope="row" contenteditable="true" data-key="pink-bilekahalli-iim-b::name">Bilekahalli IIM-B</th><td class="ty"><input type="checkbox" data-key="pink-bilekahalli-iim-b::autx"></td><td class="ty"><input type="checkbox" data-key="pink-bilekahalli-iim-b::bus"></td><td class="ty"><input type="checkbox" data-key="pink-bilekahalli-iim-b::foot"></td><td class="ty"><input type="checkbox" data-key="pink-bilekahalli-iim-b::cyc"></td><td class="ty"><input type="checkbox" data-key="pink-bilekahalli-iim-b::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="pink-bilekahalli-iim-b::lft"></td><td class="ty"><input type="checkbox" data-key="pink-bilekahalli-iim-b::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-bilekahalli-iim-b" title="Delete row">&times;</button></td></tr>
+        <tr data-row="pink-hulimavu"><th scope="row" contenteditable="true" data-key="pink-hulimavu::name">Hulimavu</th><td class="ty"><input type="checkbox" data-key="pink-hulimavu::autx"></td><td class="ty"><input type="checkbox" data-key="pink-hulimavu::bus"></td><td class="ty"><input type="checkbox" data-key="pink-hulimavu::foot"></td><td class="ty"><input type="checkbox" data-key="pink-hulimavu::cyc"></td><td class="ty"><input type="checkbox" data-key="pink-hulimavu::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="pink-hulimavu::lft"></td><td class="ty"><input type="checkbox" data-key="pink-hulimavu::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-hulimavu" title="Delete row">&times;</button></td></tr>
+        <tr data-row="pink-kalena-agrahara"><th scope="row" contenteditable="true" data-key="pink-kalena-agrahara::name">Kalena Agrahara</th><td class="ty"><input type="checkbox" data-key="pink-kalena-agrahara::autx"></td><td class="ty"><input type="checkbox" data-key="pink-kalena-agrahara::bus"></td><td class="ty"><input type="checkbox" data-key="pink-kalena-agrahara::foot"></td><td class="ty"><input type="checkbox" data-key="pink-kalena-agrahara::cyc"></td><td class="ty"><input type="checkbox" data-key="pink-kalena-agrahara::carbk"></td><td class="ty grp-start"><input type="checkbox" data-key="pink-kalena-agrahara::lft"></td><td class="ty"><input type="checkbox" data-key="pink-kalena-agrahara::nostep"></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-kalena-agrahara" title="Delete row">&times;</button></td></tr>
+      </tbody></table></div>
+    <div class="rowtools"><button data-addrow="Pink Line">+ Add station</button></div>
+  </section>
+
+
+
+
+<section class="tabpane" id="pane-manage" role="tabpanel" hidden>
+  <div class="rowtools"><button data-addstation="1">+ Add station</button></div>
+<div class="tablewrap"><table class="roads manage">
+    <thead><tr><th>Station</th><th>Line</th><th class="ic-h">Interchange</th><th>Location</th><th class="rowdel">Delete</th></tr></thead>
+    <tbody>
+      <tr data-row="green-national-college"><th scope="row" contenteditable="true" data-key="green-national-college::name">National College</th><td class="line"><select data-line="green-national-college"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-national-college::ic"></td><td class="loc"><span class="coords" data-key="green-national-college::coords" data-lat="12.950614" data-lon="77.573736" title="Geocoded — not checked on the ground"><span class="lat">12.950614</span><span class="lon">77.573736</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-national-college">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-national-college" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-lalbagh"><th scope="row" contenteditable="true" data-key="green-lalbagh::name">Lalbagh</th><td class="line"><select data-line="green-lalbagh"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-lalbagh::ic"></td><td class="loc"><span class="coords" data-key="green-lalbagh::coords" data-lat="12.946287" data-lon="77.580061" title="Geocoded — not checked on the ground"><span class="lat">12.946287</span><span class="lon">77.580061</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-lalbagh">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-lalbagh" title="Delete station">&times;</button></td></tr>
+      <tr data-row="pink-dairy-circle"><th scope="row" contenteditable="true" data-key="pink-dairy-circle::name">Dairy Circle</th><td class="line"><select data-line="pink-dairy-circle"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink" selected>Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="pink-dairy-circle::ic"></td><td class="loc"><span class="coords" data-key="pink-dairy-circle::coords" data-lat="12.940450" data-lon="77.602350" title="Geocoded — not checked on the ground"><span class="lat">12.940450</span><span class="lon">77.602350</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="pink-dairy-circle">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-dairy-circle" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-south-end-circle"><th scope="row" contenteditable="true" data-key="green-south-end-circle::name">South End Circle</th><td class="line"><select data-line="green-south-end-circle"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-south-end-circle::ic"></td><td class="loc"><span class="coords" data-key="green-south-end-circle::coords" data-lat="12.938321" data-lon="77.580075" title="Geocoded — not checked on the ground"><span class="lat">12.938321</span><span class="lon">77.580075</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-south-end-circle">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-south-end-circle" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-jayanagar"><th scope="row" contenteditable="true" data-key="green-jayanagar::name">Jayanagar</th><td class="line"><select data-line="green-jayanagar"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-jayanagar::ic"></td><td class="loc"><span class="coords" data-key="green-jayanagar::coords" data-lat="12.929456" data-lon="77.580287" title="Geocoded — not checked on the ground"><span class="lat">12.929456</span><span class="lon">77.580287</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-jayanagar">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-jayanagar" title="Delete station">&times;</button></td></tr>
+      <tr data-row="pink-tavarekere"><th scope="row" contenteditable="true" data-key="pink-tavarekere::name">S G Palya</th><td class="line"><select data-line="pink-tavarekere"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink" selected>Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="pink-tavarekere::ic"></td><td class="loc"><span class="coords" data-key="pink-tavarekere::coords" data-lat="12.929420" data-lon="77.600490" title="Geocoded — not checked on the ground"><span class="lat">12.929420</span><span class="lon">77.600490</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="pink-tavarekere">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-tavarekere" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-rv-road"><th scope="row" contenteditable="true" data-key="green-rv-road::name">RV Road</th><td class="line"><select data-line="green-rv-road"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-rv-road::ic" checked></td><td class="loc"><span class="coords" data-key="green-rv-road::coords" data-lat="12.921580" data-lon="77.580200" title="Geocoded — not checked on the ground"><span class="lat">12.921580</span><span class="lon">77.580200</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-rv-road">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-rv-road" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-rv-road"><th scope="row" contenteditable="true" data-key="yellow-rv-road::name">RV Road</th><td class="line"><select data-line="yellow-rv-road"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-rv-road::ic" checked></td><td class="loc"><span class="coords" data-key="yellow-rv-road::coords" data-lat="12.921580" data-lon="77.580200" title="Geocoded — not checked on the ground"><span class="lat">12.921580</span><span class="lon">77.580200</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-rv-road">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-rv-road" title="Delete station">&times;</button></td></tr>
+      <tr data-row="blue-ibbaluru"><th scope="row" contenteditable="true" data-key="blue-ibbaluru::name">Ibbaluru</th><td class="line"><select data-line="blue-ibbaluru"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue" selected>Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="blue-ibbaluru::ic"></td><td class="loc"><span class="coords" data-key="blue-ibbaluru::coords" data-lat="12.921349" data-lon="77.662842" title="Geocoded — not checked on the ground"><span class="lat">12.921349</span><span class="lon">77.662842</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="blue-ibbaluru">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="blue-ibbaluru" title="Delete station">&times;</button></td></tr>
+      <tr data-row="blue-agara"><th scope="row" contenteditable="true" data-key="blue-agara::name">Agara</th><td class="line"><select data-line="blue-agara"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue" selected>Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="blue-agara::ic"></td><td class="loc"><span class="coords" data-key="blue-agara::coords" data-lat="12.920530" data-lon="77.643590" title="Geocoded — not checked on the ground"><span class="lat">12.920530</span><span class="lon">77.643590</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="blue-agara">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="blue-agara" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-ragigudda"><th scope="row" contenteditable="true" data-key="yellow-ragigudda::name">Ragigudda</th><td class="line"><select data-line="yellow-ragigudda"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-ragigudda::ic"></td><td class="loc"><span class="coords" data-key="yellow-ragigudda::coords" data-lat="12.917110" data-lon="77.588370" title="Geocoded — not checked on the ground"><span class="lat">12.917110</span><span class="lon">77.588370</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-ragigudda">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-ragigudda" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-jayadeva-hospital"><th scope="row" contenteditable="true" data-key="yellow-jayadeva-hospital::name">Jayadeva Hospital</th><td class="line"><select data-line="yellow-jayadeva-hospital"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-jayadeva-hospital::ic" checked></td><td class="loc"><span class="coords" data-key="yellow-jayadeva-hospital::coords" data-lat="12.916730" data-lon="77.600090" title="Geocoded — not checked on the ground"><span class="lat">12.916730</span><span class="lon">77.600090</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-jayadeva-hospital">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-jayadeva-hospital" title="Delete station">&times;</button></td></tr>
+      <tr data-row="pink-jayadeva-hospital"><th scope="row" contenteditable="true" data-key="pink-jayadeva-hospital::name">Jayadeva Hospital</th><td class="line"><select data-line="pink-jayadeva-hospital"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink" selected>Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="pink-jayadeva-hospital::ic" checked></td><td class="loc"><span class="coords" data-key="pink-jayadeva-hospital::coords" data-lat="12.916730" data-lon="77.600090" title="Geocoded — not checked on the ground"><span class="lat">12.916730</span><span class="lon">77.600090</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="pink-jayadeva-hospital">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-jayadeva-hospital" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-btm-layout"><th scope="row" contenteditable="true" data-key="yellow-btm-layout::name">BTM Layout</th><td class="line"><select data-line="yellow-btm-layout"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-btm-layout::ic"></td><td class="loc"><span class="coords" data-key="yellow-btm-layout::coords" data-lat="12.916560" data-lon="77.608250" title="Geocoded — not checked on the ground"><span class="lat">12.916560</span><span class="lon">77.608250</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-btm-layout">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-btm-layout" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-central-silk-board"><th scope="row" contenteditable="true" data-key="yellow-central-silk-board::name">Central Silk Board</th><td class="line"><select data-line="yellow-central-silk-board"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-central-silk-board::ic" checked></td><td class="loc"><span class="coords" data-key="yellow-central-silk-board::coords" data-lat="12.916520" data-lon="77.620560" title="Geocoded — not checked on the ground"><span class="lat">12.916520</span><span class="lon">77.620560</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-central-silk-board">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-central-silk-board" title="Delete station">&times;</button></td></tr>
+      <tr data-row="blue-central-silk-board"><th scope="row" contenteditable="true" data-key="blue-central-silk-board::name">Central Silk Board</th><td class="line"><select data-line="blue-central-silk-board"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue" selected>Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="blue-central-silk-board::ic" checked></td><td class="loc"><span class="coords" data-key="blue-central-silk-board::coords" data-lat="12.916520" data-lon="77.620560" title="Geocoded — not checked on the ground"><span class="lat">12.916520</span><span class="lon">77.620560</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="blue-central-silk-board">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="blue-central-silk-board" title="Delete station">&times;</button></td></tr>
+      <tr data-row="blue-hsr-layout"><th scope="row" contenteditable="true" data-key="blue-hsr-layout::name">HSR Layout</th><td class="line"><select data-line="blue-hsr-layout"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue" selected>Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="blue-hsr-layout::ic"></td><td class="loc"><span class="coords" data-key="blue-hsr-layout::coords" data-lat="12.916490" data-lon="77.633040" title="Geocoded — not checked on the ground"><span class="lat">12.916490</span><span class="lon">77.633040</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="blue-hsr-layout">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="blue-hsr-layout" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-banashankari"><th scope="row" contenteditable="true" data-key="green-banashankari::name">Banashankari</th><td class="line"><select data-line="green-banashankari"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-banashankari::ic"></td><td class="loc"><span class="coords" data-key="green-banashankari::coords" data-lat="12.915539" data-lon="77.573629" title="Geocoded — not checked on the ground"><span class="lat">12.915539</span><span class="lon">77.573629</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-banashankari">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-banashankari" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-bommanahalli"><th scope="row" contenteditable="true" data-key="yellow-bommanahalli::name">Bommanahalli</th><td class="line"><select data-line="yellow-bommanahalli"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-bommanahalli::ic"></td><td class="loc"><span class="coords" data-key="yellow-bommanahalli::coords" data-lat="12.910660" data-lon="77.626570" title="Geocoded — not checked on the ground"><span class="lat">12.910660</span><span class="lon">77.626570</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-bommanahalli">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-bommanahalli" title="Delete station">&times;</button></td></tr>
+      <tr data-row="pink-jp-nagar-4th-phase"><th scope="row" contenteditable="true" data-key="pink-jp-nagar-4th-phase::name">N S Palya - JP Nagar 4th Phase</th><td class="line"><select data-line="pink-jp-nagar-4th-phase"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink" selected>Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="pink-jp-nagar-4th-phase::ic" checked></td><td class="loc"><span class="coords" data-key="pink-jp-nagar-4th-phase::coords" data-lat="12.909570" data-lon="77.600230" title="Geocoded — not checked on the ground"><span class="lat">12.909570</span><span class="lon">77.600230</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="pink-jp-nagar-4th-phase">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-jp-nagar-4th-phase" title="Delete station">&times;</button></td></tr>
+      <tr data-row="orange-jp-nagar-4th-phase"><th scope="row" contenteditable="true" data-key="orange-jp-nagar-4th-phase::name">N S Palya - JP Nagar 4th Phase</th><td class="line"><select data-line="orange-jp-nagar-4th-phase"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange" selected>Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="orange-jp-nagar-4th-phase::ic" checked></td><td class="loc"><span class="coords" data-key="orange-jp-nagar-4th-phase::coords" data-lat="12.909570" data-lon="77.600230" title="Geocoded — not checked on the ground"><span class="lat">12.909570</span><span class="lon">77.600230</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="orange-jp-nagar-4th-phase">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-jp-nagar-4th-phase" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-jaya-prakash-nagar"><th scope="row" contenteditable="true" data-key="green-jaya-prakash-nagar::name">Jaya Prakash Nagar</th><td class="line"><select data-line="green-jaya-prakash-nagar"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-jaya-prakash-nagar::ic" checked></td><td class="loc"><span class="coords" data-key="green-jaya-prakash-nagar::coords" data-lat="12.907423" data-lon="77.573179" title="Geocoded — not checked on the ground"><span class="lat">12.907423</span><span class="lon">77.573179</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-jaya-prakash-nagar">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-jaya-prakash-nagar" title="Delete station">&times;</button></td></tr>
+      <tr data-row="orange-jaya-prakash-nagar"><th scope="row" contenteditable="true" data-key="orange-jaya-prakash-nagar::name">Jaya Prakash Nagar</th><td class="line"><select data-line="orange-jaya-prakash-nagar"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange" selected>Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="orange-jaya-prakash-nagar::ic" checked></td><td class="loc"><span class="coords" data-key="orange-jaya-prakash-nagar::coords" data-lat="12.907423" data-lon="77.573179" title="Geocoded — not checked on the ground"><span class="lat">12.907423</span><span class="lon">77.573179</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="orange-jaya-prakash-nagar">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-jaya-prakash-nagar" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-hongasandra"><th scope="row" contenteditable="true" data-key="yellow-hongasandra::name">Hongasandra</th><td class="line"><select data-line="yellow-hongasandra"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-hongasandra::ic"></td><td class="loc"><span class="coords" data-key="yellow-hongasandra::coords" data-lat="12.901650" data-lon="77.632080" title="Geocoded — not checked on the ground"><span class="lat">12.901650</span><span class="lon">77.632080</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-hongasandra">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-hongasandra" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-yelachenahalli"><th scope="row" contenteditable="true" data-key="green-yelachenahalli::name">Yelachenahalli</th><td class="line"><select data-line="green-yelachenahalli"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-yelachenahalli::ic"></td><td class="loc"><span class="coords" data-key="green-yelachenahalli::coords" data-lat="12.895938" data-lon="77.570169" title="Geocoded — not checked on the ground"><span class="lat">12.895938</span><span class="lon">77.570169</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-yelachenahalli">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-yelachenahalli" title="Delete station">&times;</button></td></tr>
+      <tr data-row="pink-bilekahalli-iim-b"><th scope="row" contenteditable="true" data-key="pink-bilekahalli-iim-b::name">Bilekahalli IIM-B</th><td class="line"><select data-line="pink-bilekahalli-iim-b"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink" selected>Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="pink-bilekahalli-iim-b::ic"></td><td class="loc"><span class="coords" data-key="pink-bilekahalli-iim-b::coords" data-lat="12.895410" data-lon="77.599540" title="Geocoded — not checked on the ground"><span class="lat">12.895410</span><span class="lon">77.599540</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="pink-bilekahalli-iim-b">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-bilekahalli-iim-b" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-kudlu-gate"><th scope="row" contenteditable="true" data-key="yellow-kudlu-gate::name">Kudlu Gate</th><td class="line"><select data-line="yellow-kudlu-gate"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-kudlu-gate::ic"></td><td class="loc"><span class="coords" data-key="yellow-kudlu-gate::coords" data-lat="12.889920" data-lon="77.639290" title="Geocoded — not checked on the ground"><span class="lat">12.889920</span><span class="lon">77.639290</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-kudlu-gate">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-kudlu-gate" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-konanakunte-cross"><th scope="row" contenteditable="true" data-key="green-konanakunte-cross::name">Konanakunte Cross</th><td class="line"><select data-line="green-konanakunte-cross"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-konanakunte-cross::ic"></td><td class="loc"><span class="coords" data-key="green-konanakunte-cross::coords" data-lat="12.889000" data-lon="77.562641" title="Geocoded — not checked on the ground"><span class="lat">12.889000</span><span class="lon">77.562641</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-konanakunte-cross">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-konanakunte-cross" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-doddakallasandra"><th scope="row" contenteditable="true" data-key="green-doddakallasandra::name">Doddakallasandra</th><td class="line"><select data-line="green-doddakallasandra"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-doddakallasandra::ic"></td><td class="loc"><span class="coords" data-key="green-doddakallasandra::coords" data-lat="12.884686" data-lon="77.552751" title="Geocoded — not checked on the ground"><span class="lat">12.884686</span><span class="lon">77.552751</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-doddakallasandra">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-doddakallasandra" title="Delete station">&times;</button></td></tr>
+      <tr data-row="pink-hulimavu"><th scope="row" contenteditable="true" data-key="pink-hulimavu::name">Hulimavu</th><td class="line"><select data-line="pink-hulimavu"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink" selected>Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="pink-hulimavu::ic"></td><td class="loc"><span class="coords" data-key="pink-hulimavu::coords" data-lat="12.881080" data-lon="77.595790" title="Geocoded — not checked on the ground"><span class="lat">12.881080</span><span class="lon">77.595790</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="pink-hulimavu">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-hulimavu" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-singasandra"><th scope="row" contenteditable="true" data-key="yellow-singasandra::name">Singasandra</th><td class="line"><select data-line="yellow-singasandra"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-singasandra::ic"></td><td class="loc"><span class="coords" data-key="yellow-singasandra::coords" data-lat="12.880690" data-lon="77.644980" title="Geocoded — not checked on the ground"><span class="lat">12.880690</span><span class="lon">77.644980</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-singasandra">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-singasandra" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-vajarahalli"><th scope="row" contenteditable="true" data-key="green-vajarahalli::name">Vajarahalli</th><td class="line"><select data-line="green-vajarahalli"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-vajarahalli::ic"></td><td class="loc"><span class="coords" data-key="green-vajarahalli::coords" data-lat="12.877539" data-lon="77.544745" title="Geocoded — not checked on the ground"><span class="lat">12.877539</span><span class="lon">77.544745</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-vajarahalli">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-vajarahalli" title="Delete station">&times;</button></td></tr>
+      <tr data-row="pink-kalena-agrahara"><th scope="row" contenteditable="true" data-key="pink-kalena-agrahara::name">Kalena Agrahara</th><td class="line"><select data-line="pink-kalena-agrahara"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink" selected>Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="pink-kalena-agrahara::ic"></td><td class="loc"><span class="coords" data-key="pink-kalena-agrahara::coords" data-lat="12.871580" data-lon="77.593630" title="Geocoded — not checked on the ground"><span class="lat">12.871580</span><span class="lon">77.593630</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="pink-kalena-agrahara">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="pink-kalena-agrahara" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-thalaghattapura"><th scope="row" contenteditable="true" data-key="green-thalaghattapura::name">Thalaghattapura</th><td class="line"><select data-line="green-thalaghattapura"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-thalaghattapura::ic"></td><td class="loc"><span class="coords" data-key="green-thalaghattapura::coords" data-lat="12.871424" data-lon="77.538363" title="Geocoded — not checked on the ground"><span class="lat">12.871424</span><span class="lon">77.538363</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-thalaghattapura">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-thalaghattapura" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-hosa-road"><th scope="row" contenteditable="true" data-key="yellow-hosa-road::name">Hosa Road</th><td class="line"><select data-line="yellow-hosa-road"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-hosa-road::ic"></td><td class="loc"><span class="coords" data-key="yellow-hosa-road::coords" data-lat="12.870780" data-lon="77.652480" title="Geocoded — not checked on the ground"><span class="lat">12.870780</span><span class="lon">77.652480</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-hosa-road">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-hosa-road" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-beratena-agrahara"><th scope="row" contenteditable="true" data-key="yellow-beratena-agrahara::name">Beratena Agrahara</th><td class="line"><select data-line="yellow-beratena-agrahara"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-beratena-agrahara::ic"></td><td class="loc"><span class="coords" data-key="yellow-beratena-agrahara::coords" data-lat="12.863850" data-lon="77.657980" title="Geocoded — not checked on the ground"><span class="lat">12.863850</span><span class="lon">77.657980</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-beratena-agrahara">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-beratena-agrahara" title="Delete station">&times;</button></td></tr>
+      <tr data-row="green-silk-institute"><th scope="row" contenteditable="true" data-key="green-silk-institute::name">Silk Institute</th><td class="line"><select data-line="green-silk-institute"><option value="green" selected>Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="green-silk-institute::ic"></td><td class="loc"><span class="coords" data-key="green-silk-institute::coords" data-lat="12.861770" data-lon="77.529990" title="Geocoded — not checked on the ground"><span class="lat">12.861770</span><span class="lon">77.529990</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="green-silk-institute">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="green-silk-institute" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-infosys-foundation-konappana-agrahara"><th scope="row" contenteditable="true" data-key="yellow-infosys-foundation-konappana-agrahara::name">Infosys Foundation Konappana Agrahara</th><td class="line"><select data-line="yellow-infosys-foundation-konappana-agrahara"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-infosys-foundation-konappana-agrahara::ic"></td><td class="loc"><span class="coords" data-key="yellow-infosys-foundation-konappana-agrahara::coords" data-lat="12.856480" data-lon="77.663610" title="Geocoded — not checked on the ground"><span class="lat">12.856480</span><span class="lon">77.663610</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-infosys-foundation-konappana-agrahara">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-infosys-foundation-konappana-agrahara" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-electronic-city"><th scope="row" contenteditable="true" data-key="yellow-electronic-city::name">Electronic City</th><td class="line"><select data-line="yellow-electronic-city"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-electronic-city::ic" checked></td><td class="loc"><span class="coords" data-key="yellow-electronic-city::coords" data-lat="12.846490" data-lon="77.671120" title="Geocoded — not checked on the ground"><span class="lat">12.846490</span><span class="lon">77.671120</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-electronic-city">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-electronic-city" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-huskur-road"><th scope="row" contenteditable="true" data-key="yellow-huskur-road::name">Huskur Road</th><td class="line"><select data-line="yellow-huskur-road"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-huskur-road::ic"></td><td class="loc"><span class="coords" data-key="yellow-huskur-road::coords" data-lat="12.839010" data-lon="77.677540" title="Geocoded — not checked on the ground"><span class="lat">12.839010</span><span class="lon">77.677540</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-huskur-road">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-huskur-road" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-biocon-hebbagodi"><th scope="row" contenteditable="true" data-key="yellow-biocon-hebbagodi::name">Biocon Hebbagodi</th><td class="line"><select data-line="yellow-biocon-hebbagodi"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-biocon-hebbagodi::ic"></td><td class="loc"><span class="coords" data-key="yellow-biocon-hebbagodi::coords" data-lat="12.829090" data-lon="77.681330" title="Geocoded — not checked on the ground"><span class="lat">12.829090</span><span class="lon">77.681330</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-biocon-hebbagodi">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-biocon-hebbagodi" title="Delete station">&times;</button></td></tr>
+      <tr data-row="yellow-delta-electronics-bommasandra"><th scope="row" contenteditable="true" data-key="yellow-delta-electronics-bommasandra::name">Delta Electronics Bommasandra</th><td class="line"><select data-line="yellow-delta-electronics-bommasandra"><option value="green">Green</option><option value="yellow" selected>Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange">Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="yellow-delta-electronics-bommasandra::ic" checked></td><td class="loc"><span class="coords" data-key="yellow-delta-electronics-bommasandra::coords" data-lat="12.819330" data-lon="77.688340" title="Geocoded — not checked on the ground"><span class="lat">12.819330</span><span class="lon">77.688340</span></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="yellow-delta-electronics-bommasandra">change</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="yellow-delta-electronics-bommasandra" title="Delete station">&times;</button></td></tr>
+      <tr data-row="orange-dwarka-nagar"><th scope="row" contenteditable="true" data-key="orange-dwarka-nagar::name">Dwarka Nagar</th><td class="line"><select data-line="orange-dwarka-nagar"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange" selected>Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="orange-dwarka-nagar::ic"></td><td class="loc"><span class="coords" data-key="orange-dwarka-nagar::coords"></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="orange-dwarka-nagar">click to add</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-dwarka-nagar" title="Delete station">&times;</button></td></tr>
+      <tr data-row="orange-hosakerahalli"><th scope="row" contenteditable="true" data-key="orange-hosakerahalli::name">Hosakerahalli</th><td class="line"><select data-line="orange-hosakerahalli"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange" selected>Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="orange-hosakerahalli::ic"></td><td class="loc"><span class="coords" data-key="orange-hosakerahalli::coords"></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="orange-hosakerahalli">click to add</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-hosakerahalli" title="Delete station">&times;</button></td></tr>
+      <tr data-row="orange-kamakya-bus-depot"><th scope="row" contenteditable="true" data-key="orange-kamakya-bus-depot::name">Kamakya Bus Depot</th><td class="line"><select data-line="orange-kamakya-bus-depot"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange" selected>Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="orange-kamakya-bus-depot::ic"></td><td class="loc"><span class="coords" data-key="orange-kamakya-bus-depot::coords"></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="orange-kamakya-bus-depot">click to add</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-kamakya-bus-depot" title="Delete station">&times;</button></td></tr>
+      <tr data-row="orange-kadirenahalli"><th scope="row" contenteditable="true" data-key="orange-kadirenahalli::name">Kadirenahalli</th><td class="line"><select data-line="orange-kadirenahalli"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange" selected>Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="orange-kadirenahalli::ic"></td><td class="loc"><span class="coords" data-key="orange-kadirenahalli::coords"></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="orange-kadirenahalli">click to add</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-kadirenahalli" title="Delete station">&times;</button></td></tr>
+      <tr data-row="orange-jp-nagar-5th-phase"><th scope="row" contenteditable="true" data-key="orange-jp-nagar-5th-phase::name">JP Nagar 5th Phase</th><td class="line"><select data-line="orange-jp-nagar-5th-phase"><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="orange" selected>Orange</option></select></td><td class="ic-cell"><input type="checkbox" data-key="orange-jp-nagar-5th-phase::ic"></td><td class="loc"><span class="coords" data-key="orange-jp-nagar-5th-phase::coords"></span><a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="orange-jp-nagar-5th-phase">click to add</a><input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden></td><td class="rowdel"><button class="rowdel__btn" data-delrow="orange-jp-nagar-5th-phase" title="Delete station">&times;</button></td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="tabpane" id="pane-map" role="tabpanel" hidden>
+  <div class="roadmap" id="metromap"></div>
+<div class="tablewrap"><table class="roads"><thead><tr><th>Station</th><th>Latitude, longitude</th></tr></thead>
+    <tbody>
+      <tr><td>N S Palya - JP Nagar 4th Phase</td><td class="coord">12.909570, 77.600230</td></tr>
+      <tr><td>Jaya Prakash Nagar</td><td class="coord">12.907423, 77.573179</td></tr>
+      <tr><td>National College</td><td class="coord">12.950614, 77.573736</td></tr>
+      <tr><td>Lalbagh</td><td class="coord">12.946287, 77.580061</td></tr>
+      <tr><td>South End Circle</td><td class="coord">12.938321, 77.580075</td></tr>
+      <tr><td>Jayanagar</td><td class="coord">12.929456, 77.580287</td></tr>
+      <tr><td>RV Road</td><td class="coord">12.921580, 77.580200</td></tr>
+      <tr><td>Banashankari</td><td class="coord">12.915539, 77.573629</td></tr>
+      <tr><td>Yelachenahalli</td><td class="coord">12.895938, 77.570169</td></tr>
+      <tr><td>Konanakunte Cross</td><td class="coord">12.889000, 77.562641</td></tr>
+      <tr><td>Doddakallasandra</td><td class="coord">12.884686, 77.552751</td></tr>
+      <tr><td>Vajarahalli</td><td class="coord">12.877539, 77.544745</td></tr>
+      <tr><td>Thalaghattapura</td><td class="coord">12.871424, 77.538363</td></tr>
+      <tr><td>Silk Institute</td><td class="coord">12.861770, 77.529990</td></tr>
+      <tr><td>Ragigudda</td><td class="coord">12.917110, 77.588370</td></tr>
+      <tr><td>Jayadeva Hospital</td><td class="coord">12.916730, 77.600090</td></tr>
+      <tr><td>BTM Layout</td><td class="coord">12.916560, 77.608250</td></tr>
+      <tr><td>Central Silk Board</td><td class="coord">12.916520, 77.620560</td></tr>
+      <tr><td>Bommanahalli</td><td class="coord">12.910660, 77.626570</td></tr>
+      <tr><td>Hongasandra</td><td class="coord">12.901650, 77.632080</td></tr>
+      <tr><td>Kudlu Gate</td><td class="coord">12.889920, 77.639290</td></tr>
+      <tr><td>Singasandra</td><td class="coord">12.880690, 77.644980</td></tr>
+      <tr><td>Hosa Road</td><td class="coord">12.870780, 77.652480</td></tr>
+      <tr><td>Beratena Agrahara</td><td class="coord">12.863850, 77.657980</td></tr>
+      <tr><td>Infosys Foundation Konappana Agrahara</td><td class="coord">12.856480, 77.663610</td></tr>
+      <tr><td>Electronic City</td><td class="coord">12.846490, 77.671120</td></tr>
+      <tr><td>Huskur Road</td><td class="coord">12.839010, 77.677540</td></tr>
+      <tr><td>Biocon Hebbagodi</td><td class="coord">12.829090, 77.681330</td></tr>
+      <tr><td>Delta Electronics Bommasandra</td><td class="coord">12.819330, 77.688340</td></tr>
+      <tr><td>Ibbaluru</td><td class="coord">12.921349, 77.662842</td></tr>
+      <tr><td>Agara</td><td class="coord">12.920530, 77.643590</td></tr>
+      <tr><td>HSR Layout</td><td class="coord">12.916490, 77.633040</td></tr>
+      <tr><td>Dairy Circle</td><td class="coord">12.940450, 77.602350</td></tr>
+      <tr><td>S G Palya</td><td class="coord">12.929420, 77.600490</td></tr>
+      <tr><td>Bilekahalli IIM-B</td><td class="coord">12.895410, 77.599540</td></tr>
+      <tr><td>Hulimavu</td><td class="coord">12.881080, 77.595790</td></tr>
+      <tr><td>Kalena Agrahara</td><td class="coord">12.871580, 77.593630</td></tr>
+    </tbody></table></div>
+</section>
+
+<div class="lg-overlay" id="lg-overlay" role="dialog" aria-modal="true" aria-labelledby="lg-title">
+  <div class="lg-box">
+    <div class="lg-head">
+      <span class="lg-title" id="lg-title">Legend</span>
+      <button class="lg-close" id="lg-close" aria-label="Close">&times;</button>
+    </div>
+    <p class="lg-sub">Five checks around the station and two inside it. A tick means the connection exists at
+    that station; an empty box means it does not, or has not been surveyed yet.</p>
+    <div class="lg-grid">
+      <div class="lg-k">AUTX</div><div class="lg-v">Autos and taxis available at the station</div>
+      <div class="lg-k">BUS</div><div class="lg-v">Bus stop or terminus within reach</div>
+      <div class="lg-k">FOOT</div><div class="lg-v">Walkable footpath to and from the station</div>
+      <div class="lg-k">CYC</div><div class="lg-v">Cycle parking or cycle-share dock in place</div>
+      <div class="lg-k">CARBK</div><div class="lg-v">Parking for private vehicles in place</div>
+      <div class="lg-k">LFT</div><div class="lg-v">Lifts and escalators working</div>
+      <div class="lg-k">NOSTEP</div><div class="lg-v">Step-free route from street to platform</div>
+    </div>
+    <p class="lg-note">Stations are grouped by line, so a station that serves two lines appears under
+    both. Ticking a box records the observation in this browser; Create JSON exports it.</p>
+  </div>
+</div>
+
+<div class="xpanel" id="xpanel" hidden>
+  <div class="xpanel__box">
+    <div class="xpanel__head">
+      <span>Your edits &mdash; copy the text below</span>
+      <button class="tb" id="xp-close">Close</button>
+    </div>
+    <textarea id="xp-text" spellcheck="false"></textarea>
+    <div class="xpanel__foot">
+      <button class="tb" id="xp-copy">Copy</button>
+      <button class="tb" id="xp-dl">Download .json</button>
+      <span class="xpanel__msg" id="xp-msg"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY='metro-v1';
+  var DELKEY=KEY+'-deleted';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  var deleted=[];try{deleted=JSON.parse(localStorage.getItem(DELKEY)||'[]');}catch(e){}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));status();}catch(e){}}
+  function saveDeleted(){try{localStorage.setItem(DELKEY,JSON.stringify(deleted));}catch(e){}}
+  function status(){var n=Object.keys(saved).length;var t=n?(n+' edit'+(n>1?'s':'')+' saved'):'';if(deleted.length)t+=(t?' \u00b7 ':'')+deleted.length+' deleted';var el=document.getElementById('tb-status');if(el)el.textContent=t;}
+  function wire(c){
+    var k=c.getAttribute('data-key');if(c.disabled)return;
+    if(c.tagName==='INPUT'){if(saved[k]!==undefined)c.checked=!!saved[k];c.addEventListener('change',function(){saved[k]=this.checked;persist();});return;}
+    if(saved[k]!==undefined)c.textContent=saved[k];
+    c.addEventListener('input',function(){if(this.textContent.trim()==='')this.innerHTML='';saved[this.getAttribute('data-key')]=this.textContent;persist();});
+    c.addEventListener('blur',function(){saved[this.getAttribute('data-key')]=this.textContent;persist();});
+  }
+  function wireAll(){var c=document.querySelectorAll('[data-key]');for(var i=0;i<c.length;i++)wire(c[i]);}
+  window.__wireAll=wireAll;
+  function applyDeleted(){document.querySelectorAll('tr[data-row]').forEach(function(tr){if(deleted.indexOf(tr.getAttribute('data-row'))>=0)tr.remove();});}
+  wireAll();applyDeleted();status();
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-delrow]');if(!b)return;
+    var slug=b.getAttribute('data-delrow');
+    /* a confirm() dialog is suppressed in some preview surfaces, so the first
+       click arms the button and the second, within four seconds, deletes */
+    if(!b._armed){
+      document.querySelectorAll('[data-delrow].armed').forEach(function(x){x._armed=false;x.classList.remove('armed');});
+      b._armed=true;b.classList.add('armed');b.title='Click again to delete';
+      setTimeout(function(){if(b._armed){b._armed=false;b.classList.remove('armed');b.title='Delete row';}},4000);
+      return;
+    }
+    if(deleted.indexOf(slug)<0)deleted.push(slug);saveDeleted();
+    document.querySelectorAll('tr[data-row="'+slug+'"]').forEach(function(tr){tr.remove();});
+    Object.keys(saved).forEach(function(k){if(k.indexOf(slug+'::')===0)delete saved[k];});
+    persist();
+  });
+  document.getElementById('tb-export').addEventListener('click',function(){
+    var p={file:'metro.html',key:KEY,exported_at:new Date().toISOString(),cells:saved,deleted:deleted};
+    var ta=document.getElementById('xp-text');ta.value=JSON.stringify(p,null,2);
+    document.getElementById('xpanel').hidden=false;document.getElementById('xp-msg').textContent='';ta.focus();ta.select();
+  });
+  document.getElementById('xp-close').addEventListener('click',function(){document.getElementById('xpanel').hidden=true;});
+  document.getElementById('xp-copy').addEventListener('click',function(){
+    var ta=document.getElementById('xp-text'),msg=document.getElementById('xp-msg');ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){msg.textContent='Copied';},function(){msg.textContent=ok?'Copied':'Press Ctrl+C to copy';});}
+    else{msg.textContent=ok?'Copied':'Press Ctrl+C to copy';}
+  });
+  document.getElementById('xp-dl').addEventListener('click',function(){
+    var msg=document.getElementById('xp-msg');
+    try{var b=new Blob([document.getElementById('xp-text').value],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='metro-edits.json';
+      document.body.appendChild(a);a.click();a.remove();msg.textContent='Downloaded';
+    }catch(e){msg.textContent='Download blocked - use Copy';}
+  });
+  document.querySelectorAll('[data-addrow]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.closest('.rowtools').previousElementSibling.querySelector('table');
+      var id='row-'+Date.now();
+      var tr=document.createElement('tr');tr.setAttribute('data-row',id);
+      var h=document.createElement('th');h.scope='row';h.setAttribute('contenteditable','true');h.setAttribute('data-key',id+'::name');h.textContent='[new station]';tr.appendChild(h);
+      ['autx','bus','foot','cyc','carbk'].forEach(function(k){var td=document.createElement('td');td.className='ty';var inp=document.createElement('input');inp.type='checkbox';inp.setAttribute('data-key',id+'::'+k);td.appendChild(inp);tr.appendChild(td);});
+      var del=document.createElement('td');del.className='rowdel';del.innerHTML='<button class="rowdel__btn" data-delrow="'+id+'" title="Delete row">&times;</button>';tr.appendChild(del);
+      t.querySelector('tbody').appendChild(tr);wireAll();h.focus();
+    });
+  });
+})();
+
+  /* ---- one row per station on the manage tab ----
+     A station that serves two lines has a record on each line. On the line tabs
+     that is correct. On the manage tab it read as the same station entered
+     twice, so the first record is shown, the lines are listed in its Line cell,
+     and every edit is mirrored to the other records of that station. */
+  function stationGroups(){
+    var pane=document.getElementById('pane-manage'); if(!pane)return {};
+    var rows=[].slice.call(pane.querySelectorAll('tr[data-row]'));
+    var g={};
+    rows.forEach(function(tr){
+      var n=tr.querySelector('th[data-key$="::name"]'); if(!n)return;
+      var k=n.textContent.trim(); if(!k)return;
+      (g[k]=g[k]||[]).push(tr);
+    });
+    return g;
+  }
+  function keyIn(tr,field){var el=tr.querySelector('[data-key$="::'+field+'"]');return el?el.getAttribute('data-key'):null;}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+  function mergeStations(){
+    var g=stationGroups();
+    Object.keys(g).forEach(function(name){
+      var rows=g[name]; if(rows.length<2)return;
+      var keep=rows[0], rest=rows.slice(1);
+      var lines=rows.map(function(tr){var s=tr.querySelector('select[data-line]');return s?s.value:'green';});
+      var cell=keep.querySelector('td.line');
+      if(cell&&!cell.querySelector('.linelist')){
+        cell.innerHTML='<span class="linelist" data-lines="'+lines.join(' ')+'">'+lines.map(cap).join(', ')+'</span>';
+      }
+      rest.forEach(function(tr){tr.hidden=true;tr.classList.add('station-dup');});
+      /* name */
+      var nm=keep.querySelector('th[data-key$="::name"]');
+      if(nm&&!nm.__mirror){
+        nm.__mirror=true;
+        var sibs=rest.map(function(tr){return keyIn(tr,'name');}).filter(Boolean);
+        var push=function(){var v=nm.textContent;sibs.forEach(function(k){saved[k]=v;});persist();};
+        nm.addEventListener('input',push);nm.addEventListener('blur',push);
+      }
+      /* interchange */
+      var ic=keep.querySelector('input[data-key$="::ic"]');
+      if(ic&&!ic.__mirror){
+        ic.__mirror=true;
+        var sibs2=rest.map(function(tr){return keyIn(tr,'ic');}).filter(Boolean);
+        ic.addEventListener('change',function(){sibs2.forEach(function(k){saved[k]=ic.checked;});persist();});
+      }
+      /* delete: the whole station goes, not one line of it */
+      var del=keep.querySelector('[data-delrow]');
+      if(del&&!del.__mirror){
+        del.__mirror=true;
+        var slugs=rest.map(function(tr){return tr.getAttribute('data-row');});
+        del.addEventListener('click',function(){slugs.forEach(function(s){if(deleted.indexOf(s)<0)deleted.push(s);});persist();status();});
+      }
+    });
+  }
+  mergeStations();
+</script>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on');
+      document.querySelectorAll('.tabpane').forEach(function(p){p.hidden=true;});
+      var pane=document.getElementById('pane-'+t.getAttribute('data-tab'));
+      if(pane)pane.hidden=false;
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var ov=document.getElementById('lg-overlay'), open=document.getElementById('legend-open');
+  function show(e){ if(e) e.preventDefault(); ov.classList.add('open'); document.getElementById('lg-close').focus(); }
+  function hide(){ ov.classList.remove('open'); }
+  open.addEventListener('click', show);
+  document.getElementById('lg-close').addEventListener('click', hide);
+  ov.addEventListener('click', function(e){ if(e.target===ov) hide(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') hide(); });
+})();
+</script>
+
+<script>
+(function(){
+  var KEY='metro-v1';
+  function setCell(k,v){var o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+    o[k]=v;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  var LINES=[['green','Green'],['yellow','Yellow'],['pink','Pink'],['blue','Blue'],['orange','Orange']];
+  var CHECKS=['autx','bus','foot','cyc','carbk','lft','nostep'];
+
+  function paneRow(slug){return document.querySelector('.tabpane tr[data-row="'+slug+'"]');}
+  function markInterchange(slug,on){
+    var tr=paneRow(slug); if(!tr)return;
+    var th=tr.querySelector('th'); if(!th)return;
+    th.classList.toggle('ic',on);
+    if(on){th.title='Interchange station';}else{th.removeAttribute('title');}
+  }
+
+  /* ---- location: the link opens a map, the box takes lat/lon ---- */
+  function setLocation(td,la,lo){
+    var span=td.querySelector('.coords'); if(!span)return;
+    span.innerHTML='<span class="lat">'+la+'</span><span class="lon">'+lo+'</span>';
+    span.setAttribute('data-lat',la); span.setAttribute('data-lon',lo);
+    var a=td.querySelector('.locadd'); if(a)a.textContent='change';
+    var inp=td.querySelector('.locin'); if(inp){inp.hidden=true;inp.value='';}
+  }
+  function parse(txt){
+    var m=String(txt).match(/(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)/);
+    return m?[m[1],m[2]]:null;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.locadd'); if(!a)return;
+    var td=a.closest('td.loc'); var inp=td&&td.querySelector('.locin');
+    if(inp){inp.hidden=false;inp.focus();}   /* the link itself still opens maps.google.com */
+  });
+  document.addEventListener('keydown',function(e){
+    var inp=e.target.closest&&e.target.closest('.locin'); if(!inp)return;
+    if(e.key==='Enter'){e.preventDefault();
+      var ll=parse(inp.value); if(!ll)return;
+      var td=inp.closest('td.loc'), slug=td.getAttribute('data-key').replace('::coords','');
+      setLocation(td,ll[0],ll[1]); setCell(slug+'::coords',ll[0]+', '+ll[1]);
+    } else if(e.key==='Escape'){inp.hidden=true;inp.value='';}
+  });
+
+  /* ---- line: moving a station between lines ---- */
+  document.addEventListener('change',function(e){
+    var sel=e.target.closest&&e.target.closest('select[data-line]'); if(!sel)return;
+    var slug=sel.getAttribute('data-line'), tr=sel.closest('tr');
+    setCell(slug+'::line',sel.value);
+    var pane=document.getElementById('pane-'+sel.value), row=paneRow(slug);
+    if(pane&&row){pane.querySelector('tbody').appendChild(row);}
+  });
+
+  /* ---- interchange flag shows on the line panes too ---- */
+  document.addEventListener('change',function(e){
+    var cb=e.target.closest&&e.target.closest('input[data-key$="::ic"]'); if(!cb)return;
+    markInterchange(cb.getAttribute('data-key').replace('::ic',''),cb.checked);
+  });
+
+  /* ---- add a station ---- */
+  function buildPaneRow(slug,name,line){
+    var tr=document.createElement('tr'); tr.setAttribute('data-row',slug);
+    var th=document.createElement('th'); th.scope='row';
+    th.setAttribute('contenteditable','true'); th.setAttribute('data-key',slug+'::name');
+    th.setAttribute('data-ph','[new station]'); tr.appendChild(th);
+    CHECKS.forEach(function(k){
+      var td=document.createElement('td'); td.className='ty';
+      var i=document.createElement('input'); i.type='checkbox'; i.setAttribute('data-key',slug+'::'+k);
+      td.appendChild(i); tr.appendChild(td);
+    });
+    var del=document.createElement('td'); del.className='rowdel';
+    del.innerHTML='<button class="rowdel__btn" data-delrow="'+slug+'" title="Delete row">&times;</button>';
+    tr.appendChild(del);
+    return tr;
+  }
+  function buildManageRow(slug,name,line){
+    var tr=document.createElement('tr'); tr.setAttribute('data-row',slug);
+    var th=document.createElement('th'); th.scope='row';
+    th.setAttribute('contenteditable','true'); th.setAttribute('data-key',slug+'::name');
+    th.setAttribute('data-ph','[new station]'); tr.appendChild(th);
+    var opt=LINES.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===line?' selected':'')+'>'+l[1]+'</option>';}).join('');
+    var ln=document.createElement('td'); ln.className='line';
+    ln.innerHTML='<select data-line="'+slug+'">'+opt+'</select>'; tr.appendChild(ln);
+    var ic=document.createElement('td'); ic.className='ic-cell';
+    ic.innerHTML='<input type="checkbox" data-key="'+slug+'::ic">'; tr.appendChild(ic);
+    var loc=document.createElement('td'); loc.className='loc'; loc.setAttribute('data-key',slug+'::coords');
+    loc.innerHTML='<span class="coords" data-key="'+slug+'::coords"></span>'+
+      '<a class="locadd" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-loc="'+slug+'">click to add</a>'+
+      '<input class="locin" type="text" placeholder="lat, lon" aria-label="Latitude and longitude" hidden>';
+    tr.appendChild(loc);
+    var del=document.createElement('td'); del.className='rowdel';
+    del.innerHTML='<button class="rowdel__btn" data-delrow="'+slug+'" title="Delete station">&times;</button>';
+    tr.appendChild(del);
+    return tr;
+  }
+  document.querySelectorAll('[data-addstation]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var active=document.querySelector('.tab.on');
+      var line=(active&&active.getAttribute('data-tab')!=='manage')?active.getAttribute('data-tab'):'green';
+      var slug='stn-'+Date.now();
+      var pane=document.getElementById('pane-'+line);
+      var prow=buildPaneRow(slug,'',line);
+      pane.querySelector('tbody').appendChild(prow);
+      var mrow=buildManageRow(slug,'',line);
+      document.querySelector('#pane-manage tbody').appendChild(mrow);
+      if(window.__wireAll)window.__wireAll();
+      var th=mrow.querySelector('th'); if(th)th.focus();
+    });
+  });
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var PTS=[["National College", 12.950614, 77.573736, "green"], ["Lalbagh", 12.946287, 77.580061, "green"], ["South End Circle", 12.938321, 77.580075, "green"], ["Jayanagar", 12.929456, 77.580287, "green"], ["RV Road", 12.92158, 77.5802, "black"], ["Banashankari", 12.915539, 77.573629, "green"], ["Jaya Prakash Nagar", 12.907423, 77.573179, "black"], ["Yelachenahalli", 12.895938, 77.570169, "green"], ["Konanakunte Cross", 12.889, 77.562641, "green"], ["Doddakallasandra", 12.884686, 77.552751, "green"], ["Vajarahalli", 12.877539, 77.544745, "green"], ["Thalaghattapura", 12.871424, 77.538363, "green"], ["Silk Institute", 12.86177, 77.52999, "green"], ["Ragigudda", 12.91711, 77.58837, "yellow"], ["Jayadeva Hospital", 12.91673, 77.60009, "black"], ["BTM Layout", 12.91656, 77.60825, "yellow"], ["Central Silk Board", 12.91652, 77.62056, "black"], ["Bommanahalli", 12.91066, 77.62657, "yellow"], ["Hongasandra", 12.90165, 77.63208, "yellow"], ["Kudlu Gate", 12.88992, 77.63929, "yellow"], ["Singasandra", 12.88069, 77.64498, "yellow"], ["Hosa Road", 12.87078, 77.65248, "yellow"], ["Beratena Agrahara", 12.86385, 77.65798, "yellow"], ["Infosys Foundation Konappana Agrahara", 12.85648, 77.66361, "yellow"], ["Electronic City", 12.84649, 77.67112, "yellow"], ["Huskur Road", 12.83901, 77.67754, "yellow"], ["Biocon Hebbagodi", 12.82909, 77.68133, "yellow"], ["Delta Electronics Bommasandra", 12.81933, 77.68834, "yellow"], ["Dairy Circle", 12.94045, 77.60235, "pink"], ["S G Palya", 12.92942, 77.60049, "pink"], ["N S Palya - JP Nagar 4th Phase", 12.90957, 77.60023, "black"], ["Bilekahalli IIM-B", 12.89541, 77.59954, "pink"], ["Hulimavu", 12.88108, 77.59579, "pink"], ["Kalena Agrahara", 12.87158, 77.59363, "pink"], ["Ibbaluru", 12.921349, 77.662842, "blue"], ["Agara", 12.92053, 77.64359, "blue"], ["HSR Layout", 12.91649, 77.63304, "blue"]];
+  var map=null;
+  function initMap(){
+    var box=document.getElementById("metromap"); if(!box||map)return;
+    if(typeof L==="undefined"){box.innerHTML='<div class="fallback">The map could not load \u2014 it needs a connection to unpkg.com and to map tiles.<br>The coordinates are listed in the table below.</div>';return;}
+    map=L.map(box,{scrollWheelZoom:false});
+    var esriSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri, Maxar, Earthstar Geographics'});
+  var esriStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
+  var osmStreet=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
+  esriStreet.addTo(map);
+  L.control.layers({'Satellite (Esri)':esriSat,'Street map (Esri)':esriStreet,'Street map (OpenStreetMap)':osmStreet},{},{position:'topright',collapsed:false}).addTo(map);
+  var __te=0;
+  esriStreet.on('tileerror',function(){ if(++__te===4 && map.hasLayer(esriStreet)){ map.removeLayer(esriStreet); osmStreet.addTo(map); } });
+  
+    var pts=[];
+    var LINE={green:"#2E8B57",yellow:"#E0B32B",pink:"#E0559A",blue:"#2D6FB8",orange:"#E07B2B",black:"#111"};
+    function icon(colour){
+      return L.divIcon({className:"m-wrap",iconSize:[13,13],iconAnchor:[6,6],popupAnchor:[0,-8],
+        html:'<span class="m-pin" style="background:'+colour+'"></span>'});
+    }
+    PTS.forEach(function(p){ var mk=L.marker([p[1],p[2]],{icon:icon(LINE[p[3]]||LINE.black)}).addTo(map);
+      mk.bindPopup("<b>"+p[0]+"</b><br>"+p[1].toFixed(6)+", "+p[2].toFixed(6));
+      mk.bindTooltip(p[0],{direction:"top",offset:[0,-10]}); pts.push([p[1],p[2]]); });
+    map.invalidateSize(); map.fitBounds(pts,{padding:[40,40]});
+    setTimeout(function(){map.invalidateSize(); map.fitBounds(pts,{padding:[40,40]});},80);
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest(".tab"); if(!b)return;
+    if(b.getAttribute("data-tab")==="map") setTimeout(initMap,30);
+  });
+})();
+</script>
+<script>
+/* the Create JSON pill shows only on tabs that can actually be edited */
+(function(){
+  function editablePanel(){
+    var p=document.querySelector('.tabpanel:not([hidden])')||document.querySelector('.tabpane:not([hidden])');
+    return p;
+  }
+  function hasEdit(p){
+    if(!p) return false;
+    return !!(p.querySelector('[contenteditable][data-key], button[data-key], .imp[data-key], input[data-key], select[data-key]'));
+  }
+  function sync(){
+    var p=editablePanel(), ed=hasEdit(p);
+    var bar=document.querySelector('.exportbar'), tl=document.querySelector('.toolbar');
+    if(bar)bar.style.display=ed?'':'none';
+    if(tl)tl.style.display=ed?'':'none';
+  }
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',sync);});
+  sync();
+})();
+</script>
+<script src="../../../../shared-footer-city.js"></script>
+</body>
+</html>

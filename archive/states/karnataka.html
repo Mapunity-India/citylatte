@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karnataka — India District Development Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--font-display:'Instrument Serif',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;--bg: #faf9f7;--surface:#fff;--surface-warm:#f5f0ec;--border:rgba(0,0,0,.09);--border-bright:rgba(0,0,0,.18);--text:#1c1917;--text-dim:#78716c;--text-bright:#0c0a09;--accent:#c2410c;--accent-dim:rgba(194,65,12,.09);--sage:#65a30d;--sage-dim:rgba(101,163,13,.1);--amber:#d97706;--amber-dim:rgba(217,119,6,.1);--red:#dc2626;--max-w:1190px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;overflow-wrap:break-word}.page{max-width:var(--max-w);margin:0 auto;padding:0 24px 80px}
+.hero{padding:20px 0 14px;border-bottom:1px solid rgba(0,0,0,0.16);margin-bottom:20px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px}.hero__logo{width:130px;height:auto;margin:0;mix-blend-mode:multiply;flex-shrink:0}.hero__text{min-width:0}@media(max-width:640px){.hero{flex-direction:column-reverse;align-items:flex-start;gap:12px}.hero__logo{width:88px}}/* no tint behind the hero: the page background shows through */
+.hero::before{content:none !important}
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:6px}.hero__title{font-family:var(--font-display);font-size:clamp(28px,4vw,40px);font-weight:400;line-height:1.05;letter-spacing:-.5px;color:var(--text-bright);margin-bottom:2px}.hero__sub{font-family:var(--font-display);font-style:italic;font-size:15px;color:var(--text-dim);margin-bottom:0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:40px}.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 18px}.kpi--hero{background:linear-gradient(135deg,var(--surface) 92%,var(--accent-dim));border-color:rgba(194,65,12,.25)}.kpi__value{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--text-bright)}.kpi__value small{font-size:18px;font-weight:500}.kpi__label{font-family:var(--font-mono);font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-dim);margin-top:7px}.kpi__delta{font-family:var(--font-mono);font-size:11px;margin-top:4px;color:var(--text-dim)}
+.section{margin-bottom:32px}.section-label{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:6px}.section-label::before{content:'';width:9px;height:9px;border-radius:50%;background:currentColor;flex-shrink:0}.section-title{font-family:var(--font-display);font-size:22px;font-weight:400;color:var(--text-bright);margin-bottom:4px;letter-spacing:-.3px}.section-intro{font-size:13px;color:var(--text-dim);max-width:820px;margin-bottom:14px}
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.data-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}.data-table th{background:var(--surface-warm);font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim);text-align:left;padding:12px 14px;border-bottom:2px solid var(--border-bright);white-space:nowrap}.data-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--text)}.data-table th.num{text-align:center}.data-table td.num{text-align:center;font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}.data-table .dist-name{font-weight:600;color:var(--text-bright);white-space:nowrap}.data-table .dist-name a{color:inherit;text-decoration:none}.data-table .dist-name a:hover{color:var(--accent);text-decoration:underline}.data-table .sector{font-size:12px;color:var(--text-dim);min-width:140px}.data-table tbody tr:last-child td{border-bottom:none}.data-table tbody tr{transition:background .15s ease}.data-table tbody tr:hover{background:var(--accent-dim)}
+.pci-val{font-weight:700;color:var(--text-bright)}.mini-bar{width:70px;height:4px;background:var(--surface-warm);border-radius:2px;margin-top:4px;margin-left:auto;margin-right:auto;overflow:hidden}.mini-bar-fill{height:100%;border-radius:2px}
+.dc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.ve-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;position:relative;min-width:0;transition:transform .2s ease,box-shadow .2s ease}.ve-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}.ve-card a{color:inherit;text-decoration:none;display:block}.dc-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.dc-header h3{font-family:var(--font-display);font-size:22px;font-weight:400;color:var(--text-bright)}.dc-sector{font-family:var(--font-mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}.dc-metrics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.dc-metrics span{font-family:var(--font-mono);font-size:10.5px;padding:3px 8px;border-radius:4px;background:var(--surface-warm);color:var(--text);white-space:nowrap}.dc-note{font-size:12.5px;color:var(--text-dim);line-height:1.6}
+.badge{font-family:var(--font-mono);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1px;padding:3px 8px;border-radius:4px;white-space:nowrap;display:inline-block;background:var(--sage-dim);color:var(--sage)}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.state-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 18px;position:relative;min-width:0;transition:transform .2s ease,box-shadow .2s ease;animation:fadeUp .45s ease-out both;animation-delay:calc(var(--i,0)*.08s)}.state-card:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.09);border-color:rgba(194,65,12,.3)}.state-card a{color:inherit;text-decoration:none;display:block}.state-card__name{font-family:var(--font-display);font-size:24px;font-weight:400;color:var(--text-bright);line-height:1.1;margin-bottom:4px}.state-card__tag{font-family:var(--font-display);font-style:italic;font-size:15px;color:var(--accent);margin-bottom:14px}.state-card__desc{font-size:13px;color:var(--text-dim);line-height:1.65;margin-bottom:14px}.state-card__meta{display:flex;flex-wrap:wrap;gap:6px}.state-card__meta span{font-family:var(--font-mono);font-size:10.5px;padding:4px 9px;border-radius:4px;background:var(--surface-warm);color:var(--text);white-space:nowrap}.arrow-hint{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-top:14px;display:inline-block}
+
+.state-card--wide{grid-column:1/-1}
+.state-card--wide .state-card__desc{max-width:920px}
+.state-card--wide .state-card__desc a{display:inline;color:var(--accent);text-decoration:none}
+.state-card--wide .state-card__desc a:hover{text-decoration:underline}
+.state-card--wide a.arrow-hint{display:inline-block;color:var(--accent)}
+.footer{ position:relative; margin-top:60px;padding-top:32px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-dim);line-height:1.8}
+.footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:2px; border-top:2px solid #E88B1A; border-bottom:2px solid #1F7A33; background:rgba(0,0,0,0.12); }
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeScale{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+.kpi{animation:fadeScale .4s ease-out both;animation-delay:calc(var(--i,0)*.07s)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (max-width:640px){.page{padding:0 12px 60px}.dc-grid{grid-template-columns:1fr}}
+html,body{overflow-x:hidden}
+/* ---- Karnataka state colours ---- */
+.hero { border-bottom: none; }
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E88B1A; border-bottom:4px solid #1F7A33; background:rgba(0,0,0,0.12); }
+/* ---- clickable district rows ---- */
+.data-table tbody tr { cursor: pointer; }
+.data-table tbody tr:hover { background: rgba(0,0,0,0.045); }
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="hero__text">
+<div class="hero__eyebrow">State Development Dashboard</div>
+<h1 class="hero__title">Karnataka Development Dashboard</h1>
+<p class="hero__sub">India's technology capital — from Bengaluru's silicon plateau to the Kalyana Karnataka development frontier</p>
+  </div>
+  <img class="hero__logo" src="../../logos/dmocha.jpg" alt="District Mocha">
+</header>
+
+<section class="section">
+<div class="section-label">State Baseline</div>
+<h2 class="section-title">Karnataka in Numbers</h2>
+<div class="kpi-grid">
+<div class="kpi kpi--hero" style="--i:0"><div class="kpi__value">₹3.86L</div><div class="kpi__label">Per Capita Income</div><div class="kpi__delta">Karnataka average</div></div>
+<div class="kpi" style="--i:1"><div class="kpi__value">₹28.84L<small> Cr</small></div><div class="kpi__label">GSDP (2024-25)</div><div class="kpi__delta">Current prices</div></div>
+<div class="kpi" style="--i:2"><div class="kpi__value">0.706</div><div class="kpi__label">HDI (2022)</div><div class="kpi__delta">Global Data Lab</div></div>
+<div class="kpi" style="--i:3"><div class="kpi__value">82.7%</div><div class="kpi__label">Literacy</div><div class="kpi__delta">PLFS 2023-24</div></div>
+<div class="kpi" style="--i:4"><div class="kpi__value">690.7L</div><div class="kpi__label">Population</div><div class="kpi__delta">2026 projection</div></div>
+
+
+</div>
+</section>
+
+<section class="section">
+<div class="section-label">District Snapshot</div>
+<h2 class="section-title">All 31 Districts at a Glance</h2>
+<p class="section-intro">Ranked by per capita income. Click any row to open that district's full dashboard.</p>
+<div class="table-wrap">
+<div class="table-scroll">
+<table class="data-table">
+<thead>
+<tr>
+<th>District</th>
+<th class="num">Per Capita Income</th>
+<th class="num">GDDP</th>
+<th class="num">Population</th>
+<th class="num">Literacy</th>
+<th>Key Sector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="dist-name"><a href="karnataka/bangalore-urban.html">Bangalore Urban</a></td>
+<td class="num"><div class="pci-val">₹8.56L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:100%;background:#65a30d"></div></div></td>
+<td class="num">₹1,173,574 Cr</td>
+<td class="num">108.7L</td>
+<td class="num">87.7%</td>
+<td class="sector">IT capital, India's Silicon City</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/dakshina-kannada.html">Dakshina Kannada</a></td>
+<td class="num"><div class="pci-val">₹6.26L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:73%;background:#65a30d"></div></div></td>
+<td class="num">₹154,509 Cr</td>
+<td class="num">23.6L</td>
+<td class="num">88.6%</td>
+<td class="sector">Mangaluru, MRPL petrochemicals, education hub</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/udupi.html">Udupi</a></td>
+<td class="num"><div class="pci-val">₹6.01L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:70%;background:#65a30d"></div></div></td>
+<td class="num">₹75,198 Cr</td>
+<td class="num">13.3L</td>
+<td class="num">86.2%</td>
+<td class="sector">Manipal University, coastal tourism, cashew</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/chikmagalur.html">Chikmagalur</a></td>
+<td class="num"><div class="pci-val">₹4.95L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:58%;background:#65a30d"></div></div></td>
+<td class="num">₹59,955 Cr</td>
+<td class="num">12.9L</td>
+<td class="num">79.2%</td>
+<td class="sector">Coffee capital, Western Ghats</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/shivamogga.html">Shivamogga</a></td>
+<td class="num"><div class="pci-val">₹3.90L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:46%;background:#65a30d"></div></div></td>
+<td class="num">₹78,037 Cr</td>
+<td class="num">19.8L</td>
+<td class="num">79.9%</td>
+<td class="sector">Arecanut, Tunga dam, Kuvempu University</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/kodagu.html">Kodagu</a></td>
+<td class="num"><div class="pci-val">₹3.54L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:41%;background:#65a30d"></div></div></td>
+<td class="num">₹21,510 Cr</td>
+<td class="num">6.2L</td>
+<td class="num">82.5%</td>
+<td class="sector">Coffee, Cauvery source, tourism</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/bangalore-rural.html">Bangalore Rural</a></td>
+<td class="num"><div class="pci-val">₹3.50L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:41%;background:#65a30d"></div></div></td>
+<td class="num">₹43,485 Cr</td>
+<td class="num">11.2L</td>
+<td class="num">79.5%</td>
+<td class="sector">Aerospace (HAL, BEL), Doddaballapur</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/hassan.html">Hassan</a></td>
+<td class="num"><div class="pci-val">₹3.39L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:40%;background:#65a30d"></div></div></td>
+<td class="num">₹66,247 Cr</td>
+<td class="num">20.1L</td>
+<td class="num">79.3%</td>
+<td class="sector">Belur/Halebidu temples, ISRO MCF</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/tumkur.html">Tumkur</a></td>
+<td class="num"><div class="pci-val">₹3.35L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:39%;background:#65a30d"></div></div></td>
+<td class="num">₹100,988 Cr</td>
+<td class="num">30.3L</td>
+<td class="num">74.3%</td>
+<td class="sector">Palm oil, mango, industrial hub</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/ballari.html">Ballari</a></td>
+<td class="num"><div class="pci-val">₹3.24L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:38%;background:#65a30d"></div></div></td>
+<td class="num">₹59,928 Cr</td>
+<td class="num">15.8L</td>
+<td class="num">67.4%</td>
+<td class="sector">Steel City, iron ore mining, JSW, denim</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/ramanagara.html">Ramanagara</a></td>
+<td class="num"><div class="pci-val">₹3.12L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:36%;background:#65a30d"></div></div></td>
+<td class="num">₹42,827 Cr</td>
+<td class="num">12.2L</td>
+<td class="num">69.7%</td>
+<td class="sector">Silk city, Bidadi Toyota/IT corridor</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/mandya.html">Mandya</a></td>
+<td class="num"><div class="pci-val">₹3.06L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:36%;background:#65a30d"></div></div></td>
+<td class="num">₹66,775 Cr</td>
+<td class="num">20.5L</td>
+<td class="num">70.4%</td>
+<td class="sector">Sugar bowl, KRS dam</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/chamarajanagar.html">Chamarajanagar</a></td>
+<td class="num"><div class="pci-val">₹3.04L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:36%;background:#65a30d"></div></div></td>
+<td class="num">₹35,351 Cr</td>
+<td class="num">11.5L</td>
+<td class="num">61.1%</td>
+<td class="sector">Bandipur Tiger Reserve, silk</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/dharwad.html">Dharwad</a></td>
+<td class="num"><div class="pci-val">₹3.01L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:35%;background:#65a30d"></div></div></td>
+<td class="num">₹68,591 Cr</td>
+<td class="num">20.9L</td>
+<td class="num">80.3%</td>
+<td class="sector">IT/BT hub, IIT Dharwad, agricultural university</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/uttara-kannada.html">Uttara Kannada</a></td>
+<td class="num"><div class="pci-val">₹2.95L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:34%;background:#d97706"></div></div></td>
+<td class="num">₹48,509 Cr</td>
+<td class="num">16.3L</td>
+<td class="num">84.0%</td>
+<td class="sector">Western Ghats, Karwar port, Kaiga nuclear</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/bagalkot.html">Bagalkot</a></td>
+<td class="num"><div class="pci-val">₹2.80L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:33%;background:#d97706"></div></div></td>
+<td class="num">₹65,909 Cr</td>
+<td class="num">21.4L</td>
+<td class="num">69.5%</td>
+<td class="sector">Badami caves, silk, cement</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/mysuru.html">Mysuru</a></td>
+<td class="num"><div class="pci-val">₹2.69L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:31%;background:#d97706"></div></div></td>
+<td class="num">₹99,527 Cr</td>
+<td class="num">33.9L</td>
+<td class="num">80.8%</td>
+<td class="sector">Heritage, tourism, #2 software exporter</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/chikkaballapura.html">Chikkaballapura</a></td>
+<td class="num"><div class="pci-val">₹2.53L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:30%;background:#d97706"></div></div></td>
+<td class="num">₹37,935 Cr</td>
+<td class="num">14.2L</td>
+<td class="num">69.7%</td>
+<td class="sector">Aerospace KIADB Park, drone facility</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/kolar.html">Kolar</a></td>
+<td class="num"><div class="pci-val">₹2.49L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:29%;background:#d97706"></div></div></td>
+<td class="num">₹46,568 Cr</td>
+<td class="num">17.4L</td>
+<td class="num">74.6%</td>
+<td class="sector">Kolar Gold Fields, silk, milk</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/davanagere.html">Davanagere</a></td>
+<td class="num"><div class="pci-val">₹2.42L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:28%;background:#d97706"></div></div></td>
+<td class="num">₹47,801 Cr</td>
+<td class="num">22.0L</td>
+<td class="num">76.3%</td>
+<td class="sector">Cotton, rice, central Karnataka</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/chitradurga.html">Chitradurga</a></td>
+<td class="num"><div class="pci-val">₹2.28L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:27%;background:#d97706"></div></div></td>
+<td class="num">₹45,577 Cr</td>
+<td class="num">18.8L</td>
+<td class="num">74.3%</td>
+<td class="sector">Wind energy, cement, Science City</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/gadag.html">Gadag</a></td>
+<td class="num"><div class="pci-val">₹2.24L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:26%;background:#d97706"></div></div></td>
+<td class="num">₹28,603 Cr</td>
+<td class="num">12.0L</td>
+<td class="num">75.2%</td>
+<td class="sector">Agricultural, historical monuments</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/haveri.html">Haveri</a></td>
+<td class="num"><div class="pci-val">₹2.03L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:24%;background:#d97706"></div></div></td>
+<td class="num">₹39,571 Cr</td>
+<td class="num">18.1L</td>
+<td class="num">79.4%</td>
+<td class="sector">Byadgi chilli, agriculture</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/vijayanagara.html">Vijayanagara</a></td>
+<td class="num"><div class="pci-val">₹1.93L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:23%;background:#c2410c"></div></div></td>
+<td class="num">₹37,307 Cr</td>
+<td class="num">15.3L</td>
+<td class="num">60.5%</td>
+<td class="sector">Hampi UNESCO site, Tungabhadra Dam</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/vijayapura.html">Vijayapura</a></td>
+<td class="num"><div class="pci-val">₹1.87L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:22%;background:#c2410c"></div></div></td>
+<td class="num">₹54,785 Cr</td>
+<td class="num">24.6L</td>
+<td class="num">67.9%</td>
+<td class="sector">Grape city, horticulture, monuments</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/bidar.html">Bidar</a></td>
+<td class="num"><div class="pci-val">₹1.85L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:22%;background:#c2410c"></div></div></td>
+<td class="num">₹39,798 Cr</td>
+<td class="num">19.2L</td>
+<td class="num">70.5%</td>
+<td class="sector">Pulse bowl, DRDE aerospace, border trade</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/belagavi.html">Belagavi</a></td>
+<td class="num"><div class="pci-val">₹1.83L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:21%;background:#c2410c"></div></div></td>
+<td class="num">₹111,225 Cr</td>
+<td class="num">54.0L</td>
+<td class="num">73.5%</td>
+<td class="sector">Aerospace (Aequs SEZ), largest district</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/koppal.html">Koppal</a></td>
+<td class="num"><div class="pci-val">₹1.81L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:21%;background:#c2410c"></div></div></td>
+<td class="num">₹33,020 Cr</td>
+<td class="num">15.7L</td>
+<td class="num">68.1%</td>
+<td class="sector">Steel ancillary, rice bowl, Hampi gateway</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/raichur.html">Raichur</a></td>
+<td class="num"><div class="pci-val">₹1.79L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:21%;background:#c2410c"></div></div></td>
+<td class="num">₹45,167 Cr</td>
+<td class="num">21.8L</td>
+<td class="num">59.6%</td>
+<td class="sector">Thermal power, gold mines, cotton bowl</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/yadgir.html">Yadgir</a></td>
+<td class="num"><div class="pci-val">₹1.64L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:19%;background:#c2410c"></div></div></td>
+<td class="num">₹26,517 Cr</td>
+<td class="num">13.2L</td>
+<td class="num">51.8%</td>
+<td class="sector">Lowest literacy, pharma cluster, expressway</td>
+</tr><tr>
+<td class="dist-name"><a href="karnataka/kalaburagi.html">Kalaburagi</a></td>
+<td class="num"><div class="pci-val">₹1.44L</div><div class="mini-bar"><div class="mini-bar-fill" style="width:17%;background:#c2410c"></div></div></td>
+<td class="num">₹50,039 Cr</td>
+<td class="num">29.0L</td>
+<td class="num">64.9%</td>
+<td class="sector">Tur dal GI tag, PM MITRA, cement</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="section">
+  <div class="section-label">Missions of the state</div>
+  <h2 class="section-title">State Missions</h2>
+  <div class="state-grid">
+
+    <div class="state-card state-card--wide" style="--i:0">
+      <a href="karnataka/missions/kdem.html">
+      <div class="state-card__name">Karnataka Digital Economy Mission</div>
+      <div class="state-card__tag">$159B today → $329B by 2031-32 (stretch $454B)</div>
+      <div class="state-card__desc">A Section 8 company under the Department of Electronics, IT & BT — the state's execution engine for the digital economy, run by industry leadership with government support. Its flagship <strong>Beyond Bengaluru</strong> programme — today about 3% of the state's digital economy — is targeted to reach 10% by 2030 through six tech clusters — anchored in seven districts: Mysuru · Mangaluru (Dakshina Kannada) · Hubballi-Dharwad & Belagavi (one cluster, two districts) · Kalaburagi · Shivamogga · Tumakuru. 167 companies and 15 GCCs have set up in the clusters so far, creating 11,000+ jobs.</div>
+      <div class="state-card__meta">
+        <span>6 clusters</span>
+        <span>870+ GCCs targeted</span>
+        <span>10,000 startups by 2030</span>
+        <span>1M jobs in 5 years</span>
+      </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Browse by region</div>
+  <h2 class="section-title">Regional Dashboards</h2>
+  <div class="state-grid">
+
+    <div class="state-card" style="--i:0">
+      <a href="karnataka/kalyana-karnataka-regional-dashboard.html">
+        <div class="state-card__name">Kalyana Karnataka</div>
+        <div class="state-card__tag">Article 371(J) — India's largest regional-development effort</div>
+        <div class="state-card__desc">Seven districts from Bidar to Ballari, held back by history and geography, now planning together as one unit.</div>
+        <div class="state-card__meta">
+          <span>7 districts</span>
+          <span>GDDP ₹2.92L Cr</span>
+          <span>Pop 132.4L</span>
+        </div>
+        <span class="arrow-hint">Open regional dashboard →</span>
+      </a>
+    </div>
+
+    <div class="state-card" style="--i:1">
+      <a href="karnataka/coastal-karnataka-regional-dashboard.html">
+        <div class="state-card__name">Coastal Karnataka</div>
+        <div class="state-card__tag">Western Ghats to Arabian Sea — the prosperity belt</div>
+        <div class="state-card__desc">Three coastal districts — Mangaluru port, MRPL refinery, Manipal education cluster, fishing and cashew economy.</div>
+        <div class="state-card__meta">
+          <span>3 districts</span>
+          <span>GDDP ₹2.78L Cr</span>
+          <span>Pop 54.7L</span>
+        </div>
+        <span class="arrow-hint">Open regional dashboard →</span>
+      </a>
+    </div>
+
+    <div class="state-card" style="--i:2">
+      <a href="karnataka/malnad-karnataka-regional-dashboard.html">
+        <div class="state-card__name">Malnad Karnataka</div>
+        <div class="state-card__tag">Plantation heart of the Western Ghats</div>
+        <div class="state-card__desc">Four hill districts — 70% of India's coffee, 60% of arecanut, Jog Falls, Mullayanagiri, Hoysala temples.</div>
+        <div class="state-card__meta">
+          <span>4 districts</span>
+          <span>GDDP ₹2.26L Cr</span>
+          <span>Pop 63.8L</span>
+        </div>
+        <span class="arrow-hint">Open regional dashboard →</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<script src="shared-footer.js"></script>
+
+</div>
+<script>
+document.querySelectorAll('.data-table tbody tr').forEach(function(row) {
+  var a = row.querySelector('.dist-name a');
+  if (!a) return;
+  row.addEventListener('click', function(e) {
+    if (e.target.closest('a')) return;
+    window.location.href = a.getAttribute('href');
+  });
+});
+</script>
+</body>
+</html>

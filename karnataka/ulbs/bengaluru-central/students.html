@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!-- students | built 2026-11-10 12:01 IST -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students &mdash; Bengaluru Central</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 21px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:nowrap;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:200px;max-width:360px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:6px;padding:6px 12px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:1%;text-align:right;padding-left:4px;padding-right:6px}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 9px;border-radius:4px;opacity:.7}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+table.roads th.ty,table.roads td.ty{text-align:center;width:56px;padding-left:4px;padding-right:4px}
+/* every column but the ward name is centred — the note column stays left, it is prose */
+table.roads td.km,table.roads td.blank,table.roads td.sch{text-align:center}
+table.roads td[data-key$="::pop"]{text-align:center}
+table.roads th:nth-child(n+2):not(.note){text-align:center}
+table.roads td.ty input{cursor:pointer;width:15px;height:15px}
+table.roads th.ty{font-size:9px;white-space:normal;line-height:1.25}
+/* ---- register pages ---- */
+table.roads.reg{width:100%}
+table.roads.reg th[scope=row]{width:27%;white-space:normal;overflow-wrap:anywhere}
+table.roads.reg td.tag{width:150px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim)}
+table.roads.reg td.note{min-width:220px}
+
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+#tb-export{background:#111;color:#fff;border-color:#111;min-width:150px}
+  td.clin{font-family:var(--font-mono);font-size:12px;text-align:center}
+table.roads.reg th:nth-child(5),table.roads.reg td:nth-child(5){min-width:104px}
+table.roads.reg th:nth-child(6),table.roads.reg td:nth-child(6){min-width:110px}
+table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
+  .tabbar{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .tab{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    border:1px solid #cf9f20;background:#E9B422;color:#111;padding:10px 20px;cursor:pointer;border-radius:8px 8px 0 0}
+  .tab:hover{background:#f0c34c}
+  .tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+  .tab.on:hover{background:#B3212D}
+  .tabpanel[hidden]{display:none}
+  table.notes-tbl th[scope=row]{width:34%}
+  table.notes-tbl td.note{min-width:420px}
+  .wnum-h{width:52px}
+  td.wnum{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);text-align:center;width:52px}
+  td.wname{font-family:var(--font-display);font-size:16px;color:var(--text-bright)}
+  table.notes-tbl td.wname{width:30%}
+  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
+  .hero{padding-right:120px}
+  .hero__legend{margin:6px 0 0;font-size:13px}
+
+.tabpanel{display:none}.tabpanel.on{display:block}
+.lead{font-size:15px;line-height:1.7;color:#2b2620;max-width:84ch;margin:0 0 20px}
+.lead b{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px}
+.pcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface-warm)}
+.pcard h3{font-family:var(--font-display);font-size:19px;font-weight:400;margin:6px 0 8px;color:var(--ink)}
+.pcard p{font-size:13px;line-height:1.6;color:#2b2620;margin:0}
+.pcard .k{font-family:var(--font-mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#1F7A53}
+table.roads.reg{table-layout:fixed;width:100%}
+table.roads.reg th:nth-child(1){width:5%}
+table.roads.reg th:nth-child(2){width:20%}
+table.roads.reg th:nth-child(3){width:33%}
+table.roads.reg th:nth-child(4){width:14%}
+table.roads.reg th:nth-child(5){width:14%}
+table.roads.reg th:nth-child(6){width:14%}
+table.roads.reg th[scope="row"],table.roads.reg td{font-family:var(--font-body);font-size:14px;font-weight:400;line-height:1.55;color:#2b2620;text-align:left;padding:12px 14px;vertical-align:top}
+table.roads.reg thead th{text-align:left !important;padding-left:14px}
+td.wcell{font-family:var(--font-mono) !important;font-size:12px !important;color:var(--muted)}
+.note{font-size:12.5px;line-height:1.65;color:var(--muted);max-width:86ch;margin:14px 0 0}
+a.ext{color:#b05529}
+.joinwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.joincard{border:1px solid var(--border);border-left:4px solid #1F7A53;border-radius:12px;background:var(--surface-warm);padding:18px 20px;position:sticky;top:20px}
+.joincard h3{font-family:var(--font-display);font-size:20px;font-weight:400;margin:6px 0 8px;color:var(--ink)}
+.joincard p{font-size:12.5px;line-height:1.6;color:#2b2620;margin:0 0 14px}
+.cta__k{font-family:var(--font-mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#1F7A53}
+.cta__btn{display:block;text-align:center;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;text-decoration:none;background:#1F7A53;color:#fff;border-radius:999px;padding:11px 20px}
+.cta__btn:hover{background:#186a45}
+@media (max-width:1000px){.joinwrap{grid-template-columns:1fr}}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+  <div class="hero__text">
+    <div class="hero__eyebrow">Bengaluru Central</div>
+    <h1 class="hero__title">Students</h1>
+    <p class="hero__sub">City problems that a college project could take on, and how a student gets started.</p>
+  </div>
+  <img class="hero__logo" src="../../../logos/city-latte.png" alt="City Latte">
+</header>
+
+<div class="tabbar">
+  <button class="tab on" data-tab="join">Join &amp; Share</button>
+  <button class="tab" data-tab="examples">Examples</button>
+</div>
+
+<div class="tabpanel on" id="tab-join">
+  <div class="joinwrap">
+    <div class="joinmain">
+      <p class="lead"><b>Students for the City</b> encourages and supports college students to study public problems. It is designed to fit inside what a course already asks for: a thesis, a capstone, a studio or a term project. A student takes a real city problem, works on it with the neighbourhood it belongs to, and the academic requirement and the public interest are served at once.</p>
+      <div class="cards">
+        <div class="pcard"><div class="k">1 Pick</div><h3>A problem, not a topic</h3><p>SFTC keeps field-specific lists of local public problems, matched to what each discipline can actually do: economics, architecture, IT, civil, ecology. You can also bring your own.</p></div>
+        <div class="pcard"><div class="k">2 Work with</div><h3>The neighbourhood</h3><p>Neighbourhood groups and associations join the programme too, so a project has a place and people who want the answer, not just a submission.</p></div>
+        <div class="pcard"><div class="k">3 Present</div><h3>Where it was done</h3><p>Students present their work in the community they studied, which is what makes the academic effort practically sound rather than theoretical.</p></div>
+      </div>
+      <p class="lead" style="margin-top:6px"><b>A cohort route.</b> In Bengaluru, where it began, the programme also runs as a nine-month cohort of about five hours a week, most of it on the ground in your own neighbourhood, with project resources, subject inputs and practitioner networks. It is open to anyone aged 19 or older living in Bengaluru who has already taken a first step on a public issue. Applications for the second cohort closed in mid-November and the cohort begins in January 2027.</p>
+      <p class="note">You do not have to be at a college that has joined: individual students can take part. Write to <a class="ext" href="mailto:explore@socratusfoundation.in">explore@socratusfoundation.in</a> to ask about the next cohort, or take the coursework route through your own department with the examples in the next tab.</p>
+    </div>
+    <aside class="joincard">
+      <div class="cta__k">The programme</div>
+      <h3>Bring a city problem into your course</h3>
+      <p>Students for the City matches local public problems to student projects, and connects the student to the neighbourhood the problem belongs to. If your college is not part of it yet, you can still join individually.</p>
+      <a class="cta__btn" href="mailto:explore@socratusfoundation.in?subject=Students%20for%20the%20City">Ask about joining</a>
+    </aside>
+  </div>
+</div>
+
+<div class="tabpanel" id="tab-examples">
+  <p class="lead">Nine city problems that fit a college project, with the discipline each one suits and what the neighbourhood gets at the end. These are shapes of projects, not a record of what any student has done. Take the one that matches your course, and check it with the ward before you start.</p>
+  <div class="tablewrap"><table class="roads reg">
+    <thead><tr><th>#</th><th>The public problem</th><th>A student project that fits</th><th>Which course it suits</th><th>What it needs</th><th>What the community gets</th></tr></thead>
+    <tbody><tr><td class="wcell">1</td><th scope="row">Streetlights out on a stretch of road</th><td>Walk the stretch after dark, record every pole with its number and fault, and map the gaps. Submit it as one list to the electrical wing.</td><td>Any discipline; a mapping or survey course</td><td>A phone with GPS, a fortnight of evening walks, one person to file</td><td>A ward with a lit street and a map it can use again</td></tr><tr><td class="wcell">2</td><th scope="row">A junction nobody can cross on foot</th><td>Count pedestrians and vehicles at the peak hour, time how long it takes to cross, and photograph the kerbs and the footpath. Propose one change with a drawing.</td><td>Civil engineering, planning, architecture studio</td><td>Two counters, a stopwatch, one peak hour a day for a week</td><td>A count that the traffic police can act on</td></tr><tr><td class="wcell">3</td><th scope="row">Nobody knows what a ward throws away</th><td>Sample a lane's waste for a week: weigh it, sort it, photograph it. Compare with what the dry-waste centre actually receives.</td><td>Environmental science, economics, statistics</td><td>A weighing scale, bags, a week, and the centre's cooperation</td><td>A ward-level waste picture instead of a city average</td></tr><tr><td class="wcell">4</td><th scope="row">A lake that smells and nobody knows why</th><td>Sample at the inflow points in dry weather, test for the basics, and map where the water comes from.</td><td>Chemistry, civil, environmental engineering</td><td>A test kit or a lab's help, and the lake's survey number</td><td>Evidence of the source, not just the symptom</td></tr><tr><td class="wcell">5</td><th scope="row">Children arriving at school by car because the road is unsafe</th><td>Survey how every child travels, plot it on a map, and design a walking route with the school.</td><td>Planning, transport, geography, design</td><td>A class of willing parents and the head teacher's permission</td><td>A school street proposal the parents can take forward</td></tr><tr><td class="wcell">6</td><th scope="row">Bus stops that nobody can reach</th><td>Audit every stop in a ward for kerb height, shade, footpath, and distance from the nearest crossing.</td><td>Architecture, accessibility studies, civil</td><td>A measuring tape, a camera, and a route plan</td><td>A ranked list of stops to fix first</td></tr><tr><td class="wcell">7</td><th scope="row">Bad air, and no idea where it comes from</th><td>Run a sensor at one fixed point for a month, log the peaks, and match them to what happens on the street at those hours.</td><td>Physics, computer science, environmental science</td><td>A sensor, a month, and a logbook of local activity</td><td>A hyperlocal record that a community can act on</td></tr><tr><td class="wcell">8</td><th scope="row">A neighbourhood with no tree count</th><td>Census the trees on a set of streets: species, girth, canopy, and condition. Map them and hand the list to the ward.</td><td>Botany, ecology, GIS, any citizen-science course</td><td>A measuring tape, a species guide, and a few weekends</td><td>A tree register the ward can protect with</td></tr><tr><td class="wcell">9</td><th scope="row">Street vendors who are never counted</th><td>Survey the vendors on a stretch: what they sell, where they stand, what they pay, and what they need.</td><td>Economics, sociology, public policy</td><td>A questionnaire, two weeks, and a translator if needed</td><td>A vendor profile to argue from in a council meeting</td></tr></tbody>
+  </table></div>
+  <p class="note">A project is more useful when the question comes from the place rather than from the syllabus: ask the ward office or the neighbourhood group what they cannot answer themselves, and take that as the brief. Where a project measures something, say how it was measured and what it could not cover &mdash; that is the difference between a study and an opinion.</p>
+</div>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t);});
+    document.querySelectorAll('.tabpanel').forEach(function(p){p.classList.toggle('on',p.id==='tab-'+t.dataset.tab);});
+  });
+});
+</script>
+<script src="../../../shared-footer-city.js"></script>
+</body>
+</html>
