@@ -18,7 +18,9 @@
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;
   -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px 72px}
-.logo{width:190px;height:auto;display:block;margin:0 0 40px}
+.logo{width:190px;height:auto;display:block;margin:0 0 14px}
+.standfirst{font-family:var(--font-display);font-style:italic;font-size:21px;color:var(--text-dim);
+  margin:0 0 38px;text-align:center}
 .search{display:flex;gap:10px;width:100%;max-width:560px}
 .search input{flex:1;min-width:0;font-family:var(--font-body);font-size:17px;color:var(--text);
   background:var(--surface);border:1px solid var(--border-bright);border-radius:10px;padding:14px 16px;
@@ -44,6 +46,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 <body>
 <main>
   <img class="logo" src="logos/city-latte.png" alt="City Latte">
+  <p class="standfirst">Brewing the publicly-managed city</p>
   <form class="search" id="f" autocomplete="off">
     <input id="q" type="search" placeholder="search for a city" aria-label="Search for a city">
     <button type="submit">Go</button>
