@@ -5,39 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City Latte</title>
 <link rel="icon" type="image/png" href="logos/city-latte.png">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{--font-display:'Instrument Serif',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;
-  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;--bg:#faf9f7;--text:#1c1917;
-  --text-dim:#78716c;--accent:#b05529;--border-bright:rgba(0,0,0,0.18)}
+  --bg:#faf9f7;--text:#1c1917;--text-dim:#78716c;--accent:#b05529}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;
   -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 24px}
-main{max-width:620px;text-align:center}
+main{text-align:center}
 .logo{width:190px;height:auto;display:block;margin:0 auto 14px}
-.standfirst{font-family:var(--font-display);font-style:italic;font-size:21px;color:var(--text-dim);margin:0 0 34px}
-p.body{font-size:16px;color:var(--text);margin:0 0 16px}
-p.body strong{font-weight:600}
-a{color:var(--accent);text-decoration:none;font-weight:600}
-a:hover{text-decoration:underline}
-.city{display:inline-block;font-family:var(--font-mono);font-size:12px;letter-spacing:1.2px;
-  text-transform:uppercase;color:#fff;background:var(--accent);border-radius:8px;padding:12px 20px;margin:14px 0 0}
-.city:hover{background:#9a4a24;text-decoration:none}
+.standfirst{font-family:var(--font-display);font-style:italic;font-size:21px;color:var(--text-dim);margin:0 0 30px}
+.links{font-size:16px;color:var(--text-dim)}
+.links a{color:var(--accent);text-decoration:none;font-weight:600}
+.links a:hover{text-decoration:underline}
+.sep{color:#c9c2b8;margin:0 12px}
 </style>
 </head>
 <body>
 <main>
   <img class="logo" src="logos/city-latte.png" alt="City Latte">
   <p class="standfirst">Brewing the publicly-managed city</p>
-
-  <p class="body">City Latte is being built first for <strong>Bengaluru South</strong>: its budget, wards,
-    works, schemes, assets and the officials who run them, on one page per city.</p>
-
-  <p class="body">Every other city will be published as a <strong>blank set of files</strong> &mdash; the same
-    pages, the same structure, no data &mdash; free for any city, citizen or group to download, fill in and
-    change. The tools that build them, including the ward page generator, go with them.</p>
-
-  <a class="city" href="karnataka/ulbs/bengaluru-south/index.html">Bengaluru South &rarr;</a>
+  <p class="links"><a href="karnataka/ulbs/bengaluru-south/index.html">Bengaluru South</a><span class="sep">|</span><a href="#">Template for other cities</a></p>
 </main>
 </body>
 </html>
