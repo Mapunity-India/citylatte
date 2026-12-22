@@ -831,17 +831,16 @@ if (q) API = q;
 fetch(API, {cache: 'no-store'})
   .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(function (d) {
-    /* The API carries each trigger's advisory inline; their renderer reads a top-level
-       `advisories` map keyed by hazard and level. Build that map from the payload — the
-       sentences themselves are passed through untouched. */
-    d.advisories = d.advisories || {};
-    (d.status.triggers || []).forEach(function (t) {
-      if (!t.advisory) return;
-      var key = t.level || 'in force';
-      d.advisories[t.id] = d.advisories[t.id] || { levels: {} };
-      d.advisories[t.id].levels[key] = { officials: t.advisory.officials || [],
-                                         public: t.advisory.public || [] };
-    });
+    /* The payload now carries the advisories block their renderer expects. One guard: a hazard
+       with no current level makes the renderer fall back to its first level, which is the wrong
+       set of sentences if a higher one is in force. Take the level from the trigger instead. */
+    /* Their renderer reads c.advisories as the per-trigger map; the payload nests it one level
+       down, under advisories.triggers. Hand the renderer the map it expects. */
+    if (d.advisories && d.advisories.triggers) d.advisories = d.advisories.triggers;
+
+    var lvl = {};
+    (d.status.triggers || []).forEach(function (t) { lvl[t.id] = t.level; });
+    (d.hazards || []).forEach(function (h) { if (!h.level && lvl[h.id]) h.level = lvl[h.id]; });
     CITIES = [d]; render(); markScroll();
   })
   .catch(function () {
