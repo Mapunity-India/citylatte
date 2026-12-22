@@ -7,8 +7,6 @@
 <link rel="icon" type="image/png" href="../../../logos/city-latte.png">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* City Latte's palette on their arrangement: three variables, nothing else. */
-:root{--warm:#faf9f7;--ink:#1c1917;--accent:#b05529;--muted:#2b2721}
 
 :root{--ink:#0f0d0b;--muted:#2b2721;--accent:#772a0c;--line:rgba(32,88,0,.26);--warm:#f6f2ec;
  --display:'Instrument Serif',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
@@ -359,6 +357,8 @@ body.embed .header{display:none !important}   /* the hero rules carry !important
 body.embed .footrule{margin:0}
 body.embed .publine{margin:0;padding:8px 14px 10px;background:var(--paper)}
 
+/* City Latte's palette on their arrangement: three variables, nothing else. */
+:root{--warm:#faf9f7;--ink:#1c1917;--accent:#b05529;--muted:#2b2721}
 /* ---- City Latte header, carried from the South hub ---- */
 .clhero{padding:20px 0 23px;border-bottom:1px solid rgba(0,0,0,.18);position:relative;margin:0 0 34px}
 .clhero::after{content:'';position:absolute;left:-24px;right:-24px;bottom:0;height:2px;
@@ -368,7 +368,7 @@ body.embed .publine{margin:0;padding:8px 14px 10px;background:var(--paper)}
   font-family:var(--mono);margin-bottom:6px;font-weight:700}
 .clhero h1{font-family:var(--display);font-weight:400;font-size:40px;line-height:1.15;
   color:var(--accent);margin:2px 0}
-.clhero__sub{font-size:16px;color:#2b2620;margin-top:6px;max-width:70ch}
+.clhero__sub{font-size:16px;color:#2b2620;margin:0;max-width:70ch}
 .clhero__logo{height:104px;width:auto;mix-blend-mode:multiply}
 </style>
 </head>
