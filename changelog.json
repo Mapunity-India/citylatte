@@ -1018,5 +1018,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-no-source-line",
+  "date": "2026-12-23",
+  "change": "The guide page's footer carries no Sources line: the data-sources attribute is gone from its script tag, so the footer is the standing text alone",
+  "scope": "guide.html",
+  "check": {
+   "type": "absent",
+   "pattern": "Sources:",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
