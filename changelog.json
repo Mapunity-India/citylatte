@@ -1085,5 +1085,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-inputs-as-bullets",
+  "date": "2026-12-23",
+  "change": "Each row's Inputs needed is a bullet list, one bullet per input, 65 in all, and the red is on each input's name — Ward list, Ward boundaries, Public toilet layer — with the file type and columns in black beside it, instead of the whole column printed red",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"in\"",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

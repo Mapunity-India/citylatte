@@ -88,6 +88,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `wards-map-tab` | The wards page gains a Map tab: every ward boundary drawn at once, the corporation outline, and a click through to the ward's own page. buildWardsOverview in ward-map.js draws it and reads the ward-to-page links from the page's own table, so a ward whose file is named differently from its name still opens the right page — n.a.l-layout.html, j.p-nagar.html and two others would not have been found by a slug rule. The map is built the first time the tab is opened, so the list page still opens with nothing running | karnataka/ulbs/bengaluru-south/wards.html, karnataka/ulbs/bengaluru-south/assets/ward-map.js |
 | `guide-wards-map-tab` | Row 2 of the guide asks for the ward rings and says what the Map tab does with them: boundaries from the data file, and the page link taken from the table rather than guessed from the name | guide.html |
 | `guide-inputs-name-file-types` | Every row's Inputs needed now names the file type it wants — CSV, XLSX, GeoJSON, KML, PDF, JSON, GeoTIFF, Shapefile, GTFS, ZIP — rather than a bare description, and the column is printed in red (#b3212d) so it reads apart from the instructions beside it | guide.html |
+| `guide-inputs-as-bullets` | Each row's Inputs needed is a bullet list, one bullet per input, 65 in all, and the red is on each input's name — Ward list, Ward boundaries, Public toilet layer — with the file type and columns in black beside it, instead of the whole column printed red | guide.html |
 
 ## How a check works
 
