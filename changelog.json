@@ -1003,5 +1003,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-four-columns",
+  "date": "2026-12-23",
+  "change": "The guide is a single table with no prose above it: a serial number, the file, the inputs needed, and the instructions for building it. 38 rows, one per page, and the intro, the section headings and the closing note are gone",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "Instructions for building the site",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
