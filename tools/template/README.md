@@ -22,6 +22,7 @@ assets/gifmaker.js     exports a ward's map as a GIF
 shared-footer-city.js  the footer, one file for every page
 logos/              the mark
 build_wards.py      makes one page per ward (optional)
+pages.md            every page in the set, what it is, and what is not here
 docs/data-schema.md what goes in the data file, and the one trap in it
 ```
 

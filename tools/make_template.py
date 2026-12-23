@@ -203,7 +203,8 @@ sbody = re.sub(r'(src|href)="(?:\.\./)+', r'\1="', sbody)
 sbody = sbody.replace('Bengaluru South', '{{CITY}}')
 write('standards.html', head('Standards | {{CITY}}', std_style) + sbody)
 # ------------------------------------------------- hand-written parts, kept in tools/template
-for rel, dest in [('README.md', 'README.md'), ('data-schema.md', 'docs/data-schema.md'),
+for rel, dest in [('README.md', 'README.md'), ('pages.md', 'pages.md'),
+                  ('data-schema.md', 'docs/data-schema.md'),
                   ('build_wards.py', 'build_wards.py')]:
     d = os.path.join(OUT, dest)
     os.makedirs(os.path.dirname(d), exist_ok=True)

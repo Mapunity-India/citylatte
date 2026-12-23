@@ -1150,5 +1150,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "template-page-list",
+  "date": "2026-12-23",
+  "change": "The template carries a list of its pages, pages.md: every page and script with what it is and whether it is a shell, code or a placeholder, and a short list of what is not in the template. Checked against the built template — every file is listed, and the four pages named as absent are the ones that are absent. The guide's row 1 copies it and points at it for the page list",
+  "scope": "tools/template/pages.md, tools/make_template.py, guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "The pages in this template",
+   "paths": [
+    "tools/template/pages.md"
+   ]
+  }
  }
 ]
