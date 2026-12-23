@@ -1111,5 +1111,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-header-row-shaded",
+  "date": "2026-12-23",
+  "change": "The guide's header row is shaded light grey (#efebe6), its four titles centred and bold (700), with the row given its own padding instead of sitting on the rule",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "background:#efebe6",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
