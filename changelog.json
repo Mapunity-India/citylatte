@@ -1204,5 +1204,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-file-column-names-only",
+  "date": "2026-12-23",
+  "change": "The File column shows the file's name, not its path — lakes.html rather than assets/lakes.html, and <ward>.html rather than wards/<ward>.html. The links still point where they did; the directory is in the Copy these files column, where it is needed",
+  "scope": "guide.html",
+  "check": {
+   "type": "absent",
+   "pattern": ">assets/lakes.html<",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

@@ -252,7 +252,7 @@ a.hub-card:hover{border-color:var(--accent)}
         <td class="c"><div class="cl"><span class="cl-line"><code>wards.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span><span class="cl-line"><code>build_wards.py</code></span></div></td><td class="b">Copy <code>wards.html</code> and run <code>build_wards.py --city "Your City"</code>. It writes a row per ward and fills the notes table. Leave <em>to gather</em> where a number is missing. The Map tab draws every ward boundary from the same data file through <code>ward-map.js</code>, and each ward opens its own page on a click — the links come from the table, so a ward whose file is named differently from its name still opens the right page.</td></tr>
 
       <tr><td class="n">3</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/wards/a-adugodi.html">wards/&lt;ward&gt;.html</a><span>72 pages</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/wards/a-adugodi.html">&lt;ward&gt;.html</a><span>one per ward, 72 here</span></td>
         <td class="i"><ul class="il"><li><span class="in">Ward rings</span> &mdash; GeoJSON</li><li><span class="in">Ward measures and medians</span> &mdash; CSV</li><li><span class="in">Ward office list</span> &mdash; CSV</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>wards/_ward.html</code></span><span class="cl-line"><code>assets/ward-map.js</code></span><span class="cl-line"><code>assets/wards-data.js</code></span><span class="cl-line"><code>assets/gifmaker.js</code></span></div></td><td class="b"><code>build_wards.py</code> writes one page per ward from <code>wards/_ward.html</code>, with the map on <code>ward-map.js</code> and three tabs. Fill the tabs in the generated page; re-runs leave written pages alone unless you pass <code>--force</code>.</td></tr>
 
@@ -267,92 +267,92 @@ a.hub-card:hover{border-color:var(--accent)}
         <td class="c"><div class="cl"><span class="cl-line"><code>standards.html</code></span></div></td><td class="b">Copy it as it is. The empty card is honest; add a row when a standard is adopted, not before.</td></tr>
 
       <tr><td class="n">6</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/lakes.html">assets/lakes.html</a><span>306 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/lakes.html">lakes.html</a><span>306 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Water body list</span> &mdash; CSV, KML or GeoJSON</li><li><span class="in">Field observations</span> &mdash; CSV</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Copy <code>assets/_asset.html</code>, add the points to the lakes layer, one row per water body. Where you have no field check, write <em>to gather</em>.</td></tr>
 
       <tr><td class="n">7</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/parks.html">assets/parks.html</a><span>597 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/parks.html">parks.html</a><span>597 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Parks register</span> &mdash; CSV or XLSX</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Same as lakes. Keep the register number in the row — it is the join back to the city's records.</td></tr>
 
       <tr><td class="n">8</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/playgrounds.html">assets/playgrounds.html</a><span>297 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/playgrounds.html">playgrounds.html</a><span>297 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Playground register</span> &mdash; CSV or XLSX</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Same as parks. Split playgrounds out of the parks register rather than copying them; one row should exist once.</td></tr>
 
       <tr><td class="n">9</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/schools.html">assets/schools.html</a><span>2,232 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/schools.html">schools.html</a><span>2,232 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">School list</span> &mdash; CSV or XLSX</li><li><span class="in">Ward boundaries</span> &mdash; GeoJSON</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Join to wards by point in polygon, never by ward name — every register writes the name differently. Geocode to the street where coordinates are missing, and mark those rows for a field check.</td></tr>
 
       <tr><td class="n">10</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/bus-stops.html">assets/bus-stops.html</a><span>2,727 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/bus-stops.html">bus-stops.html</a><span>2,727 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Stop list</span> &mdash; CSV</li><li><span class="in">GTFS feed</span> &mdash; ZIP</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Use GTFS where it exists: stops and routes come together and the page can be regenerated when routes change instead of drifting.</td></tr>
 
       <tr><td class="n">11</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/clinics.html">assets/clinics.html</a><span>138 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/clinics.html">clinics.html</a><span>138 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Corporation dispensaries</span> &mdash; CSV or XLSX</li><li><span class="in">State clinics</span> &mdash; CSV or XLSX</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">One page, two lists in the data file, with the kind as a column. An update to one list then leaves the other alone.</td></tr>
 
       <tr><td class="n">12</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/sanitation.html">assets/sanitation.html</a><span>52 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/sanitation.html">sanitation.html</a><span>52 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Public toilet layer</span> &mdash; KML</li><li><span class="in">Corporation boundary</span> &mdash; GeoJSON</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Filter by point in polygon, not by ward number: the KML carries the older numbering. State the count and state what the source lacks — this one has no name, type, seat count or working status.</td></tr>
 
       <tr><td class="n">13</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/junctions.html">assets/junctions.html</a><span>268 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/junctions.html">junctions.html</a><span>268 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Junction register</span> &mdash; CSV or XLSX</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Place a point for every named junction and mark the ones placed by eye for a field check rather than leaving them unlocated.</td></tr>
 
       <tr><td class="n">14</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/metro.html">assets/metro.html</a><span>143 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/metro.html">metro.html</a><span>143 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Station list</span> &mdash; JSON or CSV</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">One row per station, with every line it serves in one cell. Decide that rule before you start; two rows for one station makes every count wrong.</td></tr>
 
       <tr><td class="n">15</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/signals.html">assets/signals.html</a><span>17 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/signals.html">signals.html</a><span>17 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Signal tag</span> &mdash; CSV</li><li><span class="in">Field observations</span> &mdash; CSV</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span></div></td><td class="b">Start from the tag, then look. Keep the date and observation columns: a signal listed and not working is the finding.</td></tr>
 
       <tr><td class="n">16</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/streetlights.html">assets/streetlights.html</a><span>3 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/streetlights.html">streetlights.html</a><span>3 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Whatever is published</span> &mdash; CSV or PDF</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span></div></td><td class="b">Do not build a pole register the city does not have. Three rows with a source line beat an empty map.</td></tr>
 
       <tr><td class="n">17</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/waste.html">assets/waste.html</a><span>129 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/waste.html">waste.html</a><span>129 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Facility list</span> &mdash; CSV or XLSX</li><li><span class="in">Collection routes</span> &mdash; CSV</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Facilities as rows with points. If the city publishes collection routes instead, keep them as rows too — do not draw lines you cannot verify.</td></tr>
 
       <tr><td class="n">18</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/airqual.html">assets/airqual.html</a><span>86 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/airqual.html">airqual.html</a><span>86 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Station list</span> &mdash; CSV</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Keep the station count on the page. A range computed from two stations is not a city's air.</td></tr>
 
       <tr><td class="n">19</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/major-roads.html">assets/major-roads.html</a><span>111 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/major-roads.html">major-roads.html</a><span>111 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Road list</span> &mdash; CSV</li><li><span class="in">Works and money</span> &mdash; CSV</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span></div></td><td class="b">Roads as rows, so each can carry a budget, a contractor and a status. Geometry belongs on the map page.</td></tr>
 
       <tr><td class="n">20</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/footpaths.html">assets/footpaths.html</a><span>73 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/footpaths.html">footpaths.html</a><span>73 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Footpath segments</span> &mdash; GeoJSON</li><li><span class="in">Survey results</span> &mdash; CSV</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">A survey page, not a register page. The condition column is the point; without it you have a map of lines.</td></tr>
 
       <tr><td class="n">21</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/drainage.html">assets/drainage.html</a><span>1,444 rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/drainage.html">drainage.html</a><span>1,444 rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Drain network</span> &mdash; GeoJSON or Shapefile</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Ask for the layer. A drawn network cannot be reconstructed from photographs.</td></tr>
 
       <tr><td class="n">22</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/elevation.html">assets/elevation.html</a><span>604 cells</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/elevation.html">elevation.html</a><span>604 cells</span></td>
         <td class="i"><ul class="il"><li><span class="in">Digital elevation model</span> &mdash; GeoTIFF</li><li><span class="in">Boundary</span> &mdash; GeoJSON</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/_asset.html</code></span><span class="cl-line"><code>assets/wards-data.js</code></span></div></td><td class="b">Sample the DEM on a grid over your boundary — roughly a kilometre a cell. It answers the question the drainage page raises.</td></tr>
 
       <tr><td class="n">23</td>
-        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/field-data.html">assets/field-data.html</a><span>no rows</span></td>
+        <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/field-data.html">field-data.html</a><span>no rows</span></td>
         <td class="i"><ul class="il"><li><span class="in">Data file</span> &mdash; JS</li></ul></td>
         <td class="c"><div class="cl"><span class="cl-line"><code>assets/wards-data.js</code></span><span class="cl-line"><code>assets/ward-map.js</code></span></div></td><td class="b">It is the page that turns a register into a record, and it costs nothing.</td></tr>
 
