@@ -161,6 +161,11 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
   .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
   .hero{padding-right:120px}
   .hero__legend{margin:6px 0 0;font-size:13px}
+
+  /* the Map tab */
+  #wardsmap{height:72vh;min-height:520px;width:100%;border:1px solid rgba(0,0,0,.09);border-radius:6px;background:#f2eee9}
+  .mapcap{font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.02em;color:#8a8378;margin:0 0 8px}
+  .mapnote{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--font-mono,monospace);font-size:12px;color:#78716c;text-align:center;padding:24px}
 </style>
 
 <style>
@@ -207,6 +212,7 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
 .wname a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(176,85,41,.35)}
 .wname a:hover{border-bottom-color:var(--accent)}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <div class="page">
@@ -225,7 +231,8 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
 
   <div class="tabbar">
       <button class="tab on" data-tab="overview">Overview</button>
-      <button class="tab" data-tab="notes">Notes</button>
+      <button class="tab" data-tab="map">Map</button>
+  <button class="tab" data-tab="notes">Notes</button>
     </div>
 
     <div class="tabpanel" id="tab-overview">
@@ -308,7 +315,11 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
   </table></div>
     </div>
 
-    <div class="tabpanel" id="tab-notes" hidden>
+    <div class="tabpanel" id="tab-map" hidden>
+  <p class="mapcap">Every ward with its boundary. Click a ward to open its page.</p>
+  <div id="wardsmap"></div>
+  </div>
+  <div class="tabpanel" id="tab-notes" hidden>
     <div class="tablewrap"><table class="roads notes-tbl">
       <thead><tr><th class="wnum-h">#</th><th>Name</th><th>Note</th></tr></thead>
       <tbody>
@@ -437,5 +448,27 @@ count();
 })();
 </script>
 <script src="../../../shared-footer-city.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/wards-data.js"></script>
+<script src="assets/ward-map.js"></script>
+<script>
+  var wardsMap = null;
+  function showWardsMap() {
+    var el = document.getElementById('wardsmap');
+    if (!el) return;
+    if (typeof L === 'undefined' || typeof buildWardsOverview === 'undefined') {
+      el.innerHTML = '<div class="mapnote">The map could not load &mdash; it needs a connection to unpkg.com and to map tiles.</div>';
+      return;
+    }
+    if (window.WARD_DATA && !(window.WARD_DATA.wards || []).length) {
+      el.innerHTML = '<div class="mapnote">No wards yet &mdash; add them to assets/wards-data.js, with their rings.</div>';
+      return;
+    }
+    if (!wardsMap) wardsMap = buildWardsOverview({ el: '#wardsmap' });
+    else if (wardsMap) wardsMap.map.invalidateSize();
+  }
+  var mapTab = document.querySelector('.tab[data-tab="map"]');
+  if (mapTab) mapTab.addEventListener('click', function () { setTimeout(showWardsMap, 0); });
+</script>
 </body>
 </html>

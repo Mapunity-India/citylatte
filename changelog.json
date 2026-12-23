@@ -1043,6 +1043,34 @@
    "paths": [
     "guide.html"
    ]
+  },
+  "superseded_by": "guide-wards-map-tab",
+  "note": "The page does need the rings now: the Map tab draws them."
+ },
+ {
+  "id": "wards-map-tab",
+  "date": "2026-12-23",
+  "change": "The wards page gains a Map tab: every ward boundary drawn at once, the corporation outline, and a click through to the ward's own page. buildWardsOverview in ward-map.js draws it and reads the ward-to-page links from the page's own table, so a ward whose file is named differently from its name still opens the right page — n.a.l-layout.html, j.p-nagar.html and two others would not have been found by a slug rule. The map is built the first time the tab is opened, so the list page still opens with nothing running",
+  "scope": "karnataka/ulbs/bengaluru-south/wards.html, karnataka/ulbs/bengaluru-south/assets/ward-map.js",
+  "check": {
+   "type": "contains",
+   "pattern": "buildWardsOverview",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/wards.html"
+   ]
+  }
+ },
+ {
+  "id": "guide-wards-map-tab",
+  "date": "2026-12-23",
+  "change": "Row 2 of the guide asks for the ward rings and says what the Map tab does with them: boundaries from the data file, and the page link taken from the table rather than guessed from the name",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "The Map tab draws every ward boundary",
+   "paths": [
+    "guide.html"
+   ]
   }
  }
 ]

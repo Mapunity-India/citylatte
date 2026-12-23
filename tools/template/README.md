@@ -12,7 +12,7 @@ is the same structure and the same stylesheet, with the data taken out.
 
 ```
 index.html          the hub: the mark, the city's name, a boundary card, the cards
-wards.html          the list of wards, one row each
+wards.html          the wards: a table, notes, and a Map tab of every boundary
 wards/_ward.html    the shell for one ward page — do not edit this one
 assets/_asset.html  the shell for one asset page (lakes, junctions, whatever you keep)
 standards.html      the standards card, a placeholder until a city adopts one
