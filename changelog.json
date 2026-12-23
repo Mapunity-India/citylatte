@@ -1188,7 +1188,9 @@
    "paths": [
     "guide.html"
    ]
-  }
+  },
+  "superseded_by": "guide-no-absent-files",
+  "note": "The wording was dropped rather than improved: the row no longer mentions the template."
  },
  {
   "id": "guide-no-absent-files",
