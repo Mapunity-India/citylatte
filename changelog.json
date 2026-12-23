@@ -1189,5 +1189,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-no-absent-files",
+  "date": "2026-12-23",
+  "change": "The guide no longer tells a reader what is absent from the template. The Copy these files column names only files to copy, or a dash where there is nothing to copy, and the instructions that explained the template's gaps just instruct. pages.md loses its 'not in this template' section for the same reason: the set lists what it holds",
+  "scope": "guide.html, tools/template/pages.md",
+  "check": {
+   "type": "absent",
+   "pattern": "not in the template",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

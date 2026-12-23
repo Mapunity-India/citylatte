@@ -21,18 +21,3 @@ server is needed.
 | `docs/data-schema.md` | what goes in the data file, and the one trap in it | read this before editing the data |
 | `README.md` | how to use the set, and the conventions worth keeping | read this first |
 | `pages.md` | this list | keep it true as you add pages |
-
-## Not in this template
-
-These exist in Bengaluru South and are not extracted here, so there is no shell
-to copy. The guide in the City Latte repository says what each one needs.
-
-- `map.html` — the whole city on one map. 682 KB, with its own controls and an
-  inline copy of the data.
-- `assets/field-data.html` — the collecting page, map only, no table.
-- `resilience.html` and `resilience-live.html` — rendered from an API, not built
-  from local data.
-- The eighteen asset pages themselves — `assets/_asset.html` is the pattern they
-  are all made from.
-- The written pages: budget, campaigns, projects, elevated roads, the flyover
-  page, the review page.
