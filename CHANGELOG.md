@@ -89,6 +89,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-wards-map-tab` | Row 2 of the guide asks for the ward rings and says what the Map tab does with them: boundaries from the data file, and the page link taken from the table rather than guessed from the name | guide.html |
 | `guide-inputs-name-file-types` | Every row's Inputs needed now names the file type it wants — CSV, XLSX, GeoJSON, KML, PDF, JSON, GeoTIFF, Shapefile, GTFS, ZIP — rather than a bare description, and the column is printed in red (#b3212d) so it reads apart from the instructions beside it | guide.html |
 | `guide-inputs-as-bullets` | Each row's Inputs needed is a bullet list, one bullet per input, 65 in all, and the red is on each input's name — Ward list, Ward boundaries, Public toilet layer — with the file type and columns in black beside it, instead of the whole column printed red | guide.html |
+| `guide-table-no-wrapper` | The table sits straight in the page instead of inside a second padded container: the gt-wrap box is gone, so the table starts on the same left edge as the hero text and runs to the page's own margin | guide.html |
 
 ## How a check works
 
