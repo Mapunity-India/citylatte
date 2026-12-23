@@ -1072,5 +1072,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-inputs-name-file-types",
+  "date": "2026-12-23",
+  "change": "Every row's Inputs needed now names the file type it wants — CSV, XLSX, GeoJSON, KML, PDF, JSON, GeoTIFF, Shapefile, GTFS, ZIP — rather than a bare description, and the column is printed in red (#b3212d) so it reads apart from the instructions beside it",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "GeoTIFF",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

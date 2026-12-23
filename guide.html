@@ -209,7 +209,8 @@ a.hub-card:hover{border-color:var(--accent)}
   table.gt .f a{font-family:var(--font-mono);font-size:12.5px;color:#1d1a16;text-decoration:none;border-bottom:1px solid rgba(176,85,41,.35);word-break:break-word}
   table.gt .f a:hover{border-bottom-color:#b05529}
   table.gt .f span{display:block;font-family:var(--font-mono);font-size:10.5px;color:#a8a199;margin-top:3px}
-  table.gt .i{width:31%}
+  table.gt .i{width:31%;color:#b3212d}
+  table.gt .i code{color:#9c1c26;background:#f8e9ea}
   table.gt .b{width:auto}
   table.gt code{font-family:var(--font-mono);font-size:12px;background:#f2eee9;padding:1px 4px;border-radius:3px}
   @media (max-width:760px){table.gt .f{min-width:130px}table.gt{font-size:13px}}
@@ -237,192 +238,192 @@ a.hub-card:hover{border-color:var(--accent)}
 
       <tr><td class="n">1</td>
         <td class="f"><a href="index.html">index.html</a><span>the hub</span></td>
-        <td class="i">City name; corporation boundary as a GeoJSON or KML ring; a satellite frame if you have one; the list of pages you will keep.</td>
+        <td class="i">City name (text); corporation boundary (GeoJSON ring, <code>[lon, lat]</code> pairs); a satellite frame (JPEG or PNG, optional); the list of pages you keep (text).</td>
         <td class="b">Copy the template's <code>index.html</code>, replace <code>{{CITY}}</code>, draw the boundary as one <code>&lt;path&gt;</code> in the 300&times;170 box, and keep only cards for pages that exist. Delete a card rather than pointing it at nothing.</td></tr>
 
       <tr><td class="n">2</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/wards.html">wards.html</a><span>ward list</span></td>
-        <td class="i">Wards in official order with their boundary rings; area, road length, length of roads over 40 feet, schools and clinics per ward.</td>
+        <td class="i">Ward list (CSV: number, name, area, road length, 40&nbsp;ft length, schools, clinics); ward boundaries (GeoJSON rings, <code>[lon, lat]</code>).</td>
         <td class="b">Copy <code>wards.html</code> and run <code>build_wards.py --city "Your City"</code>. It writes a row per ward and fills the notes table. Leave <em>to gather</em> where a number is missing. The Map tab draws every ward boundary from the same data file through <code>ward-map.js</code>, and each ward opens its own page on a click — the links come from the table, so a ward whose file is named differently from its name still opens the right page.</td></tr>
 
       <tr><td class="n">3</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/wards/a-adugodi.html">wards/&lt;ward&gt;.html</a><span>72 pages</span></td>
-        <td class="i">Each ward's rings in the data file; the ward's own measures and the median across wards; the ward office list for officials.</td>
+        <td class="i">Each ward's rings (GeoJSON, from the same file); the ward's own measures and the median across wards (CSV); the ward office list (CSV: role, name, phone).</td>
         <td class="b"><code>build_wards.py</code> writes one page per ward from <code>wards/_ward.html</code>, with the map on <code>ward-map.js</code> and three tabs. Fill the tabs in the generated page; re-runs leave written pages alone unless you pass <code>--force</code>.</td></tr>
 
       <tr><td class="n">4</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/map.html">map.html</a><span>the map</span></td>
-        <td class="i">The boundary, the ward rings and every located layer, all in one data file; satellite tiles.</td>
+        <td class="i">Boundary and ward rings (GeoJSON); every point layer (CSV: name, lat, lon); satellite or street tiles (XYZ tile service).</td>
         <td class="b">Not in the template yet. If you build it, read the same data file the ward pages read, and give each layer one toggle. A second copy of the data is what falls out of step.</td></tr>
 
       <tr><td class="n">5</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/standards.html">standards.html</a><span>placeholder</span></td>
-        <td class="i">Nothing until the city adopts a standard; then its name, the date and what it commits to.</td>
+        <td class="i">Nothing until the city adopts a standard; then the adopted norm (PDF) and its date.</td>
         <td class="b">Copy it as it is. The empty card is honest; add a row when a standard is adopted, not before.</td></tr>
 
       <tr><td class="n">6</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/lakes.html">assets/lakes.html</a><span>306 rows</span></td>
-        <td class="i">Water body list with a name and one point each, from the municipal GIS or the state remote-sensing atlas; field observations.</td>
+        <td class="i">Water body list with a point each (CSV, or KML or GeoJSON from the municipal GIS or the state remote-sensing atlas); field observations (CSV: date, observation).</td>
         <td class="b">Copy <code>assets/_asset.html</code>, add the points to the lakes layer, one row per water body. Where you have no field check, write <em>to gather</em>.</td></tr>
 
       <tr><td class="n">7</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/parks.html">assets/parks.html</a><span>597 rows</span></td>
-        <td class="i">The parks register, with the city's own reference number per park and a point.</td>
+        <td class="i">Parks register (CSV or XLSX: reference number, name, ward, lat, lon).</td>
         <td class="b">Same as lakes. Keep the register number in the row — it is the join back to the city's records.</td></tr>
 
       <tr><td class="n">8</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/playgrounds.html">assets/playgrounds.html</a><span>297 rows</span></td>
-        <td class="i">The playground register, or the parks register where playgrounds sit inside it.</td>
+        <td class="i">Playground register (CSV or XLSX, same columns), or the parks register where they sit inside it.</td>
         <td class="b">Same as parks. Split playgrounds out of the parks register rather than copying them; one row should exist once.</td></tr>
 
       <tr><td class="n">9</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/schools.html">assets/schools.html</a><span>2,232 rows</span></td>
-        <td class="i">The education department's school list with coordinates; ward boundaries.</td>
+        <td class="i">School list (CSV or XLSX with lat, lon, and private or public); ward boundaries (GeoJSON) for the point-in-polygon join.</td>
         <td class="b">Join to wards by point in polygon, never by ward name — every register writes the name differently. Geocode to the street where coordinates are missing, and mark those rows for a field check.</td></tr>
 
       <tr><td class="n">10</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/bus-stops.html">assets/bus-stops.html</a><span>2,727 rows</span></td>
-        <td class="i">The transport corporation's stop list, or a GTFS feed if the city publishes one.</td>
+        <td class="i">Stop list (CSV: stop, route, lat, lon), or a GTFS feed (ZIP of <code>stops.txt</code>, <code>routes.txt</code>, <code>trips.txt</code>).</td>
         <td class="b">Use GTFS where it exists: stops and routes come together and the page can be regenerated when routes change instead of drifting.</td></tr>
 
       <tr><td class="n">11</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/clinics.html">assets/clinics.html</a><span>138 rows</span></td>
-        <td class="i">Two registers: the corporation's own dispensaries, and the state's clinics.</td>
+        <td class="i">Two registers, one per kind (CSV or XLSX each: name, ward, lat, lon).</td>
         <td class="b">One page, two lists in the data file, with the kind as a column. An update to one list then leaves the other alone.</td></tr>
 
       <tr><td class="n">12</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/sanitation.html">assets/sanitation.html</a><span>52 rows</span></td>
-        <td class="i">The public toilet KML (613 in the source) and the corporation boundary.</td>
+        <td class="i">Public toilet layer (KML, 613 points in the source); corporation boundary (GeoJSON).</td>
         <td class="b">Filter by point in polygon, not by ward number: the KML carries the older numbering. State the count and state what the source lacks — this one has no name, type, seat count or working status.</td></tr>
 
       <tr><td class="n">13</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/junctions.html">assets/junctions.html</a><span>268 rows</span></td>
-        <td class="i">The junction register — traffic police or corporation — with ward names.</td>
+        <td class="i">Junction register (CSV or XLSX: name, ward, lat, lon).</td>
         <td class="b">Place a point for every named junction and mark the ones placed by eye for a field check rather than leaving them unlocated.</td></tr>
 
       <tr><td class="n">14</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/metro.html">assets/metro.html</a><span>143 rows</span></td>
-        <td class="i">The operator's station list with line names, and the interchanges marked.</td>
+        <td class="i">Station list with line names (JSON or CSV: station, line, lat, lon).</td>
         <td class="b">One row per station, with every line it serves in one cell. Decide that rule before you start; two rows for one station makes every count wrong.</td></tr>
 
       <tr><td class="n">15</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/signals.html">assets/signals.html</a><span>17 rows</span></td>
-        <td class="i">The register's tag for signalised junctions; a visit to each.</td>
+        <td class="i">Register's signal tag (CSV); field observations (CSV: date, observation).</td>
         <td class="b">Start from the tag, then look. Keep the date and observation columns: a signal listed and not working is the finding.</td></tr>
 
       <tr><td class="n">16</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/streetlights.html">assets/streetlights.html</a><span>3 rows</span></td>
-        <td class="i">Whatever the city actually publishes — here, very little.</td>
+        <td class="i">Whatever the city publishes (CSV or PDF); here, very little.</td>
         <td class="b">Do not build a pole register the city does not have. Three rows with a source line beat an empty map.</td></tr>
 
       <tr><td class="n">17</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/waste.html">assets/waste.html</a><span>129 rows</span></td>
-        <td class="i">The solid waste cell's facility list.</td>
+        <td class="i">Facility list (CSV or XLSX with lat, lon); collection routes if published (CSV).</td>
         <td class="b">Facilities as rows with points. If the city publishes collection routes instead, keep them as rows too — do not draw lines you cannot verify.</td></tr>
 
       <tr><td class="n">18</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/airqual.html">assets/airqual.html</a><span>86 rows</span></td>
-        <td class="i">The state pollution board's station list and what each measures.</td>
+        <td class="i">Station list (CSV: station, lat, lon, what it measures).</td>
         <td class="b">Keep the station count on the page. A range computed from two stations is not a city's air.</td></tr>
 
       <tr><td class="n">19</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/major-roads.html">assets/major-roads.html</a><span>111 rows</span></td>
-        <td class="i">The road list with lengths; the works and money attached to each road.</td>
+        <td class="i">Road list with lengths (CSV: name, length); works and money per road (CSV: work, cost, status).</td>
         <td class="b">Roads as rows, so each can carry a budget, a contractor and a status. Geometry belongs on the map page.</td></tr>
 
       <tr><td class="n">20</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/footpaths.html">assets/footpaths.html</a><span>73 rows</span></td>
-        <td class="i">Footpath segments from the road network, and someone to walk them.</td>
+        <td class="i">Footpath segments (GeoJSON LineString, from the road network); survey results (CSV: segment, condition).</td>
         <td class="b">A survey page, not a register page. The condition column is the point; without it you have a map of lines.</td></tr>
 
       <tr><td class="n">21</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/drainage.html">assets/drainage.html</a><span>1,444 rows</span></td>
-        <td class="i">The storm water drain network as a GIS layer from inside the corporation.</td>
+        <td class="i">Storm water drain network (GeoJSON or Shapefile, from the corporation's own GIS).</td>
         <td class="b">Ask for the layer. A drawn network cannot be reconstructed from photographs.</td></tr>
 
       <tr><td class="n">22</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/elevation.html">assets/elevation.html</a><span>604 cells</span></td>
-        <td class="i">Any open digital elevation model, and the boundary to clip it to.</td>
+        <td class="i">Digital elevation model (GeoTIFF); the boundary (GeoJSON) to clip it to.</td>
         <td class="b">Sample the DEM on a grid over your boundary — roughly a kilometre a cell. It answers the question the drainage page raises.</td></tr>
 
       <tr><td class="n">23</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/assets/field-data.html">assets/field-data.html</a><span>no rows</span></td>
-        <td class="i">Only the data file the map already reads.</td>
+        <td class="i">Only the data file the map already reads (<code>wards-data.js</code>, JS holding JSON).</td>
         <td class="b">Copy it as it is. It is the page that turns a register into a record, and it costs nothing.</td></tr>
 
       <tr><td class="n">24</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/budget.html">budget.html</a><span>17 rows</span></td>
-        <td class="i">The corporation's budget book and budget speech.</td>
+        <td class="i">Budget book and budget speech (PDF).</td>
         <td class="b">One table of heads and amounts, with the year on every row so next year's book is added rather than replacing this one.</td></tr>
 
       <tr><td class="n">25</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/34-junctions.html">34-junctions.html</a><span>68 rows</span></td>
-        <td class="i">A named list of junctions, with the condition and works on each.</td>
+        <td class="i">The named list of junctions (CSV); condition and works per junction (CSV: junction, status, note).</td>
         <td class="b">A fixed list, one row each, one status field that changes as work happens. Name the page for its list, not for the city.</td></tr>
 
       <tr><td class="n">26</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/ncap.html">ncap.html</a><span>11 rows</span></td>
-        <td class="i">The city's climate action plan and its commitments.</td>
+        <td class="i">Climate action plan (PDF); its commitments (CSV: action, status).</td>
         <td class="b">List the actions with a status. A summary of the document is not the page; the commitments are.</td></tr>
 
       <tr><td class="n">27</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/suraksha-75.html">suraksha-75.html</a><span>22 rows</span></td>
-        <td class="i">The programme's item list and its status.</td>
+        <td class="i">Programme item list (CSV or XLSX: item, status, date checked).</td>
         <td class="b">Same pattern as the junctions page, and say when each row was last checked.</td></tr>
 
       <tr><td class="n">28</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/wardone-campaign.html">wardone-campaign.html</a><span>111 rows</span></td>
-        <td class="i">Campaign items, each carried through the same stages.</td>
+        <td class="i">Campaign items (CSV or XLSX, one row per item, same columns throughout).</td>
         <td class="b">Copy the shape, not the size: a page this long works because every row is identical. If your rows differ, split into two pages.</td></tr>
 
       <tr><td class="n">29</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/review.html">review.html</a><span>reader's marks</span></td>
-        <td class="i">Nothing beyond the page: what a reader marks stays in their browser.</td>
+        <td class="i">Nothing: what a reader marks stays in their browser (no file).</td>
         <td class="b">Copy it when you want a reader's judgement recorded with no server. Say on the page that nothing leaves the machine.</td></tr>
 
       <tr><td class="n">30</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/neighbourhoods.html">neighbourhoods.html</a><span>10 rows</span></td>
-        <td class="i">Neighbourhood names and what is happening in each, from residents.</td>
+        <td class="i">Neighbourhood names (CSV); what is happening in each (text or CSV).</td>
         <td class="b">Keep the rows editable and put a source line on anything you assert.</td></tr>
 
       <tr><td class="n">31</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/students.html">students.html</a><span>10 rows</span></td>
-        <td class="i">What a student can use this for, by area.</td>
+        <td class="i">What a student can use, by area (text or CSV).</td>
         <td class="b">Copy it only when there is something to point at. An empty audience page reads as a project that has not decided who it is for.</td></tr>
 
       <tr><td class="n">32</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/newsletter.html">newsletter.html</a><span>6 rows</span></td>
-        <td class="i">Each issue's date and subject.</td>
+        <td class="i">Issue list (CSV: date, subject).</td>
         <td class="b">One row per issue. The list is the archive.</td></tr>
 
       <tr><td class="n">33</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/campaigns.html">campaigns.html</a><span>written</span></td>
-        <td class="i">The campaigns that exist, and their own pages.</td>
+        <td class="i">The campaigns that exist (text), and their own pages (HTML).</td>
         <td class="b">Write it last, once there is something behind it.</td></tr>
 
       <tr><td class="n">34</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/projects.html">projects.html</a><span>written</span></td>
-        <td class="i">Projects with an amount, a date or a location attached.</td>
+        <td class="i">Projects with an amount, a date or a location (CSV: project, amount, date, place).</td>
         <td class="b">Write the ones with a fact. Where you have only a name, wait.</td></tr>
 
       <tr><td class="n">35</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/elevated-roads.html">elevated-roads.html</a><span>written</span></td>
-        <td class="i">The proposal, its cost and the decision record.</td>
+        <td class="i">The proposal and its cost (PDF); the decision record (CSV or notes).</td>
         <td class="b">Date the page and say what it was written against, or it will be read as current in two years.</td></tr>
 
       <tr><td class="n">36</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/ejipura-flyover.html">ejipura-flyover.html</a><span>written</span></td>
-        <td class="i">One project's history: dates, decisions, money.</td>
+        <td class="i">One project's record: dates, decisions, money (PDF, notes or CSV).</td>
         <td class="b">Keep a single-project page only when the history is worth following; otherwise it is a row on the projects page.</td></tr>
 
       <tr><td class="n">37</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/resilience.html">resilience.html</a><span>rendered</span></td>
-        <td class="i">The city's own endpoint from the resilience platform, and the platform's source (<code>cities.html</code>, <code>build_city.py</code>).</td>
+        <td class="i">The city's endpoint from the platform (JSON API); the platform's source (ZIP holding <code>cities.html</code> and <code>build_city.py</code>).</td>
         <td class="b">Do not copy this page: the data and the words are the platform's. Run <code>RESILIENCE_SRC=... python3 tools/make_resilience.py</code>; advisories print verbatim from the payload.</td></tr>
 
       <tr><td class="n">38</td>
         <td class="f"><a href="karnataka/ulbs/bengaluru-south/resilience-live.html">resilience-live.html</a><span>fallback</span></td>
-        <td class="i">The platform's page URL for your city.</td>
+        <td class="i">The platform's page for your city (HTML URL).</td>
         <td class="b">Frame it with <code>?embed=1</code> as the fallback when the fetch fails. The fallback should be the source, not a copy of it.</td></tr>
 
     </tbody>
