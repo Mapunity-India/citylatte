@@ -1230,5 +1230,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-drops-corporation-work",
+  "date": "2026-12-23",
+  "change": "Four rows leave the guide — 34-junctions, ncap, suraksha-75 and wardone-campaign. They are work of the Bengaluru South corporation rather than page types another city would have, so the table now carries 34 rows and the serials run 1 to 34",
+  "scope": "guide.html",
+  "check": {
+   "type": "absent",
+   "pattern": "wardone-campaign.html",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

@@ -99,6 +99,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-no-absent-files` | The guide no longer tells a reader what is absent from the template. The Copy these files column names only files to copy, or a dash where there is nothing to copy, and the instructions that explained the template's gaps just instruct. pages.md loses its 'not in this template' section for the same reason: the set lists what it holds | guide.html, tools/template/pages.md |
 | `guide-file-column-names-only` | The File column shows the file's name, not its path — lakes.html rather than assets/lakes.html, and <ward>.html rather than wards/<ward>.html. The links still point where they did; the directory is in the Copy these files column, where it is needed | guide.html |
 | `guide-34-junctions-no-template` | 34-junctions no longer points at template files: it is the corporation's campaign, not a city-wide asset page, so the Copy these files column carries a dash and the instruction says what kind of page it is | guide.html |
+| `guide-drops-corporation-work` | Four rows leave the guide — 34-junctions, ncap, suraksha-75 and wardone-campaign. They are work of the Bengaluru South corporation rather than page types another city would have, so the table now carries 34 rows and the serials run 1 to 34 | guide.html |
 
 ## How a check works
 
