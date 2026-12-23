@@ -94,6 +94,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-copy-column` | A Copy these files column between the inputs and the instructions: the template files each page starts from, named per row. Where the template has no shell for that page the cell says so rather than inventing one — the map, the field-data page, the resilience pair and the written pages have no shell yet | guide.html |
 | `guide-copy-column-stacked` | The Copy these files column lists its files one below the other rather than on one line, 72 lines across the 38 rows | guide.html |
 | `template-page-list` | The template carries a list of its pages, pages.md: every page and script with what it is and whether it is a shell, code or a placeholder, and a short list of what is not in the template. Checked against the built template — every file is listed, and the four pages named as absent are the ones that are absent. The guide's row 1 copies it and points at it for the page list | tools/template/pages.md, tools/make_template.py, guide.html |
+| `guide-inputs-terse` | The inputs column lists only what is needed and in what format — 'Ward list — CSV', 'Ward boundaries — GeoJSON' — with the column lists and asides dropped, so the longest item is 20 characters | guide.html |
 
 ## How a check works
 

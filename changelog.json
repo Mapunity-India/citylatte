@@ -1163,5 +1163,18 @@
     "tools/template/pages.md"
    ]
   }
+ },
+ {
+  "id": "guide-inputs-terse",
+  "date": "2026-12-23",
+  "change": "The inputs column lists only what is needed and in what format — 'Ward list — CSV', 'Ward boundaries — GeoJSON' — with the column lists and asides dropped, so the longest item is 20 characters",
+  "scope": "guide.html",
+  "check": {
+   "type": "absent",
+   "pattern": "40&nbsp;ft length",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
