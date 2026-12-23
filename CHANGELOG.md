@@ -98,6 +98,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-map-row-wording` | Row 4 named the file instead of the idea: 'No map.html — not in the template', and the instruction says what the template does have — a map on every ward page and the wards page's Map tab, both from the same data file — so 'no map page' cannot be read as 'no maps' | guide.html | _(superseded by `guide-no-absent-files`)_
 | `guide-no-absent-files` | The guide no longer tells a reader what is absent from the template. The Copy these files column names only files to copy, or a dash where there is nothing to copy, and the instructions that explained the template's gaps just instruct. pages.md loses its 'not in this template' section for the same reason: the set lists what it holds | guide.html, tools/template/pages.md |
 | `guide-file-column-names-only` | The File column shows the file's name, not its path — lakes.html rather than assets/lakes.html, and <ward>.html rather than wards/<ward>.html. The links still point where they did; the directory is in the Copy these files column, where it is needed | guide.html |
+| `guide-34-junctions-no-template` | 34-junctions no longer points at template files: it is the corporation's campaign, not a city-wide asset page, so the Copy these files column carries a dash and the instruction says what kind of page it is | guide.html |
 
 ## How a check works
 

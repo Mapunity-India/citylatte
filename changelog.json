@@ -1217,5 +1217,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-34-junctions-no-template",
+  "date": "2026-12-23",
+  "change": "34-junctions no longer points at template files: it is the corporation's campaign, not a city-wide asset page, so the Copy these files column carries a dash and the instruction says what kind of page it is",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "the corporation&rsquo;s campaign",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
