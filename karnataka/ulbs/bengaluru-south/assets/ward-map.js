@@ -2,7 +2,7 @@
  *
  * Needs Leaflet, and window.WARD_DATA (assets/wards-data.js).
  *
- *   buildWardMap({ el: '#wardmap', ward: 'RBI Layout' })
+ *   buildWardMap({ el: '#wardmap', ward: 'RBI Layout', wardNo: 42, city: 'Your City' })
  *
  * The ward named in `ward` is filled in the accent colour and labelled; its
  * neighbours stay grey; every other layer from the map page is here, so the
@@ -84,7 +84,8 @@
             : L.polygon(ring(r), { color: '#6b6b6b', weight: 1, opacity: .55, fill: true, fillColor: '#6b6b6b', fillOpacity: .05 });
           if (isMine) {
             shape.bindTooltip(w.name + ' &middot; ward ' + (opts.wardNo || ''), { permanent: true, direction: 'center', className: 'wardlabel' });
-            shape.bindPopup('<b>' + w.name + '</b><br>Ward ' + (opts.wardNo || '') + ', Bengaluru South');
+            shape.bindPopup('<b>' + w.name + '</b><br>Ward ' + (opts.wardNo || '') +
+              (opts.city ? ', ' + opts.city : ''));
           } else {
             shape.bindTooltip(w.name, { sticky: true });
           }

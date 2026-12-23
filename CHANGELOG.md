@@ -76,6 +76,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `cities-index-removed` | City Latte became one city: index.html at the root is the Bengaluru South hub, and india.html, the search page and the 165-city index were removed. No page links any of them | index.html, india.html |
 | `readme-split-rewrite` | README-split.md states the tree as it is rather than the pre-split suite: the root hub, 433 pages, 165 city folders, no missions or panchayats here, and District Mocha at appinmahesh/districtmocha. docs/HANDOFF.md carried the same wrong repo path and was corrected with it | README-split.md, docs/HANDOFF.md |
 | `verify-changelog-portable` | verify_changelog.py finds the repo from its own location instead of a hardcoded /scratch/work/suite, honours superseded_by as the changelog has always claimed, reports entries moved to District Mocha as MOVED rather than crashing on the missing file, and requires only the city footer | verify_changelog.py |
+| `ward-map-city-from-caller` | ward-map.js no longer names the city inside a ward's popup. It takes city from the caller, and all 72 ward pages pass Bengaluru South, so those pages read exactly as before and the script can be handed to another city unchanged | karnataka/ulbs/bengaluru-south/assets/ward-map.js, 72 ward pages |
 
 ## How a check works
 

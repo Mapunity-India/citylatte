@@ -925,5 +925,18 @@
     "verify_changelog.py"
    ]
   }
+ },
+ {
+  "id": "ward-map-city-from-caller",
+  "date": "2026-12-23",
+  "change": "ward-map.js no longer names the city inside a ward's popup. It takes city from the caller, and all 72 ward pages pass Bengaluru South, so those pages read exactly as before and the script can be handed to another city unchanged",
+  "scope": "karnataka/ulbs/bengaluru-south/assets/ward-map.js, 72 ward pages",
+  "check": {
+   "type": "contains",
+   "pattern": "opts.city",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/assets/ward-map.js"
+   ]
+  }
  }
 ]
