@@ -1137,5 +1137,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-copy-column-stacked",
+  "date": "2026-12-23",
+  "change": "The Copy these files column lists its files one below the other rather than on one line, 72 lines across the 38 rows",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "cl-line",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

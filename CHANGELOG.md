@@ -92,6 +92,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-table-no-wrapper` | The table sits straight in the page instead of inside a second padded container: the gt-wrap box is gone, so the table starts on the same left edge as the hero text and runs to the page's own margin | guide.html |
 | `guide-header-row-shaded` | The guide's header row is shaded light grey (#efebe6), its four titles centred and bold (700), with the row given its own padding instead of sitting on the rule | guide.html |
 | `guide-copy-column` | A Copy these files column between the inputs and the instructions: the template files each page starts from, named per row. Where the template has no shell for that page the cell says so rather than inventing one — the map, the field-data page, the resilience pair and the written pages have no shell yet | guide.html |
+| `guide-copy-column-stacked` | The Copy these files column lists its files one below the other rather than on one line, 72 lines across the 38 rows | guide.html |
 
 ## How a check works
 
