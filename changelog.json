@@ -1229,7 +1229,9 @@
    "paths": [
     "guide.html"
    ]
-  }
+  },
+  "superseded_by": "guide-drops-corporation-work",
+  "note": "The row was removed rather than pointed at a dash."
  },
  {
   "id": "guide-drops-corporation-work",
