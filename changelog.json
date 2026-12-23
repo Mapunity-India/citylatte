@@ -990,5 +990,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-title-brew",
+  "date": "2026-12-23",
+  "change": "The guide page is titled Brew your own city dashboard, in the tab and the heading, and the link from sources.html says the same",
+  "scope": "guide.html, sources.html",
+  "check": {
+   "type": "contains",
+   "pattern": "Brew your own city dashboard",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

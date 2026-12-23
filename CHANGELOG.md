@@ -81,6 +81,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-page` | A guide page at guide.html, in two columns: how each page of Bengaluru South was made, and what another city would do to have the same page. 38 rows — the hub, the ward list, the 72 ward pages, the map, the standards card, all 18 asset pages, the city's own pages and the two resilience pages — and a closing note that no city page carries a source line although the footer has a data-sources attribute for one. Linked from sources.html | guide.html, sources.html |
 | `deliver-inlines-footer-with-markup` | tools/deliver.py finds the repo from its own location instead of a hardcoded /scratch/work/suite, and inlines the shared footer on pages whose data-sources attribute carries markup: the old pattern stopped at the first > inside a <strong>, so a delivered copy kept a link to shared-footer-city.js and arrived with no footer at all | tools/deliver.py |
 | `guide-standfirst-60` | The guide page's standfirst cut to 56 characters: How each page was made, and how another city repeats it | guide.html |
+| `guide-title-brew` | The guide page is titled Brew your own city dashboard, in the tab and the heading, and the link from sources.html says the same | guide.html, sources.html |
 
 ## How a check works
 
