@@ -1031,5 +1031,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-wards-need-no-geometry",
+  "date": "2026-12-23",
+  "change": "Row 2 of the guide says what the ward list actually needs: the list page carries no geometry, and the rings are only for the ward pages and the map. Checked against the page — wards.html loads no Leaflet, no wards-data.js and no ward-map.js",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "The list page needs no geometry",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

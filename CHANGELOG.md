@@ -84,6 +84,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-title-brew` | The guide page is titled Brew your own city dashboard, in the tab and the heading, and the link from sources.html says the same | guide.html, sources.html |
 | `guide-four-columns` | The guide is a single table with no prose above it: a serial number, the file, the inputs needed, and the instructions for building it. 38 rows, one per page, and the intro, the section headings and the closing note are gone | guide.html |
 | `guide-no-source-line` | The guide page's footer carries no Sources line: the data-sources attribute is gone from its script tag, so the footer is the standing text alone | guide.html |
+| `guide-wards-need-no-geometry` | Row 2 of the guide says what the ward list actually needs: the list page carries no geometry, and the rings are only for the ward pages and the map. Checked against the page — wards.html loads no Leaflet, no wards-data.js and no ward-map.js | guide.html |
 
 ## How a check works
 
