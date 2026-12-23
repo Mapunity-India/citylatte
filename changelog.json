@@ -1258,5 +1258,29 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "netlify-config",
+  "date": "2026-12-23",
+  "change": "A netlify.toml pins the publish directory to the repository root with no build command, so the static site's settings cannot drift in the Netlify UI",
+  "scope": "netlify.toml",
+  "check": {
+   "type": "count_files",
+   "glob": "netlify.toml",
+   "min": 1
+  }
+ },
+ {
+  "id": "cname-removed",
+  "date": "2026-12-23",
+  "change": "The CNAME file is gone. It is a GitHub Pages file, Pages is not enabled on this repository, and on Netlify it does nothing but suggest the domain is served from Pages",
+  "scope": "CNAME",
+  "check": {
+   "type": "absent",
+   "pattern": "citylatte.in",
+   "paths": [
+    "index.html"
+   ]
+  }
  }
 ]

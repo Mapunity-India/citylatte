@@ -72,7 +72,10 @@ the page shows its fallback — ask Ashwin to check the response headers.
    both named in the template README. Licence is stated there as MIT for code, CC0 for templates.
    It is not a repository yet; publish it as its own public repo when Ashwin says so.
 2. **Decide the 164 other city folders** — published as blanks, or removed from this repo.
-3. **Netlify.** Delete the `CNAME` file (GitHub Pages only). Confirm the build and the domain.
+3. **Netlify.** `CNAME` is deleted and `netlify.toml` pins the publish directory to the root with no
+   build command. Still to confirm: that the site is linked to this repository at all, and that the
+   domain points at that site. On 23 December the live site was serving the build from 15:23 while
+   fifteen later commits sat on `main`.
 4. **Restore District Mocha's links** to full URLs once hosting is live.
 5. **The map.** The resilience `map` block is a drawing in a fixed viewBox, not geography. The
    boundary exists as GeoJSON; the 28 water bodies do not have lat/lon yet.

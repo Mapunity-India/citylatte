@@ -1,0 +1,11 @@
+# City Latte is a static site with no build step.
+#
+# Every page is a complete HTML file carrying its own stylesheet, so the
+# repository root is the published directory and Netlify has nothing to run.
+# Pinning both here means the setting cannot drift in the Netlify UI: if a
+# deploy ever looks stale, it is the site's link to this repository or its
+# deploy queue, not the publish directory.
+
+[build]
+  publish = "."
+  command = ""
