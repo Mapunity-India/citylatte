@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Deliver one page from the suite to /scratch/output as a self-contained copy.
+"""Deliver one page to /scratch/output as a self-contained copy.
 
-    python3 deliver.py karnataka/ulbs/bengaluru-south/map.html
+    python3 tools/deliver.py karnataka/ulbs/bengaluru-south/map.html
 
 - refreshes the build stamp right after the doctype to the current IST time
 - inlines every local <img src> and CSS url() as a data URI (delivered copy only,
@@ -10,7 +10,7 @@
 """
 import base64, datetime, mimetypes, os, re, sys
 
-ROOT = '/scratch/work/suite'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = '/scratch/output'
 
 def ist_now():
@@ -86,7 +86,10 @@ def main(rel):
         return '<script%s>%s</script>' % (attrs, body)
 
     # any local script: the preview panel resolves no relative paths
-    s = re.sub(r'<script\b([^>]*?)\bsrc="([^"]*\.js)"([^>]*)></script>',
+    # attribute values may contain '>' — every data-sources line carries <strong> —
+    # so the tag is matched attribute by attribute rather than with [^>]*
+    tag = r'(?:"[^"]*"|\'[^\']*\'|[^>"\'])'
+    s = re.sub(r'<script\b(%s*?)\bsrc="([^"]*\.js)"(%s*)></script>' % (tag, tag),
                footer, s)
 
     os.makedirs(OUT, exist_ok=True)
