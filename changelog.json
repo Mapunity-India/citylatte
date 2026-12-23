@@ -1176,5 +1176,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-map-row-wording",
+  "date": "2026-12-23",
+  "change": "Row 4 named the file instead of the idea: 'No map.html — not in the template', and the instruction says what the template does have — a map on every ward page and the wards page's Map tab, both from the same data file — so 'no map page' cannot be read as 'no maps'",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "that page is 682",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

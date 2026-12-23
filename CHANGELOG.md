@@ -95,6 +95,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-copy-column-stacked` | The Copy these files column lists its files one below the other rather than on one line, 72 lines across the 38 rows | guide.html |
 | `template-page-list` | The template carries a list of its pages, pages.md: every page and script with what it is and whether it is a shell, code or a placeholder, and a short list of what is not in the template. Checked against the built template — every file is listed, and the four pages named as absent are the ones that are absent. The guide's row 1 copies it and points at it for the page list | tools/template/pages.md, tools/make_template.py, guide.html |
 | `guide-inputs-terse` | The inputs column lists only what is needed and in what format — 'Ward list — CSV', 'Ward boundaries — GeoJSON' — with the column lists and asides dropped, so the longest item is 20 characters | guide.html |
+| `guide-map-row-wording` | Row 4 named the file instead of the idea: 'No map.html — not in the template', and the instruction says what the template does have — a map on every ward page and the wards page's Map tab, both from the same data file — so 'no map page' cannot be read as 'no maps' | guide.html |
 
 ## How a check works
 
