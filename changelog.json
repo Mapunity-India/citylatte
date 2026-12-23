@@ -938,5 +938,18 @@
     "karnataka/ulbs/bengaluru-south/assets/ward-map.js"
    ]
   }
+ },
+ {
+  "id": "city-template-extracted",
+  "date": "2026-12-23",
+  "change": "The city template is extracted from the real Bengaluru South pages rather than written clean: tools/make_template.py builds the hub, the ward list, one ward page, one asset page and the standards card by taking each page's own stylesheet and stripping its data, and copies in the README, the schema note and build_wards.py kept in tools/template. The map page and the resilience page are not extracted and the README says so",
+  "scope": "tools/make_template.py, tools/template/",
+  "check": {
+   "type": "contains",
+   "pattern": "tools/template",
+   "paths": [
+    "tools/make_template.py"
+   ]
+  }
  }
 ]

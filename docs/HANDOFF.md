@@ -66,8 +66,11 @@ the page shows its fallback — ask Ashwin to check the response headers.
 
 ## Open work, in order
 
-1. **Extract the template repo.** Blank page shells, `build_wards.py`, `gifmaker.js`, the data
-   schema. MIT for code, CC0 for templates. Public.
+1. **Publish the template repo.** It is extracted and working — `tools/make_template.py` builds it
+   from the live Bengaluru South pages, and `tools/template/` holds the words a city reads (README,
+   the data schema, `build_wards.py`). What is not in it yet: `map.html` and the resilience page,
+   both named in the template README. Licence is stated there as MIT for code, CC0 for templates.
+   It is not a repository yet; publish it as its own public repo when Ashwin says so.
 2. **Decide the 164 other city folders** — published as blanks, or removed from this repo.
 3. **Netlify.** Delete the `CNAME` file (GitHub Pages only). Confirm the build and the domain.
 4. **Restore District Mocha's links** to full URLs once hosting is live.
