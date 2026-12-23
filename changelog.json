@@ -977,5 +977,18 @@
     "tools/deliver.py"
    ]
   }
+ },
+ {
+  "id": "guide-standfirst-60",
+  "date": "2026-12-23",
+  "change": "The guide page's standfirst cut to 56 characters: How each page was made, and how another city repeats it",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "how another city repeats it",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
