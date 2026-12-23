@@ -1124,5 +1124,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-copy-column",
+  "date": "2026-12-23",
+  "change": "A Copy these files column between the inputs and the instructions: the template files each page starts from, named per row. Where the template has no shell for that page the cell says so rather than inventing one — the map, the field-data page, the resilience pair and the written pages have no shell yet",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "Copy these files",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
