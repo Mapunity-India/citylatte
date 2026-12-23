@@ -100,6 +100,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-file-column-names-only` | The File column shows the file's name, not its path — lakes.html rather than assets/lakes.html, and <ward>.html rather than wards/<ward>.html. The links still point where they did; the directory is in the Copy these files column, where it is needed | guide.html |
 | `guide-34-junctions-no-template` | 34-junctions no longer points at template files: it is the corporation's campaign, not a city-wide asset page, so the Copy these files column carries a dash and the instruction says what kind of page it is | guide.html | _(superseded by `guide-drops-corporation-work`)_
 | `guide-drops-corporation-work` | Four rows leave the guide — 34-junctions, ncap, suraksha-75 and wardone-campaign. They are work of the Bengaluru South corporation rather than page types another city would have, so the table now carries 34 rows and the serials run 1 to 34 | guide.html |
+| `guide-drops-two-written-pages` | Rows 31 and 32 go — elevated-roads and ejipura-flyover — leaving 32 rows, serials 1 to 32. Both are Bengaluru South's own work rather than a page another city would build | guide.html |
 
 ## How a check works
 

@@ -1245,5 +1245,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-drops-two-written-pages",
+  "date": "2026-12-23",
+  "change": "Rows 31 and 32 go — elevated-roads and ejipura-flyover — leaving 32 rows, serials 1 to 32. Both are Bengaluru South's own work rather than a page another city would build",
+  "scope": "guide.html",
+  "check": {
+   "type": "absent",
+   "pattern": "ejipura-flyover.html",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
