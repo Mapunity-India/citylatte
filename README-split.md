@@ -28,7 +28,7 @@ Checked against the tree on 23 December 2026. Read `docs/HANDOFF.md` first for w
 
 ## What is not here
 
-**District Mocha** holds the district layer at `github.com/Mapunity-India/districtmocha`. It is
+**District Mocha** holds the district layer at `github.com/appinmahesh/districtmocha`. It is
 private, runs as its own session, and keeps its own changelog: the district pages, Meghalaya,
 MeghalAI, Regen and Public AI. Districts, missions and panchayats belong there, not here.
 

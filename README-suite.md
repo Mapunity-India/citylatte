@@ -1,8 +1,15 @@
 # Governance Suite — Project README
 
-This file is durable project memory. Read it first in any new session before
-working on the governance suite. It is updated whenever a new zip is built —
-see "Maintenance protocol" at the bottom.
+> **This is the suite's memory from before the split, kept as the record.** It
+> describes the whole governance suite — districts, missions, Re Gen, Public AI and
+> the cities — as one tree, and its counts and page paths are those of that tree.
+> City Latte is now a cities-only repository, and **`docs/HANDOFF.md` is the file to
+> read first in a new session**; `README-split.md` says what is here. Nothing in
+> this file is a description of the tree you are standing in.
+>
+> It is kept rather than deleted because it is the only copy of the suite's
+> reasoning, and District Mocha does not carry it. The pages it describes that are
+> not here live in `appinmahesh/districtmocha`.
 
 > **Delivered copies are self-contained.** The preview panel resolves no relative
 > paths, so an `<img src="logos/dmocha.jpg">` shows as a broken link there and he

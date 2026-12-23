@@ -8,7 +8,7 @@ history of the split and `docs/resilience-handoff.md` for the resilience contrac
 | repo | visibility | what it is |
 |---|---|---|
 | `Mapunity-India/citylatte` | public | **this repo.** The cities layer. Hosted at `citylatte.in` from Netlify. |
-| `Mapunity-India/districtmocha` | private | districts, Meghalaya, MeghalAI, Regen, Public AI. Its own session. |
+| `appinmahesh/districtmocha` | private | districts, Meghalaya, MeghalAI, Regen, Public AI. Its own session. |
 
 **No links between them.** District Mocha's references to city pages are inert anchors carrying
 `data-cl-href`; they become full URLs once City Latte is hosted. Never add a cross-repo link.

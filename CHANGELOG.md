@@ -72,6 +72,10 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `dm-suite-v161` | Full archive v161 for District Mocha, cut from the suite as it stands with no resilience paths in it. 863 entries, 16 MB, including Bannerghatta Road with the merged works and bills row. The one resilience file left is logos/resilience-mark.png, which publicai uses for its card, so it belongs to this site rather than to the other project | suite |
 | `south-sanitation` | Bengaluru South gains a Sanitation card and page. Of the 613 public toilets in BBMP's own KML layer, 126 fall inside the South corporation boundary, spread over 51 of the 72 wards. The limits were applied by point in polygon rather than by ward number, because the KML carries the older BBMP ward numbering, and each toilet was then matched to the current ward it falls inside. The page gives the counts, the ward table and a map; it does not claim anything about condition, because the source carries no name, type, seat count or working status | karnataka/ulbs/bengaluru-south/index.html, karnataka/ulbs/bengaluru-south/assets/sanitation.html |
 | `south-map-toilets` | The map file carries a Public toilets layer: the 126 points inside the corporation limits, in teal so they do not read as parks or junctions, off by default like the other asset layers, with a toggle that sits after Playgrounds and links to the sanitation page. The popup names the ward, because the source gives no name for any of them | karnataka/ulbs/bengaluru-south/map.html |
+| `footers-city-only` | One footer for the whole site: shared-footer-city.js. The verify line was removed, and the District Mocha and Re Gen footers were deleted from this repo along with the pages that used them | shared-footer-city.js, all pages |
+| `cities-index-removed` | City Latte became one city: index.html at the root is the Bengaluru South hub, and india.html, the search page and the 165-city index were removed. No page links any of them | index.html, india.html |
+| `readme-split-rewrite` | README-split.md states the tree as it is rather than the pre-split suite: the root hub, 433 pages, 165 city folders, no missions or panchayats here, and District Mocha at appinmahesh/districtmocha. docs/HANDOFF.md carried the same wrong repo path and was corrected with it | README-split.md, docs/HANDOFF.md |
+| `verify-changelog-portable` | verify_changelog.py finds the repo from its own location instead of a hardcoded /scratch/work/suite, honours superseded_by as the changelog has always claimed, reports entries moved to District Mocha as MOVED rather than crashing on the missing file, and requires only the city footer | verify_changelog.py |
 
 ## How a check works
 
@@ -80,3 +84,8 @@ Each entry in `changelog.json` carries a `check` tested against the files: `cont
 
 An entry with `superseded_by` set is reported as superseded and excluded from the count, so a deliberate
 reversal does not read as a rollback.
+
+An entry with `moved_to` set describes a page that is not in this repo — the district, Re Gen, Public AI
+and map pages went to District Mocha with the split — and is reported as MOVED, not checked here. This
+file is the inherited record of the whole suite, so most of its rows are of that kind; the entries
+scoped to files in this repo are the ones this repository keeps true.

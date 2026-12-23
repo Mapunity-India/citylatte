@@ -3,34 +3,37 @@
   "id": "bg-standard",
   "date": "2026-11-10",
   "change": "Page background #faf9f7 on every page",
-  "scope": "all pages",
+  "scope": "all pages in this repo",
   "check": {
    "type": "contains",
    "pattern": "--bg: #faf9f7",
-   "min": 500
-  }
+   "min": 356
+  },
+  "note": "Minimum restated from the count in this repo after the district pages left for District Mocha."
  },
  {
   "id": "hero-text",
   "date": "2026-11-10",
   "change": "Standfirst DM Sans 16px upright #2b2620, title 40px Instrument Serif, on both .hero and .header templates",
-  "scope": "all hero pages",
+  "scope": "all pages in this repo",
   "check": {
    "type": "contains",
    "pattern": "hero text: one set of settings",
-   "min": 570
-  }
+   "min": 357
+  },
+  "note": "Minimum restated from the count in this repo after the district pages left for District Mocha."
  },
  {
   "id": "hero-terracotta",
   "date": "2026-11-10",
   "change": "Hero title in terracotta",
-  "scope": "all hero pages",
+  "scope": "all pages in this repo",
   "check": {
    "type": "contains",
    "pattern": "the hero title in terracotta",
-   "min": 570
-  }
+   "min": 357
+  },
+  "note": "Minimum restated from the count in this repo after the district pages left for District Mocha."
  },
  {
   "id": "accent-one-value",
@@ -46,12 +49,13 @@
   "id": "hero-gap-30",
   "date": "2026-11-10",
   "change": "Hero margin 30px and first block's own top padding stripped",
-  "scope": "all hero pages",
+  "scope": "all pages in this repo",
   "check": {
    "type": "contains",
    "pattern": "the first block under the hero starts 30px",
-   "min": 570
-  }
+   "min": 357
+  },
+  "note": "Minimum restated from the count in this repo after the district pages left for District Mocha."
  },
  {
   "id": "band-10px",
@@ -67,12 +71,13 @@
   "id": "logo-heights",
   "date": "2026-11-10",
   "change": "District Mocha and City Latte marks 104px, Re Gen mark 80px",
-  "scope": "all hero pages",
+  "scope": "all pages in this repo",
   "check": {
    "type": "contains",
    "pattern": "logo heights: 104px for the two marks",
-   "min": 570
-  }
+   "min": 357
+  },
+  "note": "Minimum restated from the count in this repo after the district pages left for District Mocha."
  },
  {
   "id": "no-hero-tint",
@@ -93,7 +98,9 @@
    "type": "contains",
    "pattern": "section rules on their own grid row",
    "min": 180
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The district and map pages this describes are in District Mocha, not here."
  },
  {
   "id": "footers",
@@ -130,7 +137,9 @@
    "type": "contains",
    "pattern": "#0e6e5a",
    "min": 50
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The district and map pages this describes are in District Mocha, not here."
  },
  {
   "id": "map-row-compact",
@@ -141,7 +150,9 @@
    "type": "contains",
    "pattern": "the map row is compact",
    "min": 53
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The district and map pages this describes are in District Mocha, not here."
  },
  {
   "id": "map-gap-16",
@@ -152,7 +163,9 @@
    "type": "contains",
    "pattern": ".toprow3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px",
    "min": 53
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The district and map pages this describes are in District Mocha, not here."
  },
  {
   "id": "map-first-rule",
@@ -163,7 +176,9 @@
    "type": "contains",
    "pattern": "the rule between the map row",
    "min": 53
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The district and map pages this describes are in District Mocha, not here."
  },
  {
   "id": "band-outlier",
@@ -188,7 +203,9 @@
     "regen.html"
    ],
    "min": 2
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "sources-band-bleed",
@@ -227,7 +244,9 @@
     "punjab/ludhiana.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "ernakulam-map",
@@ -241,7 +260,9 @@
     "kerala/ernakulam.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "publicai-resilience-card",
@@ -255,7 +276,9 @@
     "publicai.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "resilience-mark",
@@ -284,7 +307,9 @@
     "publicai.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "resilience-mark-v2",
@@ -373,7 +398,9 @@
     "publicai.html"
    ],
    "min": 0
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "resilience-card-text",
@@ -387,7 +414,9 @@
     "publicai.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "regen-card-tighten",
@@ -401,7 +430,9 @@
     "publicai.html"
    ],
    "min": 0
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "resilience-card-stakes",
@@ -415,7 +446,9 @@
     "publicai.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "latte-cup-crop",
@@ -429,7 +462,9 @@
     "publicai.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "publicai-equal-cards",
@@ -443,7 +478,9 @@
     "publicai.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "latte-logo-height",
@@ -457,7 +494,9 @@
     "publicai.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "resilience-mark-rotated",
@@ -513,7 +552,7 @@
    "type": "contains",
    "pattern": "missing from the tree",
    "paths": [
-    "../verify_changelog.py"
+    "verify_changelog.py"
    ],
    "min": 1
   }
@@ -541,7 +580,9 @@
     "india.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "india-regions-experiment",
@@ -570,7 +611,9 @@
     "india.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "india-regions-info",
@@ -584,7 +627,9 @@
     "india.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "footers-band-audit",
@@ -598,7 +643,9 @@
     "india.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "metro-manage-one-row-per-station",
@@ -668,7 +715,8 @@
     "karnataka/ulbs/bengaluru-south/climate.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "footers-city-only"
  },
  {
   "id": "resilience-own-site-paths",
@@ -682,7 +730,9 @@
     "publicai.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "dm-suite-without-resilience",
@@ -696,7 +746,9 @@
     "publicai.html"
    ],
    "min": 1
-  }
+  },
+  "moved_to": "districtmocha",
+  "note": "The page this describes is in District Mocha, not here."
  },
  {
   "id": "bannerghatta-bills-tab",
@@ -808,10 +860,11 @@
    "type": "contains",
    "pattern": "assets/sanitation.html",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/index.html"
+    "index.html"
    ],
    "min": 1
-  }
+  },
+  "note": "Scope repointed when the Bengaluru South hub moved to the repo root."
  },
  {
   "id": "south-map-toilets",
@@ -825,6 +878,52 @@
     "karnataka/ulbs/bengaluru-south/map.html"
    ],
    "min": 1
+  }
+ },
+ {
+  "id": "footers-city-only",
+  "date": "2026-12-22",
+  "change": "One footer for the whole site: shared-footer-city.js. The verify line was removed, and the District Mocha and Re Gen footers were deleted from this repo along with the pages that used them",
+  "scope": "shared-footer-city.js, all pages",
+  "check": {
+   "type": "absent",
+   "pattern": "shared-footer-region.js"
+  }
+ },
+ {
+  "id": "cities-index-removed",
+  "date": "2026-12-22",
+  "change": "City Latte became one city: index.html at the root is the Bengaluru South hub, and india.html, the search page and the 165-city index were removed. No page links any of them",
+  "scope": "index.html, india.html",
+  "check": {
+   "type": "absent",
+   "pattern": "href=\"india.html\""
+  }
+ },
+ {
+  "id": "readme-split-rewrite",
+  "date": "2026-12-23",
+  "change": "README-split.md states the tree as it is rather than the pre-split suite: the root hub, 433 pages, 165 city folders, no missions or panchayats here, and District Mocha at appinmahesh/districtmocha. docs/HANDOFF.md carried the same wrong repo path and was corrected with it",
+  "scope": "README-split.md, docs/HANDOFF.md",
+  "check": {
+   "type": "contains",
+   "pattern": "appinmahesh/districtmocha",
+   "paths": [
+    "README-split.md"
+   ]
+  }
+ },
+ {
+  "id": "verify-changelog-portable",
+  "date": "2026-12-23",
+  "change": "verify_changelog.py finds the repo from its own location instead of a hardcoded /scratch/work/suite, honours superseded_by as the changelog has always claimed, reports entries moved to District Mocha as MOVED rather than crashing on the missing file, and requires only the city footer",
+  "scope": "verify_changelog.py",
+  "check": {
+   "type": "contains",
+   "pattern": "__file__",
+   "paths": [
+    "verify_changelog.py"
+   ]
   }
  }
 ]
