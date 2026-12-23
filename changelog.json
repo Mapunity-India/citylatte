@@ -963,7 +963,9 @@
    "paths": [
     "guide.html"
    ]
-  }
+  },
+  "superseded_by": "guide-four-columns",
+  "note": "The two-column layout was replaced by the four-column table."
  },
  {
   "id": "deliver-inlines-footer-with-markup",
