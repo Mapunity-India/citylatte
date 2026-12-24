@@ -1349,5 +1349,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-header-black-text",
+  "date": "2026-12-24",
+  "change": "The guide's header row reads in black (#1d1a16), the link under Copy these files included, keeping its underline",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "color:#1d1a16;font-weight:700",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
