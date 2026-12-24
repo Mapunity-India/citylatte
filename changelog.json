@@ -1334,5 +1334,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-header-darker",
+  "date": "2026-12-24",
+  "change": "The guide's header row is a darker grey, #ddd5c9 rather than #efebe6",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "background:#ddd5c9",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
