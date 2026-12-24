@@ -1123,7 +1123,9 @@
    "paths": [
     "guide.html"
    ]
-  }
+  },
+  "superseded_by": "guide-header-darker",
+  "note": "The shade was darkened."
  },
  {
   "id": "guide-copy-column",
