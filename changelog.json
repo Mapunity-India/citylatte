@@ -1308,5 +1308,31 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "wizard-page",
+  "date": "2026-12-24",
+  "change": "A six-step wizard at wizard.html walks a new user from the empty set to a published city: get the set, name the city, draw the boundary, add the wards, add one asset page, put it online. One step at a time, numbered dots to jump, Back and Next, arrow keys, and each step deep-linkable by its number (#4). Every step says what to do, which file, the snippet to paste, and what done looks like",
+  "scope": "wizard.html",
+  "check": {
+   "type": "contains",
+   "pattern": "data-step=\"6\"",
+   "paths": [
+    "wizard.html"
+   ]
+  }
+ },
+ {
+  "id": "guide-wizard-link",
+  "date": "2026-12-24",
+  "change": "The guide's hero carries a link to the wizard — New here? Walk through it in six steps — so a first-time reader can start there without disturbing the table that follows",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "wizard.html",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

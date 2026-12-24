@@ -104,6 +104,8 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `netlify-config` | A netlify.toml pins the publish directory to the repository root with no build command, so the static site's settings cannot drift in the Netlify UI | netlify.toml |
 | `guide-template-zip-link` | The Copy these files header carries a link to the template zip, citylatte-city-template.zip, just below the title. The zip is in the repo root so the link resolves on the site and in a delivered copy | guide.html, citylatte-city-template.zip |
 | `guide-zip-link-wording` | The template link under the Copy these files header reads 'full set' rather than the file name | guide.html |
+| `wizard-page` | A six-step wizard at wizard.html walks a new user from the empty set to a published city: get the set, name the city, draw the boundary, add the wards, add one asset page, put it online. One step at a time, numbered dots to jump, Back and Next, arrow keys, and each step deep-linkable by its number (#4). Every step says what to do, which file, the snippet to paste, and what done looks like | wizard.html |
+| `guide-wizard-link` | The guide's hero carries a link to the wizard — New here? Walk through it in six steps — so a first-time reader can start there without disturbing the table that follows | guide.html |
 | `cname-removed` | The CNAME file is gone. It is a GitHub Pages file, Pages is not enabled on this repository, and on Netlify it does nothing but suggest the domain is served from Pages | CNAME |
 
 ## How a check works
