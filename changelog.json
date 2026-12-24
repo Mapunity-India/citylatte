@@ -1282,5 +1282,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "guide-template-zip-link",
+  "date": "2026-12-24",
+  "change": "The Copy these files header carries a link to the template zip, citylatte-city-template.zip, just below the title. The zip is in the repo root so the link resolves on the site and in a delivered copy",
+  "scope": "guide.html, citylatte-city-template.zip",
+  "check": {
+   "type": "contains",
+   "pattern": "citylatte-city-template.zip",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
