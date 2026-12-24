@@ -1362,5 +1362,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-inputs-two-lines",
+  "date": "2026-12-24",
+  "change": "Each input in the guide is two lines — the input on the first, its file type under it — which lets the inputs column narrow from 31% to 21% and the file column from 210px to 150px. The instructions column grows from about 300px to about 510px at 1400 wide",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"ft\"",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]
