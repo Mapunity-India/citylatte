@@ -1295,5 +1295,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-zip-link-wording",
+  "date": "2026-12-24",
+  "change": "The template link under the Copy these files header reads 'full set' rather than the file name",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": ">full set</a>",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

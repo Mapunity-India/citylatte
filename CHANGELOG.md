@@ -103,6 +103,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-drops-two-written-pages` | Rows 31 and 32 go — elevated-roads and ejipura-flyover — leaving 32 rows, serials 1 to 32. Both are Bengaluru South's own work rather than a page another city would build | guide.html |
 | `netlify-config` | A netlify.toml pins the publish directory to the repository root with no build command, so the static site's settings cannot drift in the Netlify UI | netlify.toml |
 | `guide-template-zip-link` | The Copy these files header carries a link to the template zip, citylatte-city-template.zip, just below the title. The zip is in the repo root so the link resolves on the site and in a delivered copy | guide.html, citylatte-city-template.zip |
+| `guide-zip-link-wording` | The template link under the Copy these files header reads 'full set' rather than the file name | guide.html |
 | `cname-removed` | The CNAME file is gone. It is a GitHub Pages file, Pages is not enabled on this repository, and on Netlify it does nothing but suggest the domain is served from Pages | CNAME |
 
 ## How a check works
