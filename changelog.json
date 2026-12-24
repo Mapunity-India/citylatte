@@ -1375,5 +1375,18 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-copy-column-bullets",
+  "date": "2026-12-24",
+  "change": "The Copy these files column is a bullet list like the inputs, one file per bullet with the same red marker; the three rows with nothing to copy keep a plain dash without a bullet",
+  "scope": "guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "ul class=\"cl\"",
+   "paths": [
+    "guide.html"
+   ]
+  }
  }
 ]

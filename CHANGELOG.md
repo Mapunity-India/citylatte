@@ -108,6 +108,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `guide-header-darker` | The guide's header row is a darker grey, #ddd5c9 rather than #efebe6 | guide.html |
 | `guide-header-black-text` | The guide's header row reads in black (#1d1a16), the link under Copy these files included, keeping its underline | guide.html |
 | `guide-inputs-two-lines` | Each input in the guide is two lines — the input on the first, its file type under it — which lets the inputs column narrow from 31% to 21% and the file column from 210px to 150px. The instructions column grows from about 300px to about 510px at 1400 wide | guide.html |
+| `guide-copy-column-bullets` | The Copy these files column is a bullet list like the inputs, one file per bullet with the same red marker; the three rows with nothing to copy keep a plain dash without a bullet | guide.html |
 | `guide-wizard-link` | The guide's hero carries a link to the wizard — New here? Walk through it in six steps — so a first-time reader can start there without disturbing the table that follows | guide.html |
 | `cname-removed` | The CNAME file is gone. It is a GitHub Pages file, Pages is not enabled on this repository, and on Netlify it does nothing but suggest the domain is served from Pages | CNAME |
 
