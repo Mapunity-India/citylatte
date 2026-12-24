@@ -1151,7 +1151,9 @@
    "paths": [
     "guide.html"
    ]
-  }
+  },
+  "superseded_by": "guide-copy-column-bullets",
+  "note": "The stacked lines became a bullet list."
  },
  {
   "id": "template-page-list",
