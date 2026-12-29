@@ -229,8 +229,9 @@
   "check": {
    "type": "count_files",
    "glob": "*/ulbs/*/neighbourhoods.html",
-   "min": 9
-  }
+   "min": 8
+  },
+  "note": "Bengaluru South moved to the repository root on 29 December 2026, so its page no longer matches */ulbs/*; eight remain in the other city folders."
  },
  {
   "id": "ludhiana-map",
@@ -656,7 +657,7 @@
    "type": "contains",
    "pattern": "mergeStations",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/assets/metro.html"
+    "assets/metro.html"
    ],
    "min": 1
   }
@@ -670,7 +671,7 @@
    "type": "contains",
    "pattern": "N S Palya - JP Nagar 4th Phase",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/assets/metro.html"
+    "assets/metro.html"
    ],
    "min": 1
   }
@@ -712,7 +713,7 @@
    "type": "contains",
    "pattern": ".footer{max-width:",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/climate.html"
+    "climate.html"
    ],
    "min": 1
   },
@@ -759,7 +760,7 @@
    "type": "contains",
    "pattern": "data-tab=\"bills\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+    "assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   },
@@ -774,7 +775,7 @@
    "type": "contains",
    "pattern": "table-layout:fixed",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+    "assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   },
@@ -789,7 +790,7 @@
    "type": "contains",
    "pattern": "Bill stages",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+    "assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   },
@@ -804,7 +805,7 @@
    "type": "contains",
    "pattern": "Bill stages",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+    "assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   }
@@ -818,7 +819,7 @@
    "type": "contains",
    "pattern": "class=\"stghead",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+    "assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   }
@@ -832,7 +833,7 @@
    "type": "contains",
    "pattern": "padding:9px 2px 4px",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/assets/roads/bannerghatta-road.html"
+    "assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   }
@@ -875,7 +876,7 @@
    "type": "contains",
    "pattern": "ly-toilets",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/map.html"
+    "map.html"
    ],
    "min": 1
   }
@@ -935,7 +936,7 @@
    "type": "contains",
    "pattern": "opts.city",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/assets/ward-map.js"
+    "assets/ward-map.js"
    ]
   }
  },
@@ -1056,7 +1057,7 @@
    "type": "contains",
    "pattern": "buildWardsOverview",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/wards.html"
+    "wards.html"
    ]
   }
  },
@@ -1400,7 +1401,7 @@
    "type": "contains",
    "pattern": "id=\"trans-table\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   },
   "note": "The status cell fingerprint was replaced when Status became three checkboxes."
@@ -1414,7 +1415,7 @@
    "type": "contains",
    "pattern": "budget-transition.html",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget.html"
+    "budget.html"
    ]
   },
   "superseded_by": "budget-transition-unlinked",
@@ -1429,7 +1430,7 @@
    "type": "contains",
    "pattern": "data-cat=\"schemes\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-four-tabs",
@@ -1444,7 +1445,7 @@
    "type": "contains",
    "pattern": "data-cat=\"works\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1457,7 +1458,7 @@
    "type": "absent",
    "pattern": "class=\"tintro\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1470,7 +1471,7 @@
    "type": "contains",
    "pattern": "class=\"wtag\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1483,7 +1484,7 @@
    "type": "contains",
    "pattern": "st-status",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-three-checkboxes",
@@ -1498,7 +1499,7 @@
    "type": "contains",
    "pattern": "type=\"checkbox\" data-key=\"goal-",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1511,7 +1512,7 @@
    "type": "contains",
    "pattern": "goal-14::drop",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1524,7 +1525,7 @@
    "type": "contains",
    "pattern": "class=\"st-sn\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1537,7 +1538,7 @@
    "type": "contains",
    "pattern": "> D</label>",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-letters-below",
@@ -1552,7 +1553,7 @@
    "type": "contains",
    "pattern": ".gdesc{width:125px",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-commitment-wider",
@@ -1567,7 +1568,7 @@
    "type": "absent",
    "pattern": "data-ph=\"to gather\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1580,7 +1581,7 @@
    "type": "contains",
    "pattern": "<th class=\"gnot\">Note</th>",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1593,7 +1594,7 @@
    "type": "contains",
    "pattern": ".gdesc{width:225px",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-commitment-255",
@@ -1608,7 +1609,7 @@
    "type": "contains",
    "pattern": "#trans-table thead th{font-family",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1621,7 +1622,7 @@
    "type": "contains",
    "pattern": ".gdesc{width:255px",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1634,7 +1635,7 @@
    "type": "contains",
    "pattern": "font-weight:600;text-align:center",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1647,7 +1648,7 @@
    "type": "contains",
    "pattern": "justify-content:center",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1660,7 +1661,7 @@
    "type": "contains",
    "pattern": "white-space:nowrap;text-align:center",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1673,7 +1674,7 @@
    "type": "contains",
    "pattern": "padding:2px 0 0;justify-content:center",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1686,7 +1687,7 @@
    "type": "contains",
    "pattern": "flex-direction:column;align-items:center",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1699,7 +1700,7 @@
    "type": "contains",
    "pattern": ".gnum{width:38px;font-family:var(--font-mono);font-size:13.5px",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1712,7 +1713,7 @@
    "type": "contains",
    "pattern": ".gamt{width:96px;font-family:var(--font-mono);font-size:13.5px",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1725,7 +1726,7 @@
    "type": "absent",
    "pattern": "class=\"dept-n\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1738,7 +1739,7 @@
    "type": "contains",
    "pattern": "₹1101 Cr",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-drop-cr",
@@ -1753,7 +1754,7 @@
    "type": "contains",
    "pattern": "Amount, ₹ Cr",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1766,7 +1767,7 @@
    "type": "contains",
    "pattern": "deptrow:first-child + tr[data-row] td{padding-top:12px}",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1779,7 +1780,7 @@
    "type": "contains",
    "pattern": "sn-boxes label svg{width:14px",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-legend-in-shaded-rows",
@@ -1794,7 +1795,7 @@
    "type": "contains",
    "pattern": "class=\"dept-legend\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1807,7 +1808,7 @@
    "type": "contains",
    "pattern": "class=\"gaprow\"",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1820,7 +1821,7 @@
    "type": "contains",
    "pattern": ".gaprow td{height:42px",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1833,7 +1834,7 @@
    "type": "contains",
    "pattern": "text-transform:uppercase;color:#1d1a16",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-shaded-headings-pure-black",
@@ -1848,7 +1849,7 @@
    "type": "contains",
    "pattern": "text-transform:uppercase;color:#000",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1861,7 +1862,7 @@
    "type": "contains",
    "pattern": "font-size:10.5px;font-weight:700",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+    "budget-transition.html"
    ]
   }
  },
@@ -1874,7 +1875,7 @@
    "type": "absent",
    "pattern": "budget-transition.html",
    "paths": [
-    "karnataka/ulbs/bengaluru-south/budget.html"
+    "budget.html"
    ]
   }
  },
@@ -1885,9 +1886,22 @@
   "scope": "follow/guide.html, follow/wizard.html, follow/citylatte-city-template.zip, sources.html",
   "check": {
    "type": "contains",
-   "pattern": "../karnataka/",
+   "pattern": "href=\"../map.html\"",
    "paths": [
     "follow/guide.html"
+   ]
+  }
+ },
+ {
+  "id": "flatten-bengaluru-south-to-root",
+  "date": "2026-12-29",
+  "change": "Bengaluru South moves from karnataka/ulbs/bengaluru-south/ to the repository root: 163 pages, with assets/, wards/, works/ and schemes/. The hub index.html was already at the root and now links straight to map.html, wards.html and the rest; the 163 moved pages lose three levels of ../ (four inside the subfolders); the guide's 31 links and 48 changelog fingerprints follow. The 164 other city folders stay where they are",
+  "scope": "repository root (was karnataka/ulbs/bengaluru-south/)",
+  "check": {
+   "type": "contains",
+   "pattern": "href=\"wards.html\"",
+   "paths": [
+    "index.html"
    ]
   }
  }

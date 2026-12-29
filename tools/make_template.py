@@ -13,7 +13,7 @@ The output folder is never wiped: anything you have edited there stays.
 import os, re, shutil, sys
 
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CITY = SRC + '/karnataka/ulbs/bengaluru-south'
+CITY = SRC   # Bengaluru South sits at the repository root since 29 December 2026
 OUT = sys.argv[1] if len(sys.argv) > 1 else SRC + '/../citylatte-template'
 OUT = os.path.abspath(OUT)
 

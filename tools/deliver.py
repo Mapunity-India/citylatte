@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deliver one page to /scratch/output as a self-contained copy.
 
-    python3 tools/deliver.py karnataka/ulbs/bengaluru-south/map.html
+    python3 tools/deliver.py map.html
 
 - refreshes the build stamp right after the doctype to the current IST time
 - inlines every local <img src> and CSS url() as a data URI (delivered copy only,
@@ -102,4 +102,4 @@ def main(rel):
     print('stamp:', stamp)
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'karnataka/ulbs/bengaluru-south/map.html')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'map.html')
