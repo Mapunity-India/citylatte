@@ -1592,5 +1592,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-one-header-font",
+  "date": "2026-12-29",
+  "change": "All five header cells are set in the same font at the same size — JetBrains Mono 10px — instead of the column classes setting 11.5, 10 and 12.5 on different titles",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "#trans-table thead th{font-family",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
