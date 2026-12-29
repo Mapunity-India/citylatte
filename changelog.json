@@ -1713,5 +1713,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-no-dept-counts",
+  "date": "2026-12-29",
+  "change": "The shaded department rows carry only the department name — the goal count beside it (REVENUE 12, and the rest) is gone",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "absent",
+   "pattern": "class=\"dept-n\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
