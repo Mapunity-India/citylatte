@@ -1754,5 +1754,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-first-row-air",
+  "date": "2026-12-29",
+  "change": "The first goal row under the shaded heading gets 3px more padding on top — 12px against 9px everywhere else — so it does not sit tight under the band",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "deptrow:first-child + tr[data-row] td{padding-top:12px}",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
