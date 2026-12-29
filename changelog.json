@@ -1390,5 +1390,31 @@
     "guide.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-page",
+  "date": "2026-12-29",
+  "change": "A Budget transition page for Bengaluru South: all 107 numbered goals on the budget page, in the speech's own thirteen categories and numbering, each with its amount and the works and schemes already keyed to it, and three editable columns for the corporation — Status 2026-27, Carry to 2027-28 and a note — each saying to gather until filled. Edits stay in the browser and Create JSON exports them, as on the works page",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "data-key=\"goal-96::status\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
+ },
+ {
+  "id": "budget-links-transition",
+  "date": "2026-12-29",
+  "change": "The budget page carries a link to the transition page, above the figures: Transition to 2027-28",
+  "scope": "karnataka/ulbs/bengaluru-south/budget.html",
+  "check": {
+   "type": "contains",
+   "pattern": "budget-transition.html",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget.html"
+   ]
+  }
  }
 ]

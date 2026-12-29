@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget transition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 28px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:nowrap;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:280px;max-width:420px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:6px;padding:6px 12px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:1%;text-align:right;padding-left:4px;padding-right:6px}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 9px;border-radius:4px;opacity:.7}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+table.roads th.ty,table.roads td.ty{text-align:center;width:56px;padding-left:4px;padding-right:4px}
+table.roads td.ty input{cursor:pointer;width:15px;height:15px}
+table.roads th.ty{font-size:9px;white-space:normal;line-height:1.25}
+/* ---- register pages ---- */
+table.roads.reg{width:100%}
+table.roads.reg th[scope=row]{width:52%;white-space:normal;overflow-wrap:anywhere}
+table.roads.reg td.tag{width:150px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim)}
+table.roads.reg td.note{min-width:220px}
+
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+#tb-export{background:#111;color:#fff;border-color:#111;min-width:150px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+</style>
+
+<style>
+  .tintro{max-width:74ch;margin:20px 0 0;font-size:14.5px;line-height:1.6;color:var(--text)}
+  .tintro b{font-weight:600}
+  table.roads .catrow td{background:var(--surface-warm);font-family:var(--font-mono);font-size:10.5px;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);padding:15px 10px 7px;border-bottom:1px solid var(--border)}
+  table.roads .gnum{width:38px;font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);text-align:right;padding-right:10px}
+  table.roads .gdesc{min-width:250px;max-width:420px}
+  table.roads .gamt{width:96px;font-family:var(--font-mono);font-size:11.5px;white-space:nowrap}
+  table.roads .gwork{min-width:200px;max-width:300px;font-size:12.5px;color:var(--text-dim)}
+  table.roads .gwork span{display:block;margin:0 0 3px}
+  table.roads .gwork .link-s{color:var(--accent)}
+  table.roads .st{width:132px;font-size:12.5px}
+  table.roads .gnot{min-width:220px;max-width:360px;font-size:12.5px}
+  table.roads .st[contenteditable]:empty::before,table.roads .gnot[contenteditable]:empty::before{
+    content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);
+    font-size:12px;pointer-events:none}
+  table.roads .st[contenteditable]:empty:focus::before,table.roads .gnot[contenteditable]:empty:focus::before{content:''}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <div class="hero__eyebrow">Bengaluru South</div>
+  <h1 class="hero__title">Budget transition</h1>
+  <p class="hero__sub">What the 2026-27 budget committed, and what 2027-28 will carry forward</p>
+</header>
+
+<p class="tintro">Every numbered goal from the 2026-27 budget speech, with the amount it carried and the
+works and schemes that answer it. The last three columns are for the corporation: <b>what happened to
+the commitment</b>, <b>what it carries into 2027-28</b>, and a note. They are blank on purpose — type in
+them and the page keeps your edits in this browser; <b>Create JSON</b> exports them to paste back.</p>
+<p class="tintro"><b>107 goals</b> in 13 categories &middot; 35 works and 15 schemes already tied to a goal.
+Goals 10 to 13 are numbered in the speech but do not appear on the budget page.</p>
+
+<div class="exportbar"><button class="tb" id="tb-export">Create JSON</button></div>
+<div class="toolbar"><span class="tb-status" id="tb-status"></span></div>
+
+<div class="tablewrap"><table class="roads reg">
+<thead><tr>
+  <th class="gnum">#</th>
+  <th>Commitment, 2026-27</th>
+  <th class="gamt">Amount</th>
+  <th class="gwork">Works and schemes</th>
+  <th class="st">Status, 2026-27</th>
+  <th class="st">Carry to 2027-28</th>
+  <th class="note">Note</th>
+</tr></thead>
+<tbody>
+<tr class="catrow"><td colspan="7">Revenue &middot; ₹2,414.30 Cr</td></tr>
+<tr data-row="goal-14"><td class="gnum">14</td><td class="gdesc">New advertisement policy — billboards on major corridors, digital monitoring, transparent allocation</td><td class="gamt">₹126.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-14::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-14::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-14::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-15"><td class="gnum">15</td><td class="gdesc">Commercial advertisements on newly constructed skywalks</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-15::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-15::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-15::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-16"><td class="gnum">16</td><td class="gdesc">Property tax through scientific methods, no rate hike</td><td class="gamt">₹1,101.30 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-16::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-16::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-16::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-17"><td class="gnum">17</td><td class="gdesc">Tax evasion detection and legal re-assessment</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-17::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-17::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-17::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-18"><td class="gnum">18</td><td class="gdesc">B-Khata to A-Khata property conversion</td><td class="gamt">₹225.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-18::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-18::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-18::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-19"><td class="gnum">19</td><td class="gdesc">Digitisation of all property records — 1.83 lakh of 5.13 lakh e-Khatas issued; cluster camps for the rest</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-19::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-19::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-19::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-20"><td class="gnum">20</td><td class="gdesc">IT and AI platform for resource mobilisation planning</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-20::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-20::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-20::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-21"><td class="gnum">21</td><td class="gdesc">Smart roadside parking system in commercial areas</td><td class="gamt">₹40.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-21::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-21::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-21::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-30"><td class="gnum">30</td><td class="gdesc">Contribution to the Greater Bengaluru Comprehensive Master Plan</td><td class="gamt">₹5.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-30::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-30::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-30::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-31"><td class="gnum">31</td><td class="gdesc">Building plan approval and occupancy certificate fees</td><td class="gamt">₹382.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-31::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-31::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-31::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-32"><td class="gnum">32</td><td class="gdesc">Premium FAR policy revenue, utilised for city development via BSMILE</td><td class="gamt">₹360.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-32::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-32::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-32::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-33"><td class="gnum">33</td><td class="gdesc">Single Plot Approval system revenue</td><td class="gamt">₹175.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-33::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-33::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-33::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Administration &middot; ₹150.00 Cr</td></tr>
+<tr data-row="goal-1"><td class="gnum">1</td><td class="gdesc">Ward Offices for the 72 new wards — administration closer to the people</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-1::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-1::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-1::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-2"><td class="gnum">2</td><td class="gdesc">e-Office paperless file management across all offices</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-2::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-2::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-2::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-3"><td class="gnum">3</td><td class="gdesc">Technical and professional training for officers and staff</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-3::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-3::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-3::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-4"><td class="gnum">4</td><td class="gdesc">Internships for university and college research scholars</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-4::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-4::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-4::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-5"><td class="gnum">5</td><td class="gdesc">BSCC's own headquarters building at Banashankari Temple</td><td class="gamt">₹150.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-5::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-5::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-5::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-6"><td class="gnum">6</td><td class="gdesc">New software for staff attendance management</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-6::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-6::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-6::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-7"><td class="gnum">7</td><td class="gdesc">Regularisation of 1,929 direct-wage Pourakarmikas as permanent staff</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-7::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-7::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-7::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-8"><td class="gnum">8</td><td class="gdesc">Special vigilance squad (Revenue, Engineering, Health) against tax evasion and illegal buildings</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-8::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-8::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-8::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-9"><td class="gnum">9</td><td class="gdesc">High-level expert committee — urban planning, environment, SWM, IT</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-9::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-9::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-9::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Land Acquisition &middot; ₹110.45 Cr</td></tr>
+<tr data-row="goal-22"><td class="gnum">22</td><td class="gdesc">Land acquisition with TDR for road widening, grade separators and junctions</td><td class="gamt">₹50.45 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-22::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-22::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-22::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-23"><td class="gnum">23</td><td class="gdesc">Bannerghatta Road development (Dairy Circle to NICE Road)</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-23::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-23::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-23::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-24"><td class="gnum">24</td><td class="gdesc">Road widening — Subramanyapura Road (Banashankari Temple to ORR) ₹20.00 Cr and Begur Main Road to Begur Koppa Road ₹40.00 Cr; Ejipura Elevated Corridor completion by September 2026</td><td class="gamt">₹60.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-24::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-24::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-24::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-25"><td class="gnum">25</td><td class="gdesc">Early disposal of land acquisition cases</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-25::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-25::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-25::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Public Relations</td></tr>
+<tr data-row="goal-26"><td class="gnum">26</td><td class="gdesc">Dedicated BSCC website</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-26::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-26::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-26::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-27"><td class="gnum">27</td><td class="gdesc">Citizen outreach via Facebook, Instagram and YouTube</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-27::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-27::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-27::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-28"><td class="gnum">28</td><td class="gdesc">“Aayuktara Nade – Janara Kade” — Commissioner's walk-through interactions with citizens</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-28::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-28::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-28::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-29"><td class="gnum">29</td><td class="gdesc">Monthly review meetings with citizens' representatives</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-29::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-29::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-29::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Public Works &middot; ₹1,500.29 Cr</td></tr>
+<tr data-row="goal-34"><td class="gnum">34</td><td class="gdesc">Scientific asphalt paving, standardised footpaths, integrated drainage, junction improvements</td><td class="gamt"></td><td class="gwork"><span class="link-w">Scientific asphalt paving, standardised footpaths, integrated drainage, junction improvements</span></td><td class="st" contenteditable="true" data-key="goal-34::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-34::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-34::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-35"><td class="gnum">35</td><td class="gdesc">Arterial, sub-arterial and ward road upgradation — CMIDP &amp; SIP grants</td><td class="gamt">₹433.00 Cr</td><td class="gwork"><span class="link-w">Arterial, sub-arterial and ward road upgradation — CMIDP &amp; SIP grants</span></td><td class="st" contenteditable="true" data-key="goal-35::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-35::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-35::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-36"><td class="gnum">36</td><td class="gdesc">Road Information Management System — mapping all roads and footpaths</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-36::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-36::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-36::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-37"><td class="gnum">37</td><td class="gdesc">Ward infrastructure grant — ₹2.25 Cr per ward × 72 wards</td><td class="gamt">₹162.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-37::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-37::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-37::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-38"><td class="gnum">38</td><td class="gdesc">Bus stops with passenger shelters; PPP multi-level car parking at metro stations with BMRCL</td><td class="gamt"></td><td class="gwork"><span class="link-w">Bus stops with passenger shelters; PPP multi-level car parking at metro stations with BMRCL</span></td><td class="st" contenteditable="true" data-key="goal-38::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-38::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-38::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-39"><td class="gnum">39</td><td class="gdesc">Private participation in parking; new citizen-friendly traffic policy</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-39::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-39::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-39::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-40"><td class="gnum">40</td><td class="gdesc">Banashankari Temple – Metro – TTMC barrier-free pedestrian skywalk</td><td class="gamt">₹32.00 Cr</td><td class="gwork"><span class="link-w">Banashankari Temple – Metro – TTMC barrier-free pedestrian skywalk</span></td><td class="st" contenteditable="true" data-key="goal-40::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-40::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-40::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-41"><td class="gnum">41</td><td class="gdesc">18 pedestrian skywalks under PPP; coordination with Traffic Police</td><td class="gamt"></td><td class="gwork"><span class="link-w">18 pedestrian skywalks under PPP; coordination with Traffic Police</span></td><td class="st" contenteditable="true" data-key="goal-41::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-41::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-41::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-42"><td class="gnum">42</td><td class="gdesc">World Bank-funded stormwater drains, 28.50 km — flood prevention</td><td class="gamt">₹440.00 Cr</td><td class="gwork"><span class="link-w">World Bank-funded stormwater drains, 28.50 km — flood prevention</span></td><td class="st" contenteditable="true" data-key="goal-42::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-42::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-42::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-43"><td class="gnum">43</td><td class="gdesc">Disaster management plan — flood preparedness, equipment, rapid response</td><td class="gamt">₹5.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-43::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-43::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-43::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-44"><td class="gnum">44</td><td class="gdesc">City beautification — open spaces, fountains at junctions</td><td class="gamt"></td><td class="gwork"><span class="link-w">City beautification — open spaces, fountains at junctions</span></td><td class="st" contenteditable="true" data-key="goal-44::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-44::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-44::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-45"><td class="gnum">45</td><td class="gdesc">Comprehensive development of BDA-handed-over layouts — parks, roads, streetlights</td><td class="gamt"></td><td class="gwork"><span class="link-w">Comprehensive development of BDA-handed-over layouts — parks, roads, streetlights</span></td><td class="st" contenteditable="true" data-key="goal-45::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-45::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-45::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-46"><td class="gnum">46</td><td class="gdesc">LED conversion of all streetlights — energy conservation</td><td class="gamt"></td><td class="gwork"><span class="link-w">LED conversion of all streetlights — energy conservation</span></td><td class="st" contenteditable="true" data-key="goal-46::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-46::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-46::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-47"><td class="gnum">47</td><td class="gdesc">Non-motorised transport corridors — footpaths, cycling lanes, safe crossings</td><td class="gamt"></td><td class="gwork"><span class="link-w">Non-motorised transport corridors — footpaths, cycling lanes, safe crossings</span></td><td class="st" contenteditable="true" data-key="goal-47::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-47::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-47::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-48"><td class="gnum">48</td><td class="gdesc">Municipal Bonds issuance for infrastructure and asset creation</td><td class="gamt">₹200.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-48::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-48::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-48::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-49"><td class="gnum">49</td><td class="gdesc">16th Central Finance Commission grant for basic infrastructure</td><td class="gamt">₹128.29 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-49::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-49::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-49::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-50"><td class="gnum">50</td><td class="gdesc">Grade separator feasibility studies — Jayanagar Raghavendra Swamy Temple Junction, Vega City Junction</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-50::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-50::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-50::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-51"><td class="gnum">51</td><td class="gdesc">3-year junction beautification, pedestrian pathways and skywalks</td><td class="gamt">₹50.00 Cr</td><td class="gwork"><span class="link-w">3-year junction beautification, pedestrian pathways and skywalks</span></td><td class="st" contenteditable="true" data-key="goal-51::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-51::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-51::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-52"><td class="gnum">52</td><td class="gdesc">RMP-2015 CDP road widening</td><td class="gamt">₹50.00 Cr</td><td class="gwork"><span class="link-w">RMP-2015 CDP road widening</span></td><td class="st" contenteditable="true" data-key="goal-52::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-52::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-52::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-53"><td class="gnum">53</td><td class="gdesc">Public Space Improvement scheme — 40 locations identified with citizen groups, CSR/PPP</td><td class="gamt"></td><td class="gwork"><span class="link-w">Public Space Improvement scheme — 40 locations identified with citizen groups, CSR/PPP</span></td><td class="st" contenteditable="true" data-key="goal-53::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-53::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-53::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Lakes Division</td></tr>
+<tr data-row="goal-54"><td class="gnum">54</td><td class="gdesc">59 living lakes — 43 developed, 9 partial, 6 to be developed in phases</td><td class="gamt"></td><td class="gwork"><span class="link-w">59 living lakes — 43 developed, 9 partial, 6 to be developed in phases</span></td><td class="st" contenteditable="true" data-key="goal-54::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-54::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-54::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-55"><td class="gnum">55</td><td class="gdesc">Lake protection — surveys, encroachment clearance, fencing</td><td class="gamt"></td><td class="gwork"><span class="link-w">Lake protection — surveys, encroachment clearance, fencing</span></td><td class="st" contenteditable="true" data-key="goal-55::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-55::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-55::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-56"><td class="gnum">56</td><td class="gdesc">Treated water from Sarakki STP to fill developed lakes; extension to five more lakes</td><td class="gamt"></td><td class="gwork"><span class="link-w">Treated water from Sarakki STP to fill developed lakes; extension to five more lakes</span></td><td class="st" contenteditable="true" data-key="goal-56::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-56::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-56::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-57"><td class="gnum">57</td><td class="gdesc">Apartment treated water to surrounding lakes, per KSPCB standards</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-57::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-57::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-57::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-58"><td class="gnum">58</td><td class="gdesc">Begur and Madiwala lakes — tourism development, pilot boating on PPP</td><td class="gamt"></td><td class="gwork"><span class="link-w">Begur and Madiwala lakes — tourism development, pilot boating on PPP</span></td><td class="st" contenteditable="true" data-key="goal-58::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-58::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-58::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-59"><td class="gnum">59</td><td class="gdesc">“Lake Mitra” — public participation for lake ecology</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-59::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-59::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-59::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-60"><td class="gnum">60</td><td class="gdesc">Open well recharge and restoration action plan</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-60::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-60::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-60::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Education &middot; ₹2.00 Cr</td></tr>
+<tr data-row="goal-61"><td class="gnum">61</td><td class="gdesc">Free uniforms, notebooks, textbooks, shoes, bags — ~690 students in 5 nursery schools, 1 high school, 1 PU college</td><td class="gamt">₹2.00 Cr</td><td class="gwork"><span class="link-s">Free uniforms, notebooks, textbooks, shoes, bags — ~690 students in 5 nursery schools, 1 high school, 1 PU college</span></td><td class="st" contenteditable="true" data-key="goal-61::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-61::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-61::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-62"><td class="gnum">62</td><td class="gdesc">Purified drinking water units in schools and colleges</td><td class="gamt"></td><td class="gwork"><span class="link-w">Purified drinking water units in schools and colleges</span></td><td class="st" contenteditable="true" data-key="goal-62::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-62::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-62::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-63"><td class="gnum">63</td><td class="gdesc">Renovation of old school and college buildings</td><td class="gamt"></td><td class="gwork"><span class="link-w">Renovation of old school and college buildings</span></td><td class="st" contenteditable="true" data-key="goal-63::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-63::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-63::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-64"><td class="gnum">64</td><td class="gdesc">Quality education with citizen and NGO support</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-64::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-64::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-64::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-65"><td class="gnum">65</td><td class="gdesc">School-zone parking and drop-off management with Traffic Police</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-65::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-65::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-65::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-66"><td class="gnum">66</td><td class="gdesc">Digital learning — smart boards in classrooms</td><td class="gamt"></td><td class="gwork"><span class="link-w">Digital learning — smart boards in classrooms</span></td><td class="st" contenteditable="true" data-key="goal-66::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-66::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-66::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Forestry</td></tr>
+<tr data-row="goal-67"><td class="gnum">67</td><td class="gdesc">25,000 saplings in 2026-27 with BMRCL and K-RIDE (12,000 planted in 2025-26)</td><td class="gamt"></td><td class="gwork"><span class="link-w">25,000 saplings in 2026-27 with BMRCL and K-RIDE (12,000 planted in 2025-26)</span></td><td class="st" contenteditable="true" data-key="goal-67::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-67::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-67::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-68"><td class="gnum">68</td><td class="gdesc">Hazardous tree survey; public reporting app and timely removal</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-68::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-68::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-68::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-69"><td class="gnum">69</td><td class="gdesc">Wildlife rescue and relocation — preventing human-animal conflict</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-69::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-69::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-69::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-70"><td class="gnum">70</td><td class="gdesc">“Smruti Van” — Memorial Forest of medicinal trees</td><td class="gamt"></td><td class="gwork"><span class="link-w">“Smruti Van” — Memorial Forest of medicinal trees</span></td><td class="st" contenteditable="true" data-key="goal-70::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-70::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-70::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-71"><td class="gnum">71</td><td class="gdesc">Environment Day and environmental awareness programmes</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-71::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-71::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-71::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-72"><td class="gnum">72</td><td class="gdesc">25,000 bamboo saplings along lake boundaries; 40,000 biodiversity saplings</td><td class="gamt"></td><td class="gwork"><span class="link-w">25,000 bamboo saplings along lake boundaries; 40,000 biodiversity saplings</span></td><td class="st" contenteditable="true" data-key="goal-72::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-72::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-72::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Horticulture &middot; ₹2.00 Cr</td></tr>
+<tr data-row="goal-73"><td class="gnum">73</td><td class="gdesc">Parks as the city's lungs — green cover for a healthy environment</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-73::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-73::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-73::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-74"><td class="gnum">74</td><td class="gdesc">304 parks over 16.03 lakh sq m; 88 BDA-handed-over parks to be developed</td><td class="gamt"></td><td class="gwork"><span class="link-w">304 parks over 16.03 lakh sq m; 88 BDA-handed-over parks to be developed</span></td><td class="st" contenteditable="true" data-key="goal-74::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-74::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-74::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-75"><td class="gnum">75</td><td class="gdesc">New parks under Brand Bengaluru / Green Bengaluru; 8 parks in development</td><td class="gamt"></td><td class="gwork"><span class="link-w">New parks under Brand Bengaluru / Green Bengaluru; 8 parks in development</span></td><td class="st" contenteditable="true" data-key="goal-75::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-75::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-75::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-76"><td class="gnum">76</td><td class="gdesc">Sponge Parks to absorb excess rainwater and reduce urban flooding</td><td class="gamt">₹2.00 Cr</td><td class="gwork"><span class="link-w">Sponge Parks to absorb excess rainwater and reduce urban flooding</span></td><td class="st" contenteditable="true" data-key="goal-76::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-76::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-76::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-77"><td class="gnum">77</td><td class="gdesc">563 groundwater recharge pits built; 200 more under CSR</td><td class="gamt"></td><td class="gwork"><span class="link-w">563 groundwater recharge pits built; 200 more under CSR</span></td><td class="st" contenteditable="true" data-key="goal-77::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-77::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-77::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-78"><td class="gnum">78</td><td class="gdesc">Park encroachment removal and fencing</td><td class="gamt"></td><td class="gwork"><span class="link-w">Park encroachment removal and fencing</span></td><td class="st" contenteditable="true" data-key="goal-78::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-78::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-78::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Health &middot; ₹40.49 Cr</td></tr>
+<tr data-row="goal-79"><td class="gnum">79</td><td class="gdesc">Brand Bengaluru allocation — Ejipura 50-bed maternity hospital (₹18.96 Cr) and 25 UPHCs + 49 Namma Clinics repairs and equipment (₹13.03 Cr)</td><td class="gamt">₹31.99 Cr</td><td class="gwork"><span class="link-w">Brand Bengaluru allocation — Ejipura 50-bed maternity hospital (₹18.96 Cr) and 25 UPHCs + 49 Namma Clinics repairs and equipment (₹13.03 Cr)</span></td><td class="st" contenteditable="true" data-key="goal-79::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-79::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-79::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-80"><td class="gnum">80</td><td class="gdesc">Contract OB-GYN and paediatricians at four 24/7 UPHCs</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-80::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-80::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-80::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-81"><td class="gnum">81</td><td class="gdesc">Hub &amp; Spoke model — blood samples from UPHCs and Namma Clinics tested at empanelled private labs</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-81::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-81::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-81::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-82"><td class="gnum">82</td><td class="gdesc">Health and hygiene awareness for hotel workers</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-82::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-82::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-82::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-83"><td class="gnum">83</td><td class="gdesc">Food safety awareness for street food vendors</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-83::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-83::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-83::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-84"><td class="gnum">84</td><td class="gdesc">Seasonal disease alerts and public health communication</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-84::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-84::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-84::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-85"><td class="gnum">85</td><td class="gdesc">Indira Canteen — greater menu variety, citizen-friendly</td><td class="gamt"></td><td class="gwork"><span class="link-s">Indira Canteen — greater menu variety, citizen-friendly</span></td><td class="st" contenteditable="true" data-key="goal-85::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-85::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-85::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-86"><td class="gnum">86</td><td class="gdesc">Mosquito control measures, including spraying operations</td><td class="gamt">₹8.50 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-86::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-86::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-86::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Sanitation &middot; ₹305.00 Cr</td></tr>
+<tr data-row="goal-87"><td class="gnum">87</td><td class="gdesc">Zero Waste Wards with BSWML — segregation at source, decentralised composting</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-87::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-87::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-87::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-88"><td class="gnum">88</td><td class="gdesc">Garbage-free zones — roads, parks, major circles with private partners</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-88::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-88::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-88::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-89"><td class="gnum">89</td><td class="gdesc">Waste Transfer Centres at Koramangala and HSR Layout — “Waste to Wealth” biogas and compost</td><td class="gamt"></td><td class="gwork"><span class="link-w">Waste Transfer Centres at Koramangala and HSR Layout — “Waste to Wealth” biogas and compost</span></td><td class="st" contenteditable="true" data-key="goal-89::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-89::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-89::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-90"><td class="gnum">90</td><td class="gdesc">One waste management centre in each ward</td><td class="gamt"></td><td class="gwork"><span class="link-w">One waste management centre in each ward</span></td><td class="st" contenteditable="true" data-key="goal-90::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-90::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-90::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-91"><td class="gnum">91</td><td class="gdesc">Scientific disposal of animal waste</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-91::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-91::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-91::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-92"><td class="gnum">92</td><td class="gdesc">8 mechanical street sweeping machines for ~300 km of major roads</td><td class="gamt"></td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-92::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-92::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-92::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-93"><td class="gnum">93</td><td class="gdesc">BSWML allocation for solid waste management, collection and disposal</td><td class="gamt">₹300.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-93::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-93::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-93::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-94"><td class="gnum">94</td><td class="gdesc">Quarterly health check-ups for all Pourakarmikas</td><td class="gamt"></td><td class="gwork"><span class="link-s">Quarterly health check-ups for all Pourakarmikas</span></td><td class="st" contenteditable="true" data-key="goal-94::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-94::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-94::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-95"><td class="gnum">95</td><td class="gdesc">Safety equipment for Pourakarmikas — gloves, brooms, protective gear</td><td class="gamt">₹5.00 Cr</td><td class="gwork"></td><td class="st" contenteditable="true" data-key="goal-95::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-95::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-95::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Welfare &middot; ₹403.53 Cr</td></tr>
+<tr data-row="goal-100"><td class="gnum">100</td><td class="gdesc">Welfare programmes — SC/ST, Backward Classes, minorities, persons with disabilities, Pourakarmikas, senior citizens, street vendors, transgender community</td><td class="gamt">₹260.67 Cr</td><td class="gwork"><span class="link-s">Welfare programmes — SC/ST, Backward Classes, minorities, persons with disabilities, Pourakarmikas, senior citizens, street vendors, transgender community</span></td><td class="st" contenteditable="true" data-key="goal-100::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-100::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-100::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-101"><td class="gnum">101</td><td class="gdesc">Individual housing (₹5 lakh each) + Amrutha Mahotsava 1BHK subsidy</td><td class="gamt">₹88.25 Cr</td><td class="gwork"><span class="link-s">Individual housing (₹5 lakh each) + Amrutha Mahotsava 1BHK subsidy</span></td><td class="st" contenteditable="true" data-key="goal-101::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-101::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-101::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-102"><td class="gnum">102</td><td class="gdesc">Higher education support — scholarships, fee reimbursement, overseas education assistance</td><td class="gamt"></td><td class="gwork"><span class="link-s">Higher education support — scholarships, fee reimbursement, overseas education assistance</span></td><td class="st" contenteditable="true" data-key="goal-102::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-102::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-102::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-103"><td class="gnum">103</td><td class="gdesc">Medical expense reimbursement and serious-illness support</td><td class="gamt">₹12.73 Cr</td><td class="gwork"><span class="link-s">Medical expense reimbursement and serious-illness support</span></td><td class="st" contenteditable="true" data-key="goal-103::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-103::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-103::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-104"><td class="gnum">104</td><td class="gdesc">Free electric two-wheelers for eligible working women and SC/ST Pourakarmikas</td><td class="gamt">₹6.00 Cr</td><td class="gwork"><span class="link-s">Free electric two-wheelers for eligible working women and SC/ST Pourakarmikas</span></td><td class="st" contenteditable="true" data-key="goal-104::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-104::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-104::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-105"><td class="gnum">105</td><td class="gdesc">Free tricycles for persons with disabilities</td><td class="gamt">₹2.96 Cr</td><td class="gwork"><span class="link-s">Free tricycles for persons with disabilities</span></td><td class="st" contenteditable="true" data-key="goal-105::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-105::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-105::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-106"><td class="gnum">106</td><td class="gdesc">E-vending vehicles for street vendors</td><td class="gamt">₹11.92 Cr</td><td class="gwork"><span class="link-s">E-vending vehicles for street vendors</span></td><td class="st" contenteditable="true" data-key="goal-106::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-106::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-106::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-107"><td class="gnum">107</td><td class="gdesc">Free laptops for degree students from civic worker, SC/ST and BC families</td><td class="gamt">₹5.00 Cr</td><td class="gwork"><span class="link-s">Free laptops for degree students from civic worker, SC/ST and BC families</span></td><td class="st" contenteditable="true" data-key="goal-107::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-107::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-107::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-108"><td class="gnum">108</td><td class="gdesc">Skill development for children of Pourakarmikas and SC/ST youth</td><td class="gamt"></td><td class="gwork"><span class="link-s">Skill development for children of Pourakarmikas and SC/ST youth</span></td><td class="st" contenteditable="true" data-key="goal-108::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-108::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-108::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-109"><td class="gnum">109</td><td class="gdesc">Self-employment scheme — auto-rickshaws and cars</td><td class="gamt">₹12.00 Cr</td><td class="gwork"><span class="link-s">Self-employment scheme — auto-rickshaws and cars</span></td><td class="st" contenteditable="true" data-key="goal-109::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-109::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-109::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-110"><td class="gnum">110</td><td class="gdesc">Training and sewing machines for women beneficiaries</td><td class="gamt">₹2.00 Cr</td><td class="gwork"><span class="link-s">Training and sewing machines for women beneficiaries</span></td><td class="st" contenteditable="true" data-key="goal-110::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-110::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-110::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-111"><td class="gnum">111</td><td class="gdesc">Marriage incentive — ₹1 lakh each for daughters of Pourakarmikas and manual scavengers</td><td class="gamt">₹2.00 Cr</td><td class="gwork"><span class="link-s">Marriage incentive — ₹1 lakh each for daughters of Pourakarmikas and manual scavengers</span></td><td class="st" contenteditable="true" data-key="goal-111::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-111::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-111::note" data-ph="to gather"></td></tr>
+<tr class="catrow"><td colspan="7">Animal Husbandry</td></tr>
+<tr data-row="goal-96"><td class="gnum">96</td><td class="gdesc">500-dog-capacity shelter, per Supreme Court directive</td><td class="gamt"></td><td class="gwork"><span class="link-w">500-dog-capacity shelter, per Supreme Court directive</span></td><td class="st" contenteditable="true" data-key="goal-96::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-96::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-96::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-97"><td class="gnum">97</td><td class="gdesc">New ABC centre — 50 sterilisations per day (beyond Hulimavu and Chamarajpet)</td><td class="gamt"></td><td class="gwork"><span class="link-w">New ABC centre — 50 sterilisations per day (beyond Hulimavu and Chamarajpet)</span></td><td class="st" contenteditable="true" data-key="goal-97::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-97::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-97::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-98"><td class="gnum">98</td><td class="gdesc">Cattle pounds for stray cattle control</td><td class="gamt"></td><td class="gwork"><span class="link-w">Cattle pounds for stray cattle control</span></td><td class="st" contenteditable="true" data-key="goal-98::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-98::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-98::note" data-ph="to gather"></td></tr>
+<tr data-row="goal-99"><td class="gnum">99</td><td class="gdesc">Mobile crematorium for small animals, birds and livestock</td><td class="gamt"></td><td class="gwork"><span class="link-w">Mobile crematorium for small animals, birds and livestock</span></td><td class="st" contenteditable="true" data-key="goal-99::status" data-ph="to gather"></td><td class="st" contenteditable="true" data-key="goal-99::carry" data-ph="to gather"></td><td class="gnot" contenteditable="true" data-key="goal-99::note" data-ph="to gather"></td></tr>
+</tbody>
+</table></div>
+
+<div class="xpanel" id="xpanel" hidden>
+    <div class="xpanel__box">
+      <div class="xpanel__head"><span>Your edits &mdash; copy the text below</span><button class="tb" id="xp-close">Close</button></div>
+      <textarea id="xp-text" spellcheck="false"></textarea>
+      <div class="xpanel__foot"><button class="tb" id="xp-copy">Copy</button><button class="tb" id="xp-dl">Download .json</button><span class="xpanel__msg" id="xp-msg"></span></div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  var KEY='budget-transition-v1';
+  var DELKEY=KEY+'-deleted';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  var deleted=[];try{deleted=JSON.parse(localStorage.getItem(DELKEY)||'[]');}catch(e){}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));status();}catch(e){}}
+  function saveDeleted(){try{localStorage.setItem(DELKEY,JSON.stringify(deleted));}catch(e){}}
+  function status(){var n=Object.keys(saved).length;var t=n?(n+' edit'+(n>1?'s':'')+' saved'):'';if(deleted.length)t+=(t?' \u00b7 ':'')+deleted.length+' deleted';var el=document.getElementById('tb-status');if(el)el.textContent=t;}
+  function wire(c){
+    var k=c.getAttribute('data-key');if(c.disabled)return;
+    if(c.tagName==='INPUT'){if(saved[k]!==undefined)c.checked=!!saved[k];c.addEventListener('change',function(){saved[k]=this.checked;persist();});return;}
+    if(saved[k]!==undefined)c.textContent=saved[k];
+    c.addEventListener('input',function(){if(this.textContent.trim()==='')this.innerHTML='';saved[this.getAttribute('data-key')]=this.textContent;persist();});
+    c.addEventListener('blur',function(){saved[this.getAttribute('data-key')]=this.textContent;persist();});
+  }
+  function wireAll(){var c=document.querySelectorAll('[data-key]');for(var i=0;i<c.length;i++)wire(c[i]);}
+  function applyDeleted(){document.querySelectorAll('tr[data-row]').forEach(function(tr){if(deleted.indexOf(tr.getAttribute('data-row'))>=0)tr.remove();});}
+  wireAll();applyDeleted();status();
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-delrow]');if(!b)return;
+    var slug=b.getAttribute('data-delrow');
+    if(!confirm('Delete this row?'))return;
+    if(deleted.indexOf(slug)<0)deleted.push(slug);saveDeleted();
+    var tr=b.closest('tr');if(tr)tr.remove();
+    Object.keys(saved).forEach(function(k){if(k.indexOf(slug+'::')===0)delete saved[k];});
+    persist();
+  });
+  document.getElementById('tb-export').addEventListener('click',function(){
+    var p={file:'budget-transition.html',key:KEY,exported_at:new Date().toISOString(),cells:saved,deleted:deleted};
+    var ta=document.getElementById('xp-text');ta.value=JSON.stringify(p,null,2);
+    document.getElementById('xpanel').hidden=false;document.getElementById('xp-msg').textContent='';ta.focus();ta.select();
+  });
+  document.getElementById('xp-close').addEventListener('click',function(){document.getElementById('xpanel').hidden=true;});
+  document.getElementById('xp-copy').addEventListener('click',function(){
+    var ta=document.getElementById('xp-text'),msg=document.getElementById('xp-msg');ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){msg.textContent='Copied';},function(){msg.textContent=ok?'Copied':'Press Ctrl+C to copy';});}
+    else{msg.textContent=ok?'Copied':'Press Ctrl+C to copy';}
+  });
+  document.getElementById('xp-dl').addEventListener('click',function(){
+    var msg=document.getElementById('xp-msg');
+    try{var b=new Blob([document.getElementById('xp-text').value],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='budget-transition-edits.json';
+      document.body.appendChild(a);a.click();a.remove();msg.textContent='Downloaded';
+    }catch(e){msg.textContent='Download blocked - use Copy';}
+  });
+  document.querySelectorAll('[data-addrow]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.closest('.rowtools').previousElementSibling.querySelector('table');
+      var id='row-'+Date.now();
+      var tr=document.createElement('tr');tr.setAttribute('data-row',id);
+      var h=document.createElement('th');h.scope='row';h.setAttribute('contenteditable','true');h.setAttribute('data-key',id+'::name');h.textContent='[new lake]';tr.appendChild(h);
+      ['area'].forEach(function(k){var td=document.createElement('td');td.setAttribute('contenteditable','true');td.setAttribute('data-key',id+'::'+k);td.setAttribute('data-ph','[to fill]');tr.appendChild(td);});
+      ['fence','path','sewage'].forEach(function(k){var td=document.createElement('td');td.className='ty';var inp=document.createElement('input');inp.type='checkbox';inp.setAttribute('data-key',id+'::'+k);td.appendChild(inp);tr.appendChild(td);});
+      var del=document.createElement('td');del.className='rowdel';del.innerHTML='<button class="rowdel__btn" data-delrow="'+id+'" title="Delete row">&times;</button>';tr.appendChild(del);
+      t.querySelector('tbody').appendChild(tr);wireAll();h.focus();
+    });
+  });
+})();
+</script>
+
+<script src="../../../shared-footer-city.js"></script>
+</div>
+</body>
+</html>
