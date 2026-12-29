@@ -1833,7 +1833,9 @@
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "budget-transition-shaded-headings-pure-black",
+  "note": "The ink was made pure black."
  },
  {
   "id": "budget-transition-shaded-headings-pure-black",
