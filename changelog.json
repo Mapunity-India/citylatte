@@ -1537,7 +1537,9 @@
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "budget-transition-letters-below",
+  "note": "The letters moved under the boxes."
  },
  {
   "id": "budget-transition-commitment-narrow",
