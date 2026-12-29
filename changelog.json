@@ -1416,5 +1416,18 @@
     "karnataka/ulbs/bengaluru-south/budget.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-tabs",
+  "date": "2026-12-29",
+  "change": "The transition table is split into tabs: All, the speech's thirteen categories — Revenue, Administration, Land Acquisition, Public Relations, Public Works, Lakes Division, Education, Forestry, Horticulture, Health, Sanitation, Welfare, Animal Husbandry — and Schemes, which shows the fifteen goals that carry a scheme. Rows hide and show by category; the edits and the export are untouched",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "data-cat=\"schemes\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
