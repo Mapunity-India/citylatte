@@ -1444,5 +1444,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-no-intro",
+  "date": "2026-12-29",
+  "change": "The transition page drops its lead-up text: after the hero and its double rule it goes straight to the Create JSON pill, the four tabs and the table",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "absent",
+   "pattern": "class=\"tintro\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
