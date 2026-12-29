@@ -1483,5 +1483,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-carry-checkbox",
+  "date": "2026-12-29",
+  "change": "Carry to 2027-28 is a checkbox, one per goal — 107 of them — ticked in the accent colour and saved the same way as the text cells: the browser keeps the ticks and Create JSON exports them as true or false",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "type=\"checkbox\" data-key=\"goal-",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
