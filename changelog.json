@@ -1738,7 +1738,9 @@
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "budget-transition-drop-cr",
+  "note": "The Cr was then dropped from the cells."
  },
  {
   "id": "budget-transition-drop-cr",
