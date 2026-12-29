@@ -1969,5 +1969,18 @@
     "works/works.html"
    ]
   }
+ },
+ {
+  "id": "hero-text-rows-aligned",
+  "date": "2026-12-29",
+  "change": "The eyebrow, title and standfirst sit on the hub's rows on every page: eyebrow 40.2, title 63.2, standfirst 111.2, band 159. The hero padding-top was tuned per page family to reach the hub's rows; resilience-live lost the standfirst's 6px top margin and its padding was set so the block lands on the same rows. Measured after: all 162 pages at 40.2 / 63.2 / 111.2",
+  "scope": "162 city pages",
+  "check": {
+   "type": "contains",
+   "pattern": "hero text aligned to the hub",
+   "paths": [
+    "wards.html"
+   ]
+  }
  }
 ]
