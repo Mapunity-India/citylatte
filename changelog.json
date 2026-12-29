@@ -1428,6 +1428,21 @@
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
+  },
+  "superseded_by": "budget-transition-four-tabs",
+  "note": "The thirteen category tabs were folded into four."
+ },
+ {
+  "id": "budget-transition-four-tabs",
+  "date": "2026-12-29",
+  "change": "The transition table has four tabs — Revenue, Administration, Works, Schemes — with every one of the 107 goals read and placed in one of them: Revenue 12, Administration 16, Works 53, Schemes 26. The speech's heading stays above each group, with the count of goals in it. Headings that hold both were split: Education's school works are in Works and its uniforms in Schemes, Health's hospital works in Works and its clinics and awareness in Schemes, Sanitation's waste works in Works and its Pourakarmika welfare in Schemes",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "data-cat=\"works\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
   }
  }
 ]
