@@ -1700,5 +1700,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-amount-line-height",
+  "date": "2026-12-29",
+  "change": "The amounts are set at the commitment's own size and line height — 13.5px, 1.55 — so their line boxes match the number and the commitment (394–412 against 394–411); at 11.5px they had ridden a pixel or two high",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": ".gamt{width:96px;font-family:var(--font-mono);font-size:13.5px",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
