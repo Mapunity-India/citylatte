@@ -1904,5 +1904,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "budget-kpi-clean-top-border",
+  "date": "2026-12-29",
+  "change": "budget.html: the yellow-and-red band comes off the KPI cards in the first row — both .kpi-grid::before and .kpi::before are gone, along with the override that had set border-top:none and 24px of top padding. The cards take the clean 3px accent border on top that the budget cards below have",
+  "scope": "budget.html",
+  "check": {
+   "type": "absent",
+   "pattern": "kpi-grid::before",
+   "paths": [
+    "budget.html"
+   ]
+  }
  }
 ]
