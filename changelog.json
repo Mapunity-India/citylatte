@@ -1398,11 +1398,12 @@
   "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
   "check": {
    "type": "contains",
-   "pattern": "data-key=\"goal-96::status\"",
+   "pattern": "id=\"trans-table\"",
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
-  }
+  },
+  "note": "The status cell fingerprint was replaced when Status became three checkboxes."
  },
  {
   "id": "budget-links-transition",
@@ -1482,7 +1483,9 @@
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "budget-transition-three-checkboxes",
+  "note": "The status column was removed; Done, Carry and Drop took its place."
  },
  {
   "id": "budget-transition-carry-checkbox",
@@ -1504,7 +1507,7 @@
   "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
   "check": {
    "type": "contains",
-   "pattern": "data-key=\"goal-%d::drop\"",
+   "pattern": "goal-14::drop",
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
