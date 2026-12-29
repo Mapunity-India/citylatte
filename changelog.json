@@ -1591,7 +1591,9 @@
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "budget-transition-commitment-255",
+  "note": "The column was widened another 30px."
  },
  {
   "id": "budget-transition-one-header-font",
