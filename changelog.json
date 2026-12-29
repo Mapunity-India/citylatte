@@ -1525,5 +1525,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-dcd-labels",
+  "date": "2026-12-29",
+  "change": "The three checkboxes are labelled D, C and D — Done, Carry, Drop — in one column, only one of the three tickable in a row; the full words are on the labels as titles and aria-labels",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "> D</label>",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
