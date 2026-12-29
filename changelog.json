@@ -1780,5 +1780,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-legend-in-shaded-rows",
+  "date": "2026-12-29",
+  "change": "The tick, arrow and bin move out of the content rows into the shaded department rows, as a legend in the Status column above the checkboxes; the 321 boxes stay, with the words as their titles",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"dept-legend\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]

@@ -138,6 +138,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `budget-transition-drop-cr` | Every amount is in crore, so the Cr is dropped from the cells and the unit moves to the header, Amount, ₹ Cr. ₹126, ₹1101, ₹5.00 | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-first-row-air` | The first goal row under the shaded heading gets 3px more padding on top — 12px against 9px everywhere else — so it does not sit tight under the band | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-icon-labels` | The D, C and D letters under the checkboxes become icons: a tick for Done, a right arrow for Carry, a trash bin for Drop — inline SVG at 14px in the same dim grey, the full words kept as titles and aria-labels | karnataka/ulbs/bengaluru-south/budget-transition.html |
+| `budget-transition-legend-in-shaded-rows` | The tick, arrow and bin move out of the content rows into the shaded department rows, as a legend in the Status column above the checkboxes; the 321 boxes stay, with the words as their titles | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `guide-wizard-link` | The guide's hero carries a link to the wizard — New here? Walk through it in six steps — so a first-time reader can start there without disturbing the table that follows | guide.html |
 | `cname-removed` | The CNAME file is gone. It is a GitHub Pages file, Pages is not enabled on this repository, and on Netlify it does nothing but suggest the domain is served from Pages | CNAME |
 
