@@ -142,6 +142,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `budget-transition-gap-rows` | A blank white row, 14px and without a rule, sits above every shaded department row except the first — 20 of them — so each department starts a little apart from the one above | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-gap-rows-tall` | The blank white rows are three times as tall — 42px instead of 14px — and measure 42px in the browser | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-shaded-headings-black` | The department headings in the shaded rows are written in black (#1d1a16) rather than the dim grey; the legend icons stay grey | karnataka/ulbs/bengaluru-south/budget-transition.html |
+| `budget-transition-shaded-headings-pure-black` | The department headings in the shaded rows are pure black (#000), rgb(0, 0, 0) | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `guide-wizard-link` | The guide's hero carries a link to the wizard — New here? Walk through it in six steps — so a first-time reader can start there without disturbing the table that follows | guide.html |
 | `cname-removed` | The CNAME file is gone. It is a GitHub Pages file, Pages is not enabled on this repository, and on Netlify it does nothing but suggest the domain is served from Pages | CNAME |
 
