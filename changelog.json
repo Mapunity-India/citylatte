@@ -1496,5 +1496,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-three-checkboxes",
+  "date": "2026-12-29",
+  "change": "The Status text column and the Carry checkbox become three checkboxes per goal — Done, Carry, Drop — 321 in all. Ticking one clears the other two in its row, since a goal is one of the three; each is saved as its own key and exported. The Note column stays",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "data-key=\"goal-%d::drop\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
