@@ -1779,7 +1779,9 @@
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "budget-transition-legend-in-shaded-rows",
+  "note": "The icons moved into the shaded rows as a legend."
  },
  {
   "id": "budget-transition-legend-in-shaded-rows",
