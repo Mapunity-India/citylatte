@@ -1550,7 +1550,9 @@
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "budget-transition-commitment-wider",
+  "note": "The column was widened by 100px."
  },
  {
   "id": "budget-transition-no-to-gather",
