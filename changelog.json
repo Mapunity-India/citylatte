@@ -1620,5 +1620,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-titles-centred",
+  "date": "2026-12-29",
+  "change": "All five header titles are centred in their cells; the # was right-aligned and the rest left",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "font-weight:600;text-align:center",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
