@@ -1672,5 +1672,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-letters-below",
+  "date": "2026-12-29",
+  "change": "The D, C and D letters sit under their checkboxes rather than beside them, each label a column of box over letter",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "flex-direction:column;align-items:center",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
