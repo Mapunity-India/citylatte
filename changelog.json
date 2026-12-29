@@ -1687,5 +1687,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-number-aligned",
+  "date": "2026-12-29",
+  "change": "The goal number in the first column is set at the commitment's own size and line height — 13.5px, 1.55 — so it sits on the commitment's first line: line boxes 394–412 and 394–411 on the first row, where the smaller 11.5px number had ridden a pixel high",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": ".gnum{width:38px;font-family:var(--font-mono);font-size:13.5px",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
