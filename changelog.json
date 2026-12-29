@@ -1470,5 +1470,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-status-wider",
+  "date": "2026-12-29",
+  "change": "The Status, 2026-27 column is widened from 132px to about 359px at 1500 wide (32%, minimum 280px), where the most notes are expected; Carry to 2027-28 stays at 132px and the note column gives up the room",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "st-status",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
