@@ -1416,7 +1416,9 @@
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget.html"
    ]
-  }
+  },
+  "superseded_by": "budget-transition-unlinked",
+  "note": "The link was added without being asked and has been taken out."
  },
  {
   "id": "budget-transition-tabs",
@@ -1860,6 +1862,19 @@
    "pattern": "font-size:10.5px;font-weight:700",
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
+ },
+ {
+  "id": "budget-transition-unlinked",
+  "date": "2026-12-29",
+  "change": "The link from budget.html to budget-transition.html is removed: it was added without being asked. budget.html is back as it was",
+  "scope": "karnataka/ulbs/bengaluru-south/budget.html",
+  "check": {
+   "type": "absent",
+   "pattern": "budget-transition.html",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget.html"
    ]
   }
  }
