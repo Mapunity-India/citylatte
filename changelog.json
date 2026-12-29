@@ -1930,5 +1930,18 @@
     "wards.html"
    ]
   }
+ },
+ {
+  "id": "hero-band-at-159",
+  "date": "2026-12-29",
+  "change": "The band now sits at the same height on every page: the hero starts 12px down everywhere, as it does on the hub, so the double rule is at y=159. Before, the page container's top padding was 12px on the hub, 20px on the six hub-style pages, and 0 on the rest, so the band landed at 147, 159, 167 or 20 apart. 155 pages set to 12px; measured after, all 162 heroes at top 12, height 147, band 159",
+  "scope": "162 city pages",
+  "check": {
+   "type": "contains",
+   "pattern": "the hero starts at the hub's offset",
+   "paths": [
+    "budget.html"
+   ]
+  }
  }
 ]
