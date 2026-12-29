@@ -1512,5 +1512,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-status-note-merged",
+  "date": "2026-12-29",
+  "change": "Done, Carry and Drop and the note are one column, Status and note: the three checkboxes with their labels in a row, the editable note beneath them. Four columns now — #, Commitment, Amount, Status and note",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"st-sn\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
