@@ -135,6 +135,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `budget-transition-amount-line-height` | The amounts are set at the commitment's own size and line height — 13.5px, 1.55 — so their line boxes match the number and the commitment (394–412 against 394–411); at 11.5px they had ridden a pixel or two high | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-no-dept-counts` | The shaded department rows carry only the department name — the goal count beside it (REVENUE 12, and the rest) is gone | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-amount-format` | Amounts over ₹10 Cr lose their decimals and commas and round to the crore — ₹1,101.30 Cr reads ₹1101 Cr, ₹126.00 Cr reads ₹126 Cr, ₹50.45 Cr reads ₹50 Cr. At or under ₹10 Cr the decimals stay: ₹5.00 Cr, ₹2.96 Cr, ₹8.50 Cr | karnataka/ulbs/bengaluru-south/budget-transition.html |
+| `budget-transition-drop-cr` | Every amount is in crore, so the Cr is dropped from the cells and the unit moves to the header, Amount, ₹ Cr. ₹126, ₹1101, ₹5.00 | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `guide-wizard-link` | The guide's hero carries a link to the wizard — New here? Walk through it in six steps — so a first-time reader can start there without disturbing the table that follows | guide.html |
 | `cname-removed` | The CNAME file is gone. It is a GitHub Pages file, Pages is not enabled on this repository, and on Netlify it does nothing but suggest the domain is served from Pages | CNAME |
 
