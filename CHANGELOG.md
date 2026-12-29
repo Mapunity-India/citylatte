@@ -125,6 +125,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `budget-transition-note-separate-column` | Note is a column of its own again, last: the Status column holds the D, C, D checkboxes and Note the editable text. Five columns — #, Commitment, Amount, Status, Note | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-commitment-wider` | The Commitment column goes from 125px to 225px, the 100px coming out of the Status column; it measures 225px in the browser | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-one-header-font` | All five header cells are set in the same font at the same size — JetBrains Mono 10px — instead of the column classes setting 11.5, 10 and 12.5 on different titles | karnataka/ulbs/bengaluru-south/budget-transition.html |
+| `budget-transition-commitment-255` | The Commitment column goes from 225px to 255px, the 30px coming out of the Status column | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `guide-wizard-link` | The guide's hero carries a link to the wizard — New here? Walk through it in six steps — so a first-time reader can start there without disturbing the table that follows | guide.html |
 | `cname-removed` | The CNAME file is gone. It is a GitHub Pages file, Pages is not enabled on this repository, and on Netlify it does nothing but suggest the domain is served from Pages | CNAME |
 

@@ -1605,5 +1605,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-commitment-255",
+  "date": "2026-12-29",
+  "change": "The Commitment column goes from 225px to 255px, the 30px coming out of the Status column",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": ".gdesc{width:255px",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
