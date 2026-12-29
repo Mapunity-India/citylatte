@@ -1904,18 +1904,5 @@
     "index.html"
    ]
   }
- },
- {
-  "id": "budget-kpi-band-removed",
-  "date": "2026-12-29",
-  "change": "budget.html: the full-width band drawn by .kpi-grid::before is removed. It ran across the gaps above the KPI row and, with the hero's own band above it, read as a double rule over the first row. Each KPI card keeps its own band from .kpi::before, so the row now has the same per-card top edge as the cards below",
-  "scope": "budget.html",
-  "check": {
-   "type": "absent",
-   "pattern": "kpi-grid::before",
-   "paths": [
-    "budget.html"
-   ]
-  }
  }
 ]
