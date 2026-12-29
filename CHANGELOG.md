@@ -129,6 +129,7 @@ MOVED now belongs to another project, which keeps its own changelog and its own 
 | `budget-transition-titles-centred` | All five header titles are centred in their cells; the # was right-aligned and the rest left | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-checkboxes-centred` | The three checkboxes sit centred in the Status cell, horizontally and vertically: 10px of cell padding either side, equal | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `budget-transition-amounts-centred` | The amounts are centred in the Amount column | karnataka/ulbs/bengaluru-south/budget-transition.html |
+| `budget-transition-checkboxes-top-aligned` | The three checkboxes sit on the row's first line, aligned with the first line of the commitment and with the amount — top-aligned with a 2px nudge; measured midpoints 402 / 401 / 403 on the first row | karnataka/ulbs/bengaluru-south/budget-transition.html |
 | `guide-wizard-link` | The guide's hero carries a link to the wizard — New here? Walk through it in six steps — so a first-time reader can start there without disturbing the table that follows | guide.html |
 | `cname-removed` | The CNAME file is gone. It is a GitHub Pages file, Pages is not enabled on this repository, and on Netlify it does nothing but suggest the domain is served from Pages | CNAME |
 

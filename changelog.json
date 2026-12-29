@@ -1659,5 +1659,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-checkboxes-top-aligned",
+  "date": "2026-12-29",
+  "change": "The three checkboxes sit on the row's first line, aligned with the first line of the commitment and with the amount — top-aligned with a 2px nudge; measured midpoints 402 / 401 / 403 on the first row",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "padding:2px 0 0;justify-content:center",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
