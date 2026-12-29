@@ -961,7 +961,7 @@
    "type": "contains",
    "pattern": "class=\"g-row\"",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   },
   "superseded_by": "guide-four-columns",
@@ -989,7 +989,7 @@
    "type": "contains",
    "pattern": "how another city repeats it",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1002,7 +1002,7 @@
    "type": "contains",
    "pattern": "Brew your own city dashboard",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1015,7 +1015,7 @@
    "type": "contains",
    "pattern": "Instructions for building the site",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1028,7 +1028,7 @@
    "type": "absent",
    "pattern": "Sources:",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1041,7 +1041,7 @@
    "type": "contains",
    "pattern": "The list page needs no geometry",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   },
   "superseded_by": "guide-wards-map-tab",
@@ -1069,7 +1069,7 @@
    "type": "contains",
    "pattern": "The Map tab draws every ward boundary",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1082,7 +1082,7 @@
    "type": "contains",
    "pattern": "GeoTIFF",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1095,7 +1095,7 @@
    "type": "contains",
    "pattern": "class=\"in\"",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1108,7 +1108,7 @@
    "type": "absent",
    "pattern": "gt-wrap",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1121,7 +1121,7 @@
    "type": "contains",
    "pattern": "background:#efebe6",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   },
   "superseded_by": "guide-header-darker",
@@ -1136,7 +1136,7 @@
    "type": "contains",
    "pattern": "Copy these files",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1149,7 +1149,7 @@
    "type": "contains",
    "pattern": "cl-line",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   },
   "superseded_by": "guide-copy-column-bullets",
@@ -1177,7 +1177,7 @@
    "type": "absent",
    "pattern": "40&nbsp;ft length",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1190,7 +1190,7 @@
    "type": "contains",
    "pattern": "that page is 682",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   },
   "superseded_by": "guide-no-absent-files",
@@ -1205,7 +1205,7 @@
    "type": "absent",
    "pattern": "not in the template",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1218,7 +1218,7 @@
    "type": "absent",
    "pattern": ">assets/lakes.html<",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1231,7 +1231,7 @@
    "type": "contains",
    "pattern": "the corporation&rsquo;s campaign",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   },
   "superseded_by": "guide-drops-corporation-work",
@@ -1246,7 +1246,7 @@
    "type": "absent",
    "pattern": "wardone-campaign.html",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1259,7 +1259,7 @@
    "type": "absent",
    "pattern": "ejipura-flyover.html",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1296,7 +1296,7 @@
    "type": "contains",
    "pattern": "citylatte-city-template.zip",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1309,7 +1309,7 @@
    "type": "contains",
    "pattern": ">full set</a>",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1322,7 +1322,7 @@
    "type": "contains",
    "pattern": "data-step=\"6\"",
    "paths": [
-    "wizard.html"
+    "follow/wizard.html"
    ]
   }
  },
@@ -1335,7 +1335,7 @@
    "type": "contains",
    "pattern": "wizard.html",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1348,7 +1348,7 @@
    "type": "contains",
    "pattern": "background:#ddd5c9",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1361,7 +1361,7 @@
    "type": "contains",
    "pattern": "color:#1d1a16;font-weight:700",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1374,7 +1374,7 @@
    "type": "contains",
    "pattern": "class=\"ft\"",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1387,7 +1387,7 @@
    "type": "contains",
    "pattern": "ul class=\"cl\"",
    "paths": [
-    "guide.html"
+    "follow/guide.html"
    ]
   }
  },
@@ -1875,6 +1875,19 @@
    "pattern": "budget-transition.html",
    "paths": [
     "karnataka/ulbs/bengaluru-south/budget.html"
+   ]
+  }
+ },
+ {
+  "id": "follow-folder",
+  "date": "2026-12-29",
+  "change": "The three copy files — guide.html, wizard.html and citylatte-city-template.zip — move from the root into a folder called follow/. Their links step up a level (../karnataka/, ../logos/, ../shared-footer-city.js, ../index.html) and the link from sources.html now points to follow/guide.html. The 28 changelog fingerprints that named guide.html or wizard.html follow them",
+  "scope": "follow/guide.html, follow/wizard.html, follow/citylatte-city-template.zip, sources.html",
+  "check": {
+   "type": "contains",
+   "pattern": "../karnataka/",
+   "paths": [
+    "follow/guide.html"
    ]
   }
  }
