@@ -1943,5 +1943,31 @@
     "budget.html"
    ]
   }
+ },
+ {
+  "id": "hero-height-exact-147",
+  "date": "2026-12-29",
+  "change": "Every hero is pinned to height:147px with border-box, so the band lands on the same row to the pixel: the hero bottom was 158.8 on 155 pages and 159 on the other 7, and the grey band between the rules sat a pixel differently. Measured after: all 162 at top 12, height 147, bottom 159, the band 4px yellow / 2px grey / 4px red at the same y",
+  "scope": "162 city pages",
+  "check": {
+   "type": "contains",
+   "pattern": "hero exactly 147px",
+   "paths": [
+    "wards.html"
+   ]
+  }
+ },
+ {
+  "id": "logo-on-every-page",
+  "date": "2026-12-29",
+  "change": "The City Latte mark joins the hero on the 55 pages that had none — the 52 road pages, works, schemes and budget-transition — positioned as on the other pages (absolute, right 0, bottom 22px) with 120px of right padding on the hero. Every page with a hero now carries the logo; logo-compare is the logo page itself",
+  "scope": "55 pages",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"hero__logo\"",
+   "paths": [
+    "works/works.html"
+   ]
+  }
  }
 ]

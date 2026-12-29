@@ -373,6 +373,11 @@ table.roads td.empty{color:var(--text-dim);font-style:italic;font-size:13px;padd
 .hero{padding-top:22px !important}
 /* the hero starts at the hub's offset, so the band sits at the same height on every page */
 .page{padding-top:12px !important}
+/* hero exactly 147px, so the band sits at the same row on every page */
+.hero{height:147px;box-sizing:border-box}
+/* the hero mark, positioned as on the other pages */
+.hero{padding-right:120px}
+.hero__logo{position:absolute;right:0;bottom:22px;width:auto}
 </style>
 </head>
 <body>
@@ -381,7 +386,7 @@ table.roads td.empty{color:var(--text-dim);font-style:italic;font-size:13px;padd
     <div class="hero__eyebrow">Bengaluru South &middot; Major Roads</div>
     <h1 class="hero__title">Kothnur Main Rd</h1>
     <p class="hero__sub">Record of Public Works</p>
-  </header>
+  <img class="hero__logo" src="../../logos/city-latte.png" alt="City Latte"></header>
 
   <div class="exportbar"><span class="tb-status" id="tb-status"></span>
     <span class="tb-counts" aria-live="polite">
