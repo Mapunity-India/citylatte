@@ -1551,5 +1551,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-no-to-gather",
+  "date": "2026-12-29",
+  "change": "The note cells no longer carry the 'to gather' placeholder; they are blank until someone types, and the 107 notes stay editable",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "absent",
+   "pattern": "data-ph=\"to gather\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
