@@ -1821,5 +1821,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-shaded-headings-black",
+  "date": "2026-12-29",
+  "change": "The department headings in the shaded rows are written in black (#1d1a16) rather than the dim grey; the legend icons stay grey",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "text-transform:uppercase;color:#1d1a16",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
