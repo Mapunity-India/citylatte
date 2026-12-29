@@ -1917,5 +1917,18 @@
     "budget.html"
    ]
   }
+ },
+ {
+  "id": "hero-height-147",
+  "date": "2026-12-29",
+  "change": "Every hero is set to the hub's height, 147px: 161 pages adjusted, the hub index.html already there. The header-style heroes lost the padding-top that made them taller (44px down to between 21 and 30px, keeping their bottom padding), the six hub-style pages with 30px of bottom padding came back to 23px. Measured after: 162 pages at 147px; logo-compare, sources, resilience and review have no .hero",
+  "scope": "162 city pages",
+  "check": {
+   "type": "contains",
+   "pattern": "hero height matched to the hub: 147px",
+   "paths": [
+    "wards.html"
+   ]
+  }
  }
 ]
