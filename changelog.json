@@ -1457,5 +1457,18 @@
     "karnataka/ulbs/bengaluru-south/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budget-transition-drop-works-column",
+  "date": "2026-12-29",
+  "change": "The Works and schemes column is gone: all 50 of its entries were the goal's own text word for word, because the works and schemes pages were seeded from the speech. What it did say — whether a goal already has a work or a scheme page — is now a small Work or Scheme tag on the commitment, linked to that page. 35 Work tags, 15 Scheme tags",
+  "scope": "karnataka/ulbs/bengaluru-south/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"wtag\"",
+   "paths": [
+    "karnataka/ulbs/bengaluru-south/budget-transition.html"
+   ]
+  }
  }
 ]
