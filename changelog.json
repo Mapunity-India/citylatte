@@ -2219,5 +2219,16 @@
    "glob": "favicon*",
    "min": 3
   }
+ },
+ {
+  "id": "favicon-more-margin",
+  "date": "2026-12-30",
+  "change": "The favicon's margin goes from 8% to 17% of the tile each side, so the wisps stand clear of the edges: they now fill about three quarters of the height instead of nearly all of it. Same colour and white tile, re-cut at 128, 32 and the 16/32/48 ico",
+  "scope": "favicon.png, favicon-32.png, favicon.ico",
+  "check": {
+   "type": "count_files",
+   "glob": "favicon*",
+   "min": 3
+  }
  }
 ]
