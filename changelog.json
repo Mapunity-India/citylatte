@@ -2169,5 +2169,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "landing-guide-card-no-comma",
+  "date": "2026-12-30",
+  "change": "The guide card on the landing page reads 'add local information and publish.' — the comma after information is gone",
+  "scope": "index.html",
+  "check": {
+   "type": "absent",
+   "pattern": "information, and publish",
+   "paths": [
+    "index.html"
+   ]
+  }
  }
 ]
