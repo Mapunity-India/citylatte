@@ -2008,5 +2008,18 @@
     "shared-footer-city.js"
    ]
   }
+ },
+ {
+  "id": "footer-mark-raised-5",
+  "date": "2026-12-30",
+  "change": "The footer mark is raised 5px: its margin-top goes from 4px to -1px in shared-footer-city.js, so the cup sits level with the first line of the footer text",
+  "scope": "shared-footer-city.js",
+  "check": {
+   "type": "contains",
+   "pattern": "margin-top:-1px",
+   "paths": [
+    "shared-footer-city.js"
+   ]
+  }
  }
 ]
