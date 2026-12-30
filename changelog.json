@@ -65,7 +65,8 @@
   "check": {
    "type": "band10",
    "min": 560
-  }
+  },
+  "superseded_by": "hero-band-gap-3px"
  },
  {
   "id": "logo-heights",
