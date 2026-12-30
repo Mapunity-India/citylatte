@@ -1994,7 +1994,8 @@
    "paths": [
     "index.html"
    ]
-  }
+  },
+  "superseded_by": "hero-logo-muted"
  },
  {
   "id": "footer-new-mark",
