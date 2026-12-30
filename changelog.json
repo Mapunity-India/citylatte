@@ -2048,5 +2048,18 @@
     "shared-footer-city.js"
    ]
   }
+ },
+ {
+  "id": "hero-logo-muted",
+  "date": "2026-12-30",
+  "change": "The hub's hero logo is the muted version of the branded mark: logos/city-latte-2026-muted.png (1008x836, the same drawing at 62% opacity), drawn at 125x104 where the vivid mark was 126x104. The vivid file stays at logos/city-latte-2026.png and the other 161 heroes keep logos/city-latte.png",
+  "scope": "index.html, logos/city-latte-2026-muted.png",
+  "check": {
+   "type": "contains",
+   "pattern": "logos/city-latte-2026-muted.png",
+   "paths": [
+    "index.html"
+   ]
+  }
  }
 ]
