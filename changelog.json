@@ -2130,5 +2130,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "landing-card-no-explore",
+  "date": "2026-12-30",
+  "change": "The Bengaluru South card on the landing page reads 'Bengaluru South' — the word Explore is gone from its heading",
+  "scope": "index.html",
+  "check": {
+   "type": "absent",
+   "pattern": "Explore Bengaluru South",
+   "paths": [
+    "index.html"
+   ]
+  }
  }
 ]
