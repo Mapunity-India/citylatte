@@ -2143,5 +2143,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "landing-card-no-ordinary",
+  "date": "2026-12-30",
+  "change": "The landing page's idea card reads 'A way for citizens to use public information…' — the word ordinary is gone",
+  "scope": "index.html",
+  "check": {
+   "type": "absent",
+   "pattern": "ordinary",
+   "paths": [
+    "index.html"
+   ]
+  }
  }
 ]
