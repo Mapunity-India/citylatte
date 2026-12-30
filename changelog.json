@@ -993,7 +993,8 @@
    "paths": [
     "follow/guide.html"
    ]
-  }
+  },
+  "superseded_by": "guide-wizard-link-as-standfirst"
  },
  {
   "id": "guide-title-brew",
