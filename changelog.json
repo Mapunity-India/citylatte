@@ -2048,7 +2048,8 @@
    "paths": [
     "shared-footer-city.js"
    ]
-  }
+  },
+  "superseded_by": "footer-mark-raised-16"
  },
  {
   "id": "hero-logo-muted",
@@ -2060,6 +2061,19 @@
    "pattern": "logos/city-latte-2026-muted.png",
    "paths": [
     "index.html"
+   ]
+  }
+ },
+ {
+  "id": "footer-mark-raised-16",
+  "date": "2026-12-30",
+  "change": "The footer mark is pushed up another 3px: margin-top goes from -9px to -12px in shared-footer-city.js, so it stands about 20px below the top of the footer on every page",
+  "scope": "shared-footer-city.js",
+  "check": {
+   "type": "contains",
+   "pattern": "margin-top:-12px",
+   "paths": [
+    "shared-footer-city.js"
    ]
   }
  }
