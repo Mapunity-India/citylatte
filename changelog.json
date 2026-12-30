@@ -2063,7 +2063,8 @@
    "paths": [
     "index.html"
    ]
-  }
+  },
+  "superseded_by": "hero-logo-muted-sitewide"
  },
  {
   "id": "footer-mark-raised-16",
@@ -2086,6 +2087,19 @@
   "check": {
    "type": "contains",
    "pattern": "height:3px; border-top:4px solid #E9B422",
+   "paths": [
+    "wards.html"
+   ]
+  }
+ },
+ {
+  "id": "hero-logo-muted-sitewide",
+  "date": "2026-12-30",
+  "change": "The muted branded mark is the hero logo on every page, not just the hub: all 163 hero images point at logos/city-latte-2026-muted.png (125x104 in place of the 68x104 portrait cup; the inline data-URI copy on assets/major-roads.html too). The hero's right padding was sized for the 68px mark, so it goes 120px to 177px on the 154 pages that reserve it (82 by rule, 72 in the ward shorthand), keeping the text clear of the wider mark. Verified: 162 heroes at top 12, height 147, logo 125 wide, no text overlap; the 3px band and the shared footer were already site-wide",
+  "scope": "163 pages, hero logo and hero padding-right",
+  "check": {
+   "type": "contains",
+   "pattern": "padding-right:177px",
    "paths": [
     "wards.html"
    ]
