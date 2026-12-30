@@ -2076,5 +2076,18 @@
     "shared-footer-city.js"
    ]
   }
+ },
+ {
+  "id": "hero-band-gap-3px",
+  "date": "2026-12-30",
+  "change": "The hero's double rule has a 3px grey strip between the amber and red lines instead of 2px, and the rule sits 1px lower (bottom:-1px) so the amber line stays on its row and the red one drops: the band is 4 / 3 / 4 on all 163 pages, top at 149 as before, bottom at 159",
+  "scope": "163 pages, .hero::after",
+  "check": {
+   "type": "contains",
+   "pattern": "height:3px; border-top:4px solid #E9B422",
+   "paths": [
+    "wards.html"
+   ]
+  }
  }
 ]
