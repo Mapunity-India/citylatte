@@ -2257,5 +2257,18 @@
     "follow/guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-footer-text-close",
+  "date": "2026-12-30",
+  "change": "The guide and wizard footers lose the 820px cap on the footer paragraph that the other pages lost earlier, so the text runs to within 12px of the mark as it does on every city page",
+  "scope": "follow/guide.html, follow/wizard.html",
+  "check": {
+   "type": "absent",
+   "pattern": "max-width: 820px",
+   "paths": [
+    "follow/guide.html"
+   ]
+  }
  }
 ]
