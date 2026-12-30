@@ -2020,7 +2020,8 @@
    "paths": [
     "shared-footer-city.js"
    ]
-  }
+  },
+  "superseded_by": "footer-mark-raised-13"
  },
  {
   "id": "footer-text-closer-larger",
