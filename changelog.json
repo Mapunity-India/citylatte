@@ -2156,5 +2156,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "landing-card-no-what-you-discover",
+  "date": "2026-12-30",
+  "change": "The landing page's guide card ends '…add local information, and publish.' — the words what you discover are gone",
+  "scope": "index.html",
+  "check": {
+   "type": "absent",
+   "pattern": "what you discover",
+   "paths": [
+    "index.html"
+   ]
+  }
  }
 ]
