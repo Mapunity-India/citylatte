@@ -2270,5 +2270,18 @@
     "follow/guide.html"
    ]
   }
+ },
+ {
+  "id": "wizard-retitled-guide-link-standfirst",
+  "date": "2026-12-30",
+  "change": "The wizard's heading is 'Wizard for setting up new city latte' (and its tab title follows it); the 'Six steps from an empty set to a city you can publish.' standfirst is gone and '← the whole guide, page by page' sits in its place at standfirst size (16px body, accent underline) instead of the 12px mono link below. Its hero is 147px now",
+  "scope": "follow/wizard.html",
+  "check": {
+   "type": "absent",
+   "pattern": "Six steps from an empty set",
+   "paths": [
+    "follow/wizard.html"
+   ]
+  }
  }
 ]
