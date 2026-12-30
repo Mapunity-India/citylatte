@@ -2182,5 +2182,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "landing-guide-card-unlinked",
+  "date": "2026-12-30",
+  "change": "The landing page's guide card no longer links to /follow/guide.html: it is an <article class=\"card guide\"> like the idea card, so the page has one link left, /bscc/. The guide stays at its URL, to be linked again later",
+  "scope": "index.html",
+  "check": {
+   "type": "absent",
+   "pattern": "href=\"/follow/guide.html\"",
+   "paths": [
+    "index.html"
+   ]
+  }
  }
 ]
