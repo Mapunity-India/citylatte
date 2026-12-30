@@ -1982,5 +1982,18 @@
     "wards.html"
    ]
   }
+ },
+ {
+  "id": "index-new-logo-trial",
+  "date": "2026-12-30",
+  "change": "The hub's hero logo is switched to the new mark with the City Latte script wordmark, cropped to its artwork (1009x836, 126x104 on the page). It lives at logos/city-latte-2026.png; logos/city-latte.png stays as it was and every other page and the shared footer still use it. Only index.html changed",
+  "scope": "index.html, logos/city-latte-2026.png",
+  "check": {
+   "type": "contains",
+   "pattern": "logos/city-latte-2026.png",
+   "paths": [
+    "index.html"
+   ]
+  }
  }
 ]
