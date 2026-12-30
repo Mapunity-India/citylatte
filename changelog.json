@@ -2243,5 +2243,18 @@
     "follow/guide.html"
    ]
   }
+ },
+ {
+  "id": "guide-wizard-link-as-standfirst",
+  "date": "2026-12-30",
+  "change": "The guide's hero standfirst is the wizard link: 'How each page was made, and how another city repeats it.' is gone, and 'New here? Walk through it in six steps →' sits in its place at standfirst size (16px body, accent underline) instead of the 12px mono wizlink below it. The guide's hero is 147px now, like the city pages",
+  "scope": "follow/guide.html",
+  "check": {
+   "type": "absent",
+   "pattern": "How each page was made",
+   "paths": [
+    "follow/guide.html"
+   ]
+  }
  }
 ]
