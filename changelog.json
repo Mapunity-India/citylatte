@@ -2208,5 +2208,17 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "favicon-white-dark",
+  "date": "2026-12-30",
+  "change": "The favicon is redrawn on a solid white tile with the wisps about 38% darker: #CD9F70 becomes #98642F, hue kept, a touch more saturation. Same crop and margin, re-cut at 128, 32 and the 16/32/48 ico",
+  "scope": "favicon.png, favicon-32.png, favicon.ico",
+  "check": {
+   "type": "exists",
+   "paths": [
+    "favicon.png"
+   ]
+  }
  }
 ]
