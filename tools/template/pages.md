@@ -16,7 +16,9 @@ server is needed.
 | `assets/gifmaker.js` | exports a ward's map as a GIF | code — leave as it is |
 | `assets/vendor/` | html2canvas and gifenc, for that export | code — leave as it is |
 | `shared-footer-city.js` | the footer on every page | code — edit once to change every page |
-| `logos/city-latte.png` | the mark | replace with your own if you are not publishing as City Latte |
+| `logos/city-latte-2026-muted.png` | the mark in the hero | replace with your own if you are not publishing as City Latte |
+| `logos/city-latte-mark-2026.png` | the mark in the footer, text-free | replace with your own |
+| `favicon.png`, `favicon.ico`, `favicon-32.png` | the browser tab icon | replace with your own |
 | `build_wards.py` | writes one page per ward and fills the ward tables | script — optional |
 | `docs/data-schema.md` | what goes in the data file, and the one trap in it | read this before editing the data |
 | `README.md` | how to use the set, and the conventions worth keeping | read this first |

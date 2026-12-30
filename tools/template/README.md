@@ -20,7 +20,8 @@ assets/wards-data.js   your geometry: boundary, wards, and located assets
 assets/ward-map.js     draws a ward's map from the data file
 assets/gifmaker.js     exports a ward's map as a GIF
 shared-footer-city.js  the footer, one file for every page
-logos/              the mark
+logos/              the two marks: the hero mark and the footer mark
+favicon.png         the browser tab icon (with favicon.ico, favicon-32.png)
 build_wards.py      makes one page per ward (optional)
 pages.md            every page in the set, what it is, and what is not here
 docs/data-schema.md what goes in the data file, and the one trap in it
@@ -88,5 +89,5 @@ The code — `build_wards.py`, `ward-map.js`, `gifmaker.js`, `shared-footer-city
 — is MIT. The page templates and the stylesheet are CC0: no attribution needed,
 change them freely.
 
-The mark in `logos/` is City Latte's own. If you are not publishing as City Latte,
-replace it with your own.
+The marks in `logos/` and the favicon are City Latte's own. If you are not
+publishing as City Latte, replace them with your own.

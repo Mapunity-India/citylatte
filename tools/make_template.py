@@ -27,10 +27,12 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">')
 
-def head(title, style, extra=''):
+def head(title, style, extra='', icon='favicon.png'):
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f'<title>{title}</title>\n{FONTS}\n{extra}{style}\n</head>\n')
+            f'<title>{title}</title>\n{FONTS}\n'
+            f'<link rel="icon" type="image/png" href="{icon}">\n'
+            f'{extra}{style}\n</head>\n')
 
 def write(rel, text):
     p = os.path.join(OUT, rel)
@@ -47,10 +49,23 @@ for rel in ['assets/ward-map.js', 'assets/gifmaker.js',
     os.makedirs(os.path.dirname(d), exist_ok=True)
     shutil.copy(s, d)
 
-for rel in ['shared-footer-city.js', 'logos/city-latte.png']:
+for rel in ['shared-footer-city.js', 'logos/city-latte-2026-muted.png',
+            'logos/city-latte-mark-2026.png', 'favicon.png', 'favicon-32.png', 'favicon.ico']:
     d = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(d) or OUT, exist_ok=True)
     shutil.copy(SRC + '/' + rel, d)
+
+# the two marks are drawn at about 125px wide; keep them at 480px so the zip stays small
+try:
+    from PIL import Image
+    for rel in ['logos/city-latte-2026-muted.png', 'logos/city-latte-mark-2026.png']:
+        p = os.path.join(OUT, rel)
+        im = Image.open(p)
+        if im.width > 480:
+            im = im.resize((480, round(im.height * 480 / im.width)), Image.LANCZOS)
+            im.save(p, optimize=True)
+except Exception as e:
+    print('marks left at full size:', e)
 
 # ---------------------------------------------------------------- the data file
 layers = ['lakes', 'junctions', 'metro', 'air', 'parks', 'toilets',
@@ -76,7 +91,7 @@ data = (
 write('assets/wards-data.js', data)
 
 # ---------------------------------------------------------------- the hub
-hub_style = style_of(SRC + '/index.html')
+hub_style = style_of(CITY + '/index.html')
 hub = head('{{CITY}} | City Latte', hub_style) + """<body>
 <div class="page">
 
@@ -86,7 +101,7 @@ hub = head('{{CITY}} | City Latte', hub_style) + """<body>
       <h1>{{CITY}}</h1>
       <p class="hero__sub">One line on what this city page is for.</p>
     </div>
-    <img class="hero__logo" src="logos/city-latte.png" alt="City Latte">
+    <img class="hero__logo" src="logos/city-latte-2026-muted.png" alt="City Latte">
   </div>
 
   <div class="toprow">
@@ -136,13 +151,14 @@ write('wards.html', head('Wards | {{CITY}}', wards_style) + body)
 # ---------------------------------------------------------------- one ward page
 ward_style = style_of(CITY + '/wards/a-adugodi.html')
 ward = head('Ward {{WARD_NUMBER}} &middot; {{WARD_NAME}} | {{CITY}}', ward_style,
-            '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">\n') + """<body>
+            '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">\n',
+            icon='../favicon.png') + """<body>
 <div class="ward">
 <header class="hero">
   <div class="hero__eyebrow">{{CITY}}</div>
   <h1 class="hero__title">{{WARD_NAME}}</h1>
   <p class="hero__sub">Ward #{{WARD_NUMBER}}</p>
-  <img class="hero__logo" src="../logos/city-latte.png" alt="City Latte">
+  <img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte">
 </header>
 
 <section class="wsec wsec--flush"><div class="row2">
@@ -169,13 +185,13 @@ write('wards/_ward.html', ward)
 
 # ---------------------------------------------------------------- one asset page
 asset_style = style_of(CITY + '/assets/signals.html')
-asset = head('{{ASSET}} | {{CITY}}', asset_style) + """<body>
+asset = head('{{ASSET}} | {{CITY}}', asset_style, icon='../favicon.png') + """<body>
 <div class="page">
   <header class="hero">
     <div class="hero__eyebrow">{{CITY}}</div>
     <h1 class="hero__title">{{ASSET}}</h1>
     <p class="hero__sub">What this page holds, in one line.</p>
-    <img class="hero__logo" src="../logos/city-latte.png" alt="City Latte">
+    <img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte">
   </header>
 
   <!-- One row per record. data-row is the stable key: the editable cells hang off

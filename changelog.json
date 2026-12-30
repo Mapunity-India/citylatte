@@ -2230,5 +2230,18 @@
    "glob": "favicon*",
    "min": 3
   }
+ },
+ {
+  "id": "template-regenerated",
+  "date": "2026-12-30",
+  "change": "The template zip is regenerated from the pages as they are now: the 3px hero band, the muted hero mark and the 177px hero padding, the text-free footer mark, the footer's 12px gap and raised mark, the favicon on every page. make_template.py copies both marks and the three favicon files, downscales the marks to 480px, gives each shell its favicon link, and takes the hub style from bscc/index.html; pages.md and the README name the new files. The guide's row 1 copy list shows the two marks and favicon.png in place of logos/city-latte.png",
+  "scope": "follow/citylatte-city-template.zip, tools/make_template.py, tools/template/pages.md, tools/template/README.md, follow/guide.html",
+  "check": {
+   "type": "contains",
+   "pattern": "logos/city-latte-2026-muted.png",
+   "paths": [
+    "follow/guide.html"
+   ]
+  }
  }
 ]
