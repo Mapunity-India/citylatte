@@ -10,7 +10,7 @@
   })();
   var src = el ? el.getAttribute('data-sources') : '';
   var logo = (function(){var s=el?(el.getAttribute('src')||''):'';var b=s.replace(/shared-footer-city\.js.*$/,'');return b+'logos/city-latte-mark-2026.png';})();
-  var html = '<footer class="footer"><div style="display:flex;align-items:flex-start;gap:24px;">';
+  var html = '<footer class="footer"><div style="display:flex;align-items:flex-start;gap:12px;">';
   html += '<div style="flex:1;min-width:0;">';
   if (src) {
     html += src + '<br><br>';

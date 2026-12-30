@@ -2021,5 +2021,18 @@
     "shared-footer-city.js"
    ]
   }
+ },
+ {
+  "id": "footer-text-closer-larger",
+  "date": "2026-12-30",
+  "change": "The footer text sits closer to the mark and one point larger: the shared footer's flex gap drops from 24px to 12px, the 820px cap on the footer paragraph is gone on index, budget and resilience (the other pages never had it), and every page's footer text is set one point up — 13px on the pages that were 12px, 17px on the pages that were 16px",
+  "scope": "shared-footer-city.js and 94 pages with a footer",
+  "check": {
+   "type": "contains",
+   "pattern": "gap:12px",
+   "paths": [
+    "shared-footer-city.js"
+   ]
+  }
  }
 ]
