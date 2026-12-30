@@ -2195,5 +2195,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "favicon-steam",
+  "date": "2026-12-30",
+  "change": "The site gets a favicon: the two steam marks from the logo, cropped to the artwork and squared (128px favicon.png, a 32px favicon-32.png and a favicon.ico with 16/32/48). Every City Latte page — the landing page, bscc/ and its folders, follow/ — declares <link rel=\"icon\"> with the right relative path; the two resilience pages, which pointed at logos/city-latte.png, now point at it too. The other city folders are untouched",
+  "scope": "favicon.png, favicon.ico, favicon-32.png, 169 pages",
+  "check": {
+   "type": "contains",
+   "pattern": "rel=\"icon\" type=\"image/png\" href=\"favicon.png\"",
+   "paths": [
+    "index.html"
+   ]
+  }
  }
 ]
