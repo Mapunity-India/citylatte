@@ -658,7 +658,7 @@
    "type": "contains",
    "pattern": "mergeStations",
    "paths": [
-    "assets/metro.html"
+    "bscc/assets/metro.html"
    ],
    "min": 1
   }
@@ -672,7 +672,7 @@
    "type": "contains",
    "pattern": "N S Palya - JP Nagar 4th Phase",
    "paths": [
-    "assets/metro.html"
+    "bscc/assets/metro.html"
    ],
    "min": 1
   }
@@ -761,7 +761,7 @@
    "type": "contains",
    "pattern": "data-tab=\"bills\"",
    "paths": [
-    "assets/roads/bannerghatta-road.html"
+    "bscc/assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   },
@@ -776,7 +776,7 @@
    "type": "contains",
    "pattern": "table-layout:fixed",
    "paths": [
-    "assets/roads/bannerghatta-road.html"
+    "bscc/assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   },
@@ -791,7 +791,7 @@
    "type": "contains",
    "pattern": "Bill stages",
    "paths": [
-    "assets/roads/bannerghatta-road.html"
+    "bscc/assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   },
@@ -806,7 +806,7 @@
    "type": "contains",
    "pattern": "Bill stages",
    "paths": [
-    "assets/roads/bannerghatta-road.html"
+    "bscc/assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   }
@@ -820,7 +820,7 @@
    "type": "contains",
    "pattern": "class=\"stghead",
    "paths": [
-    "assets/roads/bannerghatta-road.html"
+    "bscc/assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   }
@@ -834,7 +834,7 @@
    "type": "contains",
    "pattern": "padding:9px 2px 4px",
    "paths": [
-    "assets/roads/bannerghatta-road.html"
+    "bscc/assets/roads/bannerghatta-road.html"
    ],
    "min": 1
   }
@@ -862,7 +862,7 @@
    "type": "contains",
    "pattern": "assets/sanitation.html",
    "paths": [
-    "index.html"
+    "bscc/index.html"
    ],
    "min": 1
   },
@@ -877,7 +877,7 @@
    "type": "contains",
    "pattern": "ly-toilets",
    "paths": [
-    "map.html"
+    "bscc/map.html"
    ],
    "min": 1
   }
@@ -937,7 +937,7 @@
    "type": "contains",
    "pattern": "opts.city",
    "paths": [
-    "assets/ward-map.js"
+    "bscc/assets/ward-map.js"
    ]
   }
  },
@@ -1058,7 +1058,7 @@
    "type": "contains",
    "pattern": "buildWardsOverview",
    "paths": [
-    "wards.html"
+    "bscc/wards.html"
    ]
   }
  },
@@ -1285,7 +1285,7 @@
    "type": "absent",
    "pattern": "citylatte.in",
    "paths": [
-    "index.html"
+    "bscc/index.html"
    ]
   }
  },
@@ -1402,7 +1402,7 @@
    "type": "contains",
    "pattern": "id=\"trans-table\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   },
   "note": "The status cell fingerprint was replaced when Status became three checkboxes."
@@ -1416,7 +1416,7 @@
    "type": "contains",
    "pattern": "budget-transition.html",
    "paths": [
-    "budget.html"
+    "bscc/budget.html"
    ]
   },
   "superseded_by": "budget-transition-unlinked",
@@ -1431,7 +1431,7 @@
    "type": "contains",
    "pattern": "data-cat=\"schemes\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-four-tabs",
@@ -1446,7 +1446,7 @@
    "type": "contains",
    "pattern": "data-cat=\"works\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1459,7 +1459,7 @@
    "type": "absent",
    "pattern": "class=\"tintro\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1472,7 +1472,7 @@
    "type": "contains",
    "pattern": "class=\"wtag\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1485,7 +1485,7 @@
    "type": "contains",
    "pattern": "st-status",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-three-checkboxes",
@@ -1500,7 +1500,7 @@
    "type": "contains",
    "pattern": "type=\"checkbox\" data-key=\"goal-",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1513,7 +1513,7 @@
    "type": "contains",
    "pattern": "goal-14::drop",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1526,7 +1526,7 @@
    "type": "contains",
    "pattern": "class=\"st-sn\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1539,7 +1539,7 @@
    "type": "contains",
    "pattern": "> D</label>",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-letters-below",
@@ -1554,7 +1554,7 @@
    "type": "contains",
    "pattern": ".gdesc{width:125px",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-commitment-wider",
@@ -1569,7 +1569,7 @@
    "type": "absent",
    "pattern": "data-ph=\"to gather\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1582,7 +1582,7 @@
    "type": "contains",
    "pattern": "<th class=\"gnot\">Note</th>",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1595,7 +1595,7 @@
    "type": "contains",
    "pattern": ".gdesc{width:225px",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-commitment-255",
@@ -1610,7 +1610,7 @@
    "type": "contains",
    "pattern": "#trans-table thead th{font-family",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1623,7 +1623,7 @@
    "type": "contains",
    "pattern": ".gdesc{width:255px",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1636,7 +1636,7 @@
    "type": "contains",
    "pattern": "font-weight:600;text-align:center",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1649,7 +1649,7 @@
    "type": "contains",
    "pattern": "justify-content:center",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1662,7 +1662,7 @@
    "type": "contains",
    "pattern": "white-space:nowrap;text-align:center",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1675,7 +1675,7 @@
    "type": "contains",
    "pattern": "padding:2px 0 0;justify-content:center",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1688,7 +1688,7 @@
    "type": "contains",
    "pattern": "flex-direction:column;align-items:center",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1701,7 +1701,7 @@
    "type": "contains",
    "pattern": ".gnum{width:38px;font-family:var(--font-mono);font-size:13.5px",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1714,7 +1714,7 @@
    "type": "contains",
    "pattern": ".gamt{width:96px;font-family:var(--font-mono);font-size:13.5px",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1727,7 +1727,7 @@
    "type": "absent",
    "pattern": "class=\"dept-n\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1740,7 +1740,7 @@
    "type": "contains",
    "pattern": "₹1101 Cr",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-drop-cr",
@@ -1755,7 +1755,7 @@
    "type": "contains",
    "pattern": "Amount, ₹ Cr",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1768,7 +1768,7 @@
    "type": "contains",
    "pattern": "deptrow:first-child + tr[data-row] td{padding-top:12px}",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1781,7 +1781,7 @@
    "type": "contains",
    "pattern": "sn-boxes label svg{width:14px",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-legend-in-shaded-rows",
@@ -1796,7 +1796,7 @@
    "type": "contains",
    "pattern": "class=\"dept-legend\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1809,7 +1809,7 @@
    "type": "contains",
    "pattern": "class=\"gaprow\"",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1822,7 +1822,7 @@
    "type": "contains",
    "pattern": ".gaprow td{height:42px",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1835,7 +1835,7 @@
    "type": "contains",
    "pattern": "text-transform:uppercase;color:#1d1a16",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   },
   "superseded_by": "budget-transition-shaded-headings-pure-black",
@@ -1850,7 +1850,7 @@
    "type": "contains",
    "pattern": "text-transform:uppercase;color:#000",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1863,7 +1863,7 @@
    "type": "contains",
    "pattern": "font-size:10.5px;font-weight:700",
    "paths": [
-    "budget-transition.html"
+    "bscc/budget-transition.html"
    ]
   }
  },
@@ -1876,7 +1876,7 @@
    "type": "absent",
    "pattern": "budget-transition.html",
    "paths": [
-    "budget.html"
+    "bscc/budget.html"
    ]
   }
  },
@@ -1887,7 +1887,7 @@
   "scope": "follow/guide.html, follow/wizard.html, follow/citylatte-city-template.zip, sources.html",
   "check": {
    "type": "contains",
-   "pattern": "href=\"../map.html\"",
+   "pattern": "href=\"../bscc/map.html\"",
    "paths": [
     "follow/guide.html"
    ]
@@ -1902,7 +1902,7 @@
    "type": "contains",
    "pattern": "href=\"wards.html\"",
    "paths": [
-    "index.html"
+    "bscc/index.html"
    ]
   }
  },
@@ -1915,7 +1915,7 @@
    "type": "absent",
    "pattern": "kpi-grid::before",
    "paths": [
-    "budget.html"
+    "bscc/budget.html"
    ]
   }
  },
@@ -1928,7 +1928,7 @@
    "type": "contains",
    "pattern": "hero height matched to the hub: 147px",
    "paths": [
-    "wards.html"
+    "bscc/wards.html"
    ]
   }
  },
@@ -1941,7 +1941,7 @@
    "type": "contains",
    "pattern": "the hero starts at the hub's offset",
    "paths": [
-    "budget.html"
+    "bscc/budget.html"
    ]
   }
  },
@@ -1954,7 +1954,7 @@
    "type": "contains",
    "pattern": "hero exactly 147px",
    "paths": [
-    "wards.html"
+    "bscc/wards.html"
    ]
   }
  },
@@ -1967,7 +1967,7 @@
    "type": "contains",
    "pattern": "class=\"hero__logo\"",
    "paths": [
-    "works/works.html"
+    "bscc/works/works.html"
    ]
   }
  },
@@ -1980,7 +1980,7 @@
    "type": "contains",
    "pattern": "hero text aligned to the hub",
    "paths": [
-    "wards.html"
+    "bscc/wards.html"
    ]
   }
  },
@@ -1993,7 +1993,7 @@
    "type": "contains",
    "pattern": "logos/city-latte-2026.png",
    "paths": [
-    "index.html"
+    "bscc/index.html"
    ]
   },
   "superseded_by": "hero-logo-muted"
@@ -2061,7 +2061,7 @@
    "type": "contains",
    "pattern": "logos/city-latte-2026-muted.png",
    "paths": [
-    "index.html"
+    "bscc/index.html"
    ]
   },
   "superseded_by": "hero-logo-muted-sitewide"
@@ -2088,7 +2088,7 @@
    "type": "contains",
    "pattern": "height:3px; border-top:4px solid #E9B422",
    "paths": [
-    "wards.html"
+    "bscc/wards.html"
    ]
   }
  },
@@ -2101,7 +2101,7 @@
    "type": "contains",
    "pattern": "padding-right:177px",
    "paths": [
-    "wards.html"
+    "bscc/wards.html"
    ]
   }
  },
@@ -2114,7 +2114,20 @@
    "type": "contains",
    "pattern": "city-latte-2026-muted.png",
    "paths": [
-    "resilience.html"
+    "bscc/resilience.html"
+   ]
+  }
+ },
+ {
+  "id": "landing-at-root-bscc-folder",
+  "date": "2026-12-30",
+  "change": "The City Latte landing page (the idea, the Bengaluru South example, the guide) becomes the root index.html, and Bengaluru South moves into bscc/: its hub is bscc/index.html with its 163 pages, assets/, wards/, works/ and schemes/. Relative paths from bscc pages to logos and shared-footer-city.js gain a level; the guide's 31 links and 61 changelog fingerprints point into bscc/. Verified over HTTP: the landing page's /bscc/ and /follow/guide.html both resolve, no broken images, dead links 0, changelog 98 OK",
+  "scope": "index.html, bscc/, follow/guide.html, changelog.json, tools",
+  "check": {
+   "type": "contains",
+   "pattern": "href=\"/bscc/\"",
+   "paths": [
+    "index.html"
    ]
   }
  }

@@ -17,8 +17,9 @@ The GitHub App has read **and write** on `Mapunity-India/citylatte`. Push normal
 
 ## What City Latte is now
 
-- **`index.html` is the Bengaluru South hub**, at the root — the site is one city, so there is no
-  landing page. The search page and the 165-city index were removed on 22 December.
+- **`index.html` is the City Latte landing page** (30 December): the idea, the Bengaluru South
+  example, the guide. **Bengaluru South lives under `bscc/`** — its hub is `bscc/index.html`.
+  The search page and the 165-city index were removed on 22 December.
 - **433 pages:** the South hub, its 18 asset pages, 72 ward pages, `resilience.html`,
   `standards.html`, and 164 other city folders with partial builds.
 - **`libr/`** holds documents that belong to City Latte rather than to a city — currently the road

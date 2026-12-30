@@ -11,7 +11,7 @@ import re
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))      # the repo root
 SRC = os.environ.get('RESILIENCE_SRC', '/scratch/work/res_src/cities.html')  # their source, when re-taking the arrangement
-OUT = os.path.join(HERE, 'resilience.html')
+OUT = os.path.join(HERE, 'bscc/resilience.html')
 API = 'https://resilience.mapunity.com/api/city/bengaluru-south.json'
 
 src = open(SRC, encoding='utf-8').read()
