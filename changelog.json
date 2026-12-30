@@ -1995,5 +1995,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "footer-new-mark",
+  "date": "2026-12-30",
+  "change": "The shared footer's mark is the new cup, text stripped and the notch top cropped 35%: logos/city-latte-mark-2026.png (667x635), drawn at 76x72 where the old portrait mark was 47x72. shared-footer-city.js points at it, so every page's footer carries it; logos/city-latte.png is untouched and the 161 heroes still use it",
+  "scope": "shared-footer-city.js, logos/city-latte-mark-2026.png",
+  "check": {
+   "type": "contains",
+   "pattern": "city-latte-mark-2026.png",
+   "paths": [
+    "shared-footer-city.js"
+   ]
+  }
  }
 ]
