@@ -2483,5 +2483,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "draft-paras-tab-gap",
+  "date": "2026-12-31",
+  "change": "The space before the Draft paras tab goes from 14px to 36px, so 44px separates it from New proposals",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "#tabs .tab[data-cat=\"speech\"]{margin-left:36px}",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
