@@ -426,7 +426,18 @@ table.roads.reg td.note{min-width:220px}
   }
   function wireAll(){var c=document.querySelectorAll('[data-key]');for(var i=0;i<c.length;i++)wire(c[i]);}
   function applyDeleted(){document.querySelectorAll('tr[data-row]').forEach(function(tr){if(deleted.indexOf(tr.getAttribute('data-row'))>=0)tr.remove();});}
-  wireAll();applyDeleted();status();
+  /* No ticks in this browser? Start from the sheet that was sent back and committed here. */
+function start(){wireAll();applyDeleted();status();}
+if(Object.keys(saved).length||deleted.length){start();}
+else if(window.fetch){
+  fetch('data/transition-2026-27.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
+    var fromFile=!!(j&&j.cells&&Object.keys(j.cells).length);
+    if(fromFile){saved=j.cells;deleted=j.deleted||[];}
+    start();
+    if(fromFile){var el=document.getElementById('tb-status');
+      if(el)el.textContent=(el.textContent?el.textContent+' \u00b7 ':'')+'loaded from the sheet sent back'+(j.exported_at?' ('+String(j.exported_at).slice(0,10)+')':'');}
+  }).catch(function(){start();});
+} else {start();}
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-delrow]');if(!b)return;
     var slug=b.getAttribute('data-delrow');

@@ -2400,5 +2400,18 @@
     "bscc/budgetmaker.html"
    ]
   }
+ },
+ {
+  "id": "transition-sheet-read-back",
+  "date": "2026-12-31",
+  "change": "The return path: the transition page and the budgetmaker both read bscc/data/transition-2026-27.json, the sheet the Commissioner's Create JSON produces. The transition page starts from it when the browser has no ticks of its own (ticks, notes and deleted rows) and says so in the status line; the budgetmaker's CARRIED-OVER tab fills from it, with his note under each carried goal. The browser's own ticks still win where they exist. The file is committed empty: exported_at null, cells {}, deleted []",
+  "scope": "bscc/budget-transition.html, bscc/budgetmaker.html, bscc/data/transition-2026-27.json",
+  "check": {
+   "type": "contains",
+   "pattern": "data/transition-2026-27.json",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
