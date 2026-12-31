@@ -28,14 +28,13 @@ Checked against the tree on 23 December 2026. Read `docs/HANDOFF.md` first for w
 
 ## What is not here
 
-**District Mocha** holds the district layer at `github.com/appinmahesh/districtmocha`. It is
-private, runs as its own session, and keeps its own changelog: the district pages, Meghalaya,
+**District Mocha** holds the district layer at `github.com/Mapunity-India/districtmocha`. It is
+public, runs as its own session, and keeps its own changelog: the district pages, Meghalaya,
 MeghalAI, Regen and Public AI. Districts, missions and panchayats belong there, not here.
 
 There are no links between the two repositories. District Mocha's references to city pages are inert
 anchors carrying `data-cl-href`; they become full URLs once City Latte is hosted. Never add a
 cross-repo link.
-
 ## Known gap — accepted for now
 
 Ashwin's call, 11 December 2026: the cross-repo links stay broken until the pages are hosted. Both
