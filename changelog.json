@@ -2724,5 +2724,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "note-column-25px-wider",
+  "date": "2026-12-31",
+  "change": "The Note column of the transition table is 25px wider: 388px to 413px, a fixed width instead of 34%, with the Status column giving up the 25px",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "table.roads .gnot{width:413px",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
