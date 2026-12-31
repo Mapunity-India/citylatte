@@ -194,9 +194,6 @@ table.roads.reg td.note{min-width:220px}
   .bm-last[open] summary{display:none}
   .bm-last ol{display:block}
 }
-/* a little air between New proposals and Draft speech */
-#tabs .tabop{align-self:center;font-family:var(--font-mono);font-size:18px;font-weight:600;line-height:1;color:var(--text)}
-#tabs .tabop{margin-left:auto}
 #np-table select.np-head{width:100%;font-family:var(--font-body);font-size:13.5px;color:var(--text);
 background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:4px 6px}
 /* the tab pills stay at the top of the window as the page scrolls */
@@ -205,8 +202,8 @@ background:var(--surface);border:1px solid var(--border);border-radius:4px;paddi
 #tabs .exportbar{margin:0 0 0 16px}
 #tabs{align-items:center}
 #tabs .tb{height:37px;display:inline-flex;align-items:center;justify-content:center}
-/* the + and New proposals sit a little further left of the Load, Clear and Save Data pills */
-#tabs .tab[data-cat="np"]{margin-right:50px}
+/* New proposals sits at the right, a little left of the Load, Clear and Save Data pills */
+#tabs .tab[data-cat="np"]{margin-left:auto;margin-right:50px}
 /* Load and Clear are icons: square, the size of the tabs */
 #tabs #tb-load,#tabs #tb-clear{width:37px;padding:0}
 #tabs .tb svg{width:15px;height:15px;display:block}
@@ -274,7 +271,6 @@ background:var(--surface);border:1px solid var(--border);border-radius:4px;paddi
 <button class="tab" data-cat="administration">Administration</button>
 <button class="tab" data-cat="works">Works</button>
 <button class="tab" data-cat="schemes">Schemes</button>
-<span class="tabop" aria-hidden="true">+</span>
 <button class="tab" data-cat="np">New proposals</button>
 <div class="exportbar"><button class="tb" id="tb-load" title="Load a saved sheet" aria-label="Load a saved sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></svg></button><button class="tb" id="tb-clear" title="Clear the edits saved in this browser" aria-label="Clear the edits saved in this browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m6 7 1 13h10l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button><button class="tb" id="tb-export">Save Data</button><input type="file" id="tb-file" accept=".json,application/json" hidden></div>
 </div>

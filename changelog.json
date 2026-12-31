@@ -2539,7 +2539,8 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "plus-removed"
  },
  {
   "id": "plus-and-proposals-50-left",
@@ -2695,7 +2696,8 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "plus-removed"
  },
  {
   "id": "load-clear-icons",
@@ -2705,6 +2707,19 @@
   "check": {
    "type": "contains",
    "pattern": "id=\"tb-load\" title=",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
+ },
+ {
+  "id": "plus-removed",
+  "date": "2026-12-31",
+  "change": "The + between Schemes and New proposals is gone (the = went with the Draft paras tab), so there is no equation to read. New proposals takes the right alignment and keeps its 50px gap to the Load, Clear and Save Data pills; the operator rules are removed",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "absent",
+   "pattern": "class=\"tabop\"",
    "paths": [
     "bscc/budget-transition.html"
    ]
