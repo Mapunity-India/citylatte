@@ -2495,7 +2495,8 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "draft-paras-tab-width"
  },
  {
   "id": "print-button-removed",
