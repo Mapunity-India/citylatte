@@ -2468,6 +2468,20 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
+  },
+  "superseded_by": "draft-paras-tab-label"
+ },
+ {
+  "id": "draft-paras-tab-label",
+  "date": "2026-12-31",
+  "change": "The right-hand tab reads Draft paras (was Draft speech)",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": ">Draft paras</button>",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
   }
  }
 ]
