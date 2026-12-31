@@ -289,7 +289,7 @@ table.roads.reg td.note{min-width:220px}
   <p class="hero__sub">What the 2026-27 budget committed, and what 2027-28 will carry forward</p>
 <a class="herologo" href="../index.html" aria-label="City Latte"><img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte"></a></header>
 
-<div class="exportbar"><button class="tb" id="sp-print" style="margin-right:10px">Print</button><button class="tb" id="tb-export">Create JSON</button></div>
+<div class="exportbar"><button class="tb" id="tb-export">Create JSON</button></div>
 <div class="toolbar"><span class="tb-status" id="tb-status"></span></div>
 
 <div class="tabbar" id="tabs">
@@ -976,8 +976,6 @@ else if(window.fetch){
     b.addEventListener('click', function () { show(b.getAttribute('data-cat')); });
   });
   show('all');
-  var pb = document.getElementById('sp-print');
-  if (pb) pb.addEventListener('click', function () { window.print(); });
 })();
 
 /* Done, Carry and Drop are one answer: ticking one clears the other two in its row. */

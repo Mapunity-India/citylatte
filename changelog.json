@@ -2496,5 +2496,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "print-button-removed",
+  "date": "2026-12-31",
+  "change": "The Print button is taken off the transition sheet (with its click handler); Create JSON is the only button in the export bar again. The print stylesheet stays, so the browser's own Print still prints the open tab cleanly",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "absent",
+   "pattern": "sp-print",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
