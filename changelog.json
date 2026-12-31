@@ -2413,5 +2413,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "transition-new-proposals-tab",
+  "date": "2026-12-31",
+  "change": "The transition sheet has a New proposals tab beside All, Revenue, Administration, Works and Schemes: a table of #, Heading, Name, Description, Estimate (₹ Cr), with an Add a proposal button. Rows are contenteditable and save under np-<n>::heading / ::name / ::desc / ::est, come back on reload, and travel in the same Create JSON export. The commitments table hides while this tab is open",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "data-cat=\"np\"",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]

@@ -173,6 +173,14 @@ table.roads.reg td.note{min-width:220px}
 .hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
 /* the hero mark is the way up to the landing page */
 .herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
+/* new proposals: their own tab */
+#np-table th:nth-child(1),#np-table td:nth-child(1){width:38px}
+#np-table th:nth-child(2),#np-table td:nth-child(2){width:200px}
+#np-table th:nth-child(3),#np-table td:nth-child(3){width:230px}
+#np-table th:nth-child(5),#np-table td:nth-child(5){width:110px}
+#np-table td[contenteditable]{font-size:13.5px;line-height:1.45}
+#np-table td[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+#np-wrap .rowtools{margin:12px 0 0}
 </style>
 
 <style>
@@ -238,9 +246,10 @@ table.roads.reg td.note{min-width:220px}
 <button class="tab" data-cat="administration">Administration</button>
 <button class="tab" data-cat="works">Works</button>
 <button class="tab" data-cat="schemes">Schemes</button>
+<button class="tab" data-cat="np">New proposals</button>
 </div>
 
-<div class="tablewrap"><table class="roads reg" id="trans-table">
+<div class="tablewrap" id="trans-wrap"><table class="roads reg" id="trans-table">
 <thead><tr>
   <th class="gnum">#</th>
   <th>Commitment, 2026-27</th>
@@ -400,6 +409,20 @@ table.roads.reg td.note{min-width:220px}
 </tbody>
 </table></div>
 
+<div class="tablewrap" id="np-wrap" hidden>
+<table class="roads reg" id="np-table">
+<thead><tr>
+<th class="gnum">#</th>
+<th>Heading</th>
+<th>Name</th>
+<th>Description</th>
+<th class="gamt">Estimate, ₹ Cr</th>
+</tr></thead>
+<tbody id="np-body"></tbody>
+</table>
+<div class="rowtools"><button class="tb" id="np-add">Add a proposal</button></div>
+</div>
+
 <div class="xpanel" id="xpanel" hidden>
     <div class="xpanel__box">
       <div class="xpanel__head"><span>Your edits &mdash; copy the text below</span><button class="tb" id="xp-close">Close</button></div>
@@ -478,6 +501,35 @@ else if(window.fetch){
       t.querySelector('tbody').appendChild(tr);wireAll();h.focus();
     });
   });
+
+  /* ---- New proposals: their own tab, one row per proposal ---- */
+  var NP = document.getElementById('np-body');
+  function npRow(n) {
+    var tr = document.createElement('tr'); tr.setAttribute('data-np', n);
+    var c = document.createElement('td'); c.className = 'gnum'; c.textContent = n; tr.appendChild(c);
+    ['heading', 'name', 'desc', 'est'].forEach(function (k) {
+      var td = document.createElement('td');
+      td.setAttribute('contenteditable', 'true');
+      td.setAttribute('data-key', 'np-' + n + '::' + k);
+      if (k === 'est') td.className = 'gamt';
+      tr.appendChild(td);
+    });
+    NP.appendChild(tr);
+    [].slice.call(tr.querySelectorAll('[data-key]')).forEach(wire);
+    return tr;
+  }
+  if (NP) {
+    var serials = {};
+    Object.keys(saved).forEach(function (k) { var m = /^np-(\d+)::/.exec(k); if (m) serials[m[1]] = 1; });
+    Object.keys(serials).sort(function (a, b) { return a - b; }).forEach(function (n) { npRow(+n); });
+    var npAdd = document.getElementById('np-add');
+    if (npAdd) npAdd.addEventListener('click', function () {
+      var max = 0;
+      Object.keys(saved).forEach(function (k) { var m = /^np-(\d+)::/.exec(k); if (m) max = Math.max(max, +m[1]); });
+      [].slice.call(NP.children).forEach(function (tr) { max = Math.max(max, +tr.getAttribute('data-np') || 0); });
+      var tr = npRow(max + 1); var first = tr.querySelector('[data-key]'); if (first) first.focus();
+    });
+  }
 })();
 </script>
 
@@ -485,7 +537,12 @@ else if(window.fetch){
 (function () {
   var tabs = [].slice.call(document.querySelectorAll('#tabs .tab'));
   var rows = [].slice.call(document.querySelectorAll('#trans-table tbody tr'));
+  var npWrap = document.getElementById('np-wrap');
+  var transWrap = document.getElementById('trans-wrap');
   function show(cat) {
+    var np = cat === 'np';
+    if (npWrap) npWrap.hidden = !np;
+    if (transWrap) transWrap.hidden = np;
     rows.forEach(function (tr) { tr.hidden = cat !== 'all' && tr.getAttribute('data-cat') !== cat; });
     tabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-cat') === cat); });
   }
