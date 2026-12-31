@@ -2335,5 +2335,18 @@
     "bscc/budget.html"
    ]
   }
+ },
+ {
+  "id": "budget-heading-budget-year",
+  "date": "2026-12-31",
+  "change": "The budget page's heading reads Budget 2026-27 instead of Bengaluru South (which the crumb above it already says), and its tab title follows: Budget 2026-27 | City Latte",
+  "scope": "bscc/budget.html",
+  "check": {
+   "type": "contains",
+   "pattern": "<h1>Budget 2026-27</h1>",
+   "paths": [
+    "bscc/budget.html"
+   ]
+  }
  }
 ]
