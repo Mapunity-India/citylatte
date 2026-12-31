@@ -2564,5 +2564,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "transition-footer-as-budget",
+  "date": "2026-12-31",
+  "change": "The transition sheet's footer is the budget page's footer: the double rule above it (.footer::before, 2px amber over 2px red, bleeding 24px each side), margin-top 56px, padding 32px 0 40px, DM Sans at 13px, replacing the 28px/24px padding and 17px type",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": ".footer::before",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
