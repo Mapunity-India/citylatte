@@ -2644,5 +2644,18 @@
    "glob": "bscc/vault/*",
    "min": 1
   }
+ },
+ {
+  "id": "tabs-sticky",
+  "date": "2026-12-31",
+  "change": "The tab pills stay at the top of the window as the page scrolls (#tabs position:sticky, top 0, on the page background). html,body overflow-x goes from hidden to clip, because hidden made the body a scroll container and stopped sticky from working",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "#tabs{position:sticky;top:0",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]

@@ -21,7 +21,7 @@
   --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
 .page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
 
@@ -199,6 +199,8 @@ table.roads.reg td.note{min-width:220px}
 #tabs .tabop{margin-left:auto}
 #np-table select.np-head{width:100%;font-family:var(--font-body);font-size:13.5px;color:var(--text);
 background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:4px 6px}
+/* the tab pills stay at the top of the window as the page scrolls */
+#tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;margin:-10px 0 8px}
 </style>
 
 <style>
