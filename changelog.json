@@ -2538,5 +2538,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "plus-and-proposals-50-left",
+  "date": "2026-12-31",
+  "change": "The + and the New proposals tab sit 50px further left (margin-right:50px on New proposals); the = and Draft paras stay where they are, Draft paras still ending at the page's right edge",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "#tabs .tab[data-cat=\"np\"]{margin-right:50px}",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
