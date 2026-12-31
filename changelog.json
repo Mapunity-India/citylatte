@@ -2296,5 +2296,18 @@
     "index.html"
    ]
   }
+ },
+ {
+  "id": "crumb-and-footer-links",
+  "date": "2026-12-31",
+  "change": "The eyebrow on every Bengaluru South page is the crumb: City Latte links up to the landing page and Bengaluru South links to the hub (bscc/index.html), the rest of the eyebrow staying plain text. The links take the eyebrow's own type, no pill. On the hub itself City Latte links up and Bengaluru South is plain text. In the shared footer, the words City Latte now link to the landing page — one edit for every page, the path taken from the script's own src so it is right at any depth. Dead links 0",
+  "scope": "bscc/ (164 pages), shared-footer-city.js",
+  "check": {
+   "type": "contains",
+   "pattern": "the eyebrow is the crumb",
+   "paths": [
+    "bscc/wards.html"
+   ]
+  }
  }
 ]

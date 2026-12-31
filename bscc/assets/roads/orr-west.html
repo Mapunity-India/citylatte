@@ -383,13 +383,16 @@ table.roads td.empty{color:var(--text-dim);font-style:italic;font-size:13px;padd
 .hero{padding-top:28.2px !important}
 /* footer text one point larger */
 .footer{font-size:17px !important}
+/* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
+.hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
+.hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
 </style>
 <link rel="icon" type="image/png" href="../../../favicon.png">
 </head>
 <body>
 <div class="page">
   <header class="hero">
-    <div class="hero__eyebrow">Bengaluru South &middot; Major Roads</div>
+    <div class="hero__eyebrow"><a href="../../../index.html">City Latte</a> &middot; <a href="../../index.html">Bengaluru South</a> &middot; Major Roads</div>
     <h1 class="hero__title">ORR West</h1>
     <p class="hero__sub">Record of Public Works</p>
   <img class="hero__logo" src="../../../logos/city-latte-2026-muted.png" alt="City Latte"></header>
