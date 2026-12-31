@@ -2683,5 +2683,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "plus-proposals-further-left",
+  "date": "2026-12-31",
+  "change": "The + and New proposals move a further 50px left of the Load, Clear and Save Data pills (New proposals now ends at 812, the pills start at 886)",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "#tabs .tab[data-cat=\"np\"]{margin-right:50px}",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
