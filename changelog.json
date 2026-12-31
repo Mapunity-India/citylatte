@@ -2736,6 +2736,20 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
+  },
+  "superseded_by": "note-column-another-25px"
+ },
+ {
+  "id": "note-column-another-25px",
+  "date": "2026-12-31",
+  "change": "The Note column takes another 25px: 413px to 438px, Status 325 to 300",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "table.roads .gnot{width:438px",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
   }
  }
 ]
