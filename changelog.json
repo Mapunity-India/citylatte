@@ -2360,7 +2360,8 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "speech-tab-in-transition"
  },
  {
   "id": "budgetmaker-title",
@@ -2373,7 +2374,8 @@
    "paths": [
     "bscc/budgetmaker.html"
    ]
-  }
+  },
+  "superseded_by": "speech-tab-in-transition"
  },
  {
   "id": "budgetmaker-three-tabs",
@@ -2386,7 +2388,8 @@
    "paths": [
     "bscc/budgetmaker.html"
    ]
-  }
+  },
+  "superseded_by": "speech-tab-in-transition"
  },
  {
   "id": "budgetmaker-footer-from-index",
@@ -2399,7 +2402,8 @@
    "paths": [
     "bscc/budgetmaker.html"
    ]
-  }
+  },
+  "superseded_by": "speech-tab-in-transition"
  },
  {
   "id": "transition-sheet-read-back",
@@ -2435,6 +2439,19 @@
   "check": {
    "type": "contains",
    "pattern": "#tabs .tab[data-cat=\"np\"]{margin-left:auto}",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
+ },
+ {
+  "id": "speech-tab-in-transition",
+  "date": "2026-12-31",
+  "change": "The speech scaffold is a tab on the transition sheet (Speech, beside New proposals at the right end of the strip) and bscc/budgetmaker.html is gone: one file now. The speech tab holds the opening, the accounts tables, the sixteen sections with prompts and blank rows and the close; the Print button sits beside Create JSON and the print rules hide the tab strip, the toolbar and the footer. The transition page's own footer is unchanged",
+  "scope": "bscc/budget-transition.html; bscc/budgetmaker.html deleted",
+  "check": {
+   "type": "contains",
+   "pattern": "id=\"speech-wrap\"",
    "paths": [
     "bscc/budget-transition.html"
    ]

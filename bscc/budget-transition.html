@@ -183,6 +183,54 @@ table.roads.reg td.note{min-width:220px}
 #np-wrap .rowtools{margin:12px 0 0}
 /* new proposals sits apart from the commitment tabs, at the right end of the strip */
 #tabs .tab[data-cat="np"]{margin-left:auto}
+/* ---- the speech scaffold ---- */
+.bm-lede{font-size:15px;line-height:1.6;color:var(--text-dim);max-width:74ch;margin:18px 0 28px}
+.bm-lede a{color:var(--accent)}
+.bm-sec{margin:0 0 34px;padding:0 0 4px;break-inside:avoid;page-break-inside:avoid}
+.bm-sec > h2{font-family:var(--font-display);font-size:27px;font-weight:400;line-height:1.15;color:var(--text-bright);margin:0 0 3px}
+.bm-sec > h2 .bm-n{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);letter-spacing:.08em;margin-right:10px;vertical-align:3px}
+.bm-meta{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:0 0 8px}
+.bm-prompt{font-size:14px;line-height:1.55;color:var(--text);margin:0 0 12px;max-width:74ch}
+.bm-lines{margin:0 0 6px}
+.bm-lines i{display:block;height:30px;border-bottom:1px solid var(--border)}
+.bm-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 10px}
+.bm-table th{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text-dim);text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-bright)}
+.bm-table td{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.bm-table td.num{font-family:var(--font-mono);font-size:12.5px;text-align:right;white-space:nowrap}
+.bm-table tr.blank td{height:30px}
+.bm-table tr.total td{font-weight:600;border-bottom:none}
+.bm-table input{width:100%;border:0;background:none;font:inherit;color:inherit;padding:0}
+.bm-dept{font-family:var(--font-display);font-size:22px;font-weight:400;color:var(--text-bright);margin:22px 0 4px}
+.bm-dept-n{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-left:10px}
+.bm-none{font-size:14px;color:var(--text-dim)}
+.bm-note{color:var(--accent);font-size:12.5px}
+.bm-carry{margin:0 0 12px}
+.bm-carry__h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.bm-carry ul{list-style:none;margin:0 0 0 0;padding:0}
+.bm-carry li{display:flex;gap:10px;font-size:13.5px;line-height:1.5;padding:4px 0;border-bottom:1px dotted var(--border)}
+.bm-carry li .bm-gn{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);flex:0 0 26px}
+.bm-carry li .bm-ga{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);white-space:nowrap}
+.bm-carry .bm-none{font-size:13px;color:var(--text-dim);margin:0}
+.bm-last{margin:6px 0 0}
+.bm-last summary{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-dim);cursor:pointer}
+.bm-last ol{margin:8px 0 0 0;padding:0 0 0 0;list-style:none}
+.bm-last li{font-size:12.5px;line-height:1.45;color:var(--text-dim);padding:2px 0}
+.bm-last li b{font-family:var(--font-mono);font-size:11px;font-weight:400;color:var(--text-dim);margin-right:8px}
+.bm-print{background:#111;color:#fff;border-color:#111;min-width:150px}
+@page{margin:14mm 12mm}
+
+@media print{
+  .exportbar,.toolbar,.tabbar,footer.footer,.herologo{display:none !important}
+  body{background:#fff}
+  .page{max-width:none;padding:0}
+  .hero{padding:0 0 12px;margin:0 0 18px}
+  a{color:inherit;text-decoration:none}
+  .bm-sec{page-break-inside:avoid}
+  .bm-last[open] summary{display:none}
+  .bm-last ol{display:block}
+}
 </style>
 
 <style>
@@ -239,7 +287,7 @@ table.roads.reg td.note{min-width:220px}
   <p class="hero__sub">What the 2026-27 budget committed, and what 2027-28 will carry forward</p>
 <a class="herologo" href="../index.html" aria-label="City Latte"><img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte"></a></header>
 
-<div class="exportbar"><a class="tb" href="budgetmaker.html" style="text-decoration:none;margin-right:10px">Draft the 2027-28 speech &rarr;</a><button class="tb" id="tb-export">Create JSON</button></div>
+<div class="exportbar"><button class="tb" id="sp-print" style="margin-right:10px">Print</button><button class="tb" id="tb-export">Create JSON</button></div>
 <div class="toolbar"><span class="tb-status" id="tb-status"></span></div>
 
 <div class="tabbar" id="tabs">
@@ -249,6 +297,7 @@ table.roads.reg td.note{min-width:220px}
 <button class="tab" data-cat="works">Works</button>
 <button class="tab" data-cat="schemes">Schemes</button>
 <button class="tab" data-cat="np">New proposals</button>
+<button class="tab" data-cat="speech">Speech</button>
 </div>
 
 <div class="tablewrap" id="trans-wrap"><table class="roads reg" id="trans-table">
@@ -425,6 +474,377 @@ table.roads.reg td.note{min-width:220px}
 <div class="rowtools"><button class="tb" id="np-add">Add a proposal</button></div>
 </div>
 
+<section class="bm-panel" id="speech-wrap" hidden>
+<p class="bm-lede">The 2026-27 speech of 28 March 2026, section by section in its own order: a prompt and blank rows
+for each. The amounts are the 2026-27 figures, to beat.</p>
+
+<section class="bm-sec" id="sec-opening">
+<h2><span class="bm-n">01</span>The opening</h2>
+<p class="bm-prompt">Address the House. Name the Commissioner, present the Revised Estimates for 2026-27 and the
+Budget Estimates for 2027-28, and say in one paragraph what this budget is for.</p>
+<p class="bm-prompt" style="color:var(--text-dim)">Last year: &ldquo;I, Shri Ramesh K. N., I.A.S., Commissioner of the Bengaluru South City Corporation, present before you
+the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for the year 2026&ndash;27&hellip;&rdquo;</p>
+<div class="bm-lines"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="bm-sec" id="sec-accounts">
+<h2><span class="bm-n">02</span>Where the money comes from, and where it goes</h2>
+<p class="bm-prompt">The two tables the speech ends on. Last year&rsquo;s figures are shown; fill the 2027-28 column.</p>
+<table class="bm-table"><thead><tr><th>Source of revenue</th><th style="width:120px">2026-27</th><th style="width:120px">2027-28</th></tr></thead>
+<tbody>
+<tr><td>Tax and Cess Revenue</td><td class="num">₹1,101.30 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Non-Tax Revenue</td><td class="num">₹1,087.04 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Government of Karnataka Grants</td><td class="num">₹677.99 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Extraordinary Income</td><td class="num">₹606.82 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Other Grants</td><td class="num">₹200.00 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Government of India Grants</td><td class="num">₹153.29 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Total Receipts</td><td class="num">₹3,826.44 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+</tbody></table>
+<table class="bm-table"><thead><tr><th>Expenditure</th><th style="width:120px">2026-27</th><th style="width:120px">2027-28</th></tr></thead>
+<tbody>
+<tr><td>Public Development Works</td><td class="num">₹1,661.95 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Operation and Maintenance Expenses</td><td class="num">₹656.62 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Development Works undertaken by B-SMILE</td><td class="num">₹625.40 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Establishment Expenses</td><td class="num">₹372.66 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Program Expenses</td><td class="num">₹286.17 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Deposits and Tax Refunds</td><td class="num">₹120.82 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Administrative Expenses</td><td class="num">₹102.34 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+<tr><td>Total Expenditure</td><td class="num">₹3,825.95 Cr</td><td class="num"><input aria-label="2027-28 amount"></td></tr>
+</tbody></table>
+</section>
+
+<section class="bm-sec" id="sec-3">
+<h2><span class="bm-n">03</span>Administration</h2>
+<p class="bm-meta">2026-27: 9 goals &middot; ₹150.00 Cr</p>
+<p class="bm-prompt">Ward offices, e-Office, training, staffing: what the Corporation will change in how it works.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 9 goals, for reference</summary><ol>
+<li><b>1</b>Ward Offices for the 72 new wards — administration closer to the people</li>
+<li><b>2</b>e-Office paperless file management across all offices</li>
+<li><b>3</b>Technical and professional training for officers and staff</li>
+<li><b>4</b>Internships for university and college research scholars</li>
+<li><b>6</b>New software for staff attendance management</li>
+<li><b>7</b>Regularisation of 1,929 direct-wage Pourakarmikas as permanent staff</li>
+<li><b>8</b>Special vigilance squad (Revenue, Engineering, Health) against tax evasion and illegal buildings</li>
+<li><b>9</b>High-level expert committee — urban planning, environment, SWM, IT</li>
+<li><b>5</b>BSCC's own headquarters building at Banashankari Temple <b>₹150</b></li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-4">
+<h2><span class="bm-n">04</span>Finance and Accounts</h2>
+<p class="bm-meta">no goals of its own on the transition sheet</p>
+<p class="bm-prompt">How the accounts will be kept — the financial management system, internal audit, and the two tables the speech ends on.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+</section>
+
+<section class="bm-sec" id="sec-5">
+<h2><span class="bm-n">05</span>Advertisement</h2>
+<p class="bm-meta">on the transition sheet its goals sit under Revenue</p>
+<p class="bm-prompt">The advertisement policy: what the Corporation will permit, how it will be monitored, and what it expects to earn.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+</section>
+
+<section class="bm-sec" id="sec-6">
+<h2><span class="bm-n">06</span>Revenue</h2>
+<p class="bm-meta">2026-27: 12 goals &middot; ₹2,414.30 Cr</p>
+<p class="bm-prompt">Each source in its own paragraph: the tax or fee, what changes this year, and the amount expected.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 12 goals, for reference</summary><ol>
+<li><b>14</b>New advertisement policy — billboards on major corridors, digital monitoring, transparent allocation <b>₹126</b></li>
+<li><b>15</b>Commercial advertisements on newly constructed skywalks</li>
+<li><b>16</b>Property tax through scientific methods, no rate hike <b>₹1101</b></li>
+<li><b>17</b>Tax evasion detection and legal re-assessment</li>
+<li><b>18</b>B-Khata to A-Khata property conversion <b>₹225</b></li>
+<li><b>19</b>Digitisation of all property records — 1.83 lakh of 5.13 lakh e-Khatas issued; cluster camps for the rest</li>
+<li><b>20</b>IT and AI platform for resource mobilisation planning</li>
+<li><b>21</b>Smart roadside parking system in commercial areas <b>₹40</b></li>
+<li><b>30</b>Contribution to the Greater Bengaluru Comprehensive Master Plan <b>₹5.00</b></li>
+<li><b>31</b>Building plan approval and occupancy certificate fees <b>₹382</b></li>
+<li><b>32</b>Premium FAR policy revenue, utilised for city development via BSMILE <b>₹360</b></li>
+<li><b>33</b>Single Plot Approval system revenue <b>₹175</b></li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-7">
+<h2><span class="bm-n">07</span>Land Acquisition and e-DRC / e-TDR</h2>
+<p class="bm-meta">2026-27: 4 goals &middot; ₹110.45 Cr</p>
+<p class="bm-prompt">Land to be acquired, the e-DRC and e-TDR work, and the cases to be settled.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 4 goals, for reference</summary><ol>
+<li><b>22</b>Land acquisition with TDR for road widening, grade separators and junctions <b>₹50</b></li>
+<li><b>25</b>Early disposal of land acquisition cases</li>
+<li><b>23</b>Bannerghatta Road development (Dairy Circle to NICE Road)</li>
+<li><b>24</b>Road widening — Subramanyapura Road (Banashankari Temple to ORR) ₹20.00 Cr and Begur Main Road to Begur Koppa Road ₹40.00 Cr; Ejipura Elevated Corridor completion by September 2026 <b>₹60</b></li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-8">
+<h2><span class="bm-n">08</span>Public Relations</h2>
+<p class="bm-meta">2026-27: 4 goals</p>
+<p class="bm-prompt">How the Corporation will reach citizens: the platforms, the publications, the response.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 4 goals, for reference</summary><ol>
+<li><b>26</b>Dedicated BSCC website</li>
+<li><b>27</b>Citizen outreach via Facebook, Instagram and YouTube</li>
+<li><b>28</b>“Aayuktara Nade – Janara Kade” — Commissioner's walk-through interactions with citizens</li>
+<li><b>29</b>Monthly review meetings with citizens' representatives</li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-9">
+<h2><span class="bm-n">09</span>Urban Planning</h2>
+<p class="bm-meta">on the transition sheet its goals sit under Revenue</p>
+<p class="bm-prompt">Approvals and planning: what a citizen applying for a plan will find different this year.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+</section>
+
+<section class="bm-sec" id="sec-10">
+<h2><span class="bm-n">10</span>Public Works</h2>
+<p class="bm-meta">2026-27: 20 goals &middot; ₹1,500.29 Cr</p>
+<p class="bm-prompt">Roads, footpaths, junctions, drains and buildings: each work, where it is, what it costs, when it is done.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 20 goals, for reference</summary><ol>
+<li><b>48</b>Municipal Bonds issuance for infrastructure and asset creation <b>₹200</b></li>
+<li><b>49</b>16th Central Finance Commission grant for basic infrastructure <b>₹128</b></li>
+<li><b>34</b>Scientific asphalt paving, standardised footpaths, integrated drainage, junction improvements Work</li>
+<li><b>35</b>Arterial, sub-arterial and ward road upgradation — CMIDP &amp; SIP grants Work <b>₹433</b></li>
+<li><b>36</b>Road Information Management System — mapping all roads and footpaths</li>
+<li><b>37</b>Ward infrastructure grant — ₹2.25 Cr per ward × 72 wards <b>₹162</b></li>
+<li><b>38</b>Bus stops with passenger shelters; PPP multi-level car parking at metro stations with BMRCL Work</li>
+<li><b>39</b>Private participation in parking; new citizen-friendly traffic policy</li>
+<li><b>40</b>Banashankari Temple – Metro – TTMC barrier-free pedestrian skywalk Work <b>₹32</b></li>
+<li><b>41</b>18 pedestrian skywalks under PPP; coordination with Traffic Police Work</li>
+<li><b>42</b>World Bank-funded stormwater drains, 28.50 km — flood prevention Work <b>₹440</b></li>
+<li><b>43</b>Disaster management plan — flood preparedness, equipment, rapid response <b>₹5.00</b></li>
+<li><b>44</b>City beautification — open spaces, fountains at junctions Work</li>
+<li><b>45</b>Comprehensive development of BDA-handed-over layouts — parks, roads, streetlights Work</li>
+<li><b>46</b>LED conversion of all streetlights — energy conservation Work</li>
+<li><b>47</b>Non-motorised transport corridors — footpaths, cycling lanes, safe crossings Work</li>
+<li><b>50</b>Grade separator feasibility studies — Jayanagar Raghavendra Swamy Temple Junction, Vega City Junction</li>
+<li><b>51</b>3-year junction beautification, pedestrian pathways and skywalks Work <b>₹50</b></li>
+<li><b>52</b>RMP-2015 CDP road widening Work <b>₹50</b></li>
+<li><b>53</b>Public Space Improvement scheme — 40 locations identified with citizen groups, CSR/PPP Work</li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-11">
+<h2><span class="bm-n">11</span>Lakes Division</h2>
+<p class="bm-meta">2026-27: 7 goals</p>
+<p class="bm-prompt">Each lake by name: the work, the cost, and what it will look like when finished.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 7 goals, for reference</summary><ol>
+<li><b>54</b>59 living lakes — 43 developed, 9 partial, 6 to be developed in phases Work</li>
+<li><b>55</b>Lake protection — surveys, encroachment clearance, fencing Work</li>
+<li><b>56</b>Treated water from Sarakki STP to fill developed lakes; extension to five more lakes Work</li>
+<li><b>57</b>Apartment treated water to surrounding lakes, per KSPCB standards</li>
+<li><b>58</b>Begur and Madiwala lakes — tourism development, pilot boating on PPP Work</li>
+<li><b>60</b>Open well recharge and restoration action plan</li>
+<li><b>59</b>“Lake Mitra” — public participation for lake ecology</li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-12">
+<h2><span class="bm-n">12</span>Education</h2>
+<p class="bm-meta">2026-27: 6 goals &middot; ₹2.00 Cr</p>
+<p class="bm-prompt">Schools and students: what the Corporation will do for them this year.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 6 goals, for reference</summary><ol>
+<li><b>62</b>Purified drinking water units in schools and colleges Work</li>
+<li><b>63</b>Renovation of old school and college buildings Work</li>
+<li><b>65</b>School-zone parking and drop-off management with Traffic Police</li>
+<li><b>66</b>Digital learning — smart boards in classrooms Work</li>
+<li><b>61</b>Free uniforms, notebooks, textbooks, shoes, bags — ~690 students in 5 nursery schools, 1 high school, 1 PU college Scheme <b>₹2.00</b></li>
+<li><b>64</b>Quality education with citizen and NGO support</li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-13">
+<h2><span class="bm-n">13</span>Forestry</h2>
+<p class="bm-meta">2026-27: 6 goals</p>
+<p class="bm-prompt">Tree planting and the green cover: how many, where, and who looks after them.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 6 goals, for reference</summary><ol>
+<li><b>67</b>25,000 saplings in 2026-27 with BMRCL and K-RIDE (12,000 planted in 2025-26) Work</li>
+<li><b>68</b>Hazardous tree survey; public reporting app and timely removal</li>
+<li><b>69</b>Wildlife rescue and relocation — preventing human-animal conflict</li>
+<li><b>70</b>“Smruti Van” — Memorial Forest of medicinal trees Work</li>
+<li><b>72</b>25,000 bamboo saplings along lake boundaries; 40,000 biodiversity saplings Work</li>
+<li><b>71</b>Environment Day and environmental awareness programmes</li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-14">
+<h2><span class="bm-n">14</span>Horticulture</h2>
+<p class="bm-meta">2026-27: 6 goals &middot; ₹2.00 Cr</p>
+<p class="bm-prompt">Parks and gardens: which ones, what work, what cost.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 6 goals, for reference</summary><ol>
+<li><b>73</b>Parks as the city's lungs — green cover for a healthy environment</li>
+<li><b>74</b>304 parks over 16.03 lakh sq m; 88 BDA-handed-over parks to be developed Work</li>
+<li><b>75</b>New parks under Brand Bengaluru / Green Bengaluru; 8 parks in development Work</li>
+<li><b>76</b>Sponge Parks to absorb excess rainwater and reduce urban flooding Work <b>₹2.00</b></li>
+<li><b>77</b>563 groundwater recharge pits built; 200 more under CSR Work</li>
+<li><b>78</b>Park encroachment removal and fencing Work</li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-15">
+<h2><span class="bm-n">15</span>Health</h2>
+<p class="bm-meta">2026-27: 8 goals &middot; ₹40.49 Cr</p>
+<p class="bm-prompt">Clinics, health centres and public health: what is being added and what it will serve.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 8 goals, for reference</summary><ol>
+<li><b>79</b>Brand Bengaluru allocation — Ejipura 50-bed maternity hospital (₹18.96 Cr) and 25 UPHCs + 49 Namma Clinics repairs and equipment (₹13.03 Cr) Work <b>₹32</b></li>
+<li><b>86</b>Mosquito control measures, including spraying operations <b>₹8.50</b></li>
+<li><b>80</b>Contract OB-GYN and paediatricians at four 24/7 UPHCs</li>
+<li><b>81</b>Hub &amp; Spoke model — blood samples from UPHCs and Namma Clinics tested at empanelled private labs</li>
+<li><b>82</b>Health and hygiene awareness for hotel workers</li>
+<li><b>83</b>Food safety awareness for street food vendors</li>
+<li><b>84</b>Seasonal disease alerts and public health communication</li>
+<li><b>85</b>Indira Canteen — greater menu variety, citizen-friendly Scheme</li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-16">
+<h2><span class="bm-n">16</span>Sanitation</h2>
+<p class="bm-meta">2026-27: 9 goals &middot; ₹305.00 Cr</p>
+<p class="bm-prompt">Waste, toilets and cleanliness: the works, the routes, the numbers.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 9 goals, for reference</summary><ol>
+<li><b>89</b>Waste Transfer Centres at Koramangala and HSR Layout — “Waste to Wealth” biogas and compost Work</li>
+<li><b>90</b>One waste management centre in each ward Work</li>
+<li><b>91</b>Scientific disposal of animal waste</li>
+<li><b>92</b>8 mechanical street sweeping machines for ~300 km of major roads</li>
+<li><b>93</b>BSWML allocation for solid waste management, collection and disposal <b>₹300</b></li>
+<li><b>87</b>Zero Waste Wards with BSWML — segregation at source, decentralised composting</li>
+<li><b>88</b>Garbage-free zones — roads, parks, major circles with private partners</li>
+<li><b>94</b>Quarterly health check-ups for all Pourakarmikas Scheme</li>
+<li><b>95</b>Safety equipment for Pourakarmikas — gloves, brooms, protective gear <b>₹5.00</b></li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-17">
+<h2><span class="bm-n">17</span>Animal Husbandry</h2>
+<p class="bm-meta">2026-27: 4 goals</p>
+<p class="bm-prompt">What the Corporation will do for animal husbandry and the livelihoods around it.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 4 goals, for reference</summary><ol>
+<li><b>96</b>500-dog-capacity shelter, per Supreme Court directive Work</li>
+<li><b>97</b>New ABC centre — 50 sterilisations per day (beyond Hulimavu and Chamarajpet) Work</li>
+<li><b>98</b>Cattle pounds for stray cattle control Work</li>
+<li><b>99</b>Mobile crematorium for small animals, birds and livestock Work</li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-18">
+<h2><span class="bm-n">18</span>Welfare</h2>
+<p class="bm-meta">2026-27: 12 goals &middot; ₹403.53 Cr</p>
+<p class="bm-prompt">Welfare boards and the people they serve: pourakarmikas, SC/ST, backward classes, minorities, persons with disabilities, senior citizens, street vendors.</p>
+<table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td></tr>
+</tbody></table>
+<details class="bm-last"><summary>last year's 12 goals, for reference</summary><ol>
+<li><b>100</b>Welfare programmes — SC/ST, Backward Classes, minorities, persons with disabilities, Pourakarmikas, senior citizens, street vendors, transgender community Scheme <b>₹261</b></li>
+<li><b>101</b>Individual housing (₹5 lakh each) + Amrutha Mahotsava 1BHK subsidy Scheme <b>₹88</b></li>
+<li><b>102</b>Higher education support — scholarships, fee reimbursement, overseas education assistance Scheme</li>
+<li><b>103</b>Medical expense reimbursement and serious-illness support Scheme <b>₹13</b></li>
+<li><b>104</b>Free electric two-wheelers for eligible working women and SC/ST Pourakarmikas Scheme <b>₹6.00</b></li>
+<li><b>105</b>Free tricycles for persons with disabilities Scheme <b>₹2.96</b></li>
+<li><b>106</b>E-vending vehicles for street vendors Scheme <b>₹12</b></li>
+<li><b>107</b>Free laptops for degree students from civic worker, SC/ST and BC families Scheme <b>₹5.00</b></li>
+<li><b>108</b>Skill development for children of Pourakarmikas and SC/ST youth Scheme</li>
+<li><b>109</b>Self-employment scheme — auto-rickshaws and cars Scheme <b>₹12</b></li>
+<li><b>110</b>Training and sewing machines for women beneficiaries Scheme <b>₹2.00</b></li>
+<li><b>111</b>Marriage incentive — ₹1 lakh each for daughters of Pourakarmikas and manual scavengers Scheme <b>₹2.00</b></li>
+</ol></details>
+</section>
+
+<section class="bm-sec" id="sec-close">
+<h2><span class="bm-n">19</span>The close</h2>
+<p class="bm-prompt">Budget at a Glance, the thanks to the officers and the House, and the last three lines.</p>
+<div class="bm-lines"><i></i><i></i><i></i></div>
+</section>
+</section>
+
 <div class="xpanel" id="xpanel" hidden>
     <div class="xpanel__box">
       <div class="xpanel__head"><span>Your edits &mdash; copy the text below</span><button class="tb" id="xp-close">Close</button></div>
@@ -541,10 +961,12 @@ else if(window.fetch){
   var rows = [].slice.call(document.querySelectorAll('#trans-table tbody tr'));
   var npWrap = document.getElementById('np-wrap');
   var transWrap = document.getElementById('trans-wrap');
+  var spWrap = document.getElementById('speech-wrap');
   function show(cat) {
-    var np = cat === 'np';
+    var np = cat === 'np', sp = cat === 'speech';
     if (npWrap) npWrap.hidden = !np;
-    if (transWrap) transWrap.hidden = np;
+    if (spWrap) spWrap.hidden = !sp;
+    if (transWrap) transWrap.hidden = np || sp;
     rows.forEach(function (tr) { tr.hidden = cat !== 'all' && tr.getAttribute('data-cat') !== cat; });
     tabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-cat') === cat); });
   }
@@ -552,6 +974,8 @@ else if(window.fetch){
     b.addEventListener('click', function () { show(b.getAttribute('data-cat')); });
   });
   show('all');
+  var pb = document.getElementById('sp-print');
+  if (pb) pb.addEventListener('click', function () { window.print(); });
 })();
 
 /* Done, Carry and Drop are one answer: ticking one clears the other two in its row. */
