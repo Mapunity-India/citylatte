@@ -2657,5 +2657,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "pills-in-tab-row",
+  "date": "2026-12-31",
+  "change": "Load, Clear and Save Data sit in the tab row, after New proposals, so they freeze with the tabs instead of scrolling away above them; the strip is one sticky row. The export bar keeps its 16px gap from New proposals",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "#tabs .exportbar{margin:0 0 0 16px}",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]

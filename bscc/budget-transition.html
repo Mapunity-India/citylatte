@@ -201,6 +201,9 @@ table.roads.reg td.note{min-width:220px}
 background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:4px 6px}
 /* the tab pills stay at the top of the window as the page scrolls */
 #tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;margin:-10px 0 8px}
+/* the Save Data, Clear and Load pills ride in the tab row, so they stay frozen with the tabs */
+#tabs .exportbar{margin:0 0 0 16px}
+#tabs{align-items:center}
 </style>
 
 <style>
@@ -257,7 +260,6 @@ background:var(--surface);border:1px solid var(--border);border-radius:4px;paddi
   <p class="hero__sub">What the 2026-27 budget committed, and what 2027-28 will carry forward</p>
 <a class="herologo" href="../index.html" aria-label="City Latte"><img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte"></a></header>
 
-<div class="exportbar"><button class="tb" id="tb-load">Load</button><button class="tb" id="tb-clear">Clear</button><button class="tb" id="tb-export">Save Data</button><input type="file" id="tb-file" accept=".json,application/json" hidden></div>
 <div class="toolbar"><span class="tb-status" id="tb-status"></span></div>
 
 <div class="tabbar" id="tabs">
@@ -268,6 +270,7 @@ background:var(--surface);border:1px solid var(--border);border-radius:4px;paddi
 <button class="tab" data-cat="schemes">Schemes</button>
 <span class="tabop" aria-hidden="true">+</span>
 <button class="tab" data-cat="np">New proposals</button>
+<div class="exportbar"><button class="tb" id="tb-load">Load</button><button class="tb" id="tb-clear">Clear</button><button class="tb" id="tb-export">Save Data</button><input type="file" id="tb-file" accept=".json,application/json" hidden></div>
 </div>
 
 <div class="tablewrap" id="trans-wrap"><table class="roads reg" id="trans-table">
