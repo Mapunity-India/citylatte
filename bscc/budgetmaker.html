@@ -254,6 +254,13 @@ table.roads.reg td.note{min-width:220px}
 .bm-last li b{font-family:var(--font-mono);font-size:11px;font-weight:400;color:var(--text-dim);margin-right:8px}
 .bm-print{background:#111;color:#fff;border-color:#111;min-width:150px}
 @page{margin:14mm 12mm}
+
+/* the footer is the index page's footer: the double rule above it, and the same type */
+.footer{position:relative;margin:56px 0 0;padding:32px 0 40px;max-width:none;font-size:12px;color:var(--muted);font-family:var(--font-body)}
+.footer::before{content:'';position:absolute;top:0;left:-24px;right:-24px;height:2px;border-top:2px solid #E9B422;border-bottom:2px solid #B3212D;background:rgba(0,0,0,0.12)}
+.footer p{margin:0 0 6px;line-height:1.5}
+.footer{font-size:13px !important}
+
 @media print{
   .exportbar,.toolbar,.tabbar,footer.footer,.herologo{display:none !important}
   body{background:#fff}
