@@ -240,6 +240,17 @@ table.roads.reg td.note{min-width:220px}
 #tabs .tab[data-cat="np"]{margin-right:50px}
 #np-table select.np-head{width:100%;font-family:var(--font-body);font-size:13.5px;color:var(--text);
 background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:4px 6px}
+/* draft paras: what is selected on the sheet, and the draft written on the button */
+.bm-sel{margin:0 0 10px}
+.bm-sel-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.bm-sel-none{font-size:13px;color:var(--text-dim);margin:0 0 10px}
+.bm-sel ul{list-style:none;margin:0 0 8px;padding:0}
+.bm-sel li{display:flex;gap:10px;font-size:13.5px;line-height:1.5;padding:4px 0;border-bottom:1px dotted var(--border)}
+.bm-sel li .bm-gn{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);flex:0 0 26px}
+.bm-sel li .bm-ga{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);white-space:nowrap}
+.bm-note{color:var(--accent);font-size:12.5px}
+.bm-draft{margin:0 0 12px}
+.bm-draft p{font-size:14.5px;line-height:1.6;color:var(--text);margin:0 0 8px;max-width:78ch}
 </style>
 
 <style>
@@ -489,6 +500,8 @@ background:var(--surface);border:1px solid var(--border);border-radius:4px;paddi
 <p class="bm-lede">The 2026-27 speech of 28 March 2026, section by section in its own order: a prompt and blank rows
 for each. The amounts are the 2026-27 figures, to beat.</p>
 
+<div class="rowtools"><button class="tb" id="sp-draft">Draft the paras</button></div>
+
 <section class="bm-sec" id="sec-opening">
 <h2><span class="bm-n">01</span>The opening</h2>
 <p class="bm-prompt">Address the House. Name the Commissioner, present the Revised Estimates for 2026-27 and the
@@ -524,7 +537,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </tbody></table>
 </section>
 
-<section class="bm-sec" id="sec-3">
+<section class="bm-sec" id="sec-3" data-dept="Administration">
 <h2><span class="bm-n">03</span>Administration</h2>
 <p class="bm-meta">2026-27: 9 goals &middot; ₹150.00 Cr</p>
 <p class="bm-prompt">Ward offices, e-Office, training, staffing: what the Corporation will change in how it works.</p>
@@ -571,7 +584,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </tbody></table>
 </section>
 
-<section class="bm-sec" id="sec-6">
+<section class="bm-sec" id="sec-6" data-dept="Revenue">
 <h2><span class="bm-n">06</span>Revenue</h2>
 <p class="bm-meta">2026-27: 12 goals &middot; ₹2,414.30 Cr</p>
 <p class="bm-prompt">Each source in its own paragraph: the tax or fee, what changes this year, and the amount expected.</p>
@@ -597,7 +610,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-7">
+<section class="bm-sec" id="sec-7" data-dept="Land Acquisition">
 <h2><span class="bm-n">07</span>Land Acquisition and e-DRC / e-TDR</h2>
 <p class="bm-meta">2026-27: 4 goals &middot; ₹110.45 Cr</p>
 <p class="bm-prompt">Land to be acquired, the e-DRC and e-TDR work, and the cases to be settled.</p>
@@ -615,7 +628,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-8">
+<section class="bm-sec" id="sec-8" data-dept="Public Relations">
 <h2><span class="bm-n">08</span>Public Relations</h2>
 <p class="bm-meta">2026-27: 4 goals</p>
 <p class="bm-prompt">How the Corporation will reach citizens: the platforms, the publications, the response.</p>
@@ -645,7 +658,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </tbody></table>
 </section>
 
-<section class="bm-sec" id="sec-10">
+<section class="bm-sec" id="sec-10" data-dept="Public Works">
 <h2><span class="bm-n">10</span>Public Works</h2>
 <p class="bm-meta">2026-27: 20 goals &middot; ₹1,500.29 Cr</p>
 <p class="bm-prompt">Roads, footpaths, junctions, drains and buildings: each work, where it is, what it costs, when it is done.</p>
@@ -679,7 +692,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-11">
+<section class="bm-sec" id="sec-11" data-dept="Lakes Division">
 <h2><span class="bm-n">11</span>Lakes Division</h2>
 <p class="bm-meta">2026-27: 7 goals</p>
 <p class="bm-prompt">Each lake by name: the work, the cost, and what it will look like when finished.</p>
@@ -700,7 +713,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-12">
+<section class="bm-sec" id="sec-12" data-dept="Education">
 <h2><span class="bm-n">12</span>Education</h2>
 <p class="bm-meta">2026-27: 6 goals &middot; ₹2.00 Cr</p>
 <p class="bm-prompt">Schools and students: what the Corporation will do for them this year.</p>
@@ -720,7 +733,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-13">
+<section class="bm-sec" id="sec-13" data-dept="Forestry">
 <h2><span class="bm-n">13</span>Forestry</h2>
 <p class="bm-meta">2026-27: 6 goals</p>
 <p class="bm-prompt">Tree planting and the green cover: how many, where, and who looks after them.</p>
@@ -740,7 +753,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-14">
+<section class="bm-sec" id="sec-14" data-dept="Horticulture">
 <h2><span class="bm-n">14</span>Horticulture</h2>
 <p class="bm-meta">2026-27: 6 goals &middot; ₹2.00 Cr</p>
 <p class="bm-prompt">Parks and gardens: which ones, what work, what cost.</p>
@@ -760,7 +773,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-15">
+<section class="bm-sec" id="sec-15" data-dept="Health">
 <h2><span class="bm-n">15</span>Health</h2>
 <p class="bm-meta">2026-27: 8 goals &middot; ₹40.49 Cr</p>
 <p class="bm-prompt">Clinics, health centres and public health: what is being added and what it will serve.</p>
@@ -782,7 +795,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-16">
+<section class="bm-sec" id="sec-16" data-dept="Sanitation">
 <h2><span class="bm-n">16</span>Sanitation</h2>
 <p class="bm-meta">2026-27: 9 goals &middot; ₹305.00 Cr</p>
 <p class="bm-prompt">Waste, toilets and cleanliness: the works, the routes, the numbers.</p>
@@ -805,7 +818,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-17">
+<section class="bm-sec" id="sec-17" data-dept="Animal Husbandry">
 <h2><span class="bm-n">17</span>Animal Husbandry</h2>
 <p class="bm-meta">2026-27: 4 goals</p>
 <p class="bm-prompt">What the Corporation will do for animal husbandry and the livelihoods around it.</p>
@@ -823,7 +836,7 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-18">
+<section class="bm-sec" id="sec-18" data-dept="Welfare">
 <h2><span class="bm-n">18</span>Welfare</h2>
 <p class="bm-meta">2026-27: 12 goals &middot; ₹403.53 Cr</p>
 <p class="bm-prompt">Welfare boards and the people they serve: pourakarmikas, SC/ST, backward classes, minorities, persons with disabilities, senior citizens, street vendors.</p>
@@ -847,6 +860,13 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <li><b>110</b>Training and sewing machines for women beneficiaries Scheme <b>₹2.00</b></li>
 <li><b>111</b>Marriage incentive — ₹1 lakh each for daughters of Pourakarmikas and manual scavengers Scheme <b>₹2.00</b></li>
 </ol></details>
+</section>
+
+<section class="bm-sec" id="sec-props">
+<h2>New proposals from the sheet</h2>
+<p class="bm-prompt">What was proposed on the New proposals tab, drafted in the same voice.</p>
+<div class="bm-sel" id="bm-props"></div>
+<div class="bm-draft" id="bm-prop-draft"></div>
 </section>
 
 <section class="bm-sec" id="sec-close">
@@ -975,6 +995,95 @@ else if(window.fetch){
       var tr = npRow(max + 1); var first = tr.querySelector('[data-key]'); if (first) first.focus();
     });
   }
+
+  /* ---- Draft paras: what is selected on the sheet is shown; the button writes a first draft ---- */
+  (function () {
+    var SP = document.getElementById('speech-wrap');
+    if (!SP) return;
+    function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+    var index = {}, dept = '';
+    [].slice.call(document.querySelectorAll('#trans-table tbody tr')).forEach(function (tr) {
+      if (tr.classList.contains('deptrow')) { var c = tr.querySelector('td'); dept = c ? c.textContent.trim() : dept; return; }
+      var id = tr.getAttribute('data-row'); if (!id) return;
+      var td = tr.children;
+      index[id] = { n: td[0].textContent.trim(), desc: td[1].textContent.trim(), amt: td[2].textContent.trim(), dept: dept };
+    });
+
+    function carried(d) {
+      return Object.keys(index).filter(function (id) { return index[id].dept === d && saved[id + '::carry']; });
+    }
+    function props() {
+      var set = {};
+      Object.keys(saved).forEach(function (k) { var m = /^np-(\d+)::/.exec(k); if (m) set[m[1]] = 1; });
+      return Object.keys(set).sort(function (a, b) { return a - b; }).map(function (n) {
+        return { n: n, heading: saved['np-' + n + '::heading'] || '', name: saved['np-' + n + '::name'] || '',
+                 desc: saved['np-' + n + '::desc'] || '', est: saved['np-' + n + '::est'] || '' };
+      });
+    }
+    function boxIn(sec, cls) {
+      var b = sec.querySelector('.' + cls);
+      if (!b) { b = document.createElement('div'); b.className = cls; var t = sec.querySelector('.bm-table'); sec.insertBefore(b, t); }
+      return b;
+    }
+
+    function showSelected() {
+      [].slice.call(SP.querySelectorAll('.bm-sec[data-dept]')).forEach(function (sec) {
+        var d = sec.getAttribute('data-dept'), ids = carried(d), box = boxIn(sec, 'bm-sel');
+        if (!ids.length) { box.innerHTML = '<p class="bm-sel-none">Nothing selected for ' + esc(d) + ' on the sheet yet.</p>'; return; }
+        var h = '<p class="bm-sel-h">Selected on the sheet &middot; ' + ids.length + '</p><ul>';
+        ids.forEach(function (id) {
+          var g = index[id], note = saved[id + '::note'];
+          h += '<li><span class="bm-gn">' + esc(g.n) + '</span><span>' + esc(g.desc) +
+               (note ? '<br><span class="bm-note">' + esc(note) + '</span>' : '') + '</span>' +
+               (g.amt ? '<span class="bm-ga">' + esc(g.amt) + '</span>' : '') + '</li>';
+        });
+        box.innerHTML = h + '</ul>';
+      });
+      var pr = props(), pb = document.getElementById('bm-props');
+      if (pb) {
+        if (!pr.length) pb.innerHTML = '<p class="bm-sel-none">No new proposals on the sheet yet.</p>';
+        else {
+          var h2 = '<p class="bm-sel-h">On the sheet &middot; ' + pr.length + '</p><ul>';
+          pr.forEach(function (p) {
+            h2 += '<li><span class="bm-gn">' + esc(p.n) + '</span><span>' + esc(p.name || '(no name)') +
+                  (p.desc ? ' &mdash; ' + esc(p.desc) : '') +
+                  (p.heading ? '<br><span class="bm-note">' + esc(p.heading) + '</span>' : '') + '</span>' +
+                  (p.est ? '<span class="bm-ga">₹' + esc(p.est) + '</span>' : '') + '</li>';
+          });
+          pb.innerHTML = h2 + '</ul>';
+        }
+      }
+    }
+
+    function paraOf(g) {
+      var d = g.desc.replace(/\s+/g, ' ').replace(/\s*Work$/, '').trim();
+      var t = 'In 2027-28 we will take forward ' + d + '.';
+      if (g.amt) t += ' ' + g.amt + ' crore is provided for it in 2027-28.';
+      return t;
+    }
+
+    function draft() {
+      [].slice.call(SP.querySelectorAll('.bm-sec[data-dept]')).forEach(function (sec) {
+        var ids = carried(sec.getAttribute('data-dept')), box = boxIn(sec, 'bm-draft');
+        box.innerHTML = ids.map(function (id) { return '<p>' + esc(paraOf(index[id])) + '</p>'; }).join('');
+      });
+      var pr = props(), pb = document.getElementById('bm-prop-draft');
+      if (pb) {
+        pb.innerHTML = pr.map(function (p) {
+          var t = (p.heading ? p.heading + ': ' : '') + (p.name || '') + (p.desc ? ' \u2014 ' + p.desc : '') + '.';
+          if (p.est) t += ' \u20b9' + p.est + ' crore is provided for this in 2027-28.';
+          return '<p>' + esc(t) + '</p>';
+        }).join('');
+      }
+    }
+
+    var b = document.getElementById('sp-draft');
+    if (b) b.addEventListener('click', function () { showSelected(); draft(); });
+    var tab = document.querySelector('#tabs .tab[data-cat="speech"]');
+    if (tab) tab.addEventListener('click', showSelected);
+    showSelected();
+  })();
 })();
 </script>
 
