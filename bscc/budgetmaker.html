@@ -174,6 +174,49 @@ table.roads.reg td.note{min-width:220px}
 /* the hero mark is the way up to the landing page */
 .herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
 
+
+  table.roads .deptrow td{background:var(--surface-warm);font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+    letter-spacing:.09em;text-transform:uppercase;color:#000;padding:15px 10px 7px;border-bottom:1px solid var(--border)}
+  table.roads .deptrow .dept-n{margin-left:10px;font-size:10px;color:#b0a89c}
+  #trans-table thead th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-align:center}
+  /* 3px of air above the first goal row, so it does not sit tight under the shaded heading */
+  #trans-table tbody tr.deptrow:first-child + tr[data-row] td{padding-top:12px}
+  table.roads .gnum{width:38px;font-family:var(--font-mono);font-size:13.5px;line-height:1.55;color:var(--text-dim);text-align:right;padding-right:10px}
+  table.roads .gdesc{width:255px;max-width:255px}
+  table.roads .gamt{width:96px;font-family:var(--font-mono);font-size:13.5px;line-height:1.55;white-space:nowrap;text-align:center}
+  table.roads .wtag{display:inline-block;margin-left:4px;font-family:var(--font-mono);font-size:9.5px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(176,85,41,.35);
+    border-radius:3px;padding:1px 4px;text-decoration:none;vertical-align:1px;white-space:nowrap}
+  table.roads .wtag:hover{background:var(--surface-warm);border-color:var(--accent)}
+  .tabbar{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .tab{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    border:1px solid #cf9f20;background:#E9B422;color:#111;padding:10px 20px;cursor:pointer;border-radius:4px}
+  .tab:hover{background:#f0c34c}
+  .tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+  .tab.on:hover{background:#B3212D}
+  table.roads tr[hidden]{display:none}
+  table.roads .st{width:132px;font-size:12.5px}
+  table.roads .st-sn{width:auto;min-width:200px;vertical-align:top;text-align:center}
+  table.roads .gnot{width:34%;min-width:280px;font-size:12.5px;line-height:1.45;border-radius:4px}
+  table.roads .gnot[contenteditable]:hover{background:var(--surface-warm)}
+  table.roads .gnot[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+  table.roads .sn-boxes{display:flex;gap:16px;margin:0;padding:2px 0 0;justify-content:center}
+  table.roads .sn-boxes label{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--font-mono);
+    font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);cursor:pointer;white-space:nowrap}
+  table.roads .sn-boxes input{width:16px;height:16px;accent-color:#b05529;cursor:pointer;margin:0}
+  table.roads .gaprow td{height:42px;padding:0;border-bottom:0;background:#fff}
+  table.roads .dept-legend{text-align:center;white-space:nowrap}
+  table.roads .sn-legend{display:inline-flex;gap:16px;align-items:center}
+  table.roads .sn-legend span{display:inline-flex}
+  table.roads .sn-legend svg{width:14px;height:14px;display:block;color:#8a8378}
+  table.roads .sn-note{min-height:1.5em;font-size:12.5px;line-height:1.45;outline:none;border-radius:4px}
+  table.roads .sn-note[contenteditable]:hover{background:var(--surface-warm)}
+  table.roads .sn-note[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent);padding:0 3px}
+  table.roads .sn-note[contenteditable]:empty::before{
+    content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);
+    font-size:12px;pointer-events:none}
+  table.roads .sn-note[contenteditable]:empty:focus::before{content:''}
+
 /* ---- the budgetmaker scaffold ---- */
 .bm-lede{font-size:15px;line-height:1.6;color:var(--text-dim);max-width:74ch;margin:18px 0 28px}
 .bm-lede a{color:var(--accent)}
@@ -192,6 +235,9 @@ table.roads.reg td.note{min-width:220px}
 .bm-table tr.blank td{height:30px}
 .bm-table tr.total td{font-weight:600;border-bottom:none}
 .bm-table input{width:100%;border:0;background:none;font:inherit;color:inherit;padding:0}
+.bm-dept{font-family:var(--font-display);font-size:22px;font-weight:400;color:var(--text-bright);margin:22px 0 4px}
+.bm-dept-n{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-left:10px}
+.bm-none{font-size:14px;color:var(--text-dim)}
 .bm-carry{margin:0 0 12px}
 .bm-carry__h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
 .bm-carry ul{list-style:none;margin:0 0 0 0;padding:0}
@@ -208,7 +254,7 @@ table.roads.reg td.note{min-width:220px}
 .bm-print{background:#111;color:#fff;border-color:#111;min-width:150px}
 @page{margin:14mm 12mm}
 @media print{
-  .exportbar,.toolbar,footer.footer,.herologo{display:none !important}
+  .exportbar,.toolbar,.tabbar,footer.footer,.herologo{display:none !important}
   body{background:#fff}
   .page{max-width:none;padding:0}
   .hero{padding:0 0 12px;margin:0 0 18px}
@@ -226,16 +272,40 @@ table.roads.reg td.note{min-width:220px}
 <header class="hero">
   <div class="hero__eyebrow"><a href="index.html">Bengaluru South</a></div>
   <h1 class="hero__title">Budget-Maker</h1>
-  <p class="hero__sub">The scaffold: last year&rsquo;s sections, the numbers to beat, and room for new projects.</p>
+  <p class="hero__sub">Carried-over goals, new projects, and the speech to write.</p>
   <a class="herologo" href="../index.html" aria-label="City Latte"><img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte"></a>
 </header>
 
-<div class="exportbar"><button class="tb bm-print" id="bm-print">Print the scaffold</button></div>
+<div class="exportbar"><button class="tb bm-print" id="bm-print">Print</button></div>
 
-<p class="bm-lede">This follows the 2026-27 speech of 28 March 2026, section by section, in its own order. Each section
-carries a prompt and blank rows to write in. A goal ticked <b>Carry</b> on the
-<a href="budget-transition.html">budget transition sheet</a> appears under its section here, straight from your browser.
-The amounts are the 2026-27 figures, to beat. Print it and write on it.</p>
+<div class="tabbar" id="bm-tabs">
+  <button class="tab on" data-panel="carried">Carried-over</button>
+  <button class="tab" data-panel="new">New projects</button>
+  <button class="tab" data-panel="speech">Speech</button>
+</div>
+
+<section class="bm-panel" id="panel-carried">
+<p class="bm-lede">The goals marked <b>Carry</b> on the <a href="budget-transition.html">budget transition sheet</a>, read straight from your browser.</p>
+<div id="bm-carried"></div>
+</section>
+
+<section class="bm-panel" id="panel-new" hidden>
+<p class="bm-prompt">A project that was not in last year&rsquo;s speech. One row each: name it, say what it does and where,
+put a cost on it and name the fund it comes from.</p>
+<table class="bm-table"><thead><tr><th>Project</th><th>What it does</th><th style="width:150px">Where</th>
+<th style="width:80px">₹ Cr</th><th style="width:150px">Source of funds</th></tr></thead><tbody>
+<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table>
+</section>
+
+<section class="bm-panel" id="panel-speech" hidden>
+<p class="bm-lede">The 2026-27 speech of 28 March 2026, section by section in its own order: a prompt and blank rows
+for each. The amounts are the 2026-27 figures, to beat.</p>
 
 <section class="bm-sec" id="sec-opening">
 <h2><span class="bm-n">01</span>The opening</h2>
@@ -276,7 +346,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">03</span>Administration</h2>
 <p class="bm-meta">2026-27: 9 goals &middot; ₹150.00 Cr</p>
 <p class="bm-prompt">Ward offices, e-Office, training, staffing: what the Corporation will change in how it works.</p>
-<div class="bm-carry" data-dept="Administration"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -324,7 +393,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">06</span>Revenue</h2>
 <p class="bm-meta">2026-27: 12 goals &middot; ₹2,414.30 Cr</p>
 <p class="bm-prompt">Each source in its own paragraph: the tax or fee, what changes this year, and the amount expected.</p>
-<div class="bm-carry" data-dept="Revenue"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -351,7 +419,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">07</span>Land Acquisition and e-DRC / e-TDR</h2>
 <p class="bm-meta">2026-27: 4 goals &middot; ₹110.45 Cr</p>
 <p class="bm-prompt">Land to be acquired, the e-DRC and e-TDR work, and the cases to be settled.</p>
-<div class="bm-carry" data-dept="Land Acquisition"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -370,7 +437,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">08</span>Public Relations</h2>
 <p class="bm-meta">2026-27: 4 goals</p>
 <p class="bm-prompt">How the Corporation will reach citizens: the platforms, the publications, the response.</p>
-<div class="bm-carry" data-dept="Public Relations"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -401,7 +467,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">10</span>Public Works</h2>
 <p class="bm-meta">2026-27: 20 goals &middot; ₹1,500.29 Cr</p>
 <p class="bm-prompt">Roads, footpaths, junctions, drains and buildings: each work, where it is, what it costs, when it is done.</p>
-<div class="bm-carry" data-dept="Public Works"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -436,7 +501,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">11</span>Lakes Division</h2>
 <p class="bm-meta">2026-27: 7 goals</p>
 <p class="bm-prompt">Each lake by name: the work, the cost, and what it will look like when finished.</p>
-<div class="bm-carry" data-dept="Lakes Division"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -458,7 +522,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">12</span>Education</h2>
 <p class="bm-meta">2026-27: 6 goals &middot; ₹2.00 Cr</p>
 <p class="bm-prompt">Schools and students: what the Corporation will do for them this year.</p>
-<div class="bm-carry" data-dept="Education"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -479,7 +542,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">13</span>Forestry</h2>
 <p class="bm-meta">2026-27: 6 goals</p>
 <p class="bm-prompt">Tree planting and the green cover: how many, where, and who looks after them.</p>
-<div class="bm-carry" data-dept="Forestry"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -500,7 +562,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">14</span>Horticulture</h2>
 <p class="bm-meta">2026-27: 6 goals &middot; ₹2.00 Cr</p>
 <p class="bm-prompt">Parks and gardens: which ones, what work, what cost.</p>
-<div class="bm-carry" data-dept="Horticulture"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -521,7 +582,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">15</span>Health</h2>
 <p class="bm-meta">2026-27: 8 goals &middot; ₹40.49 Cr</p>
 <p class="bm-prompt">Clinics, health centres and public health: what is being added and what it will serve.</p>
-<div class="bm-carry" data-dept="Health"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -544,7 +604,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">16</span>Sanitation</h2>
 <p class="bm-meta">2026-27: 9 goals &middot; ₹305.00 Cr</p>
 <p class="bm-prompt">Waste, toilets and cleanliness: the works, the routes, the numbers.</p>
-<div class="bm-carry" data-dept="Sanitation"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -568,7 +627,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">17</span>Animal Husbandry</h2>
 <p class="bm-meta">2026-27: 4 goals</p>
 <p class="bm-prompt">What the Corporation will do for animal husbandry and the livelihoods around it.</p>
-<div class="bm-carry" data-dept="Animal Husbandry"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -587,7 +645,6 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 <h2><span class="bm-n">18</span>Welfare</h2>
 <p class="bm-meta">2026-27: 12 goals &middot; ₹403.53 Cr</p>
 <p class="bm-prompt">Welfare boards and the people they serve: pourakarmikas, SC/ST, backward classes, minorities, persons with disabilities, senior citizens, street vendors.</p>
-<div class="bm-carry" data-dept="Welfare"></div>
 <table class="bm-table"><thead><tr><th style="width:44px">No.</th><th>Goal, in one line</th><th style="width:110px">₹ Cr</th></tr></thead><tbody>
 <tr class="blank"><td></td><td></td><td></td></tr>
 <tr class="blank"><td></td><td></td><td></td></tr>
@@ -610,25 +667,11 @@ the Revised Estimates for the year 2025&ndash;26 and the Budget Estimates for th
 </ol></details>
 </section>
 
-<section class="bm-sec" id="sec-new">
-<h2><span class="bm-n">19</span>New projects</h2>
-<p class="bm-prompt">A project that was not in last year&rsquo;s speech. One row each: name it, say what it does and where,
-put a cost on it and name the fund it comes from. Write the paragraph for it in the section above.</p>
-<table class="bm-table"><thead><tr><th>Project</th><th>What it does</th><th style="width:150px">Where</th>
-<th style="width:80px">₹ Cr</th><th style="width:150px">Source of funds</th></tr></thead><tbody>
-<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
-<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
-<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
-<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
-<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
-<tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
-</tbody></table>
-</section>
-
 <section class="bm-sec" id="sec-close">
-<h2><span class="bm-n">20</span>The close</h2>
+<h2><span class="bm-n">19</span>The close</h2>
 <p class="bm-prompt">Budget at a Glance, the thanks to the officers and the House, and the last three lines.</p>
 <div class="bm-lines"><i></i><i></i><i></i></div>
+</section>
 </section>
 
 <script>
@@ -643,20 +686,31 @@ put a cost on it and name the fund it comes from. Write the paragraph for it in 
   var byDept = {};
   GOALS.forEach(function (g) { (byDept[g.dept] = byDept[g.dept] || []).push(g); });
 
-  document.querySelectorAll('.bm-carry').forEach(function (el) {
-    var dept = el.getAttribute('data-dept');
-    var all = byDept[dept] || [];
-    var carry = all.filter(function (g) { return saved[g.id + '::carry']; });
-    if (!carry.length) {
-      el.innerHTML = '<p class="bm-none">Nothing marked Carry for ' + esc(dept) + ' on the transition sheet yet (' + all.length + ' goals there).</p>';
-      return;
-    }
-    var h = '<p class="bm-carry__h">Carried forward from 2026-27 &middot; ' + carry.length + ' of ' + all.length + '</p><ul>';
-    carry.forEach(function (g) {
-      h += '<li><span class="bm-gn">' + g.n + '</span><span>' + esc(g.desc) + '</span>' +
-           (g.amt ? '<span class="bm-ga">' + esc(g.amt) + '</span>' : '') + '</li>';
+  var host = document.getElementById('bm-carried');
+  if (host) {
+    var html = '';
+    Object.keys(byDept).forEach(function (dept) {
+      var all = byDept[dept];
+      var carry = all.filter(function (g) { return saved[g.id + '::carry']; });
+      if (!carry.length) return;
+      html += '<h3 class="bm-dept">' + esc(dept) + ' <span class="bm-dept-n">' + carry.length + ' of ' + all.length + '</span></h3><ul class="bm-carry">';
+      carry.forEach(function (g) {
+        html += '<li><span class="bm-gn">' + g.n + '</span><span>' + esc(g.desc) + '</span>' +
+                (g.amt ? '<span class="bm-ga">' + esc(g.amt) + '</span>' : '') + '</li>';
+      });
+      html += '</ul>';
     });
-    el.innerHTML = h + '</ul>';
+    host.innerHTML = html || '<p class="bm-none">Nothing is marked Carry on the transition sheet yet.</p>';
+  }
+
+  var tabs = [].slice.call(document.querySelectorAll('#bm-tabs .tab'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (o) { o.classList.toggle('on', o === t); });
+      document.querySelectorAll('.bm-panel').forEach(function (p) {
+        p.hidden = p.id !== 'panel-' + t.getAttribute('data-panel');
+      });
+    });
   });
 
   var b = document.getElementById('bm-print');

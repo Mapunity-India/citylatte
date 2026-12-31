@@ -2374,5 +2374,18 @@
     "bscc/budgetmaker.html"
    ]
   }
+ },
+ {
+  "id": "budgetmaker-three-tabs",
+  "date": "2026-12-31",
+  "change": "The budgetmaker is three tabs in the site's own tab style: CARRIED-OVER (the goals marked Carry on the transition sheet, grouped by department, read from its browser storage), NEW PROJECTS (the proposal table) and SPEECH (the opening, the accounts, the sixteen sections and the close). The per-section carry blocks are gone, so a carried goal appears once. The tab bar and the Print button do not print",
+  "scope": "bscc/budgetmaker.html",
+  "check": {
+   "type": "contains",
+   "pattern": "data-panel=\"carried\"",
+   "paths": [
+    "bscc/budgetmaker.html"
+   ]
+  }
  }
 ]
