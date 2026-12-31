@@ -2426,5 +2426,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "new-proposals-tab-right",
+  "date": "2026-12-31",
+  "change": "The New proposals tab sits apart from the commitment tabs, pushed to the right end of the strip (margin-left:auto), so it reads as a different thing from All, Revenue, Administration, Works and Schemes",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "#tabs .tab[data-cat=\"np\"]{margin-left:auto}",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
