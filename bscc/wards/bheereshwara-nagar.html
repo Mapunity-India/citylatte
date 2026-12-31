@@ -19,11 +19,11 @@ a{color:var(--accent)}
 
 .ward{max-width:1190px;margin:0 auto;padding:0 24px 40px}
 .hero{position:relative;padding:44px 177px 21px 0;margin:0 0 18px}
-.hero::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;border-top:4px solid #E9B422;border-bottom:4px solid #B3212D;background:rgba(0,0,0,0.12)}
+.hero::after{content:'';position:absolute;left:-24px;right:-24px;bottom:-1px;height:3px;border-top:4px solid #E9B422;border-bottom:4px solid #B3212D;background:rgba(0,0,0,0.12)}
 .hero__eyebrow{font-family:var(--font-mono);font-size:11px;line-height:1.55;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 6px}
 .hero__title{font-family:var(--font-display);font-size:40px;font-weight:400;line-height:1.15;color:var(--accent);margin:2px 0}
 .hero__sub{font-family:var(--font-body);font-size:16px;line-height:1.55;color:#2b2620;margin:0}
-.hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
+.hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:23px}
 .wfoot{position:relative;height:2px;margin:18px 0 0}
 .wfoot::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;border-top:2px solid #E9B422;border-bottom:2px solid #B3212D;background:rgba(0,0,0,0.12)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:stretch}
@@ -83,16 +83,18 @@ body.gif-capture .tab--icon svg{animation:none}
 /* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
 .hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
 .hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
+/* the hero mark is the way up to the landing page */
+.herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
 </style>
 <link rel="icon" type="image/png" href="../../favicon.png">
 </head>
 <body>
 <div class="ward">
 <header class="hero">
-  <div class="hero__eyebrow"><a href="../../index.html">City Latte</a> &middot; <a href="../index.html">Bengaluru South</a> City Corporation</div>
+  <div class="hero__eyebrow"><a href="../index.html">Bengaluru South</a> City Corporation</div>
   <h1 class="hero__title">Bheereshwara Nagar</h1>
   <p class="hero__sub">Ward #43</p>
-  <img class="hero__logo" src="../../logos/city-latte-2026-muted.png" alt="City Latte">
+  <a class="herologo" href="../../index.html" aria-label="City Latte"><img class="hero__logo" src="../../logos/city-latte-2026-muted.png" alt="City Latte"></a>
 </header>
 
 <section class="wsec wsec--flush"><div class="row2">

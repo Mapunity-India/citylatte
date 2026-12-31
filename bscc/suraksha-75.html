@@ -326,6 +326,8 @@ input.projin:focus{border-style:solid;border-color:var(--accent);width:120px}
 /* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
 .hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
 .hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
+/* the hero mark is the way up to the landing page */
+.herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
 </style>
 <style>/* page-level bits the register's stylesheet does not carry */
 .tb-counts{margin-left:auto}
@@ -367,11 +369,11 @@ table.roads td.coord{font-family:var(--font-mono);font-size:11.5px;color:var(--t
 <div class="page">
 
   <header class="hero">
-    <div class="hero__eyebrow"><a href="../index.html">City Latte</a> &middot; <a href="index.html">Bengaluru South</a> &middot; Projects</div>
+    <div class="hero__eyebrow"><a href="index.html">Bengaluru South</a> &middot; Projects</div>
     <h1 class="hero__title">Suraksha 75</h1>
   <p class="hero__sub"><a class="legend-link" id="legend-open" href="#">Legend &mdash; what the abbreviations and colours mean</a></p>
   
-  <img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte">
+  <a class="herologo" href="../index.html" aria-label="City Latte"><img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte"></a>
 </header>
 
   <div class="toolbar">

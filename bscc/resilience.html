@@ -381,6 +381,11 @@ body.embed .publine{margin:0;padding:8px 14px 10px;background:var(--paper)}
 /* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
 .hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
 .hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
+/* the hero mark is the way up to the landing page */
+.herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
+/* hero at the hub's offset and height, so the band sits at 147 like every other page */
+.wrap{padding-top:12px}
+.clhero{height:147px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -388,11 +393,11 @@ body.embed .publine{margin:0;padding:8px 14px 10px;background:var(--paper)}
   <header class="clhero">
     <div class="clhero__row">
       <div>
-        <div class="eyebrow"><a href="../index.html">City Latte</a> &middot; <a href="index.html">Bengaluru South</a></div>
+        <div class="eyebrow"><a href="index.html">Bengaluru South</a></div>
         <h1>Resilience check</h1>
         <p class="clhero__sub">Today&rsquo;s triggers, the readings behind them and the recommended actions.</p>
       </div>
-      <img class="clhero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte">
+      <a class="herologo" href="../index.html" aria-label="City Latte"><img class="clhero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte"></a>
     </div>
   </header>
 

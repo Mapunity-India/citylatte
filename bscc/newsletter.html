@@ -174,6 +174,8 @@ tr:hover .rowdel__btn{opacity:1}
 /* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
 .hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
 .hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
+/* the hero mark is the way up to the landing page */
+.herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
 </style>
 <link rel="icon" type="image/png" href="../favicon.png">
 </head>
@@ -181,11 +183,11 @@ tr:hover .rowdel__btn{opacity:1}
 <div class="page">
 
   <header class="hero">
-    <div class="hero__eyebrow"><a href="../index.html">City Latte</a> &middot; <a href="index.html">Bengaluru South</a></div>
+    <div class="hero__eyebrow"><a href="index.html">Bengaluru South</a></div>
     <h1 class="hero__title">What your city did this week</h1>
   <p class="hero__sub">What the city did this week, from cleanliness drives to consultations.</p>
   
-  <img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte">
+  <a class="herologo" href="../index.html" aria-label="City Latte"><img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte"></a>
 </header>
 
   <div class="cards cards--2">

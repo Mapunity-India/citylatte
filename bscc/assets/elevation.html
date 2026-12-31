@@ -165,7 +165,7 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
   .fplegend{position:absolute;bottom:10px;left:10px;max-height:calc(100% - 20px);overflow:auto;z-index:600;background:#fff;border:1px solid var(--border-bright);border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.12)}
   .fplegend b{font-family:var(--font-mono);font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:6px}
   .fplegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
-  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:24px}
+  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
   .hero{padding-right:177px}
   .hero__legend{margin:6px 0 0;font-size:13px}
 /* hero height matched to the hub: 147px */
@@ -181,6 +181,8 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
 /* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
 .hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
 .hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
+/* the hero mark is the way up to the landing page */
+.herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
 </style>
 
 <style>
@@ -234,11 +236,11 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
 <div class="page">
 
   <header class="hero">
-    <div class="hero__eyebrow"><a href="../../index.html">City Latte</a> &middot; <a href="../index.html">Bengaluru South</a></div>
+    <div class="hero__eyebrow"><a href="../index.html">Bengaluru South</a></div>
     <h1 class="hero__title">Elevation</h1>
   <p class="hero__sub">Every square kilometre, by height above sea level.</p>
   
-  <img class="hero__logo" src="../../logos/city-latte-2026-muted.png" alt="City Latte">
+  <a class="herologo" href="../../index.html" aria-label="City Latte"><img class="hero__logo" src="../../logos/city-latte-2026-muted.png" alt="City Latte"></a>
 </header>
 
   <div class="exportbar"><button class="tb" id="tb-export">Create JSON</button></div>

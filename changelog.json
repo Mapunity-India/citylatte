@@ -2309,5 +2309,31 @@
     "bscc/wards.html"
    ]
   }
+ },
+ {
+  "id": "eyebrow-city-only-logo-links-home",
+  "date": "2026-12-31",
+  "change": "The eyebrow is back to the city name alone — Bengaluru South, linking to the hub — with City Latte taken out (the mark already says it). The hero mark is now the link up to the landing page: <a class=\"herologo\"> around the img on all 164 bscc pages, styled so it takes no pill border and no background, and on the hub it links to ../index.html too",
+  "scope": "bscc/ 164 pages",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"herologo\"",
+   "paths": [
+    "bscc/wards.html"
+   ]
+  }
+ },
+ {
+  "id": "logo-and-band-aligned-all",
+  "date": "2026-12-31",
+  "change": "The hero mark and the double rule are now on the same rows on all 164 bscc pages: logo at left 1046, top 32, flush right, 23px above the rule; rule at 147, 11px tall, bleeding 24px each side (5 to 1195). Fixes: the budget family's flex-centred logo (align-self:flex-end on the link, top 36 to 32); the ward pages' logo bottom 22 to 23 and band 0 to -24; the asset pages' logo bottom 24 to 22 (their hero has a 1px bottom border); resilience and review given the hub's 12px offset and 147px hero (rule was at 136 and 159, review's mark 24px in from the right); map's later band rule still 2px gap; field-data's missing semicolon that dropped position:relative and left the mark 600px down the page, and its hero constrained to the same 1142px column",
+  "scope": "bscc/ 164 pages",
+  "check": {
+   "type": "contains",
+   "pattern": ".herologo{align-self:flex-end}",
+   "paths": [
+    "bscc/budget.html"
+   ]
+  }
  }
 ]

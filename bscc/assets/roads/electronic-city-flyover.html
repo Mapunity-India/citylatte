@@ -385,16 +385,18 @@ table.roads td.empty{color:var(--text-dim);font-style:italic;font-size:13px;padd
 /* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
 .hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
 .hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
+/* the hero mark is the way up to the landing page */
+.herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
 </style>
 <link rel="icon" type="image/png" href="../../../favicon.png">
 </head>
 <body>
 <div class="page">
   <header class="hero">
-    <div class="hero__eyebrow"><a href="../../../index.html">City Latte</a> &middot; <a href="../../index.html">Bengaluru South</a> &middot; Major Roads</div>
+    <div class="hero__eyebrow"><a href="../../index.html">Bengaluru South</a> &middot; Major Roads</div>
     <h1 class="hero__title">Electronic City Flyover</h1>
     <p class="hero__sub">Record of Public Works</p>
-  <img class="hero__logo" src="../../../logos/city-latte-2026-muted.png" alt="City Latte"></header>
+  <a class="herologo" href="../../../index.html" aria-label="City Latte"><img class="hero__logo" src="../../../logos/city-latte-2026-muted.png" alt="City Latte"></a></header>
 
   <div class="exportbar"><span class="tb-status" id="tb-status"></span>
     <span class="tb-counts" aria-live="polite">

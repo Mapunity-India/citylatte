@@ -156,7 +156,7 @@ table.roads td.num.dim{color:var(--text-dim)}
   .tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
   .livebar{display:flex;align-items:center;gap:14px;margin:0 0 14px}
   .livebar__when{font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
-  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:24px}
+  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
   .hero{padding-right:177px}
 
 /* hero text: one set of settings across the suite, from the Bengaluru South index */
@@ -192,6 +192,8 @@ table.roads td.num.dim{color:var(--text-dim)}
 /* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
 .hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
 .hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
+/* the hero mark is the way up to the landing page */
+.herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
 </style>
 <link rel="icon" type="image/png" href="../../favicon.png">
 </head>
@@ -204,11 +206,11 @@ table.roads td.num.dim{color:var(--text-dim)}
 <div class="page">
 
   <header class="hero">
-    <div class="hero__eyebrow"><a href="../../index.html">City Latte</a> &middot; <a href="../index.html">Bengaluru South</a></div>
+    <div class="hero__eyebrow"><a href="../index.html">Bengaluru South</a></div>
     <h1 class="hero__title">Air Quality</h1>
     <p class="hero__sub">Latest readings from the air-quality stations inside the city</p>
   
-  <img class="hero__logo" src="../../logos/city-latte-2026-muted.png" alt="City Latte">
+  <a class="herologo" href="../../index.html" aria-label="City Latte"><img class="hero__logo" src="../../logos/city-latte-2026-muted.png" alt="City Latte"></a>
 </header>
 
   <div class="exportbar"><span class="tb-status" id="tb-status"></span>
