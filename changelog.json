@@ -2361,5 +2361,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "budgetmaker-title",
+  "date": "2026-12-31",
+  "change": "The budgetmaker page's heading is Budget-Maker (was Budget speech 2027-28), and its tab title follows: Budget-Maker | City Latte",
+  "scope": "bscc/budgetmaker.html",
+  "check": {
+   "type": "contains",
+   "pattern": "<h1 class=\"hero__title\">Budget-Maker</h1>",
+   "paths": [
+    "bscc/budgetmaker.html"
+   ]
+  }
  }
 ]
