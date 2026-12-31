@@ -2509,5 +2509,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "draft-paras-tab-width",
+  "date": "2026-12-31",
+  "change": "The Draft paras tab is 150px wide, the same as the Create JSON pill, with its label centred",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "#tabs .tab[data-cat=\"speech\"]{margin-left:36px;min-width:150px;text-align:center}",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
