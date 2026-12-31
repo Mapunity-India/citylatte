@@ -2551,5 +2551,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "save-data-label",
+  "date": "2026-12-31",
+  "change": "The transition sheet's export button reads Save Data instead of Create JSON",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": ">Save Data</button>",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
