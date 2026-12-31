@@ -2456,5 +2456,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "draft-speech-tab-label",
+  "date": "2026-12-31",
+  "change": "The Speech tab is labelled Draft speech, with 14px of extra space before it so the two right-hand tabs read apart (22px between New proposals and Draft speech)",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": ">Draft speech</button>",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
