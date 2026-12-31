@@ -2696,5 +2696,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "load-clear-icons",
+  "date": "2026-12-31",
+  "change": "Load and Clear are icons now, not words: an upload arrow for Load and a bin for Clear, in 37px square buttons the height of the tabs, with the old labels as title and aria-label",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "id=\"tb-load\" title=",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
