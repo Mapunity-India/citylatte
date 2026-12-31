@@ -2670,5 +2670,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "pills-tab-height",
+  "date": "2026-12-31",
+  "change": "Load, Clear and Save Data are 37px tall, the same as the tab pills, their labels centred",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "#tabs .tb{height:37px",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
