@@ -2522,6 +2522,20 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
+  },
+  "superseded_by": "tab-strip-operators"
+ },
+ {
+  "id": "tab-strip-operators",
+  "date": "2026-12-31",
+  "change": "A + between Schemes and New proposals and an = between New proposals and Draft paras, so the strip reads All · Revenue · Administration · Works · Schemes + New proposals = Draft paras. The operators carry the right-alignment and the 36px gap; the Draft paras tab keeps its 150px width",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"tabop\" aria-hidden=\"true\">+</span>",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
   }
  }
 ]
