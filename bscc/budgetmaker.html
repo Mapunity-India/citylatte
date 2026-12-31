@@ -154,7 +154,9 @@ table.roads.reg td.note{min-width:220px}
 .hero__logo,.header__logo{height:104px !important}
 
 /* the footer carries the page width, so it does not run to the window edge */
-.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+.footer { position:relative; margin-top: 56px; padding: 32px 0 40px; font-size: 12px; color: var(--muted); font-family: var(--font-body); }
+.footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:2px; border-top:2px solid #E9B422; border-bottom:2px solid #B3212D; background:rgba(0,0,0,0.12); }
+.footer p { margin: 0 0 6px; line-height: 1.5; }
 /* hero height matched to the hub: 147px */
 .hero{padding-top:22px !important}
 /* the hero starts at the hub's offset, so the band sits at the same height on every page */
@@ -167,7 +169,7 @@ table.roads.reg td.note{min-width:220px}
 /* hero text aligned to the hub */
 .hero{padding-top:28.2px !important}
 /* footer text one point larger */
-.footer{font-size:17px !important}
+.footer{font-size:13px !important}
 /* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
 .hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
 .hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}

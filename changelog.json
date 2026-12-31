@@ -2387,5 +2387,18 @@
     "bscc/budgetmaker.html"
    ]
   }
+ },
+ {
+  "id": "budgetmaker-footer-from-index",
+  "date": "2026-12-31",
+  "change": "The budgetmaker footer takes the index page's footer as it is: the double rule above it (.footer::before, 2px amber over 2px red, bleeding 24px each side), margin-top 56px, padding 32px 0 40px, DM Sans at 13px",
+  "scope": "bscc/budgetmaker.html",
+  "check": {
+   "type": "contains",
+   "pattern": ".footer::before",
+   "paths": [
+    "bscc/budgetmaker.html"
+   ]
+  }
  }
 ]
