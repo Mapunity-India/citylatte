@@ -2456,7 +2456,8 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "draft-paras-tab-dropped"
  },
  {
   "id": "draft-speech-tab-label",
@@ -2483,7 +2484,8 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "draft-paras-tab-dropped"
  },
  {
   "id": "draft-paras-tab-gap",
@@ -2550,7 +2552,8 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "draft-paras-tab-dropped"
  },
  {
   "id": "save-data-label",
@@ -2602,7 +2605,8 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
-  }
+  },
+  "superseded_by": "draft-paras-tab-dropped"
  },
  {
   "id": "clear-and-load-buttons",
@@ -2615,6 +2619,30 @@
    "paths": [
     "bscc/budget-transition.html"
    ]
+  }
+ },
+ {
+  "id": "draft-paras-tab-dropped",
+  "date": "2026-12-31",
+  "change": "The Draft paras tab is taken off the transition sheet for now: the tab, its panel (the speech scaffold), the = before it and the script that showed the selection and wrote a draft are gone, and New proposals is the last tab again, ending at the right edge. The + before New proposals stays",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "absent",
+   "pattern": "data-cat=\"speech\"",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
+ },
+ {
+  "id": "bscc-vault-budget-speech",
+  "date": "2026-12-31",
+  "change": "bscc/vault/ starts: the 2026-27 budget speech goes in as bscc/vault/budget-speech-2026-27.pdf (the 73-page bilingual speech of 28 March 2026, 5.6 MB)",
+  "scope": "bscc/vault/budget-speech-2026-27.pdf",
+  "check": {
+   "type": "count_files",
+   "glob": "bscc/vault/*",
+   "min": 1
   }
  }
 ]
