@@ -132,7 +132,7 @@ table.roads.reg th[scope=row]{width:52%;white-space:normal;overflow-wrap:anywher
 table.roads.reg td.tag{width:150px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim)}
 table.roads.reg td.note{min-width:220px}
 
-.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0;gap:8px;align-items:center}
 #tb-export{background:#111;color:#fff;border-color:#111;min-width:150px}
 
 /* hero text: one set of settings across the suite, from the Bengaluru South index */
@@ -307,7 +307,7 @@ background:var(--surface);border:1px solid var(--border);border-radius:4px;paddi
   <p class="hero__sub">What the 2026-27 budget committed, and what 2027-28 will carry forward</p>
 <a class="herologo" href="../index.html" aria-label="City Latte"><img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte"></a></header>
 
-<div class="exportbar"><button class="tb" id="tb-export">Save Data</button></div>
+<div class="exportbar"><button class="tb" id="tb-load">Load</button><button class="tb" id="tb-clear">Clear</button><button class="tb" id="tb-export">Save Data</button><input type="file" id="tb-file" accept=".json,application/json" hidden></div>
 <div class="toolbar"><span class="tb-status" id="tb-status"></span></div>
 
 <div class="tabbar" id="tabs">
@@ -995,6 +995,38 @@ else if(window.fetch){
       var tr = npRow(max + 1); var first = tr.querySelector('[data-key]'); if (first) first.focus();
     });
   }
+
+  /* ---- Clear and Load: the local edits are dropped, or a saved file is read back in ---- */
+  (function () {
+    var c = document.getElementById('tb-clear');
+    if (c) c.addEventListener('click', function () {
+      if (!confirm('Clear the edits saved in this browser? The sheet will show what was committed instead.')) return;
+      try { localStorage.removeItem(KEY); localStorage.removeItem(DELKEY); } catch (e) {}
+      location.reload();
+    });
+    var l = document.getElementById('tb-load'), f = document.getElementById('tb-file');
+    if (l && f) {
+      l.addEventListener('click', function () { f.click(); });
+      f.addEventListener('change', function () {
+        var file = f.files && f.files[0]; if (!file) return;
+        var rd = new FileReader();
+        rd.onload = function () {
+          try {
+            var j = JSON.parse(rd.result);
+            if (!j || typeof j !== 'object' || !j.cells) { alert('That file is not a saved sheet.'); f.value = ''; return; }
+            saved = j.cells || {};
+            deleted = j.deleted || [];
+            try {
+              localStorage.setItem(KEY, JSON.stringify(saved));
+              localStorage.setItem(DELKEY, JSON.stringify(deleted));
+            } catch (e) {}
+            location.reload();
+          } catch (e) { alert('That file is not a saved sheet.'); f.value = ''; }
+        };
+        rd.readAsText(file);
+      });
+    }
+  })();
 
   /* ---- Draft paras: what is selected on the sheet is shown; the button writes a first draft ---- */
   (function () {

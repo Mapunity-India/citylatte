@@ -2603,5 +2603,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "clear-and-load-buttons",
+  "date": "2026-12-31",
+  "change": "Load and Clear sit beside Save Data in the transition sheet's bar. Clear drops the edits saved in this browser (after a confirm) and reloads, so the sheet shows what was committed; Load opens a saved .json and applies its cells and deleted rows, then reloads. A file that is not a saved sheet is refused with a message",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "id=\"tb-clear\"",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
