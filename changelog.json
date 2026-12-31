@@ -2577,5 +2577,18 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "new-proposal-heading-dropdown",
+  "date": "2026-12-31",
+  "change": "The Heading column of the New proposals tab is a dropdown, not a text cell: the sheet's departments — Revenue, Administration, Land Acquisition, Public Relations, Public Works, Lakes Division, Education, Forestry, Horticulture, Health, Sanitation, Animal Husbandry, Welfare — plus a blank first choice. It saves as np-<n>::heading like the other cells and comes back on reload",
+  "scope": "bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "select.np-head",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]

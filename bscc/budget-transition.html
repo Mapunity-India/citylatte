@@ -238,6 +238,8 @@ table.roads.reg td.note{min-width:220px}
 #tabs .tabop--eq{margin-left:36px}
 /* the + and New proposals sit 50px further left, the = and Draft paras stay put */
 #tabs .tab[data-cat="np"]{margin-right:50px}
+#np-table select.np-head{width:100%;font-family:var(--font-body);font-size:13.5px;color:var(--text);
+background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:4px 6px}
 </style>
 
 <style>
@@ -938,7 +940,19 @@ else if(window.fetch){
   function npRow(n) {
     var tr = document.createElement('tr'); tr.setAttribute('data-np', n);
     var c = document.createElement('td'); c.className = 'gnum'; c.textContent = n; tr.appendChild(c);
-    ['heading', 'name', 'desc', 'est'].forEach(function (k) {
+    /* the heading is one of the departments on this sheet */
+    var hd = document.createElement('td');
+    var sel = document.createElement('select');
+    sel.className = 'np-head'; sel.setAttribute('aria-label', 'Heading');
+    ['', 'Revenue', 'Administration', 'Land Acquisition', 'Public Relations', 'Public Works',
+     'Lakes Division', 'Education', 'Forestry', 'Horticulture', 'Health', 'Sanitation',
+     'Animal Husbandry', 'Welfare'].forEach(function (o) {
+      var op = document.createElement('option'); op.value = o; op.textContent = o || '—'; sel.appendChild(op);
+    });
+    if (saved['np-' + n + '::heading']) sel.value = saved['np-' + n + '::heading'];
+    sel.addEventListener('change', function () { saved['np-' + n + '::heading'] = sel.value; persist(); });
+    hd.appendChild(sel); tr.appendChild(hd);
+    ['name', 'desc', 'est'].forEach(function (k) {
       var td = document.createElement('td');
       td.setAttribute('contenteditable', 'true');
       td.setAttribute('data-key', 'np-' + n + '::' + k);
