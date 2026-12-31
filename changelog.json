@@ -2348,5 +2348,18 @@
     "bscc/budget.html"
    ]
   }
+ },
+ {
+  "id": "budgetmaker-scaffold",
+  "date": "2026-12-31",
+  "change": "bscc/budgetmaker.html: the printable scaffold for the 2027-28 budget speech, linked from the transition sheet. It follows the 2026-27 speech (28 March 2026) section by section in its own order — the opening, the accounts, the sixteen sections (Administration, Finance and Accounts, Advertisement, Revenue, Land Acquisition and e-DRC / e-TDR, Public Relations, Urban Planning, Public Works, Lakes Division, Education, Forestry, Horticulture, Health, Sanitation, Animal Husbandry, Welfare) and the close — each with a prompt, last year's goal count and amount, four blank goal rows and last year's goals behind a disclosure. The receipts and expenditure tables show the 2026-27 figures with a blank 2027-28 column. Goals ticked Carry on the transition sheet are read from its browser storage (budget-transition-v1) and listed under their department. A New projects block takes proposals: project, what it does, where, ₹ Cr, source of funds. Print stylesheet: 8 A4 pages, hero mark and footer hidden, 14mm margins",
+  "scope": "bscc/budgetmaker.html, bscc/budget-transition.html",
+  "check": {
+   "type": "contains",
+   "pattern": "budgetmaker.html",
+   "paths": [
+    "bscc/budget-transition.html"
+   ]
+  }
  }
 ]
