@@ -3061,5 +3061,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-status-toggle",
+  "date": "2027-01-02",
+  "change": "Picking a ward on naksha.html now shows the completed and in-progress counts apart, as three toggles under the ward name: All 39, Completed 35, In progress 4 (ward 24). A toggle shows just that list; the counts follow the agency filter, and closing the ward view resets the toggle to All",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "class=\"nk-stf\"",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
