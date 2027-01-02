@@ -2840,5 +2840,29 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "vault-naksha-works-geojson",
+  "date": "2027-01-02",
+  "change": "bscc/vault/naksha-works-south.geojson: the geometry of the 629 works inside the boundary as Naksha serves it (527 LineString, 102 MultiLineString), for the map",
+  "scope": "bscc/vault/naksha-works-south.geojson",
+  "check": {
+   "type": "count_files",
+   "glob": "bscc/vault/*",
+   "min": 4
+  }
+ },
+ {
+  "id": "naksha-map-tab",
+  "date": "2027-01-02",
+  "change": "bscc/naksha.html has a tab bar now: Wards (the ward-by-ward list) and Map. The map is Leaflet with the Esri street tiles (OSM if they fail), the corporation boundary in red, the 72 ward outlines faint, and the 629 works drawn as lines coloured by agency (South Corp, BWSSB, B-SMILE, other corporations) with a popup per work and a legend; the view fits the works. Leaflet's stylesheet is linked as on the wards page",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "id=\"nkmap\"",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
