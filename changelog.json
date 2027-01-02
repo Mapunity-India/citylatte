@@ -2944,5 +2944,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-hero-matches-index",
+  "date": "2027-01-02",
+  "change": "naksha.html now carries the suite's hero rules from wards.html's second style block, which the generator had missed: the title is 40px Instrument Serif in terracotta at y 63 (was 44px black at y 67) and the standfirst DM Sans 16px #2b2620 at y 111 (was Instrument Serif 18px italic grey at y 119); the eyebrow is weight 700 as on the other pages. Measured identical to bscc/index.html and wards.html",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "font-size:40px !important",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]

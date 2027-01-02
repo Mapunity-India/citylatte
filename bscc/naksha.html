@@ -180,6 +180,50 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
 .herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
 
 
+.standfirst{font-size:13.5px;color:var(--muted);max-width:860px;line-height:1.6;margin:0 0 18px}
+.sumstrip{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.sumstrip__item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 16px;min-width:118px}
+.sumstrip__val{font-family:var(--font-display);font-size:25px;color:var(--ink);line-height:1.1}
+.sumstrip__lbl{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.reg th:nth-child(1),.reg td:nth-child(1){min-width:250px}
+.reg td.km{font-family:var(--font-mono);font-size:13px;text-align:right;white-space:nowrap}
+.reg th:nth-child(2),.reg td:nth-child(2){min-width:104px}
+.reg th:nth-child(3),.reg td:nth-child(3){min-width:120px}
+.reg td.sch{font-family:var(--font-mono);font-size:13px;text-align:right;white-space:nowrap}
+.reg th:nth-child(4),.reg td:nth-child(4){width:96px}
+.reg th:nth-child(5),.reg td:nth-child(5){min-width:132px}
+.reg th:nth-child(6),.reg td:nth-child(6){width:120px}
+.reg th.note,.reg td.note{width:20%}
+.reg th:nth-child(1),.reg td:nth-child(1){min-width:0;width:52px}
+.reg th:nth-child(2){min-width:220px}
+.reg thead th{text-align:center}
+.reg thead th:nth-child(2),.notes-tbl thead th:nth-child(2){text-align:left}
+.notes-tbl th:nth-child(2){min-width:220px}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:1190px;margin:0 auto;padding:28px 24px 40px}
+.wname a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(176,85,41,.35)}
+.wname a:hover{border-bottom-color:var(--accent)}
+
+
 /* naksha works, ward by ward */
 .nk-lede{font-size:15px;line-height:1.6;color:var(--text-dim);max-width:74ch;margin:16px 0 18px}
 .nk-lede a{color:var(--accent)}
