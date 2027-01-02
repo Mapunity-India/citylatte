@@ -3022,5 +3022,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-highlight-no-popup",
+  "date": "2027-01-02",
+  "change": "Clicking a work in the ward list on naksha.html no longer opens its popup on the map; the line is still highlighted, brought to the front and zoomed to. Clicking the line on the map itself still opens the popup",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "absent",
+   "pattern": "l.openPopup()",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
