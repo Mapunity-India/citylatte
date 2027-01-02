@@ -2983,5 +2983,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-mapcap-removed",
+  "date": "2027-01-02",
+  "change": "The map caption line on naksha.html ('The 629 works inside the corporation... Pick a ward...') is removed; the map and its sidebar now start directly under the hero rule",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "absent",
+   "pattern": "class=\"mapcap\"",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
