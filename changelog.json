@@ -3009,5 +3009,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-list-highlights-work",
+  "date": "2027-01-02",
+  "change": "Clicking a work in the ward's list on naksha.html highlights that work on the map: the line turns dark red at weight 5 and comes to the front, the map fits to it (max zoom 17), its popup opens and the row is marked in the accent. The highlight clears when another work, another ward or an agency filter is picked",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "function highlightWork",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
