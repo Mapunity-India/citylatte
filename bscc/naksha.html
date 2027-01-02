@@ -212,11 +212,9 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
 .nk-browse{display:flex;gap:18px;align-items:flex-start}
 .nk-side{flex:0 0 320px;max-height:72vh;overflow:auto;border:1px solid var(--border);border-radius:6px;padding:8px 4px 10px;background:var(--surface)}
 .nk-side__h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);padding:0 10px 6px}
-.nk-filt{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px}
-.nk-filt button{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;color:var(--text-dim);background:var(--surface);border:1px solid var(--border-bright);border-radius:4px;padding:3px 7px;cursor:pointer}
-.nk-filt button:hover{border-color:var(--accent);color:var(--accent)}
-.nk-filt button.on{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
-.nk-filt button span{opacity:.7;margin-left:2px}
+.nk-filt{padding:0 10px 8px}
+.nk-filt select{width:100%;font-family:var(--font-mono);font-size:11px;letter-spacing:.03em;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:4px;padding:4px 6px;cursor:pointer}
+.nk-filt select:hover{border-color:var(--accent)}
 .nk-wlist{list-style:none;margin:0;padding:0}
 .nk-wlist button{display:flex;width:100%;gap:8px;align-items:baseline;border:0;background:none;padding:6px 10px;cursor:pointer;text-align:left;font-family:var(--font-body);font-size:13px;color:var(--text);border-radius:4px}
 .nk-wlist button:hover{background:var(--surface-warm)}
@@ -263,7 +261,7 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
     <div class="nk-browse">
       <aside class="nk-side">
         <div class="nk-side__h">Wards</div>
-        <div class="nk-filt" id="nk-filt"></div>
+        <div class="nk-filt"><select id="nk-filt" aria-label="Agency"></select></div>
         <ul class="nk-wlist" id="nk-wlist"></ul>
         <div class="nk-works" id="nk-works" hidden></div>
       </aside>
@@ -349,29 +347,24 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
   function matchAg(f) { return agency === 'all' || agOf(f.properties.ag) === agency; }
 
   function buildFilter() {
-    var box = document.getElementById('nk-filt');
-    if (!box) return;
+    var sel = document.getElementById('nk-filt');
+    if (!sel) return;
     var counts = {};
     NK_WORKS.features.forEach(function (f) { var k = agOf(f.properties.ag); counts[k] = (counts[k] || 0) + 1; });
-    var list = [{ k: 'all', label: 'All' }, { k: 'South Corp' }, { k: 'BWSSB' }, { k: 'BSMILE' }, { k: 'other', label: 'Other corps' }];
+    var list = [{ k: 'all', label: 'All agencies' }, { k: 'South Corp' }, { k: 'BWSSB' }, { k: 'BSMILE' }, { k: 'other', label: 'Other corporations' }];
     var h = '';
     list.forEach(function (a) {
       var c = a.k === 'all' ? NK_WORKS.features.length : (counts[a.k] || 0);
-      h += '<button type="button" data-ag="' + a.k + '"' + (a.k === agency ? ' class="on"' : '') + '>' +
-           (a.label || a.k) + ' <span>' + c + '</span></button>';
+      h += '<option value="' + a.k + '"' + (a.k === agency ? ' selected' : '') + '>' + (a.label || a.k) + ' (' + c + ')</option>';
     });
-    box.innerHTML = h;
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('button[data-ag]') : null;
-      if (b) setAgency(b.getAttribute('data-ag'));
-    });
+    sel.innerHTML = h;
+    sel.addEventListener('change', function () { setAgency(sel.value); });
   }
 
   function setAgency(a) {
     agency = a;
-    [].forEach.call(document.querySelectorAll('#nk-filt button'), function (b) {
-      b.classList.toggle('on', b.getAttribute('data-ag') === a);
-    });
+    var sel = document.getElementById('nk-filt');
+    if (sel && sel.value !== a) sel.value = a;
     Object.keys(byAg).forEach(function (k) {
       if (a === 'all' || agOf(k) === a) worksGroup.addLayer(byAg[k]); else worksGroup.removeLayer(byAg[k]);
     });

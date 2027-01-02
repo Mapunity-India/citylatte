@@ -2929,6 +2929,20 @@
    "paths": [
     "bscc/naksha.html"
    ]
+  },
+  "superseded_by": "naksha-agency-dropdown"
+ },
+ {
+  "id": "naksha-agency-dropdown",
+  "date": "2027-01-02",
+  "change": "The agency filter on naksha.html is a drop-down instead of chips, so it stays on one row whatever agencies are added: All agencies (629), South Corp (582), BWSSB (35), B-SMILE (9), Other corporations (3). Same behaviour — map, ward counts and a picked ward's list all follow it",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "<select id=\"nk-filt\"",
+   "paths": [
+    "bscc/naksha.html"
+   ]
   }
  }
 ]
