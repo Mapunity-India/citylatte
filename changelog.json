@@ -3100,5 +3100,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "projects-footer-fixed",
+  "date": "2027-01-02",
+  "change": "projects.html's footer was outside the .page box (the shared-footer script sat after the closing div), so it ran to the window edge at 1190px, and a leftover rule added 24px padding that pushed its text in to 53px. The script now sits inside .page and the rule is gone: footer at left 29, 1142 wide, text at 29 — the same as standards.html",
+  "scope": "bscc/projects.html",
+  "check": {
+   "type": "absent",
+   "pattern": "max-width:1190px",
+   "paths": [
+    "bscc/projects.html"
+   ]
+  }
  }
 ]
