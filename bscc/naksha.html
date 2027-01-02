@@ -391,6 +391,7 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
   function clearWard() {
     clearHighlight();
     statusFilter = 'all';
+    applyFilters();
     if (selected && wardLayers[selected]) wardLayers[selected].eachLayer(function (l) {
       l.setStyle({ color: '#b05529', weight: 1, opacity: .3, fillOpacity: .02 });
     });
@@ -443,14 +444,22 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
     sel.addEventListener('change', function () { setAgency(sel.value); });
   }
 
+  function applyFilters() {
+    Object.keys(byAg).forEach(function (k) {
+      ['done', 'og'].forEach(function (st) {
+        var show = (agency === 'all' || agOf(k) === agency) &&
+                   (statusFilter === 'all' || (statusFilter === 'done') === (st === 'done'));
+        if (show) worksGroup.addLayer(byAg[k][st]); else worksGroup.removeLayer(byAg[k][st]);
+      });
+    });
+  }
+
   function setAgency(a) {
     clearHighlight();
     agency = a;
     var sel = document.getElementById('nk-filt');
     if (sel && sel.value !== a) sel.value = a;
-    Object.keys(byAg).forEach(function (k) {
-      if (a === 'all' || agOf(k) === a) worksGroup.addLayer(byAg[k]); else worksGroup.removeLayer(byAg[k]);
-    });
+    applyFilters();
     buildList();
     if (selected) renderWorks(selected);
   }
@@ -510,19 +519,26 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
     });
 
     var ags = {};
-    NK_WORKS.features.forEach(function (f) { var k = f.properties.ag; (ags[k] = ags[k] || []).push(f); });
+    NK_WORKS.features.forEach(function (f) {
+      var k = f.properties.ag, st = ongoing(f.properties.st) ? 'og' : 'done';
+      if (!ags[k]) ags[k] = { done: [], og: [] };
+      ags[k][st].push(f);
+    });
     worksGroup = L.featureGroup().addTo(map);
     Object.keys(ags).forEach(function (k) {
-      byAg[k] = L.geoJSON({ type: 'FeatureCollection', features: ags[k] }, {
-        style: function (f) { return { color: COL[f.properties.ag] || '#78716c', weight: 2, opacity: .85, dashArray: ongoing(f.properties.st) ? '5,4' : null }; },
-        onEachFeature: function (f, layer) {
-          var p = f.properties;
-          layerById[p.id] = layer;
-          layer.bindPopup('<b>' + esc(p.name) + '</b><br>' + esc(p.ag) + ' &middot; ' + esc(p.st) +
-            (p.est ? ' &middot; &#8377;' + esc(p.est) + ' Cr' : '') + '<br>Ward' + (p.wards.length > 1 ? 's ' : ' ') + p.wards.join(', '));
-        }
+      byAg[k] = {};
+      ['done', 'og'].forEach(function (st) {
+        byAg[k][st] = L.geoJSON({ type: 'FeatureCollection', features: ags[k][st] }, {
+          style: function (f) { return { color: COL[f.properties.ag] || '#78716c', weight: 2, opacity: .85, dashArray: ongoing(f.properties.st) ? '5,4' : null }; },
+          onEachFeature: function (f, layer) {
+            var p = f.properties;
+            layerById[p.id] = layer;
+            layer.bindPopup('<b>' + esc(p.name) + '</b><br>' + esc(p.ag) + ' &middot; ' + esc(p.st) +
+              (p.est ? ' &middot; &#8377;' + esc(p.est) + ' Cr' : '') + '<br>Ward' + (p.wards.length > 1 ? 's ' : ' ') + p.wards.join(', '));
+          }
+        });
+        worksGroup.addLayer(byAg[k][st]);
       });
-      worksGroup.addLayer(byAg[k]);
     });
     worksLayer = worksGroup;
 
@@ -535,6 +551,7 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
       if (st) {
         statusFilter = st.getAttribute('data-st');
         clearHighlight();
+        applyFilters();
         if (selected) renderWorks(selected);
         return;
       }

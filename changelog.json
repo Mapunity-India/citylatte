@@ -3074,5 +3074,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-status-toggle-filters-map",
+  "date": "2027-01-02",
+  "change": "The status toggle now filters the map as well as the list: the works layer is kept as one layer per agency and status, so picking Completed leaves only the 401 completed works on the map (no dashed lines) and In progress leaves only the 228 ongoing ones; All, and closing the ward view, bring both back. It combines with the agency filter",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "function applyFilters",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
