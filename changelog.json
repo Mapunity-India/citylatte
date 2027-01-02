@@ -2826,7 +2826,8 @@
    "paths": [
     "bscc/naksha.html"
    ]
-  }
+  },
+  "superseded_by": "naksha-tabs-dropped"
  },
  {
   "id": "naksha-footer-as-budget",
