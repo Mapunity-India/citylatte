@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naksha works | Bengaluru South | City Latte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+  --bg: #faf9f7; --surface:#fff; --surface-warm:#f5f0ec;
+  --border:rgba(0,0,0,0.09); --border-bright:rgba(0,0,0,0.18);
+  --text:#1c1917; --text-dim:#78716c; --text-bright:#0c0a09;
+  --accent:#b05529; --accent-dim:rgba(176,85,41,0.09);
+  --sage:#65a30d; --sage-dim:rgba(101,163,13,0.1);
+  --amber:#d97706; --amber-dim:rgba(217,119,6,0.1);
+  --red:#dc2626; --red-dim:rgba(220,38,38,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1190px;margin:0 auto;padding:0 24px 96px}
+
+/* ---- header ---- */
+.hero{padding:44px 0 21px;border-bottom:1px solid var(--border-bright);position:relative;margin:0 0 18px}
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:-1px; height:3px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+.hero__eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:10px}
+.hero__title{font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1.05;color:var(--text-bright)}
+.hero__sub{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-dim);margin-top:6px}
+
+/* ---- intro note ---- */
+.note{margin:26px 0 34px;padding:16px 18px;background:var(--surface-warm);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text)}
+.note strong{color:var(--text-bright)}
+.note .ph{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+
+/* ---- record index ---- */
+.index{margin:0 0 30px}
+.index__label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px}
+.index__list{display:flex;flex-wrap:wrap;gap:8px}
+.index__list a{font-family:var(--font-mono);font-size:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:4px 12px;background:var(--surface)}
+.index__list a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- road record ---- */
+.road{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:20px}
+.road__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.road__name{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-bright);line-height:1.1}
+.road__name .ph{color:var(--text-dim)}
+.chip{font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+.chip--ok{background:var(--sage-dim);color:#3f6212}
+.chip--work{background:var(--amber-dim);color:#92400e}
+.chip--tbd{background:var(--surface-warm);color:var(--text-dim)}
+
+.road__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 18px;padding:0 0 16px;border-bottom:1px dashed var(--border)}
+.road__meta dt{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:3px}
+.road__meta dd{font-size:14px;color:var(--text)}
+.road__meta dd .ph{color:var(--text-dim)}
+
+.hist__label{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-bottom:10px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border-bottom:none}
+.tl-yr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.tl-ev{font-size:14px;color:var(--text)}
+.ph{font-style:italic;color:var(--text-dim)}
+
+.road__src{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.road__src .lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin-right:8px}
+
+.tpl{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin:38px 0 14px}
+
+@media (max-width:640px){
+  .hero__title{font-size:32px}
+  .timeline li{grid-template-columns:58px 1fr;gap:10px}
+}
+
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+.note-text{font-size:14px;color:var(--text)}
+.note-text.ph{color:var(--text-dim);font-style:italic}
+
+.tablewrap{overflow-x:auto;margin:0 0 26px}
+table.roads{width:100%;border-collapse:collapse;font-size:13.5px}
+table.roads th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-dim);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border-bright);vertical-align:top;white-space:nowrap}
+table.roads td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+table.roads th[scope=row]{font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--text-bright);text-transform:none;letter-spacing:0;white-space:nowrap;border-bottom:1px solid var(--border);vertical-align:top}
+table.roads tr:hover td,table.roads tr:hover th[scope=row]{background:var(--surface-warm)}
+table.roads .ph{color:var(--text-dim)}
+table.roads td.note{min-width:200px;max-width:360px}
+.group{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border-bright)}
+.group .n{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);letter-spacing:1px;margin-left:8px}
+
+/* ---- editable table toolbar ---- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.toolbar__hint{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:auto}
+.tb{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.5px;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);border-radius:6px;padding:6px 12px;cursor:pointer}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb-status{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+/* ---- editable cells ---- */
+table.roads td[contenteditable],table.roads th[contenteditable]{outline:none;cursor:text;border-radius:4px}
+table.roads td[contenteditable]:hover,table.roads th[contenteditable]:hover{background:var(--surface-warm)}
+table.roads td[contenteditable]:focus,table.roads th[contenteditable]:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+table.roads td[contenteditable]:empty::before,table.roads th[contenteditable]:empty::before{content:attr(data-ph);color:var(--text-dim);font-style:italic;font-family:var(--font-mono);font-size:12.5px;pointer-events:none}
+.rowtools{margin:-14px 0 22px}
+.rowtools button{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);background:none;border:1px dashed var(--border-bright);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rowtools button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- export panel (works even when downloads are blocked) ---- */
+.xpanel{position:fixed;inset:0;background:rgba(12,10,9,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.xpanel[hidden]{display:none}
+.xpanel__box{background:#fff;border-radius:10px;width:min(760px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.xpanel__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim)}
+.xpanel textarea{flex:1;min-height:300px;border:none;outline:none;resize:none;padding:14px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--text);background:var(--surface-warm);white-space:pre}
+.xpanel__foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border)}
+.xpanel__msg{font-family:var(--font-mono);font-size:11px;color:var(--sage)}
+#tb-export{min-width:150px}
+
+table.roads th.rowdel,table.roads td.rowdel{width:1%;text-align:right;padding-left:4px;padding-right:6px}
+.rowdel__btn{font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent);background:none;border:none;cursor:pointer;padding:1px 9px;border-radius:4px;opacity:.7}
+tr:hover .rowdel__btn{opacity:1}
+.rowdel__btn:hover{color:var(--red);background:var(--red-dim)}
+table.roads th.ty,table.roads td.ty{text-align:center;width:56px;padding-left:4px;padding-right:4px}
+/* every column but the ward name is centred — the note column stays left, it is prose */
+table.roads td.km,table.roads td.blank,table.roads td.sch{text-align:center}
+table.roads td[data-key$="::pop"]{text-align:center}
+table.roads th:nth-child(n+2):not(.note){text-align:center}
+table.roads td.ty input{cursor:pointer;width:15px;height:15px}
+table.roads th.ty{font-size:9px;white-space:normal;line-height:1.25}
+/* ---- register pages ---- */
+table.roads.reg{width:100%}
+table.roads.reg th[scope=row]{width:27%;white-space:normal;overflow-wrap:anywhere}
+table.roads.reg td.tag{width:150px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim)}
+table.roads.reg td.note{min-width:220px}
+
+.exportbar{display:flex;justify-content:flex-end;margin:14px 0 0}
+#tb-export{background:#111;color:#fff;border-color:#111;min-width:150px}
+  td.clin{font-family:var(--font-mono);font-size:12px;text-align:center}
+table.roads.reg th:nth-child(5),table.roads.reg td:nth-child(5){min-width:104px}
+table.roads.reg th:nth-child(6),table.roads.reg td:nth-child(6){min-width:110px}
+table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
+  .tabbar{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .tab{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    border:1px solid #cf9f20;background:#E9B422;color:#111;padding:10px 20px;cursor:pointer;border-radius:8px 8px 0 0}
+  .tab:hover{background:#f0c34c}
+  .tab.on{background:#B3212D;border-color:#9a1c26;color:#fff}
+  .tab.on:hover{background:#B3212D}
+  .tabpanel[hidden]{display:none}
+  table.notes-tbl th[scope=row]{width:34%}
+  table.notes-tbl td.note{min-width:420px}
+  .wnum-h{width:52px}
+  td.wnum{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);text-align:center;width:52px}
+  td.wname{font-family:var(--font-display);font-size:16px;color:var(--text-bright)}
+  table.notes-tbl td.wname{width:30%}
+  .hero__logo{height:104px;width:auto;flex-shrink:0;position:absolute;right:0;bottom:22px}
+  .hero{padding-right:177px}
+  .hero__legend{margin:6px 0 0;font-size:13px}
+
+  /* the Map tab */
+  #wardsmap{height:72vh;min-height:520px;width:100%;border:1px solid rgba(0,0,0,.09);border-radius:6px;background:#f2eee9}
+  .mapcap{font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.02em;color:#8a8378;margin:0 0 8px}
+  .mapnote{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--font-mono,monospace);font-size:12px;color:#78716c;text-align:center;padding:24px}
+/* hero height matched to the hub: 147px */
+.hero{padding-top:29px !important}
+/* the hero starts at the hub's offset, so the band sits at the same height on every page */
+.page{padding-top:12px !important}
+/* hero exactly 147px, so the band sits at the same row on every page */
+.hero{height:147px;box-sizing:border-box}
+/* hero text aligned to the hub */
+.hero{padding-top:28.2px !important}
+/* footer text one point larger */
+.footer{font-size:17px !important}
+/* the eyebrow is the crumb: City Latte up to the landing page, Bengaluru South to the hub */
+.hero__eyebrow a,.eyebrow a,.header__eyebrow a{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;padding:0;background:none;text-decoration:none}
+.hero__eyebrow a:hover,.eyebrow a:hover,.header__eyebrow a:hover{text-decoration:underline;text-underline-offset:2px}
+/* the hero mark is the way up to the landing page */
+.herologo{display:block;flex-shrink:0;border:0;border-radius:0;padding:0;background:none;line-height:0}
+
+
+/* naksha works, ward by ward */
+.nk-lede{font-size:15px;line-height:1.6;color:var(--text-dim);max-width:74ch;margin:16px 0 18px}
+.nk-lede a{color:var(--accent)}
+.nk-tot{display:flex;flex-wrap:wrap;gap:22px;margin:0 0 26px;font-family:var(--font-mono);font-size:12px;color:var(--text-dim)}
+.nk-tot b{display:block;font-size:20px;font-weight:600;color:var(--text-bright);letter-spacing:0}
+.nk-idx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 34px}
+.nk-idx a{display:inline-block;min-width:34px;text-align:center;padding:3px 6px;border:1px solid var(--border-bright);
+  border-radius:4px;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-decoration:none;background:var(--surface)}
+.nk-idx a.has{color:var(--text);border-color:var(--accent)}
+.nk-idx a:hover{border-color:var(--accent);color:var(--accent)}
+.nk-w{margin:0 0 30px;scroll-margin-top:12px}
+.nk-w h2{font-family:var(--font-display);font-size:26px;font-weight:400;line-height:1.15;color:var(--text-bright);margin:0 0 2px}
+.nk-w h2 .nk-n{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--text-dim);margin-right:10px;vertical-align:3px}
+.nk-w h2 .nk-c{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--text-dim);margin-left:10px;white-space:nowrap}
+.nk-w .nk-none{font-size:13.5px;color:var(--text-dim);margin:6px 0 0}
+.nk-w table{width:100%;border-collapse:collapse;font-size:13.5px}
+.nk-w th{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text-dim);text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-bright)}
+.nk-w td{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45}
+.nk-w td.ag,.nk-w td.st{white-space:nowrap;font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim)}
+.nk-w td.amt{white-space:nowrap;font-family:var(--font-mono);font-size:12.5px;text-align:right}
+.nk-w td .x{font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-left:6px}
+@media print{.nk-idx{display:none}}
+</style>
+<link rel="icon" type="image/png" href="../favicon.png">
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__eyebrow"><a href="index.html">Bengaluru South</a></div>
+    <h1 class="hero__title">Naksha works</h1>
+    <p class="hero__sub">GBA Naksha's works inside the corporation, ward by ward.</p>
+    <a class="herologo" href="../index.html" aria-label="City Latte"><img class="hero__logo" src="../logos/city-latte-2026-muted.png" alt="City Latte"></a>
+  </header>
+
+  <p class="nk-lede">The works on the <a href="https://gba.karnataka.gov.in/unified-gis-platform/map">GBA Naksha</a> portal
+  that fall inside the Bengaluru South boundary, taken from the portal's own data on 2 January 2027 and assigned to a ward
+  by where each work lies. 582 of the 629 are the corporation's own; the rest are BWSSB, B-SMILE and two neighbouring corporations.</p>
+
+  <div class="nk-tot">
+    <span><b>629</b>works</span>
+    <span><b>58</b>wards with works</span>
+    <span><b>₹1,118 Cr</b>estimated, 33 jobs</span>
+  </div>
+
+  <nav class="nk-idx"><a href="#w-1" class="has">1</a><a href="#w-2" class="has">2</a><a href="#w-3" class="has">3</a><a href="#w-4" class="has">4</a><a href="#w-5" class="has">5</a><a href="#w-6" class="has">6</a><a href="#w-7" class="has">7</a><a href="#w-8">8</a><a href="#w-9">9</a><a href="#w-10" class="has">10</a><a href="#w-11">11</a><a href="#w-12" class="has">12</a><a href="#w-13" class="has">13</a><a href="#w-14" class="has">14</a><a href="#w-15" class="has">15</a><a href="#w-16" class="has">16</a><a href="#w-17" class="has">17</a><a href="#w-18" class="has">18</a><a href="#w-19" class="has">19</a><a href="#w-20" class="has">20</a><a href="#w-21" class="has">21</a><a href="#w-22" class="has">22</a><a href="#w-23" class="has">23</a><a href="#w-24" class="has">24</a><a href="#w-25" class="has">25</a><a href="#w-26">26</a><a href="#w-27" class="has">27</a><a href="#w-28" class="has">28</a><a href="#w-29" class="has">29</a><a href="#w-30" class="has">30</a><a href="#w-31" class="has">31</a><a href="#w-32">32</a><a href="#w-33" class="has">33</a><a href="#w-34" class="has">34</a><a href="#w-35" class="has">35</a><a href="#w-36" class="has">36</a><a href="#w-37" class="has">37</a><a href="#w-38" class="has">38</a><a href="#w-39" class="has">39</a><a href="#w-40" class="has">40</a><a href="#w-41" class="has">41</a><a href="#w-42" class="has">42</a><a href="#w-43">43</a><a href="#w-44" class="has">44</a><a href="#w-45" class="has">45</a><a href="#w-46" class="has">46</a><a href="#w-47" class="has">47</a><a href="#w-48" class="has">48</a><a href="#w-49" class="has">49</a><a href="#w-50" class="has">50</a><a href="#w-51" class="has">51</a><a href="#w-52" class="has">52</a><a href="#w-53" class="has">53</a><a href="#w-54">54</a><a href="#w-55" class="has">55</a><a href="#w-56" class="has">56</a><a href="#w-57">57</a><a href="#w-58" class="has">58</a><a href="#w-59" class="has">59</a><a href="#w-60" class="has">60</a><a href="#w-61">61</a><a href="#w-62" class="has">62</a><a href="#w-63">63</a><a href="#w-64">64</a><a href="#w-65" class="has">65</a><a href="#w-66" class="has">66</a><a href="#w-67" class="has">67</a><a href="#w-68">68</a><a href="#w-69">69</a><a href="#w-70" class="has">70</a><a href="#w-71">71</a><a href="#w-72" class="has">72</a></nav>
+
+<section class="nk-w" id="w-1">
+<h2><span class="nk-n">01</span>Padmanabhanagara<span class="nk-c">4 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads and drains at Gummaiah Layout and Surrounding areas in Ward No-182 Padmanabhanagara.<span class="x">&times;4</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.75</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-2">
+<h2><span class="nk-n">02</span>Kadirenahalli<span class="nk-c">4 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on ORR  from Ch. 3.00 to Ch.6.30 km (From Sarakki Junction to 7th Main, Guruaraja Layout) and improvements to other main roads in Padmanabhanagara Assembly C<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹21.00</td></tr>
+<tr><td>Improvements, providing Weep holes to retaining walls and concrete to main carriage way and other repair works to Kadirenahalli Under Pass in Padmanabhanagara Assembly Constituency.</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹21.00</td></tr>
+<tr><td>PACKAGE YDR-04 Outer Ring Road</td><td class="ag">West Corp</td><td class="st">Work in Progress</td><td class="amt">₹8.90</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-3">
+<h2><span class="nk-n">03</span>Kumaraswamy Layout<span class="nk-c">5 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on Subramanyapura road   from Ch. 0.00 to Ch.1.50km (From Banashankari Temple to Kadrenahalli Circle via ORR)  and improvements to other main roads in Padman</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹21.00</td></tr>
+<tr><td>Improvements to roads and drains at 5th and 6th Cross of Teachers Colony 2nd Stage Opp to Indira Canteen, Banashankari 2nd Stage in Ward No-180 Banashankari Temple Ward.<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.75</td></tr>
+<tr><td>Improvements to roads and drains at 7th Cross and Temple Road of Teachers Colony 2nd Stage Opp to Indira Canteen and Construction of Culverts at Teachers Colony 1st Stage, Banashankari 2nd Stage in Ward No-180 Banashankari Temple Ward.</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.75</td></tr>
+<tr><td>Improvements to roads and drains at 7th Cross and Temple Road of Teachers Colony 2nd Stage Opp to Indira Canteen and Construction of Culverts at Teachers Colony 1st Stage, Banashankari 2nd Stage in Ward No-180 Banashankari Temple Ward.</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.75</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-4">
+<h2><span class="nk-n">04</span>Banashankari Temple Ward<span class="nk-c">4 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads and drains at Umarbagh Layout, Iliyaznagar, Pragathipura, Vivekananda Colony, Hari Colony, Sarabandepalya, Gangadharanagar and surrounding areas (balance portions) in Ward No-180 Banashankari Temple Ward.<span class="x">&times;4</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.75</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-5">
+<h2><span class="nk-n">05</span>Kane Muneshwara Ward<span class="nk-c">3 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to Drains and Asphalting of roads at ISRO Layout 1st  Main, 2nd Main, 2nd A Main, 8th Cross and Surrounding Area in Ward No-181 Kumaraswamy Layout.</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.75</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on ORR  from Ch. 3.00 to Ch.6.30 km (From Sarakki Junction to 7th Main, Guruaraja Layout) and improvements to other main roads in Padmanabhanagara Assembly C</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹21.00</td></tr>
+<tr><td>Improvements to Drains and Asphalting of roads at Kumaraswamy Layout 13th Main, 68th Cross, 69th Cross, 14th Main and Surrounding Area in Ward No-181 Kumaraswamy Layout.</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.75</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-6">
+<h2><span class="nk-n">06</span>Gowdanapalya<span class="nk-c">1 work</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on ORR  from Ch. 3.00 to Ch.6.30 km (From Sarakki Junction to 7th Main, Guruaraja Layout) and improvements to other main roads in Padmanabhanagara Assembly C</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹21.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-7">
+<h2><span class="nk-n">07</span>Byrasandra<span class="nk-c">10 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Jayanagara 22nd cross road from 3rd block junction to Cool joint signal</td><td class="ag">BSMILE</td><td class="st">Work in Progress</td><td class="amt">₹105</td></tr>
+<tr><td>PACKAGE YDR-05 27th Cross Road</td><td class="ag">West Corp</td><td class="st">Completed</td><td class="amt">₹10.10</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on 27th Cross Road   from Ch. 0.00 to Ch.0.39 km (From RV Road to 9th Main Road ).</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.60</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on 9th Main Road   from Ch.1.72 to Ch.2.36 km (From 27th cross  to South End Circle)</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.60</td></tr>
+<tr><td>COMPREHENSIVE DEVELOPMENT OF WHITE TOPPING OF DIAGONAL ROAD, 9TH MAIN TO 4TH MAIN, JAYNAGAR</td><td class="ag">BSMILE</td><td class="st">Work in Progress</td><td class="amt">₹120</td></tr>
+<tr><td>Improvements to roads and drains in Ward No 182 Byrasandra &amp; Ward No 183 Gurappanaplaya Shakambari Nagara sub division Jayanagara Constituency. 1st Cross From 8th Main to Cross road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads and drains in Jayanagara Division in Jayanagara Constituency. 9th A main From 22nd Cross to 27th Cross Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads and drains in Jayanagara Division in Jayanagara Constituency. 10th Main From 22nd Cross to 27th Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads and drains in Jayanagara Division in Jayanagara Constituency. 10th A Main From 22nd Cross to 27th Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads and drains in Jayanagara Division in Jayanagara Constituency. 10th B Main From 22nd Cross to 27th Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-8">
+<h2><span class="nk-n">08</span>Tilak Nagara<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-9">
+<h2><span class="nk-n">09</span>N.A.L Layout<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-10">
+<h2><span class="nk-n">10</span>Abdul Kalam Nagar<span class="nk-c">4 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on 8th and 28th Main Road from Ch. 0.00 to Ch.2.50 km (From ORR to 30th cross road )</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹17.76</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on 36th Cross Road from Ch. 0.00 to Ch.1.90 km (From R.V. Road to Bannerghatta Road )</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹17.76</td></tr>
+<tr><td>Improvements to roads and drains in Ward No 182 Byrasandra &amp; Ward No 183 Gurappanaplaya Shakambari Nagara sub division Jayanagara Constituency. 5th Cross from 4th Main to 3rd Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads and drains in Ward No 182 Byrasandra &amp; Ward No 183 Gurappanaplaya Shakambari Nagara sub division Jayanagara Constituency. 4th Main Banaragatta road to 5th Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-11">
+<h2><span class="nk-n">11</span>Jayanagar East<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-12">
+<h2><span class="nk-n">12</span>Pattabhirama Nagara<span class="nk-c">12 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-south end b cross road from 26th main road to 8th main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-south end c cross road from 26th main road to 8th main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-south end d cross road from 26th main road to 8th main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) - south end a cross 28th main to ragi gudda arch road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads and drains in Shakambari Nagara ward 186 in Shakambari Nagara sub division Jayanagara Constituency. 38th Cross From 3rd Main to 1st Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Work Order No.EE/JN/TEND/W.O/PR/03/2026-27, Dated:06/05/2026, Job Code No.182-26-000014, Estimate Cost Rs.1,325.00 Lakhs, Head of Account:340207 CMIDP, Indent No.BSCC/2025-26/RD/WORK_Indent 3, Item.No.01 41st cross from 3rd main to 2nd main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Work Order No.EE/JN/TEND/W.O/PR/03/2026-27, Dated:06/05/2026, Job Code No.182-26-000014, Estimate Cost Rs.1,325.00 Lakhs, Head of Account:340207 CMIDP, Indent No.BSCC/2025-26/RD/WORK_Indent 3, Item.No.01 43rd cross from 3rd main to 2st A main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Work Order No.EE/JN/TEND/W.O/PR/03/2026-27, Dated:06/05/2026, Job Code No.182-26-000014, Estimate Cost Rs.1,325.00 Lakhs, Head of Account:340207 CMIDP, Indent No.BSCC/2025-26/RD/WORK_Indent 3, Item.No.01 44th cross from 3rd main to 1st main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Work Order No.EE/JN/TEND/W.O/PR/03/2026-27, Dated:06/05/2026, Job Code No.182-26-000014, Estimate Cost Rs.1,325.00 Lakhs, Head of Account:340207 CMIDP, Indent No.BSCC/2025-26/RD/WORK_Indent 3, Item.No.01 39th Cross From 3rd main to 1st Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Work Order No.EE/JN/TEND/W.O/PR/03/2026-27, Dated:06/05/2026, Job Code No.182-26-000014, Estimate Cost Rs.1,325.00 Lakhs, Head of Account:340207 CMIDP, Indent No.BSCC/2025-26/RD/WORK_Indent 3, Item.No.01 45th Cross From 3rd Main to 2nd Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Work Order No.EE/JN/TEND/W.O/PR/03/2026-27, Dated:06/05/2026, Job Code No.182-26-000014, Estimate Cost Rs.1,325.00 Lakhs, Head of Account:340207 CMIDP, Indent No.BSCC/2025-26/RD/WORK_Indent 3, Item.No.01 42nd cross from 3rd Main to 2nd Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial, sub arterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 5 works in GO BSCC sl no</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.60</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-13">
+<h2><span class="nk-n">13</span>Marenahalli South<span class="nk-c">11 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -21st main road (police station road ) from 7th cross to 8th cross</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -8th cross road from 21st main to 23rd main road in jp nagar</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -7th cross road from 23rd main road to 21st main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6)-2nd cross from 24th main to 23rd main</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on Sarakki Main Road (9th cross road) from Ch. 0.00 to Ch.2.920 km (From Kanakapura road  to Bannerghatta Main Road )</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹17.76</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -3rd cross from 19 a main road to 18th main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) 7th main road from 4th cross to 1st cross</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -2nd cross road from cc road to 8th main</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -1st b  cross from dead end to 7th main</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -1st a cross from dead end to 7th main</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial, sub arterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 5 works in GO BSCC sl no</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.60</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-14">
+<h2><span class="nk-n">14</span>J.P Nagar<span class="nk-c">15 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6) -1st main road marenahalli road to outer ring road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-2nd main road from marenahalli roadto outer ring road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-1st b cross road from 9th main road to 7th main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-4th cross road from 9th main road to 9th a main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-3rd cross road from 9th main road to 9th a main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-2nd cross road from 9th main road to 9th a main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on 10th Main Road   from Ch.0.00 to Ch.0.700 km (From Marenahalli road  to 36th cross )</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹10.64</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on 8th and 28th Main Road from Ch. 0.00 to Ch.2.50 km (From ORR to 30th cross road )</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹17.76</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -1st cross road from concrete road to 8th main  in jp nagara</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on 3rd Main Road from Ch. 0.00 to Ch.450m (From Dalmia circle  to Kalyani Vista showroom )</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹17.76</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures on 10th Main Road   from Ch.0.00 to Ch.0.700 km (From Marenahalli road  to 36th cross )<span class="x">&times;5</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹10.64</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-15">
+<h2><span class="nk-n">15</span>Shakambarinagara<span class="nk-c">26 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-31st main road from 17th cross road to siddalingeshwara theater</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-32nd main road from 17th cross road to siddalineshwara theater</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works and Other Developmental works at JP Nagar Sub Division, Jayanagar Division G.O. Order No UDD 474 MNY 2025 E Bengaluru Dated 03.11.2025 GO Annexure-5 Sl. No. 4, 5, 6)-30th b main road from 17th cross roaf to siddalingeshwara theater road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)-33rd main Vysya Bank colony from 3rd cross to 5th cross</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>mprovements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 34th main road 2nd cross to Dead end</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>mprovements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 3rd Cross road  34th main road to 33rd Main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 2nd Cross ayodhyarama Road to 34th Main</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3) - 4th cross road from Ayodya rama road to 32nd main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 32nd main from 4th cross to dead end</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 5th&#x27;A&#x27;cross from 34th main to 32nd main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 34th main from 8th cross to 5th cross</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 32nd C Main road 5th Cross to Dead End</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 32 B Main Road to Dead end</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 32nd A Main Road From 5th Cross Road to Dead end</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 32nd Main Road from 8th Cross road to Dead End</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 33rd Main from 9th Cross road to 7th Cross road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 5th Cross from 28th Main Road to 33nd Main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Work Order No.EE/JN/TEND/W.O/PR/03/2026-27, Dated:06/05/2026, Job Code No.182-26-000014, Estimate Cost Rs.1,325.00 Lakhs, Head of Account:340207 CMIDP, Indent No.BSCC/2025-26/RD/WORK_Indent 3, Item.No.01 33rd Main from 3rd Cross to 5th Cross</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6)-17th cross road from 26th main road to kothnur main road in JP nagara</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -30th a main road from 17th cross to 5th cross road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -23rd main road (Rangashankara Road) from 8th cross to 7th cross</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads and drains in Jayanagara Division in Jayanagara Constituency. 33rd Main From 34th Main to 5th Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads and drains in Jayanagara Division in Jayanagara Constituency. 3rd Cross From 34th Main to 33rd Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads and drains in Jayanagara Division in Jayanagara Constituency. 34th main From 2nd Cross road Dead end</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads and drains in Jayanagara Division in Jayanagara Constituency. 2nd Cross From sarakki Main road to 34th main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads and drains in Jayanagara Division in Jayanagara Constituency. 4th Cross From Sarakki Main road to 32nd Main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-16">
+<h2><span class="nk-n">16</span>Sarakki<span class="nk-c">5 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 6th cross from 32nd cross to Ayodyarama road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 7th cross from 34th main to 32nd main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at Shakambarinagar Sub Division, Jayanagar Division (G.O.Order No.UDD 474 MNY 2025 (E), Bengaluru, Dated:03/11/2025), GO[Annexure-5] Sl.No.1,2,3)- 8th cross from 31st main to Ayodyarama road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.25</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -26th main road from outer ring road to 17th cross</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) -17th cros road from 38th main road to 30th main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.75</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-17">
+<h2><span class="nk-n">17</span>N.S Palya<span class="nk-c">10 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>7th cross EWS colony from 16th main to 29th main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>8th cross EWS colony from 16th main to 25th main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>9th cross EWS colony from 16th main to 25th main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>10th cross EWS colony from 16th main to 25th main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>25th main from 7th cross to 15cross EWS Colony</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>11th Cross from 21st Main to Dead End</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>12th Cross from 16th Main to 25th Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>13th Cross from 16th Main to 25th Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>14th Cross from 16th Main to 25th Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>16th Cross from 16th Main to 29th Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-18">
+<h2><span class="nk-n">18</span>Viswamanava Kuvempu Ward<span class="nk-c">5 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Outer Ring road from 16th main to 36th main road ( Improvements to Drain &amp; Footpath)</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>16th Main road from ORR to 7th cross BTM 2nd Stage (Improvents to Drain &amp; Footpath)</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>24th Main Road from 5th Cross to 6th Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>25th Main from 4th cross to 6th cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>6th Cross from16th Main to Dead End</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-19">
+<h2><span class="nk-n">19</span>New Tavarekere<span class="nk-c">3 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads, drains and Asphalting works at JP Nagar Sub Division, Jayanagar Division (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) GO[Annexure-5] Sl. No. 4, 5, 6) - 1st cross road from 9th a main road to 9th main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.75</td></tr>
+<tr><td>1st cross from chocolate factory road to taverakere main road cashier layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd cross from chocolate factory road to 3rd cross road cashier layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-20">
+<h2><span class="nk-n">20</span>Madiwala<span class="nk-c">22 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>VP Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>34th Main Dollers Scheme</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>4th Main Road from VP Road to 33rd Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Maruthi nagar 2nd main</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Road 1 from House No-11/1 to 59</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road no-2 House no-110 to 222/1</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road Number-03 House no-215 to 115</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road number-04 House number-93/1 to 216</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road 8 House no-4/1 to 217/1</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-5 from Shaneshwara temple to House no-15</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-6 House no-126 to 11/1</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-09 house no-80/1 to 178</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-10 House no-42 to 246/1</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-11 house no-136 to dead end</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-12 House no-136 to 250</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-13 House no-176 to 173</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-14 house no-72 to 74/3</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-15 house no-House no-195 to Castle Gents PG</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-16 house no-14/2 to dead end</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-18 House no 21 to 95   (Cobble stone Road)</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-07 house no-42 to 95</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Road-17 House no-173 to 251</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-21">
+<h2><span class="nk-n">21</span>Chikka Adugodi<span class="nk-c">15 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Maruti Nagar Main Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>2nd main road from Tavarekere main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Grameen home foods-SG palya main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd main road Venkateshwara lyt</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>8th cross Venkateshwara lyt</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Jogi Colony Main Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st Cross Krishnamurthy Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>2nd cross Krishnamurthy Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st Cross Kaveri Layout<span class="x">&times;3</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>2nd Cross Kaveri Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st Main Kaveri Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Cross Roads Kaveri Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st main Bhovi colony</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-22">
+<h2><span class="nk-n">22</span>S.G Palya<span class="nk-c">17 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Chirst school/SG palya main road (venkateshwara lyt)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>1st cross venkateshwara lyt</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>3rd cross Venkateshwara Lyt</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>4th cross Venkateshwara lyt</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>5th cross Venkateshwara lyt</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>6th cross Bhavani Nagara</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>5Th cross Bhavani nagara</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>4Th cross Bhavani nagara</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Tank bund road SG palya</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>3rd Cross Krishnamurthy Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>5th Cross Krishnamurthy Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>12th Cross Bharati Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>2nd Main SG Palya</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>5th main road Bharati lyt</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>3rd cross road-venkateshwara lyt</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd main road Bhovi colony</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Anjaneya temple street</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-23">
+<h2><span class="nk-n">23</span>Lakkasandra<span class="nk-c">29 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Resurfacing to selected Arterial, Subarterial and other Major roads in Kempegowdanagara &amp; Hombegowdanagara sub division pertaining to Chickpet Assembly Constituency(Package-04) for the year 2025-26(Comprising of 5 works of Govt. Annexure-1, Sl.No.139, 143, 145, 146 &amp; 147)</td><td class="ag">Central Corp</td><td class="st">Work in Progress</td><td class="amt">₹11.00</td></tr>
+<tr><td>1st Cross Pukraj Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>3rd Main Pukraj Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>2nd Main Pukraj Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st Main Pukraj Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>4th Cross Pukraj Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>6th Cross Pukraj Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>3rd Main Gopalappa Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>5th Main Gopalappa Layout</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>8th Main<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>18th Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>17th B Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>17th A Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>4th Main from 17th B Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>20th Cross 2nd Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>9th Cross SR Nagar</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Cross road from 2nd main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>2nd Cross road Package-05</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>3rd cross road - Package-05</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>4th A Cross Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>4th Cross Road - Package-05</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>cross road from 2nd main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>2nd main road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Cross road from 2nd main road to dead end</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>16th cross Lakkasandra</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>1st Main -Lakkasandra</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>20th cross (1st cross)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>6th Main-Lakkasandra</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-24">
+<h2><span class="nk-n">24</span>A Adugodi<span class="nk-c">33 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>LR Nagara main road from hosur road to NGV (N)</td><td class="ag">BSMILE</td><td class="st">Completed</td><td class="amt">₹105</td></tr>
+<tr><td>Cross Road-1 near Masjid</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd Cross -KHB</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>17th H Main-KHB</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>17th A Main -KHB</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>4th Cross Road-KHB</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>17th B Main-KHB</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd Cross -KHB( MLA office Rd)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>3rd Cross - KHB</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Diagonal cross -2nd cross ( Triangle Park)KHB</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>17th C Main Road-KHB</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Basavanna temple street-8th blk</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd main 8th blk kml</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd G main-8th blk KML</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd main road-8th blk kml</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd cross -KML village-8th blk</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Adugodi main road-20th main opp Police stn</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Pothalappa Garden Main Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>Pothalappa Garden Cross Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st Main Pothalappa Garden</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>2nd Main Pothalappa Garder(4th A Cross)</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>2nd B cross-Adugodi</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>1st C main road-8th blk</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>1st Cross-8th blk</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Anjeneya temple street -Adugodi</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd cross from hosur main road to Anjeneya temple street</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>1st B Cross Road Koramangala 8th block</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st E main road Koramangala 8th block</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st D main road Koramangala 8th block.</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st C Cross road Koramangala 8th block.</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st F main road Koramangala 8th block.</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st A Cross road Koramangala 8th block.</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st D cross road Koramangala 8th block</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-25">
+<h2><span class="nk-n">25</span>National Games Village<span class="nk-c">1 work</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>BTM Layout 80 Feet Road (Koramangala)</td><td class="ag">BSMILE</td><td class="st">Work in Progress</td><td class="amt">₹114</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-26">
+<h2><span class="nk-n">26</span>Ejipura<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-27">
+<h2><span class="nk-n">27</span>Sri Lakshmi Devi Ward<span class="nk-c">14 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Lakshmi devi temple street-8th blk</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>5th cross from Adugodi main road towards NGV</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd main-8th BLK</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>3rd main-8th blk near Govt scholl</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>3rd main -8Th blk kml</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>17th A Main Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>17th D Main Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>6th E Cross Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>6th F Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>6th G Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>17th A1 Main Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>17th A2 Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>17th A3 Main</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st A Main road from 5th main road  to ring road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-28">
+<h2><span class="nk-n">28</span>Kormangala East<span class="nk-c">15 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>1st A cross road -4th Blk BSNL</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>7th main road (srinivagilu 5th main  upto buffer defence road)<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>ST Bed-2nd Main Road From  8th cross to 13th Cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.50</td></tr>
+<tr><td>ST Bed-9th cross Road  from 2nd Main to Dead End</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.50</td></tr>
+<tr><td>ST Bed-11th cross Road from  2nd Main to Dead End</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.50</td></tr>
+<tr><td>ST Bed-13th cross Road from  2nd Main to Dead End</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.50</td></tr>
+<tr><td>Aishwarya Apartment Road from 5th Main  to Dead End</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.50</td></tr>
+<tr><td>2nd Main Road from 8th cross to 13th cross</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>&quot;ST Bed-8th cross Road from  2nd Main to Dead End&quot;</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>&quot;ST Bed-9th cross Road  from 2nd Main to Dead End&quot;</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>&quot;ST Bed-11th cross Road from  2nd Main to Dead End&quot;</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>&quot;ST Bed-12th cross Road from  2nd Main to Dead End&quot;</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>&quot;ST Bed-13th cross Road from  2nd Main to Dead End&quot;</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>1st A Main Road from 5th Main to Outer Ring Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.50</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-29">
+<h2><span class="nk-n">29</span>Kormangala West<span class="nk-c">14 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>COMPREHENSIVE DEVELOPMENT OF WHITE TOPPING OF SARJAPURA ROAD (FROM: ST.JOHNS HOSPITAL WATER TANK JUNCTION TO JAKKASANDRA CIRCLE),BTM LAYOUT CONSTITUENCY</td><td class="ag">BSMILE</td><td class="st">Work in Progress</td><td class="amt">₹120</td></tr>
+<tr><td>4th B Cross</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Jyothi Nivas College Road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>4th c Cross ( 1st Main)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Hosur Service Road-( Tonniqe Rd)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>5th Cross 2nd Block</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+<tr><td>3rd Cross 2nd Block</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+<tr><td>1st Cross -near Beauty Spot</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>1st Cross<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>3rd cross from dead end-KML</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>1st C main road-Adugodi</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>2nd cross -Ambedkar bhavana Adugodi</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+<tr><td>Adugodi main road, A Adugodi.</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.50</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-30">
+<h2><span class="nk-n">30</span>Jakkasandra<span class="nk-c">25 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Road Connecting from 13th Main road From 14th Main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>13th cross from 6th main road to venkatapura main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>11th Main road From 4th Cross road to Kite Institute road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>6th Main road From ORR Service road to 12th Cross road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>Venkatapura Main Road from 13th cross to ORR service  Road<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>burial ground from 11th main to 14th main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>13th cross from 18th c cross to 5th cross</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.50</td></tr>
+<tr><td>11th Main road Venkatapura From 4th Cross road to Kite Institute road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>1st A Cross Road from Main Road to End</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>12th Main road From End to 7th Cross road<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>13th Main road From ORR Service road to 14th Main road<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>4th Cross road From 14th Main road to 13th Cross road<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>5th Cross road From 13th Cross road to 12th Main road<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>6th Cross road From 12th Main road to 13th Cross road<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>7th Cross road From 13th Main road to 6th Main road<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>4th A Cross road From 11th main road to end</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹19.50</td></tr>
+<tr><td>1st Avenue Road from 1st Main Road to 5th Main Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.50</td></tr>
+<tr><td>6th Main Road from ORR Service Road to 12th cross Road</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.50</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-31">
+<h2><span class="nk-n">31</span>Kasavanahalli<span class="nk-c">3 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 2 works in GO BSCC sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹12.30</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 2 works in GO BSCC sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.70</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 2 works in GO BSCC sl no</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹12.30</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-32">
+<h2><span class="nk-n">32</span>Kudlu<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-33">
+<h2><span class="nk-n">33</span>Naganathapura<span class="nk-c">1 work</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 4 works in GO BSCC sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹10.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-34">
+<h2><span class="nk-n">34</span>Chikkathoguru<span class="nk-c">2 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 4 works in GO BSCC sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹10.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)  Ward-211 Begur</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-35">
+<h2><span class="nk-n">35</span>Vishwapriya Nagara<span class="nk-c">8 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>begur tank bund road, asphalting drain work, footpath</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹29.77</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)  Ward-211 Begur<span class="x">&times;7</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-36">
+<h2><span class="nk-n">36</span>Beguru<span class="nk-c">3 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>devarachikkana halli main road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹29.77</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)  Ward-211 Begur<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-37">
+<h2><span class="nk-n">37</span>Yelenahalli<span class="nk-c">7 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>bannerghatta main road, Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial, subarterial and other important roads under Capital Support for Special Infra Projects</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹29.77</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) Ward-210 Kalena agrahara<span class="x">&times;5</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>mla layout main  road</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹29.77</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-38">
+<h2><span class="nk-n">38</span>Doddakammanahalli<span class="nk-c">1 work</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) Ward-210 Kalena agrahara</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-39">
+<h2><span class="nk-n">39</span>Gottigere<span class="nk-c">6 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial, subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 5 works in GO BSCC Sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹23.38</td></tr>
+<tr><td>Resurfacing bad reaches of roads in Pillaganahalli, Weavers Colony, Gundappa Layout and South Avenue in ward No.209 Gottigere</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)  Gottigere Ward-209<span class="x">&times;4</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-40">
+<h2><span class="nk-n">40</span>Anjanapura<span class="nk-c">20 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial, subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 5 works in GO BSCC Sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹23.38</td></tr>
+<tr><td>Resurfacing bad reaches of roads in Supraja Nagara, Old Bank Colony, New Bank Colony, Soudhamani Layout, Beereshwara Nagara, Shivashkthi Nagara, Narayan Nagara 2nd Block and Doddakallasandra in ward No.206 Konanakunte<span class="x">&times;3</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Resurfacing bad reaches of roads in KCA Layout, Ashraya Colony, Kembathalli, Srinidhi Layout, Bhaskear Nagara, Gollahalli and Anjanapura in ward No.208 Anjanapura<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected Arterial, Sub-Arterial and other Important Roads in Hemmigepura Division, Bengaluru South City Corporation under GOK Capital Support for Special</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)  Konankunte Ward-206<span class="x">&times;4</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) Anjanapura Ward-208<span class="x">&times;7</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Design, Engineering, Construction and Commissioning of Sewage Treatment Plants and Intermediate Sewage Pumping Station with Operation &amp; Maintenance thereof for Seven Years [Works-A] and Procurement and Construction of Main sewers including Manholes in Dasarahalli and R R Nagar Zones (V Valley Catchm<span class="x">&times;2</span></td><td class="ag">BWSSB</td><td class="st">Completed</td><td class="amt"></td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-41">
+<h2><span class="nk-n">41</span>Kothanur<span class="nk-c">21 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial, subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 5 works in GO BSCC Sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹23.38</td></tr>
+<tr><td>Resurfacing bad reaches of roads in Pillaganahalli, Weavers Colony, Gundappa Layout and South Avenue in ward No.209 Gottigere</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Resurfacing bad reaches of roads in Pillaganahalli, Weavers Colony, Gundappa Layout and South Avenue in ward No.209 Gottigere<span class="x">&times;3</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Resurfacing bad reaches of roads in KCA Layout, Ashraya Colony, Kembathalli, Srinidhi Layout, Bhaskear Nagara, Gollahalli and Anjanapura in ward No.208 Anjanapura<span class="x">&times;8</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) RBI Layout</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)  Gottigere Ward-209<span class="x">&times;6</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) Anjanapura Ward-208</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-42">
+<h2><span class="nk-n">42</span>RBI Layout<span class="nk-c">11 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) RBI Layout<span class="x">&times;10</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) Anjanapura Ward-208</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-43">
+<h2><span class="nk-n">43</span>Bheereshwara Nagar<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-44">
+<h2><span class="nk-n">44</span>Harinagar<span class="nk-c">23 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Resurfacing bad reaches of roads in KCA Layout, Ashraya Colony, Kembathalli, Srinidhi Layout, Bhaskear Nagara, Gollahalli and Anjanapura in ward No.208 Anjanapura<span class="x">&times;10</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) Anjanapura Ward-208<span class="x">&times;13</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-45">
+<h2><span class="nk-n">45</span>Konanakunte<span class="nk-c">20 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial, subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 5 works in GO BSCC Sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹23.38</td></tr>
+<tr><td>Resurfacing bad reaches of roads in Supraja Nagara, Old Bank Colony, New Bank Colony, Soudhamani Layout, Beereshwara Nagara, Shivashkthi Nagara, Narayan Nagara 2nd Block and Doddakallasandra in ward No.206 Konanakunte<span class="x">&times;10</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)  Konankunte Ward-206<span class="x">&times;9</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-46">
+<h2><span class="nk-n">46</span>Yelachenahalli<span class="nk-c">2 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (Yelachenahalli Primary health center road))</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (Yelachenahalli cross road)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-47">
+<h2><span class="nk-n">47</span>Chandranagara<span class="nk-c">6 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (1st cross Rajyothsavanagar)<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (2nd cross Rajyothsavanagar)<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (3rd cross Rajyothsavanagar)</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (Cross road Rajyothsavanagar)</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-48">
+<h2><span class="nk-n">48</span>Vasanthapura<span class="nk-c">11 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial, subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 4 works in GO BSCC Sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.67</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (Prashanthinagar main road)<span class="x">&times;3</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (2nd cross Prashanthinagar))<span class="x">&times;3</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (1st cross Prashanthinagar)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (cross road Prashanthinagar)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (Cross road Prashanthinagar))</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Design, Engineering, Construction and Commissioning of Sewage Treatment Plants and Intermediate Sewage Pumping Station with Operation &amp; Maintenance thereof for Seven Years [Works-A] and Procurement and Construction of Main sewers including Manholes in Dasarahalli and R R Nagar Zones (V Valley Catchm</td><td class="ag">BWSSB</td><td class="st">Completed</td><td class="amt"></td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-49">
+<h2><span class="nk-n">49</span>Uttarahalli<span class="nk-c">13 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (Kalyaninagar main road))<span class="x">&times;6</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (2nd cross Kalyaninagar)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (4th cross Kalyaninagar)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (Vittalanagar))<span class="x">&times;4</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (Vittalanagar)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-50">
+<h2><span class="nk-n">50</span>Sarvabhouma Nagar<span class="nk-c">17 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (7th cross Ramanjaneya layout)<span class="x">&times;3</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (SBM Cross road)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (2nd cross Ramanjaneya layout))</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (3rd cross Sai nagar))<span class="x">&times;9</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (2nd cross Pandu ranga layout))</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (1st cross Panduranga layout))</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains at New Hanumagirinagar and Chikkalasandra Main Road Surrounding areas in Ward No-182 Padmanabhanagara.</td><td class="ag">South Corp</td><td class="st">Work in Progress</td><td class="amt">₹19.75</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-51">
+<h2><span class="nk-n">51</span>Subramanyapura<span class="nk-c">32 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial, subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 4 works in GO BSCC Sl no<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.67</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44<span class="x">&times;3</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (47th cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (46th cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (37th main PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (45th cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (44th cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (43rd cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (33rd cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (34th cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (35th cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44  (36th cross PP Layout</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (37th cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (38th cross PP Layout)</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (27th main PP Layout</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (Sarvagna circle road))</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (AGS Park road))</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (2nd main AGS Layout)<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Improvements to roads and drains in Bengaluru South Assembly Constituency GO order No UDD 474 MNY 2025 E, Bengaluru, Date 03.11.2025, GO Annexure-5 Sl No 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 (SBM road))</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) Anjanapura Ward-208</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Design, Engineering, Construction and Commissioning of Sewage Treatment Plants and Intermediate Sewage Pumping Station with Operation &amp; Maintenance thereof for Seven Years [Works-A] and Procurement and Construction of Main sewers including Manholes in Dasarahalli and R R Nagar Zones (V Valley Catchm<span class="x">&times;7</span></td><td class="ag">BWSSB</td><td class="st">Completed</td><td class="amt"></td></tr>
+<tr><td>Work of providing water supply facilities to newly added/missing bit areas of 110 villages coming under BBMP jurisdiction under phase-Il water supply project of BWSSB – RR Nagar &amp; Dasarahalli Zone</td><td class="ag">BWSSB</td><td class="st">Completed</td><td class="amt"></td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-52">
+<h2><span class="nk-n">52</span>Talagattapura<span class="nk-c">30 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Holiday Village road Comprehensive development of roads by providing white topping under 2023-24 GOK Grants Package 6</td><td class="ag">BSMILE</td><td class="st">Work in Progress</td><td class="amt">₹141</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected Arterial, Sub-Arterial and other Important Roads in Hemmigepura Division, Bengaluru South City Corporation under GOK Capital Support for Special<span class="x">&times;4</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.00</td></tr>
+<tr><td>Judicial layout</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.00</td></tr>
+<tr><td>Work of Design, Engineering, construction and commissioning of waste water treatment plants along with operation &amp; maintenance thereof for ten years [work A] and procurement and construction of Rising Main, Main sewers and laterals including Machine holes and lift sewage pumping stations [work – B]<span class="x">&times;20</span></td><td class="ag">BWSSB</td><td class="st">In Progress</td><td class="amt"></td></tr>
+<tr><td>Design, Engineering, Construction and Commissioning of Sewage Treatment Plants and Intermediate Sewage Pumping Station with Operation &amp; Maintenance thereof for Seven Years [Works-A] and Procurement and Construction of Main sewers including Manholes in Dasarahalli and R R Nagar Zones (V Valley Catchm<span class="x">&times;3</span></td><td class="ag">BWSSB</td><td class="st">Completed</td><td class="amt"></td></tr>
+<tr><td>Work of providing water supply facilities to newly added/missing bit areas of 110 villages coming under BBMP jurisdiction under phase-Il water supply project of BWSSB – RR Nagar &amp; Dasarahalli Zone</td><td class="ag">BWSSB</td><td class="st">Completed</td><td class="amt"></td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-53">
+<h2><span class="nk-n">53</span>Jaraganahalli<span class="nk-c">2 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Comprehensive Development of roads, drains and other allied works in ward No. 213, 214, 216, 215, 217, 218, 219, 220 of Bommanahalli Sub Division and Arakere Sub Division.  (G.O. Order No. UDD MNY 2025 (E), Bengaluru, Dated : 03.11.2025) GO [Annexure-5] Sl. No. 47,48,49,50.<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-54">
+<h2><span class="nk-n">54</span>Kengal Hanumanthaiah South<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-55">
+<h2><span class="nk-n">55</span>Puttenahalli<span class="nk-c">1 work</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Comprehensive Development of roads, drains and other allied works in ward No. 213, 214, 216, 215, 217, 218, 219, 220 of Bommanahalli Sub Division and Arakere Sub Division.  (G.O. Order No. UDD MNY 2025 (E), Bengaluru, Dated : 03.11.2025) GO [Annexure-5] Sl. No. 47,48,49,50.</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-56">
+<h2><span class="nk-n">56</span>Doresanipalya<span class="nk-c">4 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber,shoulder formation, side drain improvement and road safety measures to selected arterial , sub arterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 4 works in GO BSCC sl no<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹11.66</td></tr>
+<tr><td>Comprehensive Development of roads, drains and other allied works in ward No. 213, 214, 216, 215, 217, 218, 219, 220 of Bommanahalli Sub Division and Arakere Sub Division.  (G.O. Order No. UDD MNY 2025 (E), Bengaluru, Dated : 03.11.2025) GO [Annexure-5] Sl. No. 47,48,49,50.<span class="x">&times;2</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-57">
+<h2><span class="nk-n">57</span>Hulimavu<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-58">
+<h2><span class="nk-n">58</span>Arakere<span class="nk-c">7 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber,shoulder formation, side drain improvement and road safety measures to selected arterial , sub arterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 7 works in GO BSCC sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.81</td></tr>
+<tr><td>Comprehensive Development of roads, drains and other allied works in ward No. 213, 214, 216, 215, 217, 218, 219, 220 of Bommanahalli Sub Division and Arakere Sub Division.  (G.O. Order No. UDD MNY 2025 (E), Bengaluru, Dated : 03.11.2025) GO [Annexure-5] Sl. No. 47,48,49,50.<span class="x">&times;6</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-59">
+<h2><span class="nk-n">59</span>Vijaya Bank Layout<span class="nk-c">8 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44) Ward-210 Kalena agrahara</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+<tr><td>Comprehensive Development of roads, drains and other allied works in ward No. 213, 214, 216, 215, 217, 218, 219, 220 of Bommanahalli Sub Division and Arakere Sub Division.  (G.O. Order No. UDD MNY 2025 (E), Bengaluru, Dated : 03.11.2025) GO [Annexure-5] Sl. No. 47,48,49,50.<span class="x">&times;7</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-60">
+<h2><span class="nk-n">60</span>Bilekahalli<span class="nk-c">4 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>BTM Layout 29th main Road</td><td class="ag">BSMILE</td><td class="st">Completed</td><td class="amt">₹114</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber,shoulder formation, side drain improvement and road safety measures to selected arterial , sub arterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 7 works in GO BSCC sl no<span class="x">&times;3</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹13.81</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-61">
+<h2><span class="nk-n">61</span>Kodi Chikkanahalli<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-62">
+<h2><span class="nk-n">62</span>Devarachikkanahalli<span class="nk-c">4 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Comprehensive Development of roads, drains and other allied works in ward No. 213, 214, 216, 215, 217, 218, 219, 220 of Bommanahalli Sub Division and Arakere Sub Division.  (G.O. Order No. UDD MNY 2025 (E), Bengaluru, Dated : 03.11.2025) GO [Annexure-5] Sl. No. 47,48,49,50.<span class="x">&times;4</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-63">
+<h2><span class="nk-n">63</span>Bommanahalli<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-64">
+<h2><span class="nk-n">64</span>Hongasandra<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-65">
+<h2><span class="nk-n">65</span>Garvebavi Palya<span class="nk-c">1 work</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Name of Work:-Improvements to roads and drains in Bengaluru South Assembly Constituency (GO order No: UDD 474 MNY 2025 (E), Bengaluru, Date: 03.11.2025, GO [Annexure-5] Sl No: 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)  Ward-211 Begur</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹25.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-66">
+<h2><span class="nk-n">66</span>Singasandra<span class="nk-c">16 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 4 works in GO BSCC sl no<span class="x">&times;16</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹10.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-67">
+<h2><span class="nk-n">67</span>Bandepalya<span class="nk-c">1 work</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Comprehensive Development of roads, dains other allied works in ward No.221 and 222, 223 and 224 of HSR Sub Division. (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) No. 45, 46).</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹10.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-68">
+<h2><span class="nk-n">68</span>Mangammana Palya<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-69">
+<h2><span class="nk-n">69</span>Hosapalya<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-70">
+<h2><span class="nk-n">70</span>Iblur<span class="nk-c">10 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 3 works in GO BSCC sl no</td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹10.74</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 3 works in GO BSCC sl no<span class="x">&times;4</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.79</td></tr>
+<tr><td>Comprehensive Development of roads, dains other allied works in ward No.221 and 222, 223 and 224 of HSR Sub Division. (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) No. 45, 46).<span class="x">&times;5</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹10.00</td></tr>
+</tbody></table>
+</section>
+<section class="nk-w" id="w-71">
+<h2><span class="nk-n">71</span>Agara<span class="nk-c">no works</span></h2>
+<p class="nk-none">No works on Naksha in this ward.</p>
+</section>
+<section class="nk-w" id="w-72">
+<h2><span class="nk-n">72</span>HSR Layout<span class="nk-c">27 works</span></h2>
+<table><thead><tr><th>Work</th><th style="width:120px">Agency</th><th style="width:150px">Status</th><th style="width:90px">₹ Cr</th></tr></thead><tbody>
+<tr><td>Sarjapura road from Jakkasandra signal to ORR</td><td class="ag">BSMILE</td><td class="st">Work in Progress</td><td class="amt">₹120</td></tr>
+<tr><td>COMPREHENSIVE DEVELOPMENT OF WHITE TOPPING OF 14TH MAIN ROAD BESIDES AGARA LAKE, JAKKASANDRA CIRCLE TO ORR ,BTM LAYOUT CONSTITUENCY</td><td class="ag">BSMILE</td><td class="st">Work in Progress</td><td class="amt">₹120</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 3 works in GO BSCC sl no<span class="x">&times;6</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹15.79</td></tr>
+<tr><td>Improvements to existing asphalted road by resurfacing with proper camber, shoulder formation, side drain improvement and road safety measures to selected arterial , subarterial and other important roads under Capital Support for Special Infra Projects (CSSIP) (Comprising of 3 works in GO BSCC sl no<span class="x">&times;8</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹10.74</td></tr>
+<tr><td>Comprehensive Development of roads, dains other allied works in ward No.221 and 222, 223 and 224 of HSR Sub Division. (G.O. Order No:UDD 474 MNY 2025 (E), Bengaluru, Dated: 03.11.2025,) No. 45, 46).<span class="x">&times;11</span></td><td class="ag">South Corp</td><td class="st">Completed</td><td class="amt">₹10.00</td></tr>
+</tbody></table>
+</section>
+
+<script src="../shared-footer-city.js" data-sources="<strong>Source:</strong> GBA Naksha, gisapi.bbmp.gov.in/gba-naksha-api, works inside the Bengaluru South boundary, 2 January 2027."></script>
+</div>
+</body>
+</html>

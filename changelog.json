@@ -2801,5 +2801,31 @@
     "README-split.md"
    ]
   }
+ },
+ {
+  "id": "vault-naksha-works-estimate-fix",
+  "date": "2027-01-02",
+  "change": "The estimate in naksha-works-south.json is the job's (job_code) and repeats on every segment of it, so the earlier sum of ₹11,648.5 Cr counted each job many times. job_code and package_num are now in every record and the total is counted once per job: 33 jobs, ₹1,118.5 Cr; 35 BWSSB works carry no job code and no estimate",
+  "scope": "bscc/vault/naksha-works-south.json",
+  "check": {
+   "type": "contains",
+   "pattern": "\"estimated_cr_jobs\"",
+   "paths": [
+    "bscc/vault/naksha-works-south.json"
+   ]
+  }
+ },
+ {
+  "id": "naksha-page-ward-by-ward",
+  "date": "2027-01-02",
+  "change": "bscc/naksha.html: GBA Naksha's works inside the Bengaluru South boundary, ward by ward — 72 ward sections (58 with works, 14 saying none), a table per ward of work, agency, status and ₹ Cr, a jump index of the 72 ward numbers, and the totals (629 works, 58 wards, ₹1,118 Cr over 33 jobs). Built from bscc/vault/naksha-works-south.json; same hero and shared footer as the other pages; not linked from anywhere yet",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "id=\"w-72\"",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
