@@ -2903,5 +2903,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-tabs-dropped",
+  "date": "2027-01-02",
+  "change": "The Wards and Map tabs are gone from naksha.html: the map view is the page, built on load. The lede and the three totals stay above it; the jump index and the 72 ward-by-ward sections are dropped, since the sidebar lists every ward with its count and lists its works on a pick. Page down from 394 KB to 235 KB",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "absent",
+   "pattern": "class=\"tabbar\"",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
