@@ -2917,5 +2917,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-agency-filter",
+  "date": "2027-01-02",
+  "change": "An agency filter sits above the ward list on naksha.html: All 629, South Corp 582, BWSSB 35, B-SMILE 9, Other corps 3 (West 2, Central 1). Picking one keeps only those works on the map, recounts every ward in the list, and filters the works list of a picked ward; the counts in the chips are the same numbers",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "id=\"nk-filt\"",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
