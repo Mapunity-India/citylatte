@@ -913,7 +913,8 @@
    "paths": [
     "README-split.md"
    ]
-  }
+  },
+  "superseded_by": "docs-districtmocha-path-public"
  },
  {
   "id": "verify-changelog-portable",
@@ -2786,6 +2787,19 @@
    "type": "count_files",
    "glob": "bscc/vault/*",
    "min": 3
+  }
+ },
+ {
+  "id": "docs-districtmocha-path-public",
+  "date": "2026-12-31",
+  "change": "README-split.md and docs/HANDOFF.md now name District Mocha at github.com/Mapunity-India/districtmocha and call it public (it was appinmahesh/districtmocha, private); a stray blank line before 'Known gap' removed",
+  "scope": "README-split.md, docs/HANDOFF.md",
+  "check": {
+   "type": "contains",
+   "pattern": "Mapunity-India/districtmocha",
+   "paths": [
+    "README-split.md"
+   ]
   }
  }
 ]
