@@ -2970,5 +2970,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-totals-removed",
+  "date": "2027-01-02",
+  "change": "The three totals (629 works, 67 wards with works, Rs 1,118 Cr over 33 jobs) are removed from naksha.html, with their CSS; the map caption now follows the hero rule directly",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "absent",
+   "pattern": "class=\"nk-tot\"",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
