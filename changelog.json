@@ -3048,5 +3048,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-status-dashed",
+  "date": "2027-01-02",
+  "change": "Completed and ongoing works are told apart on naksha.html: on the map an ongoing work (Work in Progress or In Progress) is drawn dashed and a completed one solid — 228 dashed, 401 solid — keeping the agency colour, and the legend carries 'solid — completed' and 'dashed — in progress'; in the ward list the status word of an ongoing work is amber. A highlighted line keeps its dash",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "dashed &mdash; in progress",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
