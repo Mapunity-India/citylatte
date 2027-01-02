@@ -433,7 +433,12 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
       { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' });
     street.addTo(map);
     var errs = 0;
-    street.on('tileerror', function () { if (++errs === 4 && map.hasLayer(street)) { map.removeLayer(street); osm.addTo(map); } });
+    street.on('tileerror', function () {
+      if (++errs === 4 && map.hasLayer(street)) {
+        map.removeLayer(street); osm.addTo(map);
+        map.fire('baselayerchange', { layer: osm, name: 'OpenStreetMap' });
+      }
+    });
 
     window.WARD_DATA.boundary.forEach(function (poly) {
       poly.forEach(function (r) { L.polygon(ring(r), { color: '#b3212d', weight: 2.5, fill: false, opacity: .9 }).addTo(map); });
@@ -469,7 +474,8 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
     });
     worksLayer = worksGroup;
 
-    L.control.layers(null, { 'Ward boundaries': wardGroup, 'Works': worksGroup }, { collapsed: false, position: 'topright' }).addTo(map);
+    L.control.layers({ 'Esri Street': street, 'OpenStreetMap': osm },
+      { 'Ward boundaries': wardGroup, 'Works': worksGroup }, { collapsed: false, position: 'topright' }).addTo(map);
 
     var ul = document.getElementById('nk-wlist');
     if (ul) {
