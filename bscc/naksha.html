@@ -1158,7 +1158,7 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
   }
   tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tab')); }); });
 
-  var map = null, wardLayers = {}, selected = null, worksLayer = null;
+  var map = null, wardLayers = {}, selected = null, worksLayer = null, savedScroll = 0;
   function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
   function ring(r) { return r.map(function (p) { return [p[1], p[0]]; }); }
   function wname(n) { var w = window.WARD_DATA.wards[n - 1]; return w ? w.name : ''; }
@@ -1192,11 +1192,17 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
     [].forEach.call(document.querySelectorAll('#nk-wlist button'), function (b) { b.classList.remove('on'); });
     var box = document.getElementById('nk-works');
     if (box) { box.hidden = true; box.innerHTML = ''; }
+    var sd = document.querySelector('.nk-side');
+    if (sd) sd.scrollTop = savedScroll;
     if (map && worksLayer) map.fitBounds(worksLayer.getBounds(), { padding: [10, 10] });
   }
 
   function selectWard(n) {
     if (!map) return;
+    if (!selected) {
+      var sd = document.querySelector('.nk-side');
+      if (sd) savedScroll = sd.scrollTop;   /* so closing the ward view returns the list where it was */
+    }
     if (selected && wardLayers[selected]) wardLayers[selected].eachLayer(function (l) {
       l.setStyle({ color: '#b05529', weight: 1, opacity: .3, fillOpacity: .02 });
     });
