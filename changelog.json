@@ -3035,5 +3035,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-highlight-keeps-ward-zoom",
+  "date": "2027-01-02",
+  "change": "Picking a work in the ward list no longer zooms the map into the work: the view stays fitted to the whole ward (the same fit the ward pick makes), with the highlighted line inside it",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "absent",
+   "pattern": "maxZoom: 17",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
