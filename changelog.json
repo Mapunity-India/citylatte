@@ -3087,5 +3087,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-legend-spans-map",
+  "date": "2027-01-02",
+  "change": "The legend under the naksha map is spread across the full width of the map (justify-content: space-between): first entry flush with the map's left edge, last flush with its right, still on one row",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "justify-content:space-between;gap:18px",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
