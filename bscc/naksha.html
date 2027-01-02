@@ -202,6 +202,12 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
 .nk-w td.ag,.nk-w td.st{white-space:nowrap;font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim)}
 .nk-w td.amt{white-space:nowrap;font-family:var(--font-mono);font-size:12.5px;text-align:right}
 .nk-w td .x{font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-left:6px}
+
+/* the footer is the budget page's footer: the double rule above it, and the same type */
+.footer { position:relative; margin-top: 56px; padding: 32px 0 40px; font-size: 12px; color: var(--muted); font-family: var(--font-body); }
+.footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:2px; border-top:2px solid #E9B422; border-bottom:2px solid #B3212D; background:rgba(0,0,0,0.12); }
+.footer p { margin: 0 0 6px; line-height: 1.5; }
+.footer{font-size:13px !important}
 @media print{.nk-idx{display:none}}
 </style>
 <link rel="icon" type="image/png" href="../favicon.png">

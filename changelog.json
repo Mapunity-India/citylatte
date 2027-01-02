@@ -2827,5 +2827,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-footer-as-budget",
+  "date": "2027-01-02",
+  "change": "The naksha page's footer is the budget page's footer: the double rule above it (.footer::before, 2px amber over 2px red, bleeding 24px each side), margin-top 56px, padding 32px 0 40px, DM Sans at 13px (it was 17px with no rule)",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": ".footer::before",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]
