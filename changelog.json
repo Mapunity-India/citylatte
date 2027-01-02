@@ -2872,7 +2872,7 @@
   "scope": "bscc/vault/naksha-works-south.json, bscc/naksha.html",
   "check": {
    "type": "contains",
-   "pattern": "\"wards_in_more_than_one_ward\"",
+   "pattern": "\"works_in_more_than_one_ward\"",
    "paths": [
     "bscc/vault/naksha-works-south.json"
    ]
