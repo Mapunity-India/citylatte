@@ -1,0 +1,579 @@
+{
+ "source": "GBA Naksha places search, gisapi.bbmp.gov.in/gba-naksha-api/api/places/search",
+ "fetched": "2027-01-02",
+ "note": "Naksha numbers its Ward (369) layer afresh inside each corporation: Bengaluru South is 1-72, the same numbers City Latte uses. Names differ from ours at ward 3 and ward 19. The works list (api/works/list) carries the old BBMP 243-ward number instead (South Corp 114-198), so a work joins to a ward by its geometry, not by that field.",
+ "wards": [
+  {
+   "ward": 1,
+   "name": "Padmanabhanagara",
+   "zone": "Jayanagar",
+   "lat": 12.915812,
+   "lon": 77.554217,
+   "our_name": "Padmanabhanagara"
+  },
+  {
+   "ward": 2,
+   "name": "Kadirenahalli",
+   "zone": "Jayanagar",
+   "lat": 12.917501,
+   "lon": 77.561157,
+   "our_name": "Kadirenahalli"
+  },
+  {
+   "ward": 3,
+   "name": "Yarab nagar",
+   "zone": "Jayanagar",
+   "our_name": "Kumaraswamy Layout"
+  },
+  {
+   "ward": 4,
+   "name": "Banashankari Temple Ward",
+   "zone": "Jayanagar",
+   "lat": 12.911723,
+   "lon": 77.570788,
+   "our_name": "Banashankari Temple Ward"
+  },
+  {
+   "ward": 5,
+   "name": "Kane Muneshwara Ward",
+   "zone": "Jayanagar",
+   "lat": 12.903205,
+   "lon": 77.560033,
+   "our_name": "Kane Muneshwara Ward"
+  },
+  {
+   "ward": 6,
+   "name": "Gowdanapalya",
+   "zone": "Jayanagar",
+   "lat": 12.908216,
+   "lon": 77.557797,
+   "our_name": "Gowdanapalya"
+  },
+  {
+   "ward": 7,
+   "name": "Byrasandra",
+   "zone": "Jayanagar",
+   "lat": 12.929593,
+   "lon": 77.581181,
+   "our_name": "Byrasandra"
+  },
+  {
+   "ward": 8,
+   "name": "Tilak Nagara",
+   "zone": "Jayanagar",
+   "lat": 12.928748,
+   "lon": 77.58564,
+   "our_name": "Tilak Nagara"
+  },
+  {
+   "ward": 9,
+   "name": "N.A.L Layout",
+   "zone": "Jayanagar",
+   "lat": 12.92528,
+   "lon": 77.601038,
+   "our_name": "N.A.L Layout"
+  },
+  {
+   "ward": 10,
+   "name": "Abdul Kalam Nagar",
+   "zone": "Jayanagar",
+   "lat": 12.923067,
+   "lon": 77.597768,
+   "our_name": "Abdul Kalam Nagar"
+  },
+  {
+   "ward": 11,
+   "name": "Jayanagar East",
+   "zone": "Jayanagar",
+   "lat": 12.921149,
+   "lon": 77.605462,
+   "our_name": "Jayanagar East"
+  },
+  {
+   "ward": 12,
+   "name": "Pattabhirama Nagara",
+   "zone": "Jayanagar",
+   "lat": 12.918058,
+   "lon": 77.579723,
+   "our_name": "Pattabhirama Nagara"
+  },
+  {
+   "ward": 13,
+   "name": "Marenahalli South",
+   "zone": "Jayanagar",
+   "lat": 12.915365,
+   "lon": 77.587785,
+   "our_name": "Marenahalli South"
+  },
+  {
+   "ward": 14,
+   "name": "J.P Nagar",
+   "zone": "Jayanagar",
+   "lat": 12.910954,
+   "lon": 77.59782,
+   "our_name": "J.P Nagar"
+  },
+  {
+   "ward": 15,
+   "name": "Shakambarinagara",
+   "zone": "Jayanagar",
+   "lat": 12.910667,
+   "lon": 77.583451,
+   "our_name": "Shakambarinagara"
+  },
+  {
+   "ward": 16,
+   "name": "Sarakki",
+   "zone": "Jayanagar",
+   "lat": 12.908767,
+   "lon": 77.576797,
+   "our_name": "Sarakki"
+  },
+  {
+   "ward": 17,
+   "name": "N.S Palya",
+   "zone": "Bommanahalli",
+   "lat": 12.908178,
+   "lon": 77.609288,
+   "our_name": "N.S Palya"
+  },
+  {
+   "ward": 18,
+   "name": "Viswamanava Kuvempu Ward",
+   "zone": "Bommanahalli",
+   "lat": 12.913146,
+   "lon": 77.607995,
+   "our_name": "Viswamanava Kuvempu Ward"
+  },
+  {
+   "ward": 19,
+   "name": "Tavarekere",
+   "zone": "Bommanahalli",
+   "our_name": "New Tavarekere"
+  },
+  {
+   "ward": 20,
+   "name": "Madiwala",
+   "zone": "Bommanahalli",
+   "lat": 12.921893,
+   "lon": 77.617735,
+   "our_name": "Madiwala"
+  },
+  {
+   "ward": 21,
+   "name": "Chikka Adugodi",
+   "zone": "Bommanahalli",
+   "lat": 12.928059,
+   "lon": 77.611979,
+   "our_name": "Chikka Adugodi"
+  },
+  {
+   "ward": 22,
+   "name": "S.G Palya",
+   "zone": "Bommanahalli",
+   "lat": 12.932477,
+   "lon": 77.60464,
+   "our_name": "S.G Palya"
+  },
+  {
+   "ward": 23,
+   "name": "Lakkasandra",
+   "zone": "Bommanahalli",
+   "lat": 12.938183,
+   "lon": 77.600256,
+   "our_name": "Lakkasandra"
+  },
+  {
+   "ward": 24,
+   "name": "A Adugodi",
+   "zone": "Bommanahalli",
+   "lat": 12.942008,
+   "lon": 77.617667,
+   "our_name": "A Adugodi"
+  },
+  {
+   "ward": 25,
+   "name": "National Games Village",
+   "zone": "Bommanahalli",
+   "lat": 12.944619,
+   "lon": 77.623326,
+   "our_name": "National Games Village"
+  },
+  {
+   "ward": 26,
+   "name": "Ejipura",
+   "zone": "Bommanahalli",
+   "lat": 12.946631,
+   "lon": 77.626189,
+   "our_name": "Ejipura"
+  },
+  {
+   "ward": 27,
+   "name": "Sri Lakshmi Devi Ward",
+   "zone": "Bommanahalli",
+   "lat": 12.940325,
+   "lon": 77.628826,
+   "our_name": "Sri Lakshmi Devi Ward"
+  },
+  {
+   "ward": 28,
+   "name": "Kormangala East",
+   "zone": "Bommanahalli",
+   "lat": 12.931094,
+   "lon": 77.630479,
+   "our_name": "Kormangala East"
+  },
+  {
+   "ward": 29,
+   "name": "Kormangala West",
+   "zone": "Bommanahalli",
+   "lat": 12.930965,
+   "lon": 77.618232,
+   "our_name": "Kormangala West"
+  },
+  {
+   "ward": 30,
+   "name": "Jakkasandra",
+   "zone": "Bommanahalli",
+   "lat": 12.920683,
+   "lon": 77.63571,
+   "our_name": "Jakkasandra"
+  },
+  {
+   "ward": 31,
+   "name": "Kasavanahalli",
+   "zone": "Bommanahalli",
+   "lat": 12.907014,
+   "lon": 77.676129,
+   "our_name": "Kasavanahalli"
+  },
+  {
+   "ward": 32,
+   "name": "Kudlu",
+   "zone": "Bommanahalli",
+   "lat": 12.887444,
+   "lon": 77.657746,
+   "our_name": "Kudlu"
+  },
+  {
+   "ward": 33,
+   "name": "Naganathapura",
+   "zone": "Jayanagar",
+   "lat": 12.875587,
+   "lon": 77.667305,
+   "our_name": "Naganathapura"
+  },
+  {
+   "ward": 34,
+   "name": "Chikkathoguru",
+   "zone": "Jayanagar",
+   "lat": 12.863846,
+   "lon": 77.653398,
+   "our_name": "Chikkathoguru"
+  },
+  {
+   "ward": 35,
+   "name": "Vishwapriya Nagara",
+   "zone": "Jayanagar",
+   "lat": 12.879602,
+   "lon": 77.632188,
+   "our_name": "Vishwapriya Nagara"
+  },
+  {
+   "ward": 36,
+   "name": "Beguru",
+   "zone": "Jayanagar",
+   "lat": 12.874469,
+   "lon": 77.628957,
+   "our_name": "Beguru"
+  },
+  {
+   "ward": 37,
+   "name": "Yelenahalli",
+   "zone": "Jayanagar",
+   "lat": 12.864623,
+   "lon": 77.608164,
+   "our_name": "Yelenahalli"
+  },
+  {
+   "ward": 38,
+   "name": "Doddakammanahalli",
+   "zone": "Jayanagar",
+   "lat": 12.850909,
+   "lon": 77.598679,
+   "our_name": "Doddakammanahalli"
+  },
+  {
+   "ward": 39,
+   "name": "Gottigere",
+   "zone": "Jayanagar",
+   "lat": 12.849111,
+   "lon": 77.582375,
+   "our_name": "Gottigere"
+  },
+  {
+   "ward": 40,
+   "name": "Anjanapura",
+   "zone": "Jayanagar",
+   "lat": 12.866369,
+   "lon": 77.556779,
+   "our_name": "Anjanapura"
+  },
+  {
+   "ward": 41,
+   "name": "Kothanur",
+   "zone": "Jayanagar",
+   "lat": 12.870126,
+   "lon": 77.582018,
+   "our_name": "Kothanur"
+  },
+  {
+   "ward": 42,
+   "name": "RBI Layout",
+   "zone": "Jayanagar",
+   "lat": 12.887382,
+   "lon": 77.584035,
+   "our_name": "RBI Layout"
+  },
+  {
+   "ward": 43,
+   "name": "Bheereshwara Nagar",
+   "zone": "Jayanagar",
+   "lat": 12.889143,
+   "lon": 77.572659,
+   "our_name": "Bheereshwara Nagar"
+  },
+  {
+   "ward": 44,
+   "name": "Harinagar",
+   "zone": "Jayanagar",
+   "lat": 12.875566,
+   "lon": 77.572704,
+   "our_name": "Harinagar"
+  },
+  {
+   "ward": 45,
+   "name": "Konanakunte",
+   "zone": "Jayanagar",
+   "lat": 12.881723,
+   "lon": 77.566841,
+   "our_name": "Konanakunte"
+  },
+  {
+   "ward": 46,
+   "name": "Yelachenahalli",
+   "zone": "Jayanagar",
+   "lat": 12.900651,
+   "lon": 77.569226,
+   "our_name": "Yelachenahalli"
+  },
+  {
+   "ward": 47,
+   "name": "Chandranagara",
+   "zone": "Jayanagar",
+   "lat": 12.902111,
+   "lon": 77.563898,
+   "our_name": "Chandranagara"
+  },
+  {
+   "ward": 48,
+   "name": "Vasanthapura",
+   "zone": "Jayanagar",
+   "lat": 12.889495,
+   "lon": 77.559674,
+   "our_name": "Vasanthapura"
+  },
+  {
+   "ward": 49,
+   "name": "Uttarahalli",
+   "zone": "Jayanagar",
+   "lat": 12.896535,
+   "lon": 77.546331,
+   "our_name": "Uttarahalli"
+  },
+  {
+   "ward": 50,
+   "name": "Sarvabhouma Nagar",
+   "zone": "Jayanagar",
+   "lat": 12.912407,
+   "lon": 77.546656,
+   "our_name": "Sarvabhouma Nagar"
+  },
+  {
+   "ward": 51,
+   "name": "Subramanyapura",
+   "zone": "Jayanagar",
+   "lat": 12.899258,
+   "lon": 77.532172,
+   "our_name": "Subramanyapura"
+  },
+  {
+   "ward": 52,
+   "name": "Talagattapura",
+   "zone": "Jayanagar",
+   "lat": 12.866894,
+   "lon": 77.534409,
+   "our_name": "Talagattapura"
+  },
+  {
+   "ward": 53,
+   "name": "Jaraganahalli",
+   "zone": "Bommanahalli",
+   "lat": 12.89879,
+   "lon": 77.577627,
+   "our_name": "Jaraganahalli"
+  },
+  {
+   "ward": 54,
+   "name": "Kengal Hanumanthaiah South",
+   "zone": "Bommanahalli",
+   "lat": 12.901668,
+   "lon": 77.586189,
+   "our_name": "Kengal Hanumanthaiah South"
+  },
+  {
+   "ward": 55,
+   "name": "Puttenahalli",
+   "zone": "Bommanahalli",
+   "lat": 12.895078,
+   "lon": 77.584919,
+   "our_name": "Puttenahalli"
+  },
+  {
+   "ward": 56,
+   "name": "Doresanipalya",
+   "zone": "Bommanahalli",
+   "lat": 12.887719,
+   "lon": 77.594433,
+   "our_name": "Doresanipalya"
+  },
+  {
+   "ward": 57,
+   "name": "Hulimavu",
+   "zone": "Bommanahalli",
+   "lat": 12.877039,
+   "lon": 77.602112,
+   "our_name": "Hulimavu"
+  },
+  {
+   "ward": 58,
+   "name": "Arakere",
+   "zone": "Bommanahalli",
+   "lat": 12.885451,
+   "lon": 77.603425,
+   "our_name": "Arakere"
+  },
+  {
+   "ward": 59,
+   "name": "Vijaya Bank Layout",
+   "zone": "Bommanahalli",
+   "lat": 12.882236,
+   "lon": 77.613859,
+   "our_name": "Vijaya Bank Layout"
+  },
+  {
+   "ward": 60,
+   "name": "Bilekahalli",
+   "zone": "Bommanahalli",
+   "lat": 12.904633,
+   "lon": 77.607094,
+   "our_name": "Bilekahalli"
+  },
+  {
+   "ward": 61,
+   "name": "Kodi Chikkanahalli",
+   "zone": "Bommanahalli",
+   "lat": 12.905843,
+   "lon": 77.620273,
+   "our_name": "Kodi Chikkanahalli"
+  },
+  {
+   "ward": 62,
+   "name": "Devarachikkanahalli",
+   "zone": "Bommanahalli",
+   "lat": 12.893154,
+   "lon": 77.621972,
+   "our_name": "Devarachikkanahalli"
+  },
+  {
+   "ward": 63,
+   "name": "Bommanahalli",
+   "zone": "Bommanahalli",
+   "lat": 12.903458,
+   "lon": 77.623003,
+   "our_name": "Bommanahalli"
+  },
+  {
+   "ward": 64,
+   "name": "Hongasandra",
+   "zone": "Bommanahalli",
+   "lat": 12.898626,
+   "lon": 77.628673,
+   "our_name": "Hongasandra"
+  },
+  {
+   "ward": 65,
+   "name": "Garvebavi Palya",
+   "zone": "Bommanahalli",
+   "lat": 12.894765,
+   "lon": 77.6336,
+   "our_name": "Garvebavi Palya"
+  },
+  {
+   "ward": 66,
+   "name": "Singasandra",
+   "zone": "Bommanahalli",
+   "lat": 12.878053,
+   "lon": 77.642556,
+   "our_name": "Singasandra"
+  },
+  {
+   "ward": 67,
+   "name": "Bandepalya",
+   "zone": "Bommanahalli",
+   "lat": 12.8804,
+   "lon": 77.649126,
+   "our_name": "Bandepalya"
+  },
+  {
+   "ward": 68,
+   "name": "Mangammana Palya",
+   "zone": "Bommanahalli",
+   "lat": 12.901249,
+   "lon": 77.638507,
+   "our_name": "Mangammana Palya"
+  },
+  {
+   "ward": 69,
+   "name": "Hosapalya",
+   "zone": "Bommanahalli",
+   "lat": 12.897422,
+   "lon": 77.649687,
+   "our_name": "Hosapalya"
+  },
+  {
+   "ward": 70,
+   "name": "Iblur",
+   "zone": "Bommanahalli",
+   "lat": 12.914919,
+   "lon": 77.655985,
+   "our_name": "Iblur"
+  },
+  {
+   "ward": 71,
+   "name": "Agara",
+   "zone": "Bommanahalli",
+   "lat": 12.909152,
+   "lon": 77.643868,
+   "our_name": "Agara"
+  },
+  {
+   "ward": 72,
+   "name": "HSR Layout",
+   "zone": "Bommanahalli",
+   "lat": 12.913612,
+   "lon": 77.634785,
+   "our_name": "HSR Layout"
+  }
+ ]
+}

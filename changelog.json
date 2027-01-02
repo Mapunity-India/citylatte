@@ -2765,5 +2765,16 @@
     "bscc/budget-transition.html"
    ]
   }
+ },
+ {
+  "id": "vault-naksha-wards-lookup",
+  "date": "2027-01-02",
+  "change": "bscc/vault/naksha-wards.json: the 72 Bengaluru South wards as GBA Naksha names them, from its places search — ward number, Naksha name, zone (Jayanagar 36, Bommanahalli 36) and centroid. Naksha's ward numbers restart per corporation and South is 1-72, the same as ours; names differ at ward 3 (Yarab nagar against our Kumaraswamy Layout) and ward 19 (Tavarekere against our New Tavarekere). Naksha's works list carries the old BBMP 243-ward number (South Corp 114-198), so a work joins to a ward by geometry, not by that field",
+  "scope": "bscc/vault/naksha-wards.json",
+  "check": {
+   "type": "count_files",
+   "glob": "bscc/vault/*",
+   "min": 2
+  }
  }
 ]
