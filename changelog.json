@@ -2864,5 +2864,18 @@
     "bscc/naksha.html"
    ]
   }
+ },
+ {
+  "id": "naksha-works-multi-ward",
+  "date": "2027-01-02",
+  "change": "Each Naksha work is now tagged to every ward its line passes through (every vertex, and a sample about 40 m apart along each segment), not just the ward at its midpoint: 512 lie in one ward, 117 cross into more (92 in two, 18 in three, 5 in four, 1 in five, 1 in six), 781 ward assignments. Wards with works rise from 58 to 67; 26, 61, 64, 68 and 69 have none. naksha.html lists a work under each ward it passes through and adds 'also ward …' to the row; the map popup lists the wards",
+  "scope": "bscc/vault/naksha-works-south.json, bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "\"wards_in_more_than_one_ward\"",
+   "paths": [
+    "bscc/vault/naksha-works-south.json"
+   ]
+  }
  }
 ]

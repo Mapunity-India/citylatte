@@ -1,7 +1,7 @@
 {
  "source": "GBA Naksha — gisapi.bbmp.gov.in/gba-naksha-api/api/works/geojson and /api/works/list",
  "fetched": "2027-01-02",
- "method": "Each work is a MultiLineString; the middle vertex of its longest line is the point tested. Points inside the Bengaluru South boundary (bscc/assets/wards-data.js boundary) are kept, then assigned to the ward ring that contains them. Naksha's own ward_number field is the old BBMP 243-ward number and is kept as bbmp_ward. The estimated amount belongs to the job (job_code) and repeats on every segment of it, so the total counts each job once.",
+ "method": "Each work is a MultiLineString; the middle vertex of its longest line is the point tested. Points inside the Bengaluru South boundary (bscc/assets/wards-data.js boundary) are kept, then assigned to every ward ring their line passes through (each vertex and segment sampled). Naksha's own ward_number field is the old BBMP 243-ward number and is kept as bbmp_ward. The estimated amount belongs to the job (job_code) and repeats on every segment of it, so the total counts each job once.",
  "totals": {
   "works_inside": 629,
   "by_parastatal": {
@@ -22,33 +22,26 @@
    "Sewer": 33,
    "Water": 2
   },
-  "wards_with_works": 58,
+  "wards_with_works": 67,
   "wards_without_works": [
-   8,
-   9,
-   11,
    26,
-   32,
-   43,
-   54,
-   57,
    61,
-   63,
    64,
    68,
-   69,
-   71
+   69
   ],
   "jobs": 33,
-  "estimated_cr_jobs": 1118.5
+  "estimated_cr_jobs": 1118.5,
+  "works_in_more_than_one_ward": 117,
+  "by_ward_assignments": 781
  },
  "wards": [
   {
    "ward": 1,
    "name": "Padmanabhanagara",
-   "works": 4,
+   "works": 8,
    "by_agency": {
-    "South Corp": 4
+    "South Corp": 8
    }
   },
   {
@@ -63,56 +56,62 @@
   {
    "ward": 3,
    "name": "Kumaraswamy Layout",
+   "works": 8,
+   "by_agency": {
+    "South Corp": 7,
+    "West Corp": 1
+   }
+  },
+  {
+   "ward": 4,
+   "name": "Banashankari Temple Ward",
+   "works": 6,
+   "by_agency": {
+    "South Corp": 6
+   }
+  },
+  {
+   "ward": 5,
+   "name": "Kane Muneshwara Ward",
    "works": 5,
    "by_agency": {
     "South Corp": 5
    }
   },
   {
-   "ward": 4,
-   "name": "Banashankari Temple Ward",
-   "works": 4,
-   "by_agency": {
-    "South Corp": 4
-   }
-  },
-  {
-   "ward": 5,
-   "name": "Kane Muneshwara Ward",
+   "ward": 6,
+   "name": "Gowdanapalya",
    "works": 3,
    "by_agency": {
     "South Corp": 3
    }
   },
   {
-   "ward": 6,
-   "name": "Gowdanapalya",
-   "works": 1,
-   "by_agency": {
-    "South Corp": 1
-   }
-  },
-  {
    "ward": 7,
    "name": "Byrasandra",
-   "works": 10,
+   "works": 13,
    "by_agency": {
     "BSMILE": 2,
     "West Corp": 1,
-    "South Corp": 7
+    "South Corp": 10
    }
   },
   {
    "ward": 8,
    "name": "Tilak Nagara",
-   "works": 0,
-   "by_agency": {}
+   "works": 6,
+   "by_agency": {
+    "BSMILE": 2,
+    "South Corp": 4
+   }
   },
   {
    "ward": 9,
    "name": "N.A.L Layout",
-   "works": 0,
-   "by_agency": {}
+   "works": 1,
+   "by_agency": {
+    "South Corp": 1
+   }
   },
   {
    "ward": 10,
@@ -125,121 +124,127 @@
   {
    "ward": 11,
    "name": "Jayanagar East",
-   "works": 0,
-   "by_agency": {}
+   "works": 1,
+   "by_agency": {
+    "South Corp": 1
+   }
   },
   {
    "ward": 12,
    "name": "Pattabhirama Nagara",
-   "works": 12,
+   "works": 15,
    "by_agency": {
-    "South Corp": 12
+    "South Corp": 15
    }
   },
   {
    "ward": 13,
    "name": "Marenahalli South",
-   "works": 11,
+   "works": 14,
    "by_agency": {
-    "South Corp": 11
+    "South Corp": 14
    }
   },
   {
    "ward": 14,
    "name": "J.P Nagar",
-   "works": 15,
+   "works": 21,
    "by_agency": {
-    "South Corp": 15
+    "South Corp": 21
    }
   },
   {
    "ward": 15,
    "name": "Shakambarinagara",
-   "works": 26,
+   "works": 36,
    "by_agency": {
-    "South Corp": 26
+    "South Corp": 36
    }
   },
   {
    "ward": 16,
    "name": "Sarakki",
-   "works": 5,
+   "works": 7,
    "by_agency": {
-    "South Corp": 5
+    "South Corp": 7
    }
   },
   {
    "ward": 17,
    "name": "N.S Palya",
-   "works": 10,
+   "works": 11,
    "by_agency": {
-    "South Corp": 10
+    "South Corp": 10,
+    "BSMILE": 1
    }
   },
   {
    "ward": 18,
    "name": "Viswamanava Kuvempu Ward",
-   "works": 5,
+   "works": 7,
    "by_agency": {
-    "South Corp": 5
+    "South Corp": 6,
+    "BSMILE": 1
    }
   },
   {
    "ward": 19,
    "name": "New Tavarekere",
-   "works": 3,
+   "works": 4,
    "by_agency": {
-    "South Corp": 3
+    "South Corp": 4
    }
   },
   {
    "ward": 20,
    "name": "Madiwala",
-   "works": 22,
+   "works": 23,
    "by_agency": {
-    "South Corp": 22
+    "South Corp": 23
    }
   },
   {
    "ward": 21,
    "name": "Chikka Adugodi",
-   "works": 15,
+   "works": 18,
    "by_agency": {
-    "South Corp": 15
+    "South Corp": 18
    }
   },
   {
    "ward": 22,
    "name": "S.G Palya",
-   "works": 17,
+   "works": 22,
    "by_agency": {
-    "South Corp": 17
+    "South Corp": 21,
+    "Central Corp": 1
    }
   },
   {
    "ward": 23,
    "name": "Lakkasandra",
-   "works": 29,
+   "works": 30,
    "by_agency": {
     "Central Corp": 1,
-    "South Corp": 28
+    "South Corp": 29
    }
   },
   {
    "ward": 24,
    "name": "A Adugodi",
-   "works": 33,
+   "works": 39,
    "by_agency": {
     "BSMILE": 1,
-    "South Corp": 32
+    "South Corp": 38
    }
   },
   {
    "ward": 25,
    "name": "National Games Village",
-   "works": 1,
+   "works": 2,
    "by_agency": {
-    "BSMILE": 1
+    "BSMILE": 1,
+    "South Corp": 1
    }
   },
   {
@@ -251,34 +256,37 @@
   {
    "ward": 27,
    "name": "Sri Lakshmi Devi Ward",
-   "works": 14,
+   "works": 17,
    "by_agency": {
-    "South Corp": 14
+    "South Corp": 16,
+    "BSMILE": 1
    }
   },
   {
    "ward": 28,
    "name": "Kormangala East",
-   "works": 15,
+   "works": 17,
    "by_agency": {
-    "South Corp": 15
+    "BSMILE": 1,
+    "South Corp": 16
    }
   },
   {
    "ward": 29,
    "name": "Kormangala West",
-   "works": 14,
+   "works": 17,
    "by_agency": {
-    "BSMILE": 1,
-    "South Corp": 13
+    "South Corp": 16,
+    "BSMILE": 1
    }
   },
   {
    "ward": 30,
    "name": "Jakkasandra",
-   "works": 25,
+   "works": 26,
    "by_agency": {
-    "South Corp": 25
+    "South Corp": 25,
+    "BSMILE": 1
    }
   },
   {
@@ -292,8 +300,10 @@
   {
    "ward": 32,
    "name": "Kudlu",
-   "works": 0,
-   "by_agency": {}
+   "works": 1,
+   "by_agency": {
+    "South Corp": 1
+   }
   },
   {
    "ward": 33,
@@ -306,41 +316,41 @@
   {
    "ward": 34,
    "name": "Chikkathoguru",
-   "works": 2,
+   "works": 5,
    "by_agency": {
-    "South Corp": 2
+    "South Corp": 5
    }
   },
   {
    "ward": 35,
    "name": "Vishwapriya Nagara",
-   "works": 8,
+   "works": 9,
    "by_agency": {
-    "South Corp": 8
+    "South Corp": 9
    }
   },
   {
    "ward": 36,
    "name": "Beguru",
-   "works": 3,
+   "works": 4,
    "by_agency": {
-    "South Corp": 3
+    "South Corp": 4
    }
   },
   {
    "ward": 37,
    "name": "Yelenahalli",
-   "works": 7,
+   "works": 10,
    "by_agency": {
-    "South Corp": 7
+    "South Corp": 10
    }
   },
   {
    "ward": 38,
    "name": "Doddakammanahalli",
-   "works": 1,
+   "works": 4,
    "by_agency": {
-    "South Corp": 1
+    "South Corp": 4
    }
   },
   {
@@ -354,48 +364,50 @@
   {
    "ward": 40,
    "name": "Anjanapura",
-   "works": 20,
+   "works": 27,
    "by_agency": {
-    "South Corp": 18,
+    "South Corp": 25,
     "BWSSB": 2
    }
   },
   {
    "ward": 41,
    "name": "Kothanur",
-   "works": 21,
+   "works": 22,
    "by_agency": {
-    "South Corp": 21
+    "South Corp": 22
    }
   },
   {
    "ward": 42,
    "name": "RBI Layout",
-   "works": 11,
+   "works": 14,
    "by_agency": {
-    "South Corp": 11
+    "South Corp": 14
    }
   },
   {
    "ward": 43,
    "name": "Bheereshwara Nagar",
-   "works": 0,
-   "by_agency": {}
+   "works": 1,
+   "by_agency": {
+    "South Corp": 1
+   }
   },
   {
    "ward": 44,
    "name": "Harinagar",
-   "works": 23,
+   "works": 27,
    "by_agency": {
-    "South Corp": 23
+    "South Corp": 27
    }
   },
   {
    "ward": 45,
    "name": "Konanakunte",
-   "works": 20,
+   "works": 24,
    "by_agency": {
-    "South Corp": 20
+    "South Corp": 24
    }
   },
   {
@@ -426,36 +438,37 @@
   {
    "ward": 49,
    "name": "Uttarahalli",
-   "works": 13,
+   "works": 18,
    "by_agency": {
-    "South Corp": 13
+    "BWSSB": 2,
+    "South Corp": 16
    }
   },
   {
    "ward": 50,
    "name": "Sarvabhouma Nagar",
-   "works": 17,
+   "works": 20,
    "by_agency": {
-    "South Corp": 17
+    "South Corp": 20
    }
   },
   {
    "ward": 51,
    "name": "Subramanyapura",
-   "works": 32,
+   "works": 38,
    "by_agency": {
-    "South Corp": 24,
-    "BWSSB": 8
+    "BWSSB": 9,
+    "South Corp": 29
    }
   },
   {
    "ward": 52,
    "name": "Talagattapura",
-   "works": 30,
+   "works": 33,
    "by_agency": {
-    "BSMILE": 1,
-    "South Corp": 5,
-    "BWSSB": 24
+    "South Corp": 7,
+    "BWSSB": 25,
+    "BSMILE": 1
    }
   },
   {
@@ -469,54 +482,58 @@
   {
    "ward": 54,
    "name": "Kengal Hanumanthaiah South",
-   "works": 0,
-   "by_agency": {}
-  },
-  {
-   "ward": 55,
-   "name": "Puttenahalli",
    "works": 1,
    "by_agency": {
     "South Corp": 1
    }
   },
   {
-   "ward": 56,
-   "name": "Doresanipalya",
-   "works": 4,
+   "ward": 55,
+   "name": "Puttenahalli",
+   "works": 3,
    "by_agency": {
-    "South Corp": 4
+    "South Corp": 3
    }
   },
   {
-   "ward": 57,
-   "name": "Hulimavu",
-   "works": 0,
-   "by_agency": {}
-  },
-  {
-   "ward": 58,
-   "name": "Arakere",
+   "ward": 56,
+   "name": "Doresanipalya",
    "works": 7,
    "by_agency": {
     "South Corp": 7
    }
   },
   {
-   "ward": 59,
-   "name": "Vijaya Bank Layout",
+   "ward": 57,
+   "name": "Hulimavu",
+   "works": 3,
+   "by_agency": {
+    "South Corp": 3
+   }
+  },
+  {
+   "ward": 58,
+   "name": "Arakere",
    "works": 8,
    "by_agency": {
     "South Corp": 8
    }
   },
   {
+   "ward": 59,
+   "name": "Vijaya Bank Layout",
+   "works": 9,
+   "by_agency": {
+    "South Corp": 9
+   }
+  },
+  {
    "ward": 60,
    "name": "Bilekahalli",
-   "works": 4,
+   "works": 8,
    "by_agency": {
-    "BSMILE": 1,
-    "South Corp": 3
+    "South Corp": 7,
+    "BSMILE": 1
    }
   },
   {
@@ -528,16 +545,18 @@
   {
    "ward": 62,
    "name": "Devarachikkanahalli",
-   "works": 4,
+   "works": 5,
    "by_agency": {
-    "South Corp": 4
+    "South Corp": 5
    }
   },
   {
    "ward": 63,
    "name": "Bommanahalli",
-   "works": 0,
-   "by_agency": {}
+   "works": 1,
+   "by_agency": {
+    "South Corp": 1
+   }
   },
   {
    "ward": 64,
@@ -548,17 +567,17 @@
   {
    "ward": 65,
    "name": "Garvebavi Palya",
-   "works": 1,
+   "works": 4,
    "by_agency": {
-    "South Corp": 1
+    "South Corp": 4
    }
   },
   {
    "ward": 66,
    "name": "Singasandra",
-   "works": 16,
+   "works": 18,
    "by_agency": {
-    "South Corp": 16
+    "South Corp": 18
    }
   },
   {
@@ -592,16 +611,18 @@
   {
    "ward": 71,
    "name": "Agara",
-   "works": 0,
-   "by_agency": {}
+   "works": 1,
+   "by_agency": {
+    "South Corp": 1
+   }
   },
   {
    "ward": 72,
    "name": "HSR Layout",
-   "works": 27,
+   "works": 29,
    "by_agency": {
-    "BSMILE": 2,
-    "South Corp": 25
+    "South Corp": 27,
+    "BSMILE": 2
    }
   }
  ],
@@ -629,7 +650,10 @@
    "zone": "South Zone 1",
    "length_m": "117.0",
    "lat": 12.915731,
-   "lon": 77.551695
+   "lon": 77.551695,
+   "wards": [
+    1
+   ]
   },
   {
    "id": 11125,
@@ -654,7 +678,10 @@
    "zone": "South Zone 1",
    "length_m": "160.0",
    "lat": 12.915918,
-   "lon": 77.552599
+   "lon": 77.552599,
+   "wards": [
+    1
+   ]
   },
   {
    "id": 11130,
@@ -679,7 +706,10 @@
    "zone": "South Zone 1",
    "length_m": "73.0",
    "lat": 12.916114,
-   "lon": 77.551729
+   "lon": 77.551729,
+   "wards": [
+    1
+   ]
   },
   {
    "id": 11131,
@@ -704,7 +734,10 @@
    "zone": "South Zone 1",
    "length_m": "66.8",
    "lat": 12.916444,
-   "lon": 77.551526
+   "lon": 77.551526,
+   "wards": [
+    1
+   ]
   },
   {
    "id": 1800,
@@ -729,7 +762,14 @@
    "zone": "South Zone 1",
    "length_m": "2300.0",
    "lat": 12.9139,
-   "lon": 77.565996
+   "lon": 77.565996,
+   "wards": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "id": 1827,
@@ -754,7 +794,13 @@
    "zone": "South Zone 1",
    "length_m": "360.0",
    "lat": 12.913849,
-   "lon": 77.566046
+   "lon": 77.566046,
+   "wards": [
+    2,
+    3,
+    5,
+    6
+   ]
   },
   {
    "id": 1871,
@@ -779,7 +825,11 @@
    "zone": "West Zone 2",
    "length_m": "1600.0",
    "lat": 12.921416,
-   "lon": 77.561631
+   "lon": 77.561631,
+   "wards": [
+    2,
+    3
+   ]
   },
   {
    "id": 7636,
@@ -804,7 +854,11 @@
    "zone": "South Zone 1",
    "length_m": "881.7",
    "lat": 12.914965,
-   "lon": 77.560928
+   "lon": 77.560928,
+   "wards": [
+    1,
+    2
+   ]
   },
   {
    "id": 1816,
@@ -829,7 +883,11 @@
    "zone": "South Zone 1",
    "length_m": "890.0",
    "lat": 12.915614,
-   "lon": 77.569971
+   "lon": 77.569971,
+   "wards": [
+    3,
+    4
+   ]
   },
   {
    "id": 3115,
@@ -854,7 +912,10 @@
    "zone": "South Zone 1",
    "length_m": "125.0",
    "lat": 12.914996,
-   "lon": 77.567136
+   "lon": 77.567136,
+   "wards": [
+    3
+   ]
   },
   {
    "id": 3116,
@@ -879,7 +940,10 @@
    "zone": "South Zone 1",
    "length_m": "125.0",
    "lat": 12.913881,
-   "lon": 77.567046
+   "lon": 77.567046,
+   "wards": [
+    3
+   ]
   },
   {
    "id": 8606,
@@ -904,7 +968,10 @@
    "zone": "South Zone 1",
    "length_m": "163.8",
    "lat": 12.914851,
-   "lon": 77.567696
+   "lon": 77.567696,
+   "wards": [
+    3
+   ]
   },
   {
    "id": 11122,
@@ -929,7 +996,10 @@
    "zone": "South Zone 1",
    "length_m": "241.0",
    "lat": 12.914849,
-   "lon": 77.56676
+   "lon": 77.56676,
+   "wards": [
+    3
+   ]
   },
   {
    "id": 3110,
@@ -954,7 +1024,10 @@
    "zone": "South Zone 1",
    "length_m": "135.0",
    "lat": 12.912511,
-   "lon": 77.571584
+   "lon": 77.571584,
+   "wards": [
+    4
+   ]
   },
   {
    "id": 8612,
@@ -979,7 +1052,10 @@
    "zone": "South Zone 1",
    "length_m": "194.2",
    "lat": 12.913573,
-   "lon": 77.572581
+   "lon": 77.572581,
+   "wards": [
+    4
+   ]
   },
   {
    "id": 8613,
@@ -1004,7 +1080,10 @@
    "zone": "South Zone 1",
    "length_m": "125.2",
    "lat": 12.913218,
-   "lon": 77.571483
+   "lon": 77.571483,
+   "wards": [
+    4
+   ]
   },
   {
    "id": 8614,
@@ -1029,7 +1108,10 @@
    "zone": "South Zone 1",
    "length_m": "116.4",
    "lat": 12.914011,
-   "lon": 77.570581
+   "lon": 77.570581,
+   "wards": [
+    4
+   ]
   },
   {
    "id": 2763,
@@ -1054,7 +1136,10 @@
    "zone": "South Zone 1",
    "length_m": "319.0",
    "lat": 12.899153,
-   "lon": 77.557173
+   "lon": 77.557173,
+   "wards": [
+    5
+   ]
   },
   {
    "id": 7710,
@@ -1079,7 +1164,10 @@
    "zone": "South Zone 1",
    "length_m": "606.3",
    "lat": 12.900191,
-   "lon": 77.558915
+   "lon": 77.558915,
+   "wards": [
+    5
+   ]
   },
   {
    "id": 11107,
@@ -1104,7 +1192,10 @@
    "zone": "South Zone 1",
    "length_m": "476.0",
    "lat": 12.903153,
-   "lon": 77.558444
+   "lon": 77.558444,
+   "wards": [
+    5
+   ]
   },
   {
    "id": 7664,
@@ -1129,7 +1220,12 @@
    "zone": "South Zone 1",
    "length_m": "638.9",
    "lat": 12.908871,
-   "lon": 77.55453
+   "lon": 77.55453,
+   "wards": [
+    1,
+    6,
+    50
+   ]
   },
   {
    "id": 132,
@@ -1154,7 +1250,11 @@
    "zone": "South Zone 1",
    "length_m": "690.0",
    "lat": 12.932804,
-   "lon": 77.586092
+   "lon": 77.586092,
+   "wards": [
+    7,
+    8
+   ]
   },
   {
    "id": 1838,
@@ -1179,7 +1279,10 @@
    "zone": "West Zone 2",
    "length_m": "413.0",
    "lat": 12.930808,
-   "lon": 77.580045
+   "lon": 77.580045,
+   "wards": [
+    7
+   ]
   },
   {
    "id": 2485,
@@ -1204,7 +1307,10 @@
    "zone": "South Zone 1",
    "length_m": "390.0",
    "lat": 12.930754,
-   "lon": 77.583801
+   "lon": 77.583801,
+   "wards": [
+    7
+   ]
   },
   {
    "id": 2487,
@@ -1229,7 +1335,10 @@
    "zone": "South Zone 1",
    "length_m": "240.0",
    "lat": 12.930825,
-   "lon": 77.583869
+   "lon": 77.583869,
+   "wards": [
+    7
+   ]
   },
   {
    "id": 5194,
@@ -1254,7 +1363,11 @@
    "zone": "South Zone 1",
    "length_m": "530.0",
    "lat": 12.930471,
-   "lon": 77.58358
+   "lon": 77.58358,
+   "wards": [
+    7,
+    8
+   ]
   },
   {
    "id": 11407,
@@ -1279,7 +1392,10 @@
    "zone": "South Zone 1",
    "length_m": "175.0",
    "lat": 12.9362,
-   "lon": 77.591647
+   "lon": 77.591647,
+   "wards": [
+    7
+   ]
   },
   {
    "id": 11437,
@@ -1304,7 +1420,10 @@
    "zone": "South Zone 1",
    "length_m": "190.0",
    "lat": 12.930854,
-   "lon": 77.584395
+   "lon": 77.584395,
+   "wards": [
+    7
+   ]
   },
   {
    "id": 11438,
@@ -1329,7 +1448,10 @@
    "zone": "South Zone 1",
    "length_m": "190.0",
    "lat": 12.930798,
-   "lon": 77.584799
+   "lon": 77.584799,
+   "wards": [
+    7
+   ]
   },
   {
    "id": 11439,
@@ -1354,7 +1476,10 @@
    "zone": "South Zone 1",
    "length_m": "190.0",
    "lat": 12.930831,
-   "lon": 77.58522
+   "lon": 77.58522,
+   "wards": [
+    7
+   ]
   },
   {
    "id": 11440,
@@ -1379,7 +1504,10 @@
    "zone": "South Zone 1",
    "length_m": "190.0",
    "lat": 12.930823,
-   "lon": 77.585655
+   "lon": 77.585655,
+   "wards": [
+    7
+   ]
   },
   {
    "id": 8820,
@@ -1404,7 +1532,15 @@
    "zone": "South Zone 1",
    "length_m": "1282.1",
    "lat": 12.92279,
-   "lon": 77.595255
+   "lon": 77.595255,
+   "wards": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    14
+   ]
   },
   {
    "id": 8841,
@@ -1429,7 +1565,12 @@
    "zone": "South Zone 1",
    "length_m": "1317.9",
    "lat": 12.923169,
-   "lon": 77.595253
+   "lon": 77.595253,
+   "wards": [
+    7,
+    8,
+    10
+   ]
   },
   {
    "id": 11356,
@@ -1454,7 +1595,10 @@
    "zone": "South Zone 1",
    "length_m": "60.0",
    "lat": 12.9232,
-   "lon": 77.602093
+   "lon": 77.602093,
+   "wards": [
+    10
+   ]
   },
   {
    "id": 11362,
@@ -1479,7 +1623,10 @@
    "zone": "South Zone 1",
    "length_m": "170.0",
    "lat": 12.92395,
-   "lon": 77.601998
+   "lon": 77.601998,
+   "wards": [
+    10
+   ]
   },
   {
    "id": 2825,
@@ -1504,7 +1651,10 @@
    "zone": "South Zone 1",
    "length_m": "195.4",
    "lat": 12.916097,
-   "lon": 77.594359
+   "lon": 77.594359,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 2827,
@@ -1529,7 +1679,10 @@
    "zone": "South Zone 1",
    "length_m": "195.0",
    "lat": 12.915801,
-   "lon": 77.594214
+   "lon": 77.594214,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 2828,
@@ -1554,7 +1707,10 @@
    "zone": "South Zone 1",
    "length_m": "195.1",
    "lat": 12.915516,
-   "lon": 77.593288
+   "lon": 77.593288,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 9047,
@@ -1579,7 +1735,11 @@
    "zone": "South Zone 1",
    "length_m": "200.6",
    "lat": 12.916355,
-   "lon": 77.595048
+   "lon": 77.595048,
+   "wards": [
+    12,
+    14
+   ]
   },
   {
    "id": 11171,
@@ -1604,7 +1764,10 @@
    "zone": "South Zone 1",
    "length_m": "180.0",
    "lat": 12.921772,
-   "lon": 77.579726
+   "lon": 77.579726,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 11184,
@@ -1629,7 +1792,10 @@
    "zone": "South Zone 1",
    "length_m": "505.0",
    "lat": 12.919275,
-   "lon": 77.577887
+   "lon": 77.577887,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 11206,
@@ -1654,7 +1820,10 @@
    "zone": "South Zone 1",
    "length_m": "503.0",
    "lat": 12.918526,
-   "lon": 77.576865
+   "lon": 77.576865,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 11208,
@@ -1679,7 +1848,10 @@
    "zone": "South Zone 1",
    "length_m": "400.0",
    "lat": 12.918013,
-   "lon": 77.576039
+   "lon": 77.576039,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 11225,
@@ -1704,7 +1876,10 @@
    "zone": "South Zone 1",
    "length_m": "494.0",
    "lat": 12.920756,
-   "lon": 77.57983
+   "lon": 77.57983,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 11227,
@@ -1729,7 +1904,10 @@
    "zone": "South Zone 1",
    "length_m": "194.0",
    "lat": 12.917576,
-   "lon": 77.579824
+   "lon": 77.579824,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 11343,
@@ -1754,7 +1932,10 @@
    "zone": "South Zone 1",
    "length_m": "194.0",
    "lat": 12.918842,
-   "lon": 77.579796
+   "lon": 77.579796,
+   "wards": [
+    12
+   ]
   },
   {
    "id": 11558,
@@ -1779,7 +1960,12 @@
    "zone": "South Zone 1",
    "length_m": "830.0",
    "lat": 12.921124,
-   "lon": 77.58186
+   "lon": 77.58186,
+   "wards": [
+    7,
+    8,
+    12
+   ]
   },
   {
    "id": 8829,
@@ -1804,7 +1990,11 @@
    "zone": "South Zone 1",
    "length_m": "176.2",
    "lat": 12.911989,
-   "lon": 77.587753
+   "lon": 77.587753,
+   "wards": [
+    13,
+    15
+   ]
   },
   {
    "id": 8830,
@@ -1829,7 +2019,10 @@
    "zone": "South Zone 1",
    "length_m": "92.7",
    "lat": 12.91125,
-   "lon": 77.587729
+   "lon": 77.587729,
+   "wards": [
+    13
+   ]
   },
   {
    "id": 8833,
@@ -1854,7 +2047,10 @@
    "zone": "South Zone 1",
    "length_m": "91.9",
    "lat": 12.911962,
-   "lon": 77.587734
+   "lon": 77.587734,
+   "wards": [
+    13
+   ]
   },
   {
    "id": 8834,
@@ -1879,7 +2075,10 @@
    "zone": "South Zone 1",
    "length_m": "95.5",
    "lat": 12.913894,
-   "lon": 77.586675
+   "lon": 77.586675,
+   "wards": [
+    13
+   ]
   },
   {
    "id": 8835,
@@ -1904,7 +2103,12 @@
    "zone": "South Zone 1",
    "length_m": "1537.4",
    "lat": 12.910271,
-   "lon": 77.595178
+   "lon": 77.595178,
+   "wards": [
+    13,
+    14,
+    15
+   ]
   },
   {
    "id": 8836,
@@ -1929,7 +2133,10 @@
    "zone": "South Zone 1",
    "length_m": "138.1",
    "lat": 12.913367,
-   "lon": 77.589341
+   "lon": 77.589341,
+   "wards": [
+    13
+   ]
   },
   {
    "id": 8867,
@@ -1954,7 +2161,10 @@
    "zone": "South Zone 1",
    "length_m": "267.8",
    "lat": 12.913153,
-   "lon": 77.594638
+   "lon": 77.594638,
+   "wards": [
+    13
+   ]
   },
   {
    "id": 9042,
@@ -1979,7 +2189,10 @@
    "zone": "South Zone 1",
    "length_m": "77.1",
    "lat": 12.911782,
-   "lon": 77.595149
+   "lon": 77.595149,
+   "wards": [
+    13
+   ]
   },
   {
    "id": 9044,
@@ -2004,7 +2217,10 @@
    "zone": "South Zone 1",
    "length_m": "58.5",
    "lat": 12.911091,
-   "lon": 77.59471
+   "lon": 77.59471,
+   "wards": [
+    13
+   ]
   },
   {
    "id": 9045,
@@ -2029,7 +2245,10 @@
    "zone": "South Zone 1",
    "length_m": "52.4",
    "lat": 12.911448,
-   "lon": 77.594681
+   "lon": 77.594681,
+   "wards": [
+    13
+   ]
   },
   {
    "id": 11557,
@@ -2054,7 +2273,13 @@
    "zone": "South Zone 1",
    "length_m": "780.0",
    "lat": 12.920667,
-   "lon": 77.58808
+   "lon": 77.58808,
+   "wards": [
+    7,
+    8,
+    12,
+    13
+   ]
   },
   {
    "id": 2798,
@@ -2079,7 +2304,10 @@
    "zone": "South Zone 1",
    "length_m": "1093.2",
    "lat": 12.912729,
-   "lon": 77.598771
+   "lon": 77.598771,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 2799,
@@ -2104,7 +2332,10 @@
    "zone": "South Zone 1",
    "length_m": "2100.0",
    "lat": 12.91468,
-   "lon": 77.598346
+   "lon": 77.598346,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 2878,
@@ -2129,7 +2360,10 @@
    "zone": "South Zone 1",
    "length_m": "443.1",
    "lat": 12.917254,
-   "lon": 77.601986
+   "lon": 77.601986,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 2880,
@@ -2154,7 +2388,10 @@
    "zone": "South Zone 1",
    "length_m": "182.5",
    "lat": 12.918242,
-   "lon": 77.604178
+   "lon": 77.604178,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 2883,
@@ -2179,7 +2416,10 @@
    "zone": "South Zone 1",
    "length_m": "137.7",
    "lat": 12.917916,
-   "lon": 77.604139
+   "lon": 77.604139,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 2885,
@@ -2204,7 +2444,10 @@
    "zone": "South Zone 1",
    "length_m": "135.5",
    "lat": 12.917503,
-   "lon": 77.604679
+   "lon": 77.604679,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 8570,
@@ -2229,7 +2472,12 @@
    "zone": "South Zone 1",
    "length_m": "2969.3",
    "lat": 12.906205,
-   "lon": 77.595192
+   "lon": 77.595192,
+   "wards": [
+    14,
+    15,
+    16
+   ]
   },
   {
    "id": 8822,
@@ -2254,7 +2502,13 @@
    "zone": "South Zone 1",
    "length_m": "1166.0",
    "lat": 12.910295,
-   "lon": 77.595302
+   "lon": 77.595302,
+   "wards": [
+    12,
+    13,
+    14,
+    15
+   ]
   },
   {
    "id": 9043,
@@ -2279,7 +2533,11 @@
    "zone": "South Zone 1",
    "length_m": "86.4",
    "lat": 12.910784,
-   "lon": 77.595206
+   "lon": 77.595206,
+   "wards": [
+    13,
+    14
+   ]
   },
   {
    "id": 11245,
@@ -2304,7 +2562,13 @@
    "zone": "South Zone 1",
    "length_m": "448.1",
    "lat": 12.902689,
-   "lon": 77.594873
+   "lon": 77.594873,
+   "wards": [
+    14,
+    15,
+    56,
+    60
+   ]
   },
   {
    "id": 11255,
@@ -2329,7 +2593,10 @@
    "zone": "South Zone 1",
    "length_m": "135.6",
    "lat": 12.918765,
-   "lon": 77.600022
+   "lon": 77.600022,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 11256,
@@ -2354,7 +2621,10 @@
    "zone": "South Zone 2",
    "length_m": "40.3",
    "lat": 12.914581,
-   "lon": 77.599922
+   "lon": 77.599922,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 11257,
@@ -2379,7 +2649,10 @@
    "zone": "South Zone 2",
    "length_m": "15.2",
    "lat": 12.912738,
-   "lon": 77.599851
+   "lon": 77.599851,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 11258,
@@ -2404,7 +2677,10 @@
    "zone": "South Zone 2",
    "length_m": "30.3",
    "lat": 12.910851,
-   "lon": 77.599994
+   "lon": 77.599994,
+   "wards": [
+    14
+   ]
   },
   {
    "id": 11259,
@@ -2429,7 +2705,11 @@
    "zone": "South Zone 2",
    "length_m": "155.1",
    "lat": 12.908253,
-   "lon": 77.600191
+   "lon": 77.600191,
+   "wards": [
+    14,
+    60
+   ]
   },
   {
    "id": 2868,
@@ -2454,7 +2734,10 @@
    "zone": "South Zone 1",
    "length_m": "162.4",
    "lat": 12.904018,
-   "lon": 77.58078
+   "lon": 77.58078,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 2869,
@@ -2479,7 +2762,10 @@
    "zone": "South Zone 1",
    "length_m": "156.9",
    "lat": 12.904734,
-   "lon": 77.580575
+   "lon": 77.580575,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 2872,
@@ -2504,7 +2790,10 @@
    "zone": "South Zone 1",
    "length_m": "176.7",
    "lat": 12.904739,
-   "lon": 77.581254
+   "lon": 77.581254,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3639,
@@ -2529,7 +2818,10 @@
    "zone": "South Zone 1",
    "length_m": "226.5",
    "lat": 12.914758,
-   "lon": 77.579905
+   "lon": 77.579905,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3640,
@@ -2554,7 +2846,10 @@
    "zone": "South Zone 1",
    "length_m": "250.0",
    "lat": 12.913508,
-   "lon": 77.579311
+   "lon": 77.579311,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3641,
@@ -2579,7 +2874,10 @@
    "zone": "South Zone 1",
    "length_m": "36.0",
    "lat": 12.914822,
-   "lon": 77.579577
+   "lon": 77.579577,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3666,
@@ -2604,7 +2902,10 @@
    "zone": "South Zone 1",
    "length_m": "44.1",
    "lat": 12.915447,
-   "lon": 77.579689
+   "lon": 77.579689,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3667,
@@ -2629,7 +2930,10 @@
    "zone": "South Zone 1",
    "length_m": "114.7",
    "lat": 12.914257,
-   "lon": 77.580133
+   "lon": 77.580133,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3668,
@@ -2654,7 +2958,10 @@
    "zone": "South Zone 1",
    "length_m": "81.9",
    "lat": 12.913526,
-   "lon": 77.579997
+   "lon": 77.579997,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3682,
@@ -2679,7 +2986,10 @@
    "zone": "South Zone 1",
    "length_m": "185.0",
    "lat": 12.912452,
-   "lon": 77.579134
+   "lon": 77.579134,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3692,
@@ -2704,7 +3014,11 @@
    "zone": "South Zone 1",
    "length_m": "139.6",
    "lat": 12.912501,
-   "lon": 77.579132
+   "lon": 77.579132,
+   "wards": [
+    15,
+    16
+   ]
   },
   {
    "id": 3694,
@@ -2729,7 +3043,10 @@
    "zone": "South Zone 1",
    "length_m": "62.1",
    "lat": 12.913277,
-   "lon": 77.579925
+   "lon": 77.579925,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3695,
@@ -2754,7 +3071,10 @@
    "zone": "South Zone 1",
    "length_m": "73.3",
    "lat": 12.913362,
-   "lon": 77.58009
+   "lon": 77.58009,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3698,
@@ -2779,7 +3099,10 @@
    "zone": "South Zone 1",
    "length_m": "46.6",
    "lat": 12.913072,
-   "lon": 77.580506
+   "lon": 77.580506,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3699,
@@ -2804,7 +3127,10 @@
    "zone": "South Zone 1",
    "length_m": "150.0",
    "lat": 12.912851,
-   "lon": 77.580905
+   "lon": 77.580905,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3701,
@@ -2829,7 +3155,10 @@
    "zone": "South Zone 1",
    "length_m": "95.6",
    "lat": 12.911731,
-   "lon": 77.580024
+   "lon": 77.580024,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3706,
@@ -2854,7 +3183,10 @@
    "zone": "South Zone 1",
    "length_m": "356.5",
    "lat": 12.912413,
-   "lon": 77.582544
+   "lon": 77.582544,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 8048,
@@ -2879,7 +3211,10 @@
    "zone": "South Zone 1",
    "length_m": "223.0",
    "lat": 12.91432,
-   "lon": 77.579822
+   "lon": 77.579822,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 8805,
@@ -2904,7 +3239,10 @@
    "zone": "South Zone 1",
    "length_m": "286.2",
    "lat": 12.905507,
-   "lon": 77.58308
+   "lon": 77.58308,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 8818,
@@ -2929,7 +3267,10 @@
    "zone": "South Zone 1",
    "length_m": "174.5",
    "lat": 12.905456,
-   "lon": 77.581281
+   "lon": 77.581281,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 8828,
@@ -2954,7 +3295,11 @@
    "zone": "South Zone 1",
    "length_m": "235.1",
    "lat": 12.910445,
-   "lon": 77.586842
+   "lon": 77.586842,
+   "wards": [
+    13,
+    15
+   ]
   },
   {
    "id": 11455,
@@ -2979,7 +3324,10 @@
    "zone": "South Zone 1",
    "length_m": "223.2",
    "lat": 12.912773,
-   "lon": 77.579522
+   "lon": 77.579522,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 11465,
@@ -3004,7 +3352,10 @@
    "zone": "South Zone 1",
    "length_m": "30.0",
    "lat": 12.914761,
-   "lon": 77.579884
+   "lon": 77.579884,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 11468,
@@ -3029,7 +3380,10 @@
    "zone": "South Zone 1",
    "length_m": "182.0",
    "lat": 12.913532,
-   "lon": 77.579324
+   "lon": 77.579324,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 11475,
@@ -3054,7 +3408,10 @@
    "zone": "South Zone 1",
    "length_m": "35.0",
    "lat": 12.915446,
-   "lon": 77.579647
+   "lon": 77.579647,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 11598,
@@ -3079,7 +3436,10 @@
    "zone": "South Zone 1",
    "length_m": "113.0",
    "lat": 12.914262,
-   "lon": 77.580112
+   "lon": 77.580112,
+   "wards": [
+    15
+   ]
   },
   {
    "id": 3683,
@@ -3104,7 +3464,11 @@
    "zone": "South Zone 1",
    "length_m": "242.0",
    "lat": 12.912189,
-   "lon": 77.578664
+   "lon": 77.578664,
+   "wards": [
+    15,
+    16
+   ]
   },
   {
    "id": 3685,
@@ -3129,7 +3493,11 @@
    "zone": "South Zone 1",
    "length_m": "197.0",
    "lat": 12.911845,
-   "lon": 77.57903
+   "lon": 77.57903,
+   "wards": [
+    15,
+    16
+   ]
   },
   {
    "id": 3688,
@@ -3154,7 +3522,11 @@
    "zone": "South Zone 1",
    "length_m": "294.9",
    "lat": 12.911487,
-   "lon": 77.578542
+   "lon": 77.578542,
+   "wards": [
+    15,
+    16
+   ]
   },
   {
    "id": 8813,
@@ -3179,7 +3551,11 @@
    "zone": "South Zone 1",
    "length_m": "95.8",
    "lat": 12.906363,
-   "lon": 77.582981
+   "lon": 77.582981,
+   "wards": [
+    15,
+    16
+   ]
   },
   {
    "id": 8821,
@@ -3204,7 +3580,11 @@
    "zone": "South Zone 1",
    "length_m": "650.8",
    "lat": 12.905562,
-   "lon": 77.575486
+   "lon": 77.575486,
+   "wards": [
+    15,
+    16
+   ]
   },
   {
    "id": 8919,
@@ -3229,7 +3609,11 @@
    "zone": "South Zone 2",
    "length_m": "420.0",
    "lat": 12.909254,
-   "lon": 77.612524
+   "lon": 77.612524,
+   "wards": [
+    17,
+    18
+   ]
   },
   {
    "id": 8924,
@@ -3254,7 +3638,10 @@
    "zone": "South Zone 2",
    "length_m": "190.0",
    "lat": 12.909104,
-   "lon": 77.611951
+   "lon": 77.611951,
+   "wards": [
+    17
+   ]
   },
   {
    "id": 8925,
@@ -3279,7 +3666,10 @@
    "zone": "South Zone 2",
    "length_m": "175.0",
    "lat": 12.908889,
-   "lon": 77.611892
+   "lon": 77.611892,
+   "wards": [
+    17
+   ]
   },
   {
    "id": 8926,
@@ -3304,7 +3694,10 @@
    "zone": "South Zone 2",
    "length_m": "160.0",
    "lat": 12.908722,
-   "lon": 77.611312
+   "lon": 77.611312,
+   "wards": [
+    17
+   ]
   },
   {
    "id": 8928,
@@ -3329,7 +3722,10 @@
    "zone": "South Zone 2",
    "length_m": "210.0",
    "lat": 12.90751,
-   "lon": 77.611537
+   "lon": 77.611537,
+   "wards": [
+    17
+   ]
   },
   {
    "id": 11025,
@@ -3354,7 +3750,10 @@
    "zone": "South Zone 2",
    "length_m": "63.0",
    "lat": 12.908448,
-   "lon": 77.611531
+   "lon": 77.611531,
+   "wards": [
+    17
+   ]
   },
   {
    "id": 11026,
@@ -3379,7 +3778,10 @@
    "zone": "South Zone 2",
    "length_m": "126.0",
    "lat": 12.908195,
-   "lon": 77.611698
+   "lon": 77.611698,
+   "wards": [
+    17
+   ]
   },
   {
    "id": 11027,
@@ -3404,7 +3806,10 @@
    "zone": "South Zone 2",
    "length_m": "109.0",
    "lat": 12.907992,
-   "lon": 77.61162
+   "lon": 77.61162,
+   "wards": [
+    17
+   ]
   },
   {
    "id": 11028,
@@ -3429,7 +3834,10 @@
    "zone": "South Zone 2",
    "length_m": "95.0",
    "lat": 12.90777,
-   "lon": 77.611569
+   "lon": 77.611569,
+   "wards": [
+    17
+   ]
   },
   {
    "id": 11029,
@@ -3454,7 +3862,10 @@
    "zone": "South Zone 2",
    "length_m": "240.0",
    "lat": 12.906795,
-   "lon": 77.613065
+   "lon": 77.613065,
+   "wards": [
+    17
+   ]
   },
   {
    "id": 8988,
@@ -3479,7 +3890,10 @@
    "zone": "South Zone 2",
    "length_m": "932.0",
    "lat": 12.9162,
-   "lon": 77.616458
+   "lon": 77.616458,
+   "wards": [
+    18
+   ]
   },
   {
    "id": 9418,
@@ -3504,7 +3918,10 @@
    "zone": "South Zone 2",
    "length_m": "270.0",
    "lat": 12.914004,
-   "lon": 77.610109
+   "lon": 77.610109,
+   "wards": [
+    18
+   ]
   },
   {
    "id": 11030,
@@ -3529,7 +3946,10 @@
    "zone": "South Zone 2",
    "length_m": "232.0",
    "lat": 12.912198,
-   "lon": 77.613074
+   "lon": 77.613074,
+   "wards": [
+    18
+   ]
   },
   {
    "id": 11031,
@@ -3554,7 +3974,10 @@
    "zone": "South Zone 2",
    "length_m": "266.0",
    "lat": 12.912467,
-   "lon": 77.613447
+   "lon": 77.613447,
+   "wards": [
+    18
+   ]
   },
   {
    "id": 11032,
@@ -3579,7 +4002,10 @@
    "zone": "South Zone 2",
    "length_m": "372.0",
    "lat": 12.910153,
-   "lon": 77.612719
+   "lon": 77.612719,
+   "wards": [
+    18
+   ]
   },
   {
    "id": 8804,
@@ -3604,7 +4030,10 @@
    "zone": "South Zone 2",
    "length_m": "202.2",
    "lat": 12.916983,
-   "lon": 77.612451
+   "lon": 77.612451,
+   "wards": [
+    19
+   ]
   },
   {
    "id": 8974,
@@ -3629,7 +4058,10 @@
    "zone": "South Zone 2",
    "length_m": "235.0",
    "lat": 12.922735,
-   "lon": 77.611834
+   "lon": 77.611834,
+   "wards": [
+    19
+   ]
   },
   {
    "id": 8978,
@@ -3654,7 +4086,10 @@
    "zone": "South Zone 2",
    "length_m": "225.0",
    "lat": 12.9226,
-   "lon": 77.61226
+   "lon": 77.61226,
+   "wards": [
+    19
+   ]
   },
   {
    "id": 9005,
@@ -3679,7 +4114,10 @@
    "zone": "South Zone 2",
    "length_m": "350.0",
    "lat": 12.92097,
-   "lon": 77.618232
+   "lon": 77.618232,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9006,
@@ -3704,7 +4142,10 @@
    "zone": "South Zone 2",
    "length_m": "120.0",
    "lat": 12.92001,
-   "lon": 77.619104
+   "lon": 77.619104,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9007,
@@ -3729,7 +4170,10 @@
    "zone": "South Zone 2",
    "length_m": "150.0",
    "lat": 12.919603,
-   "lon": 77.618469
+   "lon": 77.618469,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9401,
@@ -3754,7 +4198,10 @@
    "zone": "South Zone 2",
    "length_m": "31.8",
    "lat": 12.924394,
-   "lon": 77.616503
+   "lon": 77.616503,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9515,
@@ -3779,7 +4226,10 @@
    "zone": "South Zone 2",
    "length_m": "107.8",
    "lat": 12.917951,
-   "lon": 77.617813
+   "lon": 77.617813,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9516,
@@ -3804,7 +4254,10 @@
    "zone": "South Zone 2",
    "length_m": "44.4",
    "lat": 12.918183,
-   "lon": 77.617931
+   "lon": 77.617931,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9518,
@@ -3829,7 +4282,10 @@
    "zone": "South Zone 2",
    "length_m": "57.4",
    "lat": 12.918568,
-   "lon": 77.617746
+   "lon": 77.617746,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9522,
@@ -3854,7 +4310,10 @@
    "zone": "South Zone 2",
    "length_m": "21.7",
    "lat": 12.918735,
-   "lon": 77.61809
+   "lon": 77.61809,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9537,
@@ -3879,7 +4338,10 @@
    "zone": "South Zone 2",
    "length_m": "29.1",
    "lat": 12.917432,
-   "lon": 77.617982
+   "lon": 77.617982,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9833,
@@ -3904,7 +4366,10 @@
    "zone": "South Zone 2",
    "length_m": "21.4",
    "lat": 12.91877,
-   "lon": 77.617605
+   "lon": 77.617605,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9834,
@@ -3929,7 +4394,10 @@
    "zone": "South Zone 2",
    "length_m": "24.9",
    "lat": 12.91881,
-   "lon": 77.617498
+   "lon": 77.617498,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9850,
@@ -3954,7 +4422,10 @@
    "zone": "South Zone 2",
    "length_m": "123.4",
    "lat": 12.919044,
-   "lon": 77.616986
+   "lon": 77.616986,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9859,
@@ -3979,7 +4450,10 @@
    "zone": "South Zone 2",
    "length_m": "54.5",
    "lat": 12.918679,
-   "lon": 77.616928
+   "lon": 77.616928,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9861,
@@ -4004,7 +4478,10 @@
    "zone": "South Zone 2",
    "length_m": "29.3",
    "lat": 12.918394,
-   "lon": 77.617015
+   "lon": 77.617015,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9864,
@@ -4029,7 +4506,10 @@
    "zone": "South Zone 2",
    "length_m": "51.0",
    "lat": 12.918573,
-   "lon": 77.616648
+   "lon": 77.616648,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9865,
@@ -4054,7 +4534,10 @@
    "zone": "South Zone 2",
    "length_m": "57.7",
    "lat": 12.918364,
-   "lon": 77.616772
+   "lon": 77.616772,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9866,
@@ -4079,7 +4562,10 @@
    "zone": "South Zone 2",
    "length_m": "22.9",
    "lat": 12.919068,
-   "lon": 77.617743
+   "lon": 77.617743,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9870,
@@ -4104,7 +4590,10 @@
    "zone": "South Zone 2",
    "length_m": "31.5",
    "lat": 12.917613,
-   "lon": 77.61696
+   "lon": 77.61696,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9871,
@@ -4129,7 +4618,10 @@
    "zone": "South Zone 2",
    "length_m": "21.3",
    "lat": 12.918862,
-   "lon": 77.616912
+   "lon": 77.616912,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9874,
@@ -4154,7 +4646,10 @@
    "zone": "South Zone 2",
    "length_m": "100.2",
    "lat": 12.919147,
-   "lon": 77.617454
+   "lon": 77.617454,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9888,
@@ -4179,7 +4674,10 @@
    "zone": "South Zone 2",
    "length_m": "13.5",
    "lat": 12.918604,
-   "lon": 77.617312
+   "lon": 77.617312,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 9901,
@@ -4204,7 +4702,10 @@
    "zone": "South Zone 2",
    "length_m": "50.8",
    "lat": 12.918418,
-   "lon": 77.616287
+   "lon": 77.616287,
+   "wards": [
+    20
+   ]
   },
   {
    "id": 3536,
@@ -4229,7 +4730,12 @@
    "zone": "South Zone 2",
    "length_m": "957.3",
    "lat": 12.927765,
-   "lon": 77.615996
+   "lon": 77.615996,
+   "wards": [
+    19,
+    20,
+    21
+   ]
   },
   {
    "id": 6696,
@@ -4254,7 +4760,10 @@
    "zone": "South Zone 2",
    "length_m": "551.8",
    "lat": 12.925356,
-   "lon": 77.610668
+   "lon": 77.610668,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 6697,
@@ -4279,7 +4788,11 @@
    "zone": "South Zone 2",
    "length_m": "238.0",
    "lat": 12.931336,
-   "lon": 77.608122
+   "lon": 77.608122,
+   "wards": [
+    21,
+    22
+   ]
   },
   {
    "id": 6700,
@@ -4304,7 +4817,11 @@
    "zone": "South Zone 2",
    "length_m": "221.0",
    "lat": 12.931746,
-   "lon": 77.60832
+   "lon": 77.60832,
+   "wards": [
+    21,
+    22
+   ]
   },
   {
    "id": 6704,
@@ -4329,7 +4846,11 @@
    "zone": "South Zone 2",
    "length_m": "172.5",
    "lat": 12.931667,
-   "lon": 77.608814
+   "lon": 77.608814,
+   "wards": [
+    21,
+    22
+   ]
   },
   {
    "id": 8939,
@@ -4354,7 +4875,10 @@
    "zone": "South Zone 2",
    "length_m": "185.0",
    "lat": 12.931816,
-   "lon": 77.613442
+   "lon": 77.613442,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 8979,
@@ -4379,7 +4903,10 @@
    "zone": "South Zone 2",
    "length_m": "122.0",
    "lat": 12.928094,
-   "lon": 77.609178
+   "lon": 77.609178,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 8983,
@@ -4404,7 +4931,10 @@
    "zone": "South Zone 2",
    "length_m": "120.0",
    "lat": 12.927817,
-   "lon": 77.609141
+   "lon": 77.609141,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 8989,
@@ -4429,7 +4959,10 @@
    "zone": "South Zone 2",
    "length_m": "100.0",
    "lat": 12.93345,
-   "lon": 77.610596
+   "lon": 77.610596,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 8990,
@@ -4454,7 +4987,10 @@
    "zone": "South Zone 2",
    "length_m": "83.0",
    "lat": 12.933126,
-   "lon": 77.610485
+   "lon": 77.610485,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 8991,
@@ -4479,7 +5015,10 @@
    "zone": "South Zone 2",
    "length_m": "126.0",
    "lat": 12.932757,
-   "lon": 77.610367
+   "lon": 77.610367,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 8992,
@@ -4504,7 +5043,10 @@
    "zone": "South Zone 2",
    "length_m": "302.0",
    "lat": 12.932682,
-   "lon": 77.61108
+   "lon": 77.61108,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 8993,
@@ -4529,7 +5071,10 @@
    "zone": "South Zone 2",
    "length_m": "115.0",
    "lat": 12.93367,
-   "lon": 77.611032
+   "lon": 77.611032,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 8994,
@@ -4554,7 +5099,10 @@
    "zone": "South Zone 2",
    "length_m": "115.0",
    "lat": 12.932724,
-   "lon": 77.610371
+   "lon": 77.610371,
+   "wards": [
+    21
+   ]
   },
   {
    "id": 9407,
@@ -4579,7 +5127,11 @@
    "zone": "South Zone 2",
    "length_m": "83.1",
    "lat": 12.929193,
-   "lon": 77.608153
+   "lon": 77.608153,
+   "wards": [
+    21,
+    22
+   ]
   },
   {
    "id": 6698,
@@ -4604,7 +5156,11 @@
    "zone": "South Zone 2",
    "length_m": "519.0",
    "lat": 12.933406,
-   "lon": 77.60732
+   "lon": 77.60732,
+   "wards": [
+    21,
+    22
+   ]
   },
   {
    "id": 6699,
@@ -4629,7 +5185,10 @@
    "zone": "South Zone 2",
    "length_m": "219.7",
    "lat": 12.93378,
-   "lon": 77.608541
+   "lon": 77.608541,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 6701,
@@ -4654,7 +5213,10 @@
    "zone": "South Zone 2",
    "length_m": "116.0",
    "lat": 12.933204,
-   "lon": 77.608469
+   "lon": 77.608469,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 6702,
@@ -4679,7 +5241,10 @@
    "zone": "South Zone 2",
    "length_m": "66.8",
    "lat": 12.932891,
-   "lon": 77.607339
+   "lon": 77.607339,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 6703,
@@ -4704,7 +5269,10 @@
    "zone": "South Zone 2",
    "length_m": "105.5",
    "lat": 12.932499,
-   "lon": 77.608392
+   "lon": 77.608392,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 6705,
@@ -4729,7 +5297,10 @@
    "zone": "South Zone 2",
    "length_m": "132.8",
    "lat": 12.930835,
-   "lon": 77.603168
+   "lon": 77.603168,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 6706,
@@ -4754,7 +5325,10 @@
    "zone": "South Zone 2",
    "length_m": "119.5",
    "lat": 12.93088,
-   "lon": 77.602891
+   "lon": 77.602891,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 6707,
@@ -4779,7 +5353,10 @@
    "zone": "South Zone 2",
    "length_m": "106.0",
    "lat": 12.930901,
-   "lon": 77.602603
+   "lon": 77.602603,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 6708,
@@ -4804,7 +5381,10 @@
    "zone": "South Zone 2",
    "length_m": "121.5",
    "lat": 12.930011,
-   "lon": 77.602053
+   "lon": 77.602053,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 8984,
@@ -4829,7 +5409,10 @@
    "zone": "South Zone 2",
    "length_m": "108.0",
    "lat": 12.927555,
-   "lon": 77.609111
+   "lon": 77.609111,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 8985,
@@ -4854,7 +5437,10 @@
    "zone": "South Zone 2",
    "length_m": "101.0",
    "lat": 12.927002,
-   "lon": 77.609002
+   "lon": 77.609002,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 8987,
@@ -4879,7 +5465,10 @@
    "zone": "South Zone 2",
    "length_m": "75.0",
    "lat": 12.927559,
-   "lon": 77.607345
+   "lon": 77.607345,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 8995,
@@ -4904,7 +5493,11 @@
    "zone": "South Zone 2",
    "length_m": "230.0",
    "lat": 12.932792,
-   "lon": 77.609462
+   "lon": 77.609462,
+   "wards": [
+    21,
+    22
+   ]
   },
   {
    "id": 9393,
@@ -4929,7 +5522,10 @@
    "zone": "South Zone 2",
    "length_m": "172.0",
    "lat": 12.929394,
-   "lon": 77.607512
+   "lon": 77.607512,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 9402,
@@ -4954,7 +5550,10 @@
    "zone": "South Zone 2",
    "length_m": "56.0",
    "lat": 12.933286,
-   "lon": 77.606808
+   "lon": 77.606808,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 9415,
@@ -4979,7 +5578,11 @@
    "zone": "South Zone 2",
    "length_m": "268.0",
    "lat": 12.928924,
-   "lon": 77.608087
+   "lon": 77.608087,
+   "wards": [
+    21,
+    22
+   ]
   },
   {
    "id": 9416,
@@ -5004,7 +5607,10 @@
    "zone": "South Zone 2",
    "length_m": "112.0",
    "lat": 12.928927,
-   "lon": 77.607818
+   "lon": 77.607818,
+   "wards": [
+    22
+   ]
   },
   {
    "id": 1515,
@@ -5029,7 +5635,11 @@
    "zone": "Central Zone 2",
    "length_m": "2000.0",
    "lat": 12.942287,
-   "lon": 77.597413
+   "lon": 77.597413,
+   "wards": [
+    22,
+    23
+   ]
   },
   {
    "id": 3580,
@@ -5054,7 +5664,10 @@
    "zone": "South Zone 2",
    "length_m": "100.0",
    "lat": 12.943324,
-   "lon": 77.603425
+   "lon": 77.603425,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3581,
@@ -5079,7 +5692,10 @@
    "zone": "South Zone 2",
    "length_m": "88.0",
    "lat": 12.944146,
-   "lon": 77.603526
+   "lon": 77.603526,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3582,
@@ -5104,7 +5720,10 @@
    "zone": "South Zone 2",
    "length_m": "82.0",
    "lat": 12.944056,
-   "lon": 77.603749
+   "lon": 77.603749,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3583,
@@ -5129,7 +5748,10 @@
    "zone": "South Zone 2",
    "length_m": "87.0",
    "lat": 12.943947,
-   "lon": 77.604028
+   "lon": 77.604028,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3586,
@@ -5154,7 +5776,10 @@
    "zone": "South Zone 2",
    "length_m": "58.0",
    "lat": 12.942647,
-   "lon": 77.603425
+   "lon": 77.603425,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3588,
@@ -5179,7 +5804,10 @@
    "zone": "South Zone 2",
    "length_m": "93.0",
    "lat": 12.941825,
-   "lon": 77.603646
+   "lon": 77.603646,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3603,
@@ -5204,7 +5832,10 @@
    "zone": "South Zone 2",
    "length_m": "45.0",
    "lat": 12.94201,
-   "lon": 77.60106
+   "lon": 77.60106,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3604,
@@ -5229,7 +5860,10 @@
    "zone": "South Zone 2",
    "length_m": "90.0",
    "lat": 12.941912,
-   "lon": 77.600947
+   "lon": 77.600947,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3607,
@@ -5254,7 +5888,10 @@
    "zone": "South Zone 2",
    "length_m": "117.0",
    "lat": 12.941508,
-   "lon": 77.600572
+   "lon": 77.600572,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3608,
@@ -5279,7 +5916,10 @@
    "zone": "South Zone 2",
    "length_m": "117.0",
    "lat": 12.941475,
-   "lon": 77.600245
+   "lon": 77.600245,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3610,
@@ -5304,7 +5944,10 @@
    "zone": "South Zone 2",
    "length_m": "153.0",
    "lat": 12.941793,
-   "lon": 77.599929
+   "lon": 77.599929,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3611,
@@ -5329,7 +5972,10 @@
    "zone": "South Zone 2",
    "length_m": "97.0",
    "lat": 12.942172,
-   "lon": 77.598808
+   "lon": 77.598808,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3612,
@@ -5354,7 +6000,10 @@
    "zone": "South Zone 2",
    "length_m": "79.0",
    "lat": 12.942264,
-   "lon": 77.599519
+   "lon": 77.599519,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3613,
@@ -5379,7 +6028,10 @@
    "zone": "South Zone 2",
    "length_m": "72.0",
    "lat": 12.942004,
-   "lon": 77.599569
+   "lon": 77.599569,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3614,
@@ -5404,7 +6056,10 @@
    "zone": "South Zone 2",
    "length_m": "258.0",
    "lat": 12.941479,
-   "lon": 77.598411
+   "lon": 77.598411,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 3615,
@@ -5429,7 +6084,10 @@
    "zone": "South Zone 2",
    "length_m": "140.0",
    "lat": 12.938931,
-   "lon": 77.600567
+   "lon": 77.600567,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6626,
@@ -5454,7 +6112,10 @@
    "zone": "South Zone 2",
    "length_m": "151.1",
    "lat": 12.93975,
-   "lon": 77.601102
+   "lon": 77.601102,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6627,
@@ -5479,7 +6140,10 @@
    "zone": "South Zone 2",
    "length_m": "288.1",
    "lat": 12.940876,
-   "lon": 77.59988
+   "lon": 77.59988,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6628,
@@ -5504,7 +6168,10 @@
    "zone": "South Zone 2",
    "length_m": "164.0",
    "lat": 12.940465,
-   "lon": 77.600862
+   "lon": 77.600862,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6629,
@@ -5529,7 +6196,10 @@
    "zone": "South Zone 2",
    "length_m": "164.2",
    "lat": 12.940168,
-   "lon": 77.600735
+   "lon": 77.600735,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6630,
@@ -5554,7 +6224,10 @@
    "zone": "South Zone 2",
    "length_m": "162.9",
    "lat": 12.939959,
-   "lon": 77.600399
+   "lon": 77.600399,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6631,
@@ -5579,7 +6252,10 @@
    "zone": "South Zone 2",
    "length_m": "258.3",
    "lat": 12.940096,
-   "lon": 77.599638
+   "lon": 77.599638,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6632,
@@ -5604,7 +6280,10 @@
    "zone": "South Zone 2",
    "length_m": "157.9",
    "lat": 12.940763,
-   "lon": 77.599444
+   "lon": 77.599444,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6633,
@@ -5629,7 +6308,10 @@
    "zone": "South Zone 2",
    "length_m": "121.5",
    "lat": 12.940853,
-   "lon": 77.599165
+   "lon": 77.599165,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6692,
@@ -5654,7 +6336,10 @@
    "zone": "South Zone 2",
    "length_m": "572.0",
    "lat": 12.942461,
-   "lon": 77.600958
+   "lon": 77.600958,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6693,
@@ -5679,7 +6364,10 @@
    "zone": "South Zone 2",
    "length_m": "110.0",
    "lat": 12.941522,
-   "lon": 77.601888
+   "lon": 77.601888,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6694,
@@ -5704,7 +6392,10 @@
    "zone": "South Zone 2",
    "length_m": "383.6",
    "lat": 12.941072,
-   "lon": 77.601403
+   "lon": 77.601403,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 6695,
@@ -5729,7 +6420,10 @@
    "zone": "South Zone 2",
    "length_m": "140.0",
    "lat": 12.941308,
-   "lon": 77.599852
+   "lon": 77.599852,
+   "wards": [
+    23
+   ]
   },
   {
    "id": 1061,
@@ -5754,7 +6448,10 @@
    "zone": "South Zone 2",
    "length_m": "700.0",
    "lat": 12.949025,
-   "lon": 77.610624
+   "lon": 77.610624,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6662,
@@ -5779,7 +6476,11 @@
    "zone": "South Zone 2",
    "length_m": "77.6",
    "lat": 12.936079,
-   "lon": 77.616537
+   "lon": 77.616537,
+   "wards": [
+    24,
+    29
+   ]
   },
   {
    "id": 6663,
@@ -5804,7 +6505,10 @@
    "zone": "South Zone 2",
    "length_m": "322.0",
    "lat": 12.93469,
-   "lon": 77.616941
+   "lon": 77.616941,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6664,
@@ -5829,7 +6533,11 @@
    "zone": "South Zone 2",
    "length_m": "246.5",
    "lat": 12.934084,
-   "lon": 77.616814
+   "lon": 77.616814,
+   "wards": [
+    24,
+    29
+   ]
   },
   {
    "id": 6665,
@@ -5854,7 +6562,10 @@
    "zone": "South Zone 2",
    "length_m": "153.6",
    "lat": 12.933581,
-   "lon": 77.622717
+   "lon": 77.622717,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6667,
@@ -5879,7 +6590,10 @@
    "zone": "South Zone 2",
    "length_m": "235.5",
    "lat": 12.934511,
-   "lon": 77.623124
+   "lon": 77.623124,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6668,
@@ -5904,7 +6618,10 @@
    "zone": "South Zone 2",
    "length_m": "205.0",
    "lat": 12.934336,
-   "lon": 77.620554
+   "lon": 77.620554,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6669,
@@ -5929,7 +6646,10 @@
    "zone": "South Zone 2",
    "length_m": "322.0",
    "lat": 12.934335,
-   "lon": 77.619928
+   "lon": 77.619928,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6670,
@@ -5954,7 +6674,10 @@
    "zone": "South Zone 2",
    "length_m": "175.0",
    "lat": 12.934322,
-   "lon": 77.622556
+   "lon": 77.622556,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6671,
@@ -5979,7 +6702,10 @@
    "zone": "South Zone 2",
    "length_m": "26.5",
    "lat": 12.934269,
-   "lon": 77.621479
+   "lon": 77.621479,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6673,
@@ -6004,7 +6730,10 @@
    "zone": "South Zone 2",
    "length_m": "313.0",
    "lat": 12.93432,
-   "lon": 77.619923
+   "lon": 77.619923,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6678,
@@ -6029,7 +6758,10 @@
    "zone": "South Zone 2",
    "length_m": "94.5",
    "lat": 12.94175,
-   "lon": 77.619293
+   "lon": 77.619293,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6679,
@@ -6054,7 +6786,10 @@
    "zone": "South Zone 2",
    "length_m": "223.5",
    "lat": 12.943668,
-   "lon": 77.615882
+   "lon": 77.615882,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6680,
@@ -6079,7 +6814,10 @@
    "zone": "South Zone 2",
    "length_m": "135.2",
    "lat": 12.940834,
-   "lon": 77.614857
+   "lon": 77.614857,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6681,
@@ -6104,7 +6842,11 @@
    "zone": "South Zone 2",
    "length_m": "270.6",
    "lat": 12.941979,
-   "lon": 77.617394
+   "lon": 77.617394,
+   "wards": [
+    24,
+    27
+   ]
   },
   {
    "id": 6682,
@@ -6129,7 +6871,10 @@
    "zone": "South Zone 2",
    "length_m": "154.8",
    "lat": 12.94175,
-   "lon": 77.620592
+   "lon": 77.620592,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 6691,
@@ -6154,7 +6899,10 @@
    "zone": "South Zone 2",
    "length_m": "182.6",
    "lat": 12.940771,
-   "lon": 77.619818
+   "lon": 77.619818,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 8930,
@@ -6179,7 +6927,10 @@
    "zone": "South Zone 2",
    "length_m": "165.0",
    "lat": 12.950095,
-   "lon": 77.60405
+   "lon": 77.60405,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 8931,
@@ -6204,7 +6955,10 @@
    "zone": "South Zone 2",
    "length_m": "95.0",
    "lat": 12.948811,
-   "lon": 77.604711
+   "lon": 77.604711,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 8933,
@@ -6229,7 +6983,10 @@
    "zone": "South Zone 2",
    "length_m": "103.0",
    "lat": 12.949654,
-   "lon": 77.60583
+   "lon": 77.60583,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 8935,
@@ -6254,7 +7011,10 @@
    "zone": "South Zone 2",
    "length_m": "107.0",
    "lat": 12.949158,
-   "lon": 77.606008
+   "lon": 77.606008,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 9303,
@@ -6279,7 +7039,10 @@
    "zone": "South Zone 2",
    "length_m": "75.0",
    "lat": 12.940677,
-   "lon": 77.618326
+   "lon": 77.618326,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 9304,
@@ -6304,7 +7067,10 @@
    "zone": "South Zone 2",
    "length_m": "86.5",
    "lat": 12.941062,
-   "lon": 77.617649
+   "lon": 77.617649,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 9305,
@@ -6329,7 +7095,10 @@
    "zone": "South Zone 2",
    "length_m": "27.9",
    "lat": 12.940772,
-   "lon": 77.617957
+   "lon": 77.617957,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 9344,
@@ -6354,7 +7123,11 @@
    "zone": "South Zone 2",
    "length_m": "207.6",
    "lat": 12.943171,
-   "lon": 77.608907
+   "lon": 77.608907,
+   "wards": [
+    24,
+    29
+   ]
   },
   {
    "id": 9345,
@@ -6379,7 +7152,10 @@
    "zone": "South Zone 2",
    "length_m": "109.4",
    "lat": 12.943262,
-   "lon": 77.608872
+   "lon": 77.608872,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 13087,
@@ -6404,7 +7180,10 @@
    "zone": "South Zone 2",
    "length_m": "145.0",
    "lat": 12.940061,
-   "lon": 77.618168
+   "lon": 77.618168,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 13102,
@@ -6429,7 +7208,10 @@
    "zone": "South Zone 2",
    "length_m": "130.0",
    "lat": 12.939664,
-   "lon": 77.616357
+   "lon": 77.616357,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 13118,
@@ -6454,7 +7236,10 @@
    "zone": "South Zone 2",
    "length_m": "120.0",
    "lat": 12.939602,
-   "lon": 77.616574
+   "lon": 77.616574,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 13121,
@@ -6479,7 +7264,10 @@
    "zone": "South Zone 2",
    "length_m": "110.0",
    "lat": 12.940753,
-   "lon": 77.617572
+   "lon": 77.617572,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 13130,
@@ -6504,7 +7292,10 @@
    "zone": "South Zone 2",
    "length_m": "160.0",
    "lat": 12.939723,
-   "lon": 77.616126
+   "lon": 77.616126,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 13157,
@@ -6529,7 +7320,10 @@
    "zone": "South Zone 2",
    "length_m": "140.0",
    "lat": 12.939917,
-   "lon": 77.617442
+   "lon": 77.617442,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 13176,
@@ -6554,7 +7348,10 @@
    "zone": "South Zone 2",
    "length_m": "120.0",
    "lat": 12.941108,
-   "lon": 77.616917
+   "lon": 77.616917,
+   "wards": [
+    24
+   ]
   },
   {
    "id": 355,
@@ -6579,7 +7376,12 @@
    "zone": "South Zone 2",
    "length_m": "3100.0",
    "lat": 12.940575,
-   "lon": 77.624785
+   "lon": 77.624785,
+   "wards": [
+    25,
+    27,
+    28
+   ]
   },
   {
    "id": 6677,
@@ -6604,7 +7406,11 @@
    "zone": "South Zone 2",
    "length_m": "465.5",
    "lat": 12.943423,
-   "lon": 77.618791
+   "lon": 77.618791,
+   "wards": [
+    24,
+    27
+   ]
   },
   {
    "id": 6687,
@@ -6629,7 +7435,11 @@
    "zone": "South Zone 2",
    "length_m": "259.5",
    "lat": 12.945175,
-   "lon": 77.618268
+   "lon": 77.618268,
+   "wards": [
+    25,
+    27
+   ]
   },
   {
    "id": 6688,
@@ -6654,7 +7464,10 @@
    "zone": "South Zone 2",
    "length_m": "204.5",
    "lat": 12.944845,
-   "lon": 77.619062
+   "lon": 77.619062,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 6689,
@@ -6679,7 +7492,10 @@
    "zone": "South Zone 2",
    "length_m": "167.0",
    "lat": 12.943158,
-   "lon": 77.619442
+   "lon": 77.619442,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 6690,
@@ -6704,7 +7520,10 @@
    "zone": "South Zone 2",
    "length_m": "191.2",
    "lat": 12.943031,
-   "lon": 77.620327
+   "lon": 77.620327,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 8962,
@@ -6729,7 +7548,10 @@
    "zone": "South Zone 2",
    "length_m": "200.0",
    "lat": 12.937621,
-   "lon": 77.626578
+   "lon": 77.626578,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 8963,
@@ -6754,7 +7576,10 @@
    "zone": "South Zone 2",
    "length_m": "220.0",
    "lat": 12.938873,
-   "lon": 77.625783
+   "lon": 77.625783,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 8965,
@@ -6779,7 +7604,10 @@
    "zone": "South Zone 2",
    "length_m": "155.0",
    "lat": 12.936764,
-   "lon": 77.625464
+   "lon": 77.625464,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 8967,
@@ -6804,7 +7632,10 @@
    "zone": "South Zone 2",
    "length_m": "155.0",
    "lat": 12.937131,
-   "lon": 77.626025
+   "lon": 77.626025,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 8968,
@@ -6829,7 +7660,10 @@
    "zone": "South Zone 2",
    "length_m": "155.0",
    "lat": 12.937434,
-   "lon": 77.626255
+   "lon": 77.626255,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 8970,
@@ -6854,7 +7688,10 @@
    "zone": "South Zone 2",
    "length_m": "63.0",
    "lat": 12.937488,
-   "lon": 77.625722
+   "lon": 77.625722,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 8971,
@@ -6879,7 +7716,10 @@
    "zone": "South Zone 2",
    "length_m": "63.0",
    "lat": 12.937713,
-   "lon": 77.625511
+   "lon": 77.625511,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 8972,
@@ -6904,7 +7744,10 @@
    "zone": "South Zone 2",
    "length_m": "63.0",
    "lat": 12.937984,
-   "lon": 77.62532
+   "lon": 77.62532,
+   "wards": [
+    27
+   ]
   },
   {
    "id": 9019,
@@ -6929,7 +7772,11 @@
    "zone": "South Zone 2",
    "length_m": "320.0",
    "lat": 12.936166,
-   "lon": 77.629823
+   "lon": 77.629823,
+   "wards": [
+    27,
+    28
+   ]
   },
   {
    "id": 6674,
@@ -6954,7 +7801,10 @@
    "zone": "South Zone 2",
    "length_m": "197.0",
    "lat": 12.932137,
-   "lon": 77.627664
+   "lon": 77.627664,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 8959,
@@ -6979,7 +7829,10 @@
    "zone": "South Zone 2",
    "length_m": "260.0",
    "lat": 12.936021,
-   "lon": 77.634013
+   "lon": 77.634013,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9008,
@@ -7004,7 +7857,10 @@
    "zone": "South Zone 2",
    "length_m": "300.0",
    "lat": 12.930035,
-   "lon": 77.638561
+   "lon": 77.638561,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9010,
@@ -7029,7 +7885,10 @@
    "zone": "South Zone 2",
    "length_m": "98.0",
    "lat": 12.92914,
-   "lon": 77.637964
+   "lon": 77.637964,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9011,
@@ -7054,7 +7913,10 @@
    "zone": "South Zone 2",
    "length_m": "167.0",
    "lat": 12.928149,
-   "lon": 77.638606
+   "lon": 77.638606,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9013,
@@ -7079,7 +7941,10 @@
    "zone": "South Zone 2",
    "length_m": "171.0",
    "lat": 12.927924,
-   "lon": 77.640138
+   "lon": 77.640138,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9014,
@@ -7104,7 +7969,10 @@
    "zone": "South Zone 2",
    "length_m": "95.0",
    "lat": 12.93566,
-   "lon": 77.631942
+   "lon": 77.631942,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9032,
@@ -7129,7 +7997,10 @@
    "zone": "South Zone 2",
    "length_m": "320.0",
    "lat": 12.929924,
-   "lon": 77.638785
+   "lon": 77.638785,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9034,
@@ -7154,7 +8025,10 @@
    "zone": "South Zone 2",
    "length_m": "107.0",
    "lat": 12.929255,
-   "lon": 77.637676
+   "lon": 77.637676,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9035,
@@ -7179,7 +8053,10 @@
    "zone": "South Zone 2",
    "length_m": "98.0",
    "lat": 12.929061,
-   "lon": 77.637934
+   "lon": 77.637934,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9036,
@@ -7204,7 +8081,10 @@
    "zone": "South Zone 2",
    "length_m": "167.0",
    "lat": 12.928151,
-   "lon": 77.638596
+   "lon": 77.638596,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9037,
@@ -7229,7 +8109,10 @@
    "zone": "South Zone 2",
    "length_m": "93.0",
    "lat": 12.928185,
-   "lon": 77.639563
+   "lon": 77.639563,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9038,
@@ -7254,7 +8137,10 @@
    "zone": "South Zone 2",
    "length_m": "171.0",
    "lat": 12.928839,
-   "lon": 77.640702
+   "lon": 77.640702,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 9039,
@@ -7279,7 +8165,10 @@
    "zone": "South Zone 2",
    "length_m": "260.0",
    "lat": 12.936048,
-   "lon": 77.633785
+   "lon": 77.633785,
+   "wards": [
+    28
+   ]
   },
   {
    "id": 12988,
@@ -7304,7 +8193,11 @@
    "zone": "South Zone 2",
    "length_m": "440.0",
    "lat": 12.937133,
-   "lon": 77.629361
+   "lon": 77.629361,
+   "wards": [
+    27,
+    28
+   ]
   },
   {
    "id": 5198,
@@ -7329,7 +8222,10 @@
    "zone": "South Zone 2",
    "length_m": "1232.0",
    "lat": 12.924467,
-   "lon": 77.628138
+   "lon": 77.628138,
+   "wards": [
+    29
+   ]
   },
   {
    "id": 6659,
@@ -7354,7 +8250,10 @@
    "zone": "South Zone 2",
    "length_m": "290.0",
    "lat": 12.93442,
-   "lon": 77.616254
+   "lon": 77.616254,
+   "wards": [
+    29
+   ]
   },
   {
    "id": 6660,
@@ -7379,7 +8278,10 @@
    "zone": "South Zone 2",
    "length_m": "368.5",
    "lat": 12.934005,
-   "lon": 77.616528
+   "lon": 77.616528,
+   "wards": [
+    29
+   ]
   },
   {
    "id": 6661,
@@ -7404,7 +8306,10 @@
    "zone": "South Zone 2",
    "length_m": "313.5",
    "lat": 12.935294,
-   "lon": 77.615648
+   "lon": 77.615648,
+   "wards": [
+    29
+   ]
   },
   {
    "id": 6675,
@@ -7429,7 +8334,10 @@
    "zone": "South Zone 2",
    "length_m": "65.5",
    "lat": 12.933073,
-   "lon": 77.6132
+   "lon": 77.6132,
+   "wards": [
+    29
+   ]
   },
   {
    "id": 8957,
@@ -7454,7 +8362,10 @@
    "zone": "South Zone 2",
    "length_m": "150.0",
    "lat": 12.924203,
-   "lon": 77.620937
+   "lon": 77.620937,
+   "wards": [
+    29
+   ]
   },
   {
    "id": 8960,
@@ -7479,7 +8390,10 @@
    "zone": "South Zone 2",
    "length_m": "200.0",
    "lat": 12.924718,
-   "lon": 77.620239
+   "lon": 77.620239,
+   "wards": [
+    29
+   ]
   },
   {
    "id": 9214,
@@ -7504,7 +8418,11 @@
    "zone": "South Zone 2",
    "length_m": "51.0",
    "lat": 12.933109,
-   "lon": 77.621565
+   "lon": 77.621565,
+   "wards": [
+    24,
+    29
+   ]
   },
   {
    "id": 9215,
@@ -7529,7 +8447,11 @@
    "zone": "South Zone 2",
    "length_m": "296.0",
    "lat": 12.933174,
-   "lon": 77.622575
+   "lon": 77.622575,
+   "wards": [
+    24,
+    29
+   ]
   },
   {
    "id": 9216,
@@ -7554,7 +8476,10 @@
    "zone": "South Zone 2",
    "length_m": "52.3",
    "lat": 12.933147,
-   "lon": 77.62022
+   "lon": 77.62022,
+   "wards": [
+    29
+   ]
   },
   {
    "id": 9306,
@@ -7579,7 +8504,11 @@
    "zone": "South Zone 2",
    "length_m": "124.5",
    "lat": 12.942169,
-   "lon": 77.609527
+   "lon": 77.609527,
+   "wards": [
+    23,
+    29
+   ]
   },
   {
    "id": 9312,
@@ -7604,7 +8533,11 @@
    "zone": "South Zone 2",
    "length_m": "85.6",
    "lat": 12.943196,
-   "lon": 77.609709
+   "lon": 77.609709,
+   "wards": [
+    24,
+    29
+   ]
   },
   {
    "id": 9332,
@@ -7629,7 +8562,11 @@
    "zone": "South Zone 2",
    "length_m": "86.3",
    "lat": 12.94267,
-   "lon": 77.609723
+   "lon": 77.609723,
+   "wards": [
+    24,
+    29
+   ]
   },
   {
    "id": 13152,
@@ -7654,7 +8591,11 @@
    "zone": "South Zone 2",
    "length_m": "1350.0",
    "lat": 12.943211,
-   "lon": 77.612533
+   "lon": 77.612533,
+   "wards": [
+    24,
+    29
+   ]
   },
   {
    "id": 8918,
@@ -7679,7 +8620,10 @@
    "zone": "South Zone 2",
    "length_m": "55.0",
    "lat": 12.919424,
-   "lon": 77.637807
+   "lon": 77.637807,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9016,
@@ -7704,7 +8648,10 @@
    "zone": "South Zone 2",
    "length_m": "148.0",
    "lat": 12.918612,
-   "lon": 77.633035
+   "lon": 77.633035,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9017,
@@ -7729,7 +8676,10 @@
    "zone": "South Zone 2",
    "length_m": "59.5",
    "lat": 12.918622,
-   "lon": 77.63695
+   "lon": 77.63695,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9026,
@@ -7754,7 +8704,10 @@
    "zone": "South Zone 2",
    "length_m": "218.0",
    "lat": 12.918249,
-   "lon": 77.633964
+   "lon": 77.633964,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9027,
@@ -7779,7 +8732,10 @@
    "zone": "South Zone 2",
    "length_m": "558.0",
    "lat": 12.921417,
-   "lon": 77.633367
+   "lon": 77.633367,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9028,
@@ -7804,7 +8760,10 @@
    "zone": "South Zone 2",
    "length_m": "254.0",
    "lat": 12.919008,
-   "lon": 77.632269
+   "lon": 77.632269,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9030,
@@ -7829,7 +8788,10 @@
    "zone": "South Zone 2",
    "length_m": "56.0",
    "lat": 12.91944,
-   "lon": 77.637801
+   "lon": 77.637801,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9031,
@@ -7854,7 +8816,10 @@
    "zone": "South Zone 2",
    "length_m": "109.0",
    "lat": 12.918662,
-   "lon": 77.636651
+   "lon": 77.636651,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9040,
@@ -7879,7 +8844,10 @@
    "zone": "South Zone 2",
    "length_m": "282.0",
    "lat": 12.919535,
-   "lon": 77.637285
+   "lon": 77.637285,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9041,
@@ -7904,7 +8872,10 @@
    "zone": "South Zone 2",
    "length_m": "224.0",
    "lat": 12.923897,
-   "lon": 77.636311
+   "lon": 77.636311,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9451,
@@ -7929,7 +8900,10 @@
    "zone": "South Zone 2",
    "length_m": "245.9",
    "lat": 12.916775,
-   "lon": 77.637146
+   "lon": 77.637146,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9452,
@@ -7954,7 +8928,10 @@
    "zone": "South Zone 2",
    "length_m": "353.0",
    "lat": 12.919046,
-   "lon": 77.637737
+   "lon": 77.637737,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9453,
@@ -7979,7 +8956,10 @@
    "zone": "South Zone 2",
    "length_m": "210.2",
    "lat": 12.918014,
-   "lon": 77.637209
+   "lon": 77.637209,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9454,
@@ -8004,7 +8984,10 @@
    "zone": "South Zone 2",
    "length_m": "135.0",
    "lat": 12.917678,
-   "lon": 77.63715
+   "lon": 77.63715,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9457,
@@ -8029,7 +9012,10 @@
    "zone": "South Zone 2",
    "length_m": "163.5",
    "lat": 12.917517,
-   "lon": 77.63567
+   "lon": 77.63567,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9458,
@@ -8054,7 +9040,10 @@
    "zone": "South Zone 2",
    "length_m": "404.0",
    "lat": 12.917278,
-   "lon": 77.634623
+   "lon": 77.634623,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9459,
@@ -8079,7 +9068,10 @@
    "zone": "South Zone 2",
    "length_m": "245.9",
    "lat": 12.919078,
-   "lon": 77.637294
+   "lon": 77.637294,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9461,
@@ -8104,7 +9096,10 @@
    "zone": "South Zone 2",
    "length_m": "353.0",
    "lat": 12.918013,
-   "lon": 77.637667
+   "lon": 77.637667,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9463,
@@ -8129,7 +9124,10 @@
    "zone": "South Zone 2",
    "length_m": "210.2",
    "lat": 12.918007,
-   "lon": 77.637239
+   "lon": 77.637239,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9464,
@@ -8154,7 +9152,10 @@
    "zone": "South Zone 2",
    "length_m": "135.0",
    "lat": 12.917673,
-   "lon": 77.637167
+   "lon": 77.637167,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9466,
@@ -8179,7 +9180,10 @@
    "zone": "South Zone 2",
    "length_m": "163.5",
    "lat": 12.91741,
-   "lon": 77.636099
+   "lon": 77.636099,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9468,
@@ -8204,7 +9208,10 @@
    "zone": "South Zone 2",
    "length_m": "404.0",
    "lat": 12.917082,
-   "lon": 77.635273
+   "lon": 77.635273,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 9704,
@@ -8229,7 +9236,10 @@
    "zone": "South Zone 2",
    "length_m": "19.5",
    "lat": 12.918686,
-   "lon": 77.636698
+   "lon": 77.636698,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 12989,
@@ -8254,7 +9264,10 @@
    "zone": "South Zone 2",
    "length_m": "354.2",
    "lat": 12.918394,
-   "lon": 77.632084
+   "lon": 77.632084,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 12992,
@@ -8279,7 +9292,10 @@
    "zone": "South Zone 2",
    "length_m": "218.0",
    "lat": 12.917824,
-   "lon": 77.633918
+   "lon": 77.633918,
+   "wards": [
+    30
+   ]
   },
   {
    "id": 2353,
@@ -8304,7 +9320,10 @@
    "zone": "South Zone 2",
    "length_m": "3000.0",
    "lat": 12.909796,
-   "lon": 77.676032
+   "lon": 77.676032,
+   "wards": [
+    31
+   ]
   },
   {
    "id": 2374,
@@ -8329,7 +9348,11 @@
    "zone": "South Zone 2",
    "length_m": "3700.0",
    "lat": 12.900377,
-   "lon": 77.659919
+   "lon": 77.659919,
+   "wards": [
+    31,
+    32
+   ]
   },
   {
    "id": 3747,
@@ -8354,7 +9377,10 @@
    "zone": "South Zone 2",
    "length_m": "2946.5",
    "lat": 12.905771,
-   "lon": 77.675599
+   "lon": 77.675599,
+   "wards": [
+    31
+   ]
   },
   {
    "id": 8331,
@@ -8379,7 +9405,12 @@
    "zone": "South Zone 1",
    "length_m": "119.0",
    "lat": 12.870359,
-   "lon": 77.658652
+   "lon": 77.658652,
+   "wards": [
+    33,
+    34,
+    66
+   ]
   },
   {
    "id": 8334,
@@ -8404,7 +9435,11 @@
    "zone": "South Zone 1",
    "length_m": "100.0",
    "lat": 12.87034,
-   "lon": 77.658522
+   "lon": 77.658522,
+   "wards": [
+    34,
+    66
+   ]
   },
   {
    "id": 9419,
@@ -8429,7 +9464,10 @@
    "zone": "South Zone 1",
    "length_m": "649.7",
    "lat": 12.86707,
-   "lon": 77.638604
+   "lon": 77.638604,
+   "wards": [
+    34
+   ]
   },
   {
    "id": 1849,
@@ -8454,7 +9492,11 @@
    "zone": "South Zone 1",
    "length_m": "1361.7",
    "lat": 12.87915,
-   "lon": 77.632929
+   "lon": 77.632929,
+   "wards": [
+    35,
+    36
+   ]
   },
   {
    "id": 9394,
@@ -8479,7 +9521,10 @@
    "zone": "South Zone 1",
    "length_m": "219.5",
    "lat": 12.882352,
-   "lon": 77.631425
+   "lon": 77.631425,
+   "wards": [
+    35
+   ]
   },
   {
    "id": 9395,
@@ -8504,7 +9549,10 @@
    "zone": "South Zone 1",
    "length_m": "225.5",
    "lat": 12.879497,
-   "lon": 77.631929
+   "lon": 77.631929,
+   "wards": [
+    35
+   ]
   },
   {
    "id": 9396,
@@ -8529,7 +9577,10 @@
    "zone": "South Zone 1",
    "length_m": "321.6",
    "lat": 12.879143,
-   "lon": 77.63017
+   "lon": 77.63017,
+   "wards": [
+    35
+   ]
   },
   {
    "id": 9403,
@@ -8554,7 +9605,10 @@
    "zone": "South Zone 1",
    "length_m": "201.4",
    "lat": 12.890438,
-   "lon": 77.630123
+   "lon": 77.630123,
+   "wards": [
+    35
+   ]
   },
   {
    "id": 9404,
@@ -8579,7 +9633,10 @@
    "zone": "South Zone 1",
    "length_m": "202.3",
    "lat": 12.889299,
-   "lon": 77.628877
+   "lon": 77.628877,
+   "wards": [
+    35
+   ]
   },
   {
    "id": 9405,
@@ -8604,7 +9661,10 @@
    "zone": "South Zone 1",
    "length_m": "435.6",
    "lat": 12.886815,
-   "lon": 77.630441
+   "lon": 77.630441,
+   "wards": [
+    35
+   ]
   },
   {
    "id": 9417,
@@ -8629,7 +9689,11 @@
    "zone": "South Zone 1",
    "length_m": "241.5",
    "lat": 12.892317,
-   "lon": 77.631626
+   "lon": 77.631626,
+   "wards": [
+    35,
+    65
+   ]
   },
   {
    "id": 1854,
@@ -8654,7 +9718,11 @@
    "zone": "South Zone 1",
    "length_m": "1207.0",
    "lat": 12.883881,
-   "lon": 77.622102
+   "lon": 77.622102,
+   "wards": [
+    36,
+    62
+   ]
   },
   {
    "id": 9391,
@@ -8679,7 +9747,10 @@
    "zone": "South Zone 1",
    "length_m": "112.0",
    "lat": 12.880775,
-   "lon": 77.626119
+   "lon": 77.626119,
+   "wards": [
+    36
+   ]
   },
   {
    "id": 9397,
@@ -8704,7 +9775,10 @@
    "zone": "South Zone 1",
    "length_m": "27.6",
    "lat": 12.881159,
-   "lon": 77.625899
+   "lon": 77.625899,
+   "wards": [
+    36
+   ]
   },
   {
    "id": 1836,
@@ -8729,7 +9803,12 @@
    "zone": "South Zone 1",
    "length_m": "3650.3",
    "lat": 12.858573,
-   "lon": 77.589198
+   "lon": 77.589198,
+   "wards": [
+    37,
+    38,
+    57
+   ]
   },
   {
    "id": 9307,
@@ -8754,7 +9833,10 @@
    "zone": "South Zone 1",
    "length_m": "54.8",
    "lat": 12.874935,
-   "lon": 77.61737
+   "lon": 77.61737,
+   "wards": [
+    37
+   ]
   },
   {
    "id": 9309,
@@ -8779,7 +9861,10 @@
    "zone": "South Zone 1",
    "length_m": "310.9",
    "lat": 12.870914,
-   "lon": 77.613538
+   "lon": 77.613538,
+   "wards": [
+    37
+   ]
   },
   {
    "id": 9310,
@@ -8804,7 +9889,10 @@
    "zone": "South Zone 1",
    "length_m": "520.0",
    "lat": 12.871159,
-   "lon": 77.621374
+   "lon": 77.621374,
+   "wards": [
+    37
+   ]
   },
   {
    "id": 9311,
@@ -8829,7 +9917,10 @@
    "zone": "South Zone 1",
    "length_m": "163.7",
    "lat": 12.867516,
-   "lon": 77.615886
+   "lon": 77.615886,
+   "wards": [
+    37
+   ]
   },
   {
    "id": 9313,
@@ -8854,7 +9945,10 @@
    "zone": "South Zone 1",
    "length_m": "216.8",
    "lat": 12.865517,
-   "lon": 77.600301
+   "lon": 77.600301,
+   "wards": [
+    37
+   ]
   },
   {
    "id": 15924,
@@ -8879,7 +9973,11 @@
    "zone": "South Zone 1",
    "length_m": "482.1",
    "lat": 12.864583,
-   "lon": 77.596051
+   "lon": 77.596051,
+   "wards": [
+    37,
+    38
+   ]
   },
   {
    "id": 9302,
@@ -8904,7 +10002,10 @@
    "zone": "South Zone 1",
    "length_m": "273.5",
    "lat": 12.848019,
-   "lon": 77.599936
+   "lon": 77.599936,
+   "wards": [
+    38
+   ]
   },
   {
    "id": 1572,
@@ -8929,7 +10030,12 @@
    "zone": "South Zone 1",
    "length_m": "1400.0",
    "lat": 12.855336,
-   "lon": 77.584943
+   "lon": 77.584943,
+   "wards": [
+    37,
+    38,
+    39
+   ]
   },
   {
    "id": 2775,
@@ -8954,7 +10060,11 @@
    "zone": "South Zone 1",
    "length_m": "188.4",
    "lat": 12.858167,
-   "lon": 77.584197
+   "lon": 77.584197,
+   "wards": [
+    37,
+    39
+   ]
   },
   {
    "id": 8861,
@@ -8980,7 +10090,10 @@
    "zone": "South Zone 1",
    "length_m": "154.5",
    "lat": 12.845759,
-   "lon": 77.582082
+   "lon": 77.582082,
+   "wards": [
+    39
+   ]
   },
   {
    "id": 8862,
@@ -9006,7 +10119,10 @@
    "zone": "South Zone 1",
    "length_m": "206.6",
    "lat": 12.846519,
-   "lon": 77.58427
+   "lon": 77.58427,
+   "wards": [
+    39
+   ]
   },
   {
    "id": 8863,
@@ -9032,7 +10148,10 @@
    "zone": "South Zone 1",
    "length_m": "200.7",
    "lat": 12.846748,
-   "lon": 77.583956
+   "lon": 77.583956,
+   "wards": [
+    39
+   ]
   },
   {
    "id": 8864,
@@ -9058,7 +10177,10 @@
    "zone": "South Zone 1",
    "length_m": "203.9",
    "lat": 12.846831,
-   "lon": 77.583642
+   "lon": 77.583642,
+   "wards": [
+    39
+   ]
   },
   {
    "id": 1542,
@@ -9083,7 +10205,11 @@
    "zone": "South Zone 1",
    "length_m": "2869.8",
    "lat": 12.879072,
-   "lon": 77.554428
+   "lon": 77.554428,
+   "wards": [
+    40,
+    45
+   ]
   },
   {
    "id": 2726,
@@ -9108,7 +10234,10 @@
    "zone": "South Zone 1",
    "length_m": "350.9",
    "lat": 12.881792,
-   "lon": 77.557927
+   "lon": 77.557927,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 2737,
@@ -9133,7 +10262,10 @@
    "zone": "South Zone 1",
    "length_m": "201.6",
    "lat": 12.882379,
-   "lon": 77.564784
+   "lon": 77.564784,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 2739,
@@ -9158,7 +10290,10 @@
    "zone": "South Zone 1",
    "length_m": "216.8",
    "lat": 12.882184,
-   "lon": 77.56481
+   "lon": 77.56481,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 2928,
@@ -9183,7 +10318,10 @@
    "zone": "South Zone 1",
    "length_m": "301.1",
    "lat": 12.86005,
-   "lon": 77.567133
+   "lon": 77.567133,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 2930,
@@ -9208,7 +10346,10 @@
    "zone": "South Zone 1",
    "length_m": "122.2",
    "lat": 12.859394,
-   "lon": 77.566683
+   "lon": 77.566683,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 6049,
@@ -9233,7 +10374,11 @@
    "zone": "South Zone 1",
    "length_m": "417.0",
    "lat": 12.86182,
-   "lon": 77.546557
+   "lon": 77.546557,
+   "wards": [
+    40,
+    52
+   ]
   },
   {
    "id": 8843,
@@ -9258,7 +10403,10 @@
    "zone": "South Zone 1",
    "length_m": "273.9",
    "lat": 12.881516,
-   "lon": 77.558036
+   "lon": 77.558036,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 8853,
@@ -9283,7 +10431,10 @@
    "zone": "South Zone 1",
    "length_m": "200.1",
    "lat": 12.883202,
-   "lon": 77.563004
+   "lon": 77.563004,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 8854,
@@ -9308,7 +10459,11 @@
    "zone": "South Zone 1",
    "length_m": "221.0",
    "lat": 12.882567,
-   "lon": 77.56298
+   "lon": 77.56298,
+   "wards": [
+    40,
+    45
+   ]
   },
   {
    "id": 8855,
@@ -9333,7 +10488,11 @@
    "zone": "South Zone 1",
    "length_m": "232.5",
    "lat": 12.882267,
-   "lon": 77.562711
+   "lon": 77.562711,
+   "wards": [
+    40,
+    45
+   ]
   },
   {
    "id": 9242,
@@ -9359,7 +10518,10 @@
    "zone": "South Zone 1",
    "length_m": "92.1",
    "lat": 12.858289,
-   "lon": 77.563586
+   "lon": 77.563586,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 9246,
@@ -9385,7 +10547,10 @@
    "zone": "South Zone 1",
    "length_m": "280.5",
    "lat": 12.859759,
-   "lon": 77.567759
+   "lon": 77.567759,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 9247,
@@ -9411,7 +10576,10 @@
    "zone": "South Zone 1",
    "length_m": "34.0",
    "lat": 12.86045,
-   "lon": 77.566946
+   "lon": 77.566946,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 9248,
@@ -9437,7 +10605,10 @@
    "zone": "South Zone 1",
    "length_m": "29.1",
    "lat": 12.860527,
-   "lon": 77.56662
+   "lon": 77.56662,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 9249,
@@ -9463,7 +10634,10 @@
    "zone": "South Zone 1",
    "length_m": "62.4",
    "lat": 12.860935,
-   "lon": 77.566237
+   "lon": 77.566237,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 9250,
@@ -9489,7 +10663,10 @@
    "zone": "South Zone 1",
    "length_m": "91.1",
    "lat": 12.859754,
-   "lon": 77.565781
+   "lon": 77.565781,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 9251,
@@ -9515,7 +10692,10 @@
    "zone": "South Zone 1",
    "length_m": "52.2",
    "lat": 12.860266,
-   "lon": 77.565631
+   "lon": 77.565631,
+   "wards": [
+    40
+   ]
   },
   {
    "id": 1000922,
@@ -9540,7 +10720,11 @@
    "zone": "South",
    "length_m": "45.46",
    "lat": 12.888131,
-   "lon": 77.545342
+   "lon": 77.545342,
+   "wards": [
+    40,
+    49
+   ]
   },
   {
    "id": 1000923,
@@ -9565,7 +10749,12 @@
    "zone": "South",
    "length_m": "1240.95",
    "lat": 12.893128,
-   "lon": 77.543381
+   "lon": 77.543381,
+   "wards": [
+    40,
+    49,
+    51
+   ]
   },
   {
    "id": 1557,
@@ -9590,7 +10779,12 @@
    "zone": "South Zone 1",
    "length_m": "2400.0",
    "lat": 12.881206,
-   "lon": 77.583821
+   "lon": 77.583821,
+   "wards": [
+    41,
+    42,
+    55
+   ]
   },
   {
    "id": 2755,
@@ -9615,7 +10809,10 @@
    "zone": "South Zone 1",
    "length_m": "167.9",
    "lat": 12.875509,
-   "lon": 77.584647
+   "lon": 77.584647,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2757,
@@ -9640,7 +10837,10 @@
    "zone": "South Zone 1",
    "length_m": "165.6",
    "lat": 12.875527,
-   "lon": 77.584987
+   "lon": 77.584987,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2765,
@@ -9665,7 +10865,10 @@
    "zone": "South Zone 1",
    "length_m": "82.9",
    "lat": 12.875528,
-   "lon": 77.585007
+   "lon": 77.585007,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2769,
@@ -9690,7 +10893,10 @@
    "zone": "South Zone 1",
    "length_m": "199.0",
    "lat": 12.875385,
-   "lon": 77.583541
+   "lon": 77.583541,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2907,
@@ -9715,7 +10921,10 @@
    "zone": "South Zone 1",
    "length_m": "188.7",
    "lat": 12.865862,
-   "lon": 77.575227
+   "lon": 77.575227,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2909,
@@ -9740,7 +10949,10 @@
    "zone": "South Zone 1",
    "length_m": "49.6",
    "lat": 12.867266,
-   "lon": 77.575809
+   "lon": 77.575809,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2910,
@@ -9765,7 +10977,10 @@
    "zone": "South Zone 1",
    "length_m": "48.3",
    "lat": 12.867083,
-   "lon": 77.575783
+   "lon": 77.575783,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2911,
@@ -9790,7 +11005,10 @@
    "zone": "South Zone 1",
    "length_m": "45.8",
    "lat": 12.866894,
-   "lon": 77.575745
+   "lon": 77.575745,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2913,
@@ -9815,7 +11033,10 @@
    "zone": "South Zone 1",
    "length_m": "45.4",
    "lat": 12.86671,
-   "lon": 77.575718
+   "lon": 77.575718,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2916,
@@ -9840,7 +11061,10 @@
    "zone": "South Zone 1",
    "length_m": "42.2",
    "lat": 12.866507,
-   "lon": 77.575674
+   "lon": 77.575674,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2919,
@@ -9865,7 +11089,10 @@
    "zone": "South Zone 1",
    "length_m": "41.2",
    "lat": 12.866346,
-   "lon": 77.575656
+   "lon": 77.575656,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 2925,
@@ -9890,7 +11117,10 @@
    "zone": "South Zone 1",
    "length_m": "38.0",
    "lat": 12.86618,
-   "lon": 77.575628
+   "lon": 77.575628,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 8840,
@@ -9915,7 +11145,10 @@
    "zone": "South Zone 1",
    "length_m": "195.5",
    "lat": 12.87871,
-   "lon": 77.581327
+   "lon": 77.581327,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 8856,
@@ -9941,7 +11174,10 @@
    "zone": "South Zone 1",
    "length_m": "241.9",
    "lat": 12.875006,
-   "lon": 77.583589
+   "lon": 77.583589,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 8857,
@@ -9967,7 +11203,10 @@
    "zone": "South Zone 1",
    "length_m": "159.9",
    "lat": 12.875584,
-   "lon": 77.584653
+   "lon": 77.584653,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 8858,
@@ -9993,7 +11232,10 @@
    "zone": "South Zone 1",
    "length_m": "158.8",
    "lat": 12.875596,
-   "lon": 77.584971
+   "lon": 77.584971,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 8859,
@@ -10019,7 +11261,10 @@
    "zone": "South Zone 1",
    "length_m": "60.0",
    "lat": 12.875533,
-   "lon": 77.584946
+   "lon": 77.584946,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 8865,
@@ -10045,7 +11290,11 @@
    "zone": "South Zone 1",
    "length_m": "122.0",
    "lat": 12.859653,
-   "lon": 77.583031
+   "lon": 77.583031,
+   "wards": [
+    37,
+    41
+   ]
   },
   {
    "id": 8866,
@@ -10071,7 +11320,10 @@
    "zone": "South Zone 1",
    "length_m": "80.8",
    "lat": 12.871527,
-   "lon": 77.58093
+   "lon": 77.58093,
+   "wards": [
+    41
+   ]
   },
   {
    "id": 9253,
@@ -10097,7 +11349,11 @@
    "zone": "South Zone 1",
    "length_m": "178.3",
    "lat": 12.863652,
-   "lon": 77.568173
+   "lon": 77.568173,
+   "wards": [
+    40,
+    41
+   ]
   },
   {
    "id": 8823,
@@ -10122,7 +11378,10 @@
    "zone": "South Zone 1",
    "length_m": "377.7",
    "lat": 12.887989,
-   "lon": 77.577682
+   "lon": 77.577682,
+   "wards": [
+    42
+   ]
   },
   {
    "id": 8824,
@@ -10147,7 +11406,10 @@
    "zone": "South Zone 1",
    "length_m": "347.0",
    "lat": 12.888757,
-   "lon": 77.579275
+   "lon": 77.579275,
+   "wards": [
+    42
+   ]
   },
   {
    "id": 8825,
@@ -10172,7 +11434,10 @@
    "zone": "South Zone 1",
    "length_m": "146.9",
    "lat": 12.890581,
-   "lon": 77.579387
+   "lon": 77.579387,
+   "wards": [
+    42
+   ]
   },
   {
    "id": 8826,
@@ -10197,7 +11462,10 @@
    "zone": "South Zone 1",
    "length_m": "431.7",
    "lat": 12.890325,
-   "lon": 77.581561
+   "lon": 77.581561,
+   "wards": [
+    42
+   ]
   },
   {
    "id": 8827,
@@ -10222,7 +11490,10 @@
    "zone": "South Zone 1",
    "length_m": "58.2",
    "lat": 12.89053,
-   "lon": 77.578973
+   "lon": 77.578973,
+   "wards": [
+    42
+   ]
   },
   {
    "id": 8831,
@@ -10247,7 +11518,10 @@
    "zone": "South Zone 1",
    "length_m": "220.9",
    "lat": 12.887474,
-   "lon": 77.584043
+   "lon": 77.584043,
+   "wards": [
+    42
+   ]
   },
   {
    "id": 8832,
@@ -10272,7 +11546,10 @@
    "zone": "South Zone 1",
    "length_m": "224.6",
    "lat": 12.888062,
-   "lon": 77.583963
+   "lon": 77.583963,
+   "wards": [
+    42
+   ]
   },
   {
    "id": 8837,
@@ -10297,7 +11574,10 @@
    "zone": "South Zone 1",
    "length_m": "31.6",
    "lat": 12.879604,
-   "lon": 77.585247
+   "lon": 77.585247,
+   "wards": [
+    42
+   ]
   },
   {
    "id": 8838,
@@ -10322,7 +11602,10 @@
    "zone": "South Zone 1",
    "length_m": "153.6",
    "lat": 12.879919,
-   "lon": 77.585627
+   "lon": 77.585627,
+   "wards": [
+    42
+   ]
   },
   {
    "id": 8839,
@@ -10347,7 +11630,11 @@
    "zone": "South Zone 1",
    "length_m": "191.5",
    "lat": 12.887791,
-   "lon": 77.586782
+   "lon": 77.586782,
+   "wards": [
+    42,
+    55
+   ]
   },
   {
    "id": 9259,
@@ -10373,7 +11660,11 @@
    "zone": "South Zone 1",
    "length_m": "126.3",
    "lat": 12.882033,
-   "lon": 77.574121
+   "lon": 77.574121,
+   "wards": [
+    42,
+    44
+   ]
   },
   {
    "id": 2884,
@@ -10398,7 +11689,12 @@
    "zone": "South Zone 1",
    "length_m": "716.9",
    "lat": 12.882265,
-   "lon": 77.571936
+   "lon": 77.571936,
+   "wards": [
+    42,
+    44,
+    45
+   ]
   },
   {
    "id": 2888,
@@ -10423,7 +11719,10 @@
    "zone": "South Zone 1",
    "length_m": "110.1",
    "lat": 12.882173,
-   "lon": 77.572715
+   "lon": 77.572715,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 2889,
@@ -10448,7 +11747,10 @@
    "zone": "South Zone 1",
    "length_m": "191.2",
    "lat": 12.880508,
-   "lon": 77.571951
+   "lon": 77.571951,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 2890,
@@ -10473,7 +11775,10 @@
    "zone": "South Zone 1",
    "length_m": "198.1",
    "lat": 12.880289,
-   "lon": 77.573546
+   "lon": 77.573546,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 2892,
@@ -10498,7 +11803,11 @@
    "zone": "South Zone 1",
    "length_m": "137.8",
    "lat": 12.880788,
-   "lon": 77.574017
+   "lon": 77.574017,
+   "wards": [
+    42,
+    44
+   ]
   },
   {
    "id": 2893,
@@ -10523,7 +11832,10 @@
    "zone": "South Zone 1",
    "length_m": "94.7",
    "lat": 12.881136,
-   "lon": 77.574375
+   "lon": 77.574375,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 2896,
@@ -10548,7 +11860,11 @@
    "zone": "South Zone 1",
    "length_m": "496.3",
    "lat": 12.880513,
-   "lon": 77.571971
+   "lon": 77.571971,
+   "wards": [
+    41,
+    44
+   ]
   },
   {
    "id": 2901,
@@ -10573,7 +11889,10 @@
    "zone": "South Zone 1",
    "length_m": "77.4",
    "lat": 12.874354,
-   "lon": 77.567553
+   "lon": 77.567553,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 2904,
@@ -10598,7 +11917,10 @@
    "zone": "South Zone 1",
    "length_m": "65.7",
    "lat": 12.874047,
-   "lon": 77.567456
+   "lon": 77.567456,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 2905,
@@ -10623,7 +11945,10 @@
    "zone": "South Zone 1",
    "length_m": "122.7",
    "lat": 12.873753,
-   "lon": 77.567972
+   "lon": 77.567972,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9237,
@@ -10649,7 +11974,10 @@
    "zone": "South Zone 1",
    "length_m": "60.5",
    "lat": 12.874346,
-   "lon": 77.567411
+   "lon": 77.567411,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9238,
@@ -10675,7 +12003,10 @@
    "zone": "South Zone 1",
    "length_m": "53.5",
    "lat": 12.874098,
-   "lon": 77.567191
+   "lon": 77.567191,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9240,
@@ -10701,7 +12032,10 @@
    "zone": "South Zone 1",
    "length_m": "96.8",
    "lat": 12.873779,
-   "lon": 77.567555
+   "lon": 77.567555,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9255,
@@ -10727,7 +12061,10 @@
    "zone": "South Zone 1",
    "length_m": "495.0",
    "lat": 12.880478,
-   "lon": 77.571767
+   "lon": 77.571767,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9256,
@@ -10753,7 +12090,10 @@
    "zone": "South Zone 1",
    "length_m": "66.0",
    "lat": 12.8822,
-   "lon": 77.572267
+   "lon": 77.572267,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9257,
@@ -10779,7 +12119,10 @@
    "zone": "South Zone 1",
    "length_m": "102.0",
    "lat": 12.882156,
-   "lon": 77.572859
+   "lon": 77.572859,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9258,
@@ -10805,7 +12148,10 @@
    "zone": "South Zone 1",
    "length_m": "191.0",
    "lat": 12.880342,
-   "lon": 77.573377
+   "lon": 77.573377,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9260,
@@ -10831,7 +12177,10 @@
    "zone": "South Zone 1",
    "length_m": "118.4",
    "lat": 12.88089,
-   "lon": 77.574373
+   "lon": 77.574373,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9261,
@@ -10857,7 +12206,10 @@
    "zone": "South Zone 1",
    "length_m": "48.8",
    "lat": 12.88101,
-   "lon": 77.574319
+   "lon": 77.574319,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9262,
@@ -10883,7 +12235,10 @@
    "zone": "South Zone 1",
    "length_m": "162.2",
    "lat": 12.880695,
-   "lon": 77.574696
+   "lon": 77.574696,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9263,
@@ -10909,7 +12264,10 @@
    "zone": "South Zone 1",
    "length_m": "130.8",
    "lat": 12.880755,
-   "lon": 77.574738
+   "lon": 77.574738,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9264,
@@ -10935,7 +12293,10 @@
    "zone": "South Zone 1",
    "length_m": "390.5",
    "lat": 12.882145,
-   "lon": 77.572899
+   "lon": 77.572899,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 9265,
@@ -10961,7 +12322,10 @@
    "zone": "South Zone 1",
    "length_m": "295.5",
    "lat": 12.879611,
-   "lon": 77.571875
+   "lon": 77.571875,
+   "wards": [
+    44
+   ]
   },
   {
    "id": 1545,
@@ -10986,7 +12350,11 @@
    "zone": "South Zone 1",
    "length_m": "1700.0",
    "lat": 12.87733,
-   "lon": 77.566395
+   "lon": 77.566395,
+   "wards": [
+    44,
+    45
+   ]
   },
   {
    "id": 2724,
@@ -11011,7 +12379,11 @@
    "zone": "South Zone 1",
    "length_m": "270.4",
    "lat": 12.882106,
-   "lon": 77.566353
+   "lon": 77.566353,
+   "wards": [
+    44,
+    45
+   ]
   },
   {
    "id": 2725,
@@ -11036,7 +12408,10 @@
    "zone": "South Zone 1",
    "length_m": "161.3",
    "lat": 12.885079,
-   "lon": 77.569195
+   "lon": 77.569195,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 2727,
@@ -11061,7 +12436,10 @@
    "zone": "South Zone 1",
    "length_m": "132.2",
    "lat": 12.885911,
-   "lon": 77.569856
+   "lon": 77.569856,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 2728,
@@ -11086,7 +12464,10 @@
    "zone": "South Zone 1",
    "length_m": "192.9",
    "lat": 12.885971,
-   "lon": 77.569205
+   "lon": 77.569205,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 2729,
@@ -11111,7 +12492,10 @@
    "zone": "South Zone 1",
    "length_m": "180.8",
    "lat": 12.885698,
-   "lon": 77.568784
+   "lon": 77.568784,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 2730,
@@ -11136,7 +12520,10 @@
    "zone": "South Zone 1",
    "length_m": "175.6",
    "lat": 12.88542,
-   "lon": 77.568761
+   "lon": 77.568761,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 2731,
@@ -11161,7 +12548,10 @@
    "zone": "South Zone 1",
    "length_m": "196.2",
    "lat": 12.886296,
-   "lon": 77.5688
+   "lon": 77.5688,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 2732,
@@ -11186,7 +12576,11 @@
    "zone": "South Zone 1",
    "length_m": "345.5",
    "lat": 12.88305,
-   "lon": 77.563868
+   "lon": 77.563868,
+   "wards": [
+    40,
+    45
+   ]
   },
   {
    "id": 2734,
@@ -11211,7 +12605,11 @@
    "zone": "South Zone 1",
    "length_m": "221.2",
    "lat": 12.883538,
-   "lon": 77.563398
+   "lon": 77.563398,
+   "wards": [
+    40,
+    45
+   ]
   },
   {
    "id": 2741,
@@ -11236,7 +12634,11 @@
    "zone": "South Zone 1",
    "length_m": "108.9",
    "lat": 12.883148,
-   "lon": 77.564837
+   "lon": 77.564837,
+   "wards": [
+    40,
+    45
+   ]
   },
   {
    "id": 8844,
@@ -11261,7 +12663,11 @@
    "zone": "South Zone 1",
    "length_m": "154.8",
    "lat": 12.886274,
-   "lon": 77.569202
+   "lon": 77.569202,
+   "wards": [
+    43,
+    45
+   ]
   },
   {
    "id": 8845,
@@ -11286,7 +12692,10 @@
    "zone": "South Zone 1",
    "length_m": "127.2",
    "lat": 12.885956,
-   "lon": 77.569369
+   "lon": 77.569369,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 8846,
@@ -11311,7 +12720,10 @@
    "zone": "South Zone 1",
    "length_m": "135.3",
    "lat": 12.885663,
-   "lon": 77.569199
+   "lon": 77.569199,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 8847,
@@ -11336,7 +12748,10 @@
    "zone": "South Zone 1",
    "length_m": "129.7",
    "lat": 12.885391,
-   "lon": 77.569203
+   "lon": 77.569203,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 8848,
@@ -11361,7 +12776,10 @@
    "zone": "South Zone 1",
    "length_m": "144.5",
    "lat": 12.884723,
-   "lon": 77.56971
+   "lon": 77.56971,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 8849,
@@ -11386,7 +12804,10 @@
    "zone": "South Zone 1",
    "length_m": "81.6",
    "lat": 12.88504,
-   "lon": 77.569351
+   "lon": 77.569351,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 8850,
@@ -11411,7 +12832,10 @@
    "zone": "South Zone 1",
    "length_m": "28.7",
    "lat": 12.885067,
-   "lon": 77.569185
+   "lon": 77.569185,
+   "wards": [
+    45
+   ]
   },
   {
    "id": 8851,
@@ -11436,7 +12860,11 @@
    "zone": "South Zone 1",
    "length_m": "279.6",
    "lat": 12.882128,
-   "lon": 77.56627
+   "lon": 77.56627,
+   "wards": [
+    44,
+    45
+   ]
   },
   {
    "id": 8852,
@@ -11461,7 +12889,11 @@
    "zone": "South Zone 1",
    "length_m": "231.6",
    "lat": 12.883704,
-   "lon": 77.562877
+   "lon": 77.562877,
+   "wards": [
+    40,
+    45
+   ]
   },
   {
    "id": 2988,
@@ -11486,7 +12918,10 @@
    "zone": "South Zone 1",
    "length_m": "136.7",
    "lat": 12.900338,
-   "lon": 77.570971
+   "lon": 77.570971,
+   "wards": [
+    46
+   ]
   },
   {
    "id": 2990,
@@ -11511,7 +12946,10 @@
    "zone": "South Zone 1",
    "length_m": "91.3",
    "lat": 12.900793,
-   "lon": 77.571566
+   "lon": 77.571566,
+   "wards": [
+    46
+   ]
   },
   {
    "id": 2992,
@@ -11536,7 +12974,10 @@
    "zone": "South Zone 1",
    "length_m": "106.2",
    "lat": 12.903971,
-   "lon": 77.565475
+   "lon": 77.565475,
+   "wards": [
+    47
+   ]
   },
   {
    "id": 2993,
@@ -11561,7 +13002,10 @@
    "zone": "South Zone 1",
    "length_m": "91.9",
    "lat": 12.904468,
-   "lon": 77.566098
+   "lon": 77.566098,
+   "wards": [
+    47
+   ]
   },
   {
    "id": 2995,
@@ -11586,7 +13030,10 @@
    "zone": "South Zone 1",
    "length_m": "55.0",
    "lat": 12.904521,
-   "lon": 77.56606
+   "lon": 77.56606,
+   "wards": [
+    47
+   ]
   },
   {
    "id": 3001,
@@ -11611,7 +13058,10 @@
    "zone": "South Zone 1",
    "length_m": "93.3",
    "lat": 12.903656,
-   "lon": 77.565878
+   "lon": 77.565878,
+   "wards": [
+    47
+   ]
   },
   {
    "id": 3003,
@@ -11636,7 +13086,10 @@
    "zone": "South Zone 1",
    "length_m": "55.4",
    "lat": 12.904483,
-   "lon": 77.566313
+   "lon": 77.566313,
+   "wards": [
+    47
+   ]
   },
   {
    "id": 3004,
@@ -11661,7 +13114,10 @@
    "zone": "South Zone 1",
    "length_m": "74.3",
    "lat": 12.904452,
-   "lon": 77.566241
+   "lon": 77.566241,
+   "wards": [
+    47
+   ]
   },
   {
    "id": 1954,
@@ -11686,7 +13142,12 @@
    "zone": "South Zone 1",
    "length_m": "3505.0",
    "lat": 12.896264,
-   "lon": 77.550689
+   "lon": 77.550689,
+   "wards": [
+    48,
+    49,
+    51
+   ]
   },
   {
    "id": 2532,
@@ -11711,7 +13172,10 @@
    "zone": "South Zone 1",
    "length_m": "212.5",
    "lat": 12.894892,
-   "lon": 77.558211
+   "lon": 77.558211,
+   "wards": [
+    48
+   ]
   },
   {
    "id": 2939,
@@ -11736,7 +13200,11 @@
    "zone": "South Zone 1",
    "length_m": "153.2",
    "lat": 12.8949,
-   "lon": 77.556735
+   "lon": 77.556735,
+   "wards": [
+    48,
+    49
+   ]
   },
   {
    "id": 2972,
@@ -11761,7 +13229,10 @@
    "zone": "South Zone 1",
    "length_m": "94.2",
    "lat": 12.895233,
-   "lon": 77.556583
+   "lon": 77.556583,
+   "wards": [
+    48
+   ]
   },
   {
    "id": 2973,
@@ -11786,7 +13257,10 @@
    "zone": "South Zone 1",
    "length_m": "79.3",
    "lat": 12.894825,
-   "lon": 77.556533
+   "lon": 77.556533,
+   "wards": [
+    48
+   ]
   },
   {
    "id": 2974,
@@ -11811,7 +13285,10 @@
    "zone": "South Zone 1",
    "length_m": "56.2",
    "lat": 12.894895,
-   "lon": 77.556945
+   "lon": 77.556945,
+   "wards": [
+    48
+   ]
   },
   {
    "id": 8802,
@@ -11836,7 +13313,10 @@
    "zone": "South Zone 1",
    "length_m": "20.0",
    "lat": 12.895095,
-   "lon": 77.557864
+   "lon": 77.557864,
+   "wards": [
+    48
+   ]
   },
   {
    "id": 8803,
@@ -11861,7 +13341,10 @@
    "zone": "South Zone 1",
    "length_m": "74.2",
    "lat": 12.895114,
-   "lon": 77.556292
+   "lon": 77.556292,
+   "wards": [
+    48
+   ]
   },
   {
    "id": 9611,
@@ -11886,7 +13369,10 @@
    "zone": "South Zone 1",
    "length_m": "266.6",
    "lat": 12.889454,
-   "lon": 77.561649
+   "lon": 77.561649,
+   "wards": [
+    48
+   ]
   },
   {
    "id": 9612,
@@ -11911,7 +13397,10 @@
    "zone": "South Zone 1",
    "length_m": "123.8",
    "lat": 12.888995,
-   "lon": 77.560272
+   "lon": 77.560272,
+   "wards": [
+    48
+   ]
   },
   {
    "id": 1000993,
@@ -11936,7 +13425,10 @@
    "zone": "south",
    "length_m": "102.49",
    "lat": 12.896662,
-   "lon": 77.54947
+   "lon": 77.54947,
+   "wards": [
+    48
+   ]
   },
   {
    "id": 2934,
@@ -11961,7 +13453,10 @@
    "zone": "South Zone 1",
    "length_m": "150.3",
    "lat": 12.896302,
-   "lon": 77.553455
+   "lon": 77.553455,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 2935,
@@ -11986,7 +13481,10 @@
    "zone": "South Zone 1",
    "length_m": "37.7",
    "lat": 12.895744,
-   "lon": 77.552926
+   "lon": 77.552926,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 2938,
@@ -12011,7 +13509,10 @@
    "zone": "South Zone 1",
    "length_m": "33.9",
    "lat": 12.896276,
-   "lon": 77.553119
+   "lon": 77.553119,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 2975,
@@ -12036,7 +13537,10 @@
    "zone": "South Zone 1",
    "length_m": "234.4",
    "lat": 12.899571,
-   "lon": 77.555222
+   "lon": 77.555222,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 2976,
@@ -12061,7 +13565,10 @@
    "zone": "South Zone 1",
    "length_m": "250.6",
    "lat": 12.902052,
-   "lon": 77.555487
+   "lon": 77.555487,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 2977,
@@ -12086,7 +13593,10 @@
    "zone": "South Zone 1",
    "length_m": "102.2",
    "lat": 12.900552,
-   "lon": 77.555398
+   "lon": 77.555398,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 8800,
@@ -12111,7 +13621,10 @@
    "zone": "South Zone 1",
    "length_m": "75.7",
    "lat": 12.902222,
-   "lon": 77.555563
+   "lon": 77.555563,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 8801,
@@ -12136,7 +13649,10 @@
    "zone": "South Zone 1",
    "length_m": "217.8",
    "lat": 12.902267,
-   "lon": 77.555231
+   "lon": 77.555231,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 8806,
@@ -12161,7 +13677,10 @@
    "zone": "South Zone 1",
    "length_m": "37.3",
    "lat": 12.895479,
-   "lon": 77.553568
+   "lon": 77.553568,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 8807,
@@ -12186,7 +13705,10 @@
    "zone": "South Zone 1",
    "length_m": "37.3",
    "lat": 12.896785,
-   "lon": 77.553222
+   "lon": 77.553222,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 8808,
@@ -12211,7 +13733,10 @@
    "zone": "South Zone 1",
    "length_m": "29.9",
    "lat": 12.896536,
-   "lon": 77.553228
+   "lon": 77.553228,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 8809,
@@ -12236,7 +13761,10 @@
    "zone": "South Zone 1",
    "length_m": "37.5",
    "lat": 12.895729,
-   "lon": 77.5529
+   "lon": 77.5529,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 8810,
@@ -12261,7 +13789,10 @@
    "zone": "South Zone 1",
    "length_m": "26.5",
    "lat": 12.895426,
-   "lon": 77.552914
+   "lon": 77.552914,
+   "wards": [
+    49
+   ]
   },
   {
    "id": 2906,
@@ -12286,7 +13817,11 @@
    "zone": "South Zone 1",
    "length_m": "269.6",
    "lat": 12.910689,
-   "lon": 77.546592
+   "lon": 77.546592,
+   "wards": [
+    50,
+    51
+   ]
   },
   {
    "id": 2908,
@@ -12311,7 +13846,11 @@
    "zone": "South Zone 1",
    "length_m": "96.2",
    "lat": 12.909821,
-   "lon": 77.546795
+   "lon": 77.546795,
+   "wards": [
+    50,
+    51
+   ]
   },
   {
    "id": 2922,
@@ -12336,7 +13875,10 @@
    "zone": "South Zone 1",
    "length_m": "98.1",
    "lat": 12.912772,
-   "lon": 77.545392
+   "lon": 77.545392,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 2929,
@@ -12361,7 +13903,10 @@
    "zone": "South Zone 1",
    "length_m": "200.7",
    "lat": 12.91549,
-   "lon": 77.545339
+   "lon": 77.545339,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 2931,
@@ -12386,7 +13931,10 @@
    "zone": "South Zone 1",
    "length_m": "197.5",
    "lat": 12.915385,
-   "lon": 77.545649
+   "lon": 77.545649,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 2932,
@@ -12411,7 +13959,10 @@
    "zone": "South Zone 1",
    "length_m": "145.2",
    "lat": 12.913623,
-   "lon": 77.545396
+   "lon": 77.545396,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 8371,
@@ -12436,7 +13987,10 @@
    "zone": "South Zone 1",
    "length_m": "88.4",
    "lat": 12.912861,
-   "lon": 77.544997
+   "lon": 77.544997,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 8372,
@@ -12461,7 +14015,10 @@
    "zone": "South Zone 1",
    "length_m": "156.1",
    "lat": 12.913682,
-   "lon": 77.54514
+   "lon": 77.54514,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 8373,
@@ -12486,7 +14043,10 @@
    "zone": "South Zone 1",
    "length_m": "35.3",
    "lat": 12.915045,
-   "lon": 77.545537
+   "lon": 77.545537,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 8587,
@@ -12511,7 +14071,11 @@
    "zone": "South Zone 1",
    "length_m": "358.0",
    "lat": 12.915192,
-   "lon": 77.551399
+   "lon": 77.551399,
+   "wards": [
+    1,
+    50
+   ]
   },
   {
    "id": 8795,
@@ -12536,7 +14100,10 @@
    "zone": "South Zone 1",
    "length_m": "88.7",
    "lat": 12.913568,
-   "lon": 77.545581
+   "lon": 77.545581,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 8796,
@@ -12561,7 +14128,10 @@
    "zone": "South Zone 1",
    "length_m": "89.4",
    "lat": 12.914589,
-   "lon": 77.544699
+   "lon": 77.544699,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 8797,
@@ -12586,7 +14156,10 @@
    "zone": "South Zone 1",
    "length_m": "48.0",
    "lat": 12.91428,
-   "lon": 77.544346
+   "lon": 77.544346,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 8798,
@@ -12611,7 +14184,10 @@
    "zone": "South Zone 1",
    "length_m": "143.0",
    "lat": 12.914882,
-   "lon": 77.545784
+   "lon": 77.545784,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 8799,
@@ -12636,7 +14212,10 @@
    "zone": "South Zone 1",
    "length_m": "170.2",
    "lat": 12.91495,
-   "lon": 77.548633
+   "lon": 77.548633,
+   "wards": [
+    50
+   ]
   },
   {
    "id": 8815,
@@ -12661,7 +14240,11 @@
    "zone": "South Zone 1",
    "length_m": "154.0",
    "lat": 12.909767,
-   "lon": 77.54708
+   "lon": 77.54708,
+   "wards": [
+    50,
+    51
+   ]
   },
   {
    "id": 8817,
@@ -12686,7 +14269,11 @@
    "zone": "South Zone 1",
    "length_m": "99.5",
    "lat": 12.909853,
-   "lon": 77.546795
+   "lon": 77.546795,
+   "wards": [
+    50,
+    51
+   ]
   },
   {
    "id": 1937,
@@ -12711,7 +14298,12 @@
    "zone": "South Zone 1",
    "length_m": "4020.0",
    "lat": 12.886051,
-   "lon": 77.53924
+   "lon": 77.53924,
+   "wards": [
+    40,
+    51,
+    52
+   ]
   },
   {
    "id": 2145,
@@ -12736,7 +14328,13 @@
    "zone": "South Zone 1",
    "length_m": "1208.0",
    "lat": 12.909123,
-   "lon": 77.549184
+   "lon": 77.549184,
+   "wards": [
+    1,
+    49,
+    50,
+    51
+   ]
   },
   {
    "id": 2513,
@@ -12761,7 +14359,10 @@
    "zone": "South Zone 1",
    "length_m": "110.7",
    "lat": 12.907832,
-   "lon": 77.538823
+   "lon": 77.538823,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2514,
@@ -12786,7 +14387,10 @@
    "zone": "South Zone 1",
    "length_m": "68.9",
    "lat": 12.907312,
-   "lon": 77.53844
+   "lon": 77.53844,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2515,
@@ -12811,7 +14415,10 @@
    "zone": "South Zone 1",
    "length_m": "86.1",
    "lat": 12.907316,
-   "lon": 77.538424
+   "lon": 77.538424,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2516,
@@ -12836,7 +14443,10 @@
    "zone": "South Zone 1",
    "length_m": "130.0",
    "lat": 12.905359,
-   "lon": 77.538661
+   "lon": 77.538661,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2517,
@@ -12861,7 +14471,10 @@
    "zone": "South Zone 1",
    "length_m": "78.5",
    "lat": 12.905016,
-   "lon": 77.538424
+   "lon": 77.538424,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2518,
@@ -12886,7 +14499,10 @@
    "zone": "South Zone 1",
    "length_m": "161.9",
    "lat": 12.904585,
-   "lon": 77.538102
+   "lon": 77.538102,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2520,
@@ -12911,7 +14527,10 @@
    "zone": "South Zone 1",
    "length_m": "211.3",
    "lat": 12.904661,
-   "lon": 77.538053
+   "lon": 77.538053,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2521,
@@ -12936,7 +14555,10 @@
    "zone": "South Zone 1",
    "length_m": "120.1",
    "lat": 12.904505,
-   "lon": 77.53792
+   "lon": 77.53792,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2522,
@@ -12961,7 +14583,10 @@
    "zone": "South Zone 1",
    "length_m": "66.9",
    "lat": 12.904598,
-   "lon": 77.537873
+   "lon": 77.537873,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2527,
@@ -12986,7 +14611,10 @@
    "zone": "South Zone 1",
    "length_m": "123.7",
    "lat": 12.904138,
-   "lon": 77.536533
+   "lon": 77.536533,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2529,
@@ -13011,7 +14639,10 @@
    "zone": "South Zone 1",
    "length_m": "121.8",
    "lat": 12.903711,
-   "lon": 77.536353
+   "lon": 77.536353,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2531,
@@ -13036,7 +14667,10 @@
    "zone": "South Zone 1",
    "length_m": "117.6",
    "lat": 12.903357,
-   "lon": 77.53623
+   "lon": 77.53623,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2720,
@@ -13061,7 +14695,10 @@
    "zone": "South Zone 1",
    "length_m": "113.6",
    "lat": 12.90301,
-   "lon": 77.536088
+   "lon": 77.536088,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2721,
@@ -13086,7 +14723,10 @@
    "zone": "South Zone 1",
    "length_m": "107.8",
    "lat": 12.902681,
-   "lon": 77.535959
+   "lon": 77.535959,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2882,
@@ -13111,7 +14751,10 @@
    "zone": "South Zone 1",
    "length_m": "103.6",
    "lat": 12.902291,
-   "lon": 77.535794
+   "lon": 77.535794,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2887,
@@ -13136,7 +14779,10 @@
    "zone": "South Zone 1",
    "length_m": "152.7",
    "lat": 12.902605,
-   "lon": 77.534885
+   "lon": 77.534885,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2895,
@@ -13161,7 +14807,10 @@
    "zone": "South Zone 1",
    "length_m": "374.3",
    "lat": 12.91344,
-   "lon": 77.538943
+   "lon": 77.538943,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2899,
@@ -13186,7 +14835,10 @@
    "zone": "South Zone 1",
    "length_m": "233.3",
    "lat": 12.913656,
-   "lon": 77.537706
+   "lon": 77.537706,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2903,
@@ -13211,7 +14863,10 @@
    "zone": "South Zone 1",
    "length_m": "140.1",
    "lat": 12.911578,
-   "lon": 77.537616
+   "lon": 77.537616,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 2920,
@@ -13236,7 +14891,11 @@
    "zone": "South Zone 1",
    "length_m": "179.2",
    "lat": 12.909417,
-   "lon": 77.54839
+   "lon": 77.54839,
+   "wards": [
+    50,
+    51
+   ]
   },
   {
    "id": 8814,
@@ -13261,7 +14920,10 @@
    "zone": "South Zone 1",
    "length_m": "21.8",
    "lat": 12.912503,
-   "lon": 77.537159
+   "lon": 77.537159,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 9716,
@@ -13287,7 +14949,10 @@
    "zone": "South Zone 1",
    "length_m": "249.8",
    "lat": 12.888191,
-   "lon": 77.538459
+   "lon": 77.538459,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 1000924,
@@ -13312,7 +14977,10 @@
    "zone": "south",
    "length_m": "8.5",
    "lat": 12.884795,
-   "lon": 77.535922
+   "lon": 77.535922,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 1000925,
@@ -13337,7 +15005,10 @@
    "zone": "south",
    "length_m": "942.19",
    "lat": 12.8892,
-   "lon": 77.535756
+   "lon": 77.535756,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 1000926,
@@ -13362,7 +15033,10 @@
    "zone": "south",
    "length_m": "1015.25",
    "lat": 12.894376,
-   "lon": 77.531139
+   "lon": 77.531139,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 1000927,
@@ -13387,7 +15061,11 @@
    "zone": "south",
    "length_m": "1410.92",
    "lat": 12.89275,
-   "lon": 77.522448
+   "lon": 77.522448,
+   "wards": [
+    51,
+    52
+   ]
   },
   {
    "id": 1000933,
@@ -13412,7 +15090,10 @@
    "zone": "south",
    "length_m": "307.43",
    "lat": 12.897862,
-   "lon": 77.524717
+   "lon": 77.524717,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 1000934,
@@ -13437,7 +15118,10 @@
    "zone": "south",
    "length_m": "356.84",
    "lat": 12.899896,
-   "lon": 77.528099
+   "lon": 77.528099,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 1001141,
@@ -13462,7 +15146,10 @@
    "zone": "south",
    "length_m": "335.78",
    "lat": 12.914302,
-   "lon": 77.533898
+   "lon": 77.533898,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 1001172,
@@ -13487,7 +15174,10 @@
    "zone": "south",
    "length_m": "9.91",
    "lat": 12.90841,
-   "lon": 77.537626
+   "lon": 77.537626,
+   "wards": [
+    51
+   ]
   },
   {
    "id": 567,
@@ -13512,7 +15202,10 @@
    "zone": "South Zone 1",
    "length_m": "2400.0",
    "lat": 12.865857,
-   "lon": 77.543722
+   "lon": 77.543722,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 6022,
@@ -13537,7 +15230,10 @@
    "zone": "South Zone 1",
    "length_m": "375.2",
    "lat": 12.878282,
-   "lon": 77.547462
+   "lon": 77.547462,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 6045,
@@ -13562,7 +15258,10 @@
    "zone": "South Zone 1",
    "length_m": "514.8",
    "lat": 12.87376,
-   "lon": 77.531943
+   "lon": 77.531943,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 6046,
@@ -13587,7 +15286,10 @@
    "zone": "South Zone 1",
    "length_m": "692.7",
    "lat": 12.872191,
-   "lon": 77.534196
+   "lon": 77.534196,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 7299,
@@ -13612,7 +15314,10 @@
    "zone": "South Zone 1",
    "length_m": "920.1",
    "lat": 12.864257,
-   "lon": 77.540095
+   "lon": 77.540095,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 15923,
@@ -13637,7 +15342,11 @@
    "zone": "South Zone 1",
    "length_m": "427.8",
    "lat": 12.862771,
-   "lon": 77.546077
+   "lon": 77.546077,
+   "wards": [
+    40,
+    52
+   ]
   },
   {
    "id": 1000902,
@@ -13662,7 +15371,10 @@
    "zone": "soyth",
    "length_m": "544.17",
    "lat": 12.876768,
-   "lon": 77.515617
+   "lon": 77.515617,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000903,
@@ -13687,7 +15399,10 @@
    "zone": "soyth",
    "length_m": "94.53",
    "lat": 12.877092,
-   "lon": 77.515558
+   "lon": 77.515558,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000904,
@@ -13712,7 +15427,10 @@
    "zone": "soyth",
    "length_m": "191.49",
    "lat": 12.875502,
-   "lon": 77.514582
+   "lon": 77.514582,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000905,
@@ -13737,7 +15455,10 @@
    "zone": "soyth",
    "length_m": "218.26",
    "lat": 12.875204,
-   "lon": 77.515569
+   "lon": 77.515569,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000906,
@@ -13762,7 +15483,10 @@
    "zone": "soyth",
    "length_m": "68.86",
    "lat": 12.877573,
-   "lon": 77.515445
+   "lon": 77.515445,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000907,
@@ -13787,7 +15511,10 @@
    "zone": "soyth",
    "length_m": "105.79",
    "lat": 12.877573,
-   "lon": 77.516427
+   "lon": 77.516427,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000908,
@@ -13812,7 +15539,10 @@
    "zone": "soyth",
    "length_m": "44.38",
    "lat": 12.877176,
-   "lon": 77.516336
+   "lon": 77.516336,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000909,
@@ -13837,7 +15567,10 @@
    "zone": "soyth",
    "length_m": "59.65",
    "lat": 12.87751,
-   "lon": 77.515826
+   "lon": 77.515826,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000910,
@@ -13862,7 +15595,10 @@
    "zone": "soyth",
    "length_m": "183.74",
    "lat": 12.877113,
-   "lon": 77.515682
+   "lon": 77.515682,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000911,
@@ -13887,7 +15623,10 @@
    "zone": "soyth",
    "length_m": "154.57",
    "lat": 12.863309,
-   "lon": 77.525829
+   "lon": 77.525829,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000912,
@@ -13912,7 +15651,10 @@
    "zone": "soyth",
    "length_m": "133.13",
    "lat": 12.864878,
-   "lon": 77.526623
+   "lon": 77.526623,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000913,
@@ -13937,7 +15679,10 @@
    "zone": "soyth",
    "length_m": "35.3",
    "lat": 12.865296,
-   "lon": 77.526827
+   "lon": 77.526827,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000914,
@@ -13962,7 +15707,10 @@
    "zone": "soyth",
    "length_m": "27.83",
    "lat": 12.865359,
-   "lon": 77.527041
+   "lon": 77.527041,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000915,
@@ -13987,7 +15735,10 @@
    "zone": "soyth",
    "length_m": "33.71",
    "lat": 12.864753,
-   "lon": 77.527105
+   "lon": 77.527105,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000916,
@@ -14012,7 +15763,10 @@
    "zone": "soyth",
    "length_m": "3.89",
    "lat": 12.86436,
-   "lon": 77.526762
+   "lon": 77.526762,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000917,
@@ -14037,7 +15791,10 @@
    "zone": "soyth",
    "length_m": "75.8",
    "lat": 12.8648,
-   "lon": 77.52636
+   "lon": 77.52636,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000918,
@@ -14062,7 +15819,10 @@
    "zone": "soyth",
    "length_m": "97.6",
    "lat": 12.864664,
-   "lon": 77.525925
+   "lon": 77.525925,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000919,
@@ -14087,7 +15847,10 @@
    "zone": "soyth",
    "length_m": "114.95",
    "lat": 12.864507,
-   "lon": 77.525625
+   "lon": 77.525625,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000920,
@@ -14112,7 +15875,10 @@
    "zone": "soyth",
    "length_m": "7.24",
    "lat": 12.86378,
-   "lon": 77.526244
+   "lon": 77.526244,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000921,
@@ -14137,7 +15903,10 @@
    "zone": "soyth",
    "length_m": "1.05",
    "lat": 12.864361,
-   "lon": 77.526767
+   "lon": 77.526767,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1000935,
@@ -14162,7 +15931,10 @@
    "zone": "south",
    "length_m": "472.05",
    "lat": 12.870525,
-   "lon": 77.532442
+   "lon": 77.532442,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1001064,
@@ -14187,7 +15959,10 @@
    "zone": "west",
    "length_m": "2.97",
    "lat": 12.880533,
-   "lon": 77.515658
+   "lon": 77.515658,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1001181,
@@ -14212,7 +15987,10 @@
    "zone": "south",
    "length_m": "489.45",
    "lat": 12.875062,
-   "lon": 77.514876
+   "lon": 77.514876,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 1001182,
@@ -14237,7 +16015,10 @@
    "zone": "south",
    "length_m": "507.39",
    "lat": 12.869173,
-   "lon": 77.510506
+   "lon": 77.510506,
+   "wards": [
+    52
+   ]
   },
   {
    "id": 11774,
@@ -14264,7 +16045,11 @@
    "zone": "South Zone 2",
    "length_m": "350.7",
    "lat": 12.902209,
-   "lon": 77.575931
+   "lon": 77.575931,
+   "wards": [
+    53,
+    54
+   ]
   },
   {
    "id": 11775,
@@ -14291,7 +16076,10 @@
    "zone": "South Zone 2",
    "length_m": "290.1",
    "lat": 12.903298,
-   "lon": 77.57516
+   "lon": 77.57516,
+   "wards": [
+    53
+   ]
   },
   {
    "id": 11801,
@@ -14318,7 +16106,10 @@
    "zone": "South Zone 2",
    "length_m": "122.0",
    "lat": 12.89532,
-   "lon": 77.582811
+   "lon": 77.582811,
+   "wards": [
+    55
+   ]
   },
   {
    "id": 10678,
@@ -14343,7 +16134,12 @@
    "zone": "South Zone 2",
    "length_m": "2068.2",
    "lat": 12.893004,
-   "lon": 77.598745
+   "lon": 77.598745,
+   "wards": [
+    14,
+    56,
+    60
+   ]
   },
   {
    "id": 10689,
@@ -14368,7 +16164,12 @@
    "zone": "South Zone 2",
    "length_m": "722.0",
    "lat": 12.892958,
-   "lon": 77.598915
+   "lon": 77.598915,
+   "wards": [
+    56,
+    59,
+    60
+   ]
   },
   {
    "id": 11770,
@@ -14395,7 +16196,11 @@
    "zone": "South Zone 2",
    "length_m": "108.4",
    "lat": 12.880561,
-   "lon": 77.595343
+   "lon": 77.595343,
+   "wards": [
+    56,
+    57
+   ]
   },
   {
    "id": 11771,
@@ -14422,7 +16227,11 @@
    "zone": "South Zone 2",
    "length_m": "275.4",
    "lat": 12.880829,
-   "lon": 77.594767
+   "lon": 77.594767,
+   "wards": [
+    56,
+    57
+   ]
   },
   {
    "id": 10726,
@@ -14447,7 +16256,11 @@
    "zone": "South Zone 2",
    "length_m": "526.8",
    "lat": 12.887309,
-   "lon": 77.596996
+   "lon": 77.596996,
+   "wards": [
+    56,
+    58
+   ]
   },
   {
    "id": 11756,
@@ -14474,7 +16287,11 @@
    "zone": "South Zone 2",
    "length_m": "496.1",
    "lat": 12.887404,
-   "lon": 77.599106
+   "lon": 77.599106,
+   "wards": [
+    56,
+    58
+   ]
   },
   {
    "id": 11758,
@@ -14501,7 +16318,10 @@
    "zone": "South Zone 2",
    "length_m": "81.0",
    "lat": 12.888674,
-   "lon": 77.601131
+   "lon": 77.601131,
+   "wards": [
+    58
+   ]
   },
   {
    "id": 11759,
@@ -14528,7 +16348,10 @@
    "zone": "South Zone 2",
    "length_m": "65.0",
    "lat": 12.889174,
-   "lon": 77.600582
+   "lon": 77.600582,
+   "wards": [
+    58
+   ]
   },
   {
    "id": 11760,
@@ -14555,7 +16378,10 @@
    "zone": "South Zone 2",
    "length_m": "256.7",
    "lat": 12.888872,
-   "lon": 77.60101
+   "lon": 77.60101,
+   "wards": [
+    58
+   ]
   },
   {
    "id": 11761,
@@ -14582,7 +16408,10 @@
    "zone": "South Zone 2",
    "length_m": "151.1",
    "lat": 12.888604,
-   "lon": 77.600693
+   "lon": 77.600693,
+   "wards": [
+    58
+   ]
   },
   {
    "id": 11762,
@@ -14609,7 +16438,10 @@
    "zone": "South Zone 2",
    "length_m": "415.0",
    "lat": 12.888652,
-   "lon": 77.599788
+   "lon": 77.599788,
+   "wards": [
+    58
+   ]
   },
   {
    "id": 9308,
@@ -14634,7 +16466,10 @@
    "zone": "South Zone 2",
    "length_m": "233.9",
    "lat": 12.872908,
-   "lon": 77.611612
+   "lon": 77.611612,
+   "wards": [
+    59
+   ]
   },
   {
    "id": 11736,
@@ -14661,7 +16496,10 @@
    "zone": "South Zone 2",
    "length_m": "145.1",
    "lat": 12.890923,
-   "lon": 77.605285
+   "lon": 77.605285,
+   "wards": [
+    59
+   ]
   },
   {
    "id": 11737,
@@ -14688,7 +16526,10 @@
    "zone": "South Zone 2",
    "length_m": "100.4",
    "lat": 12.890746,
-   "lon": 77.604599
+   "lon": 77.604599,
+   "wards": [
+    59
+   ]
   },
   {
    "id": 11738,
@@ -14715,7 +16556,10 @@
    "zone": "South Zone 2",
    "length_m": "123.6",
    "lat": 12.890566,
-   "lon": 77.605136
+   "lon": 77.605136,
+   "wards": [
+    59
+   ]
   },
   {
    "id": 11739,
@@ -14742,7 +16586,11 @@
    "zone": "South Zone 2",
    "length_m": "133.2",
    "lat": 12.890088,
-   "lon": 77.604337
+   "lon": 77.604337,
+   "wards": [
+    58,
+    59
+   ]
   },
   {
    "id": 11740,
@@ -14769,7 +16617,10 @@
    "zone": "South Zone 2",
    "length_m": "181.8",
    "lat": 12.890826,
-   "lon": 77.605627
+   "lon": 77.605627,
+   "wards": [
+    59
+   ]
   },
   {
    "id": 11747,
@@ -14796,7 +16647,10 @@
    "zone": "South Zone 2",
    "length_m": "158.2",
    "lat": 12.892434,
-   "lon": 77.615013
+   "lon": 77.615013,
+   "wards": [
+    59
+   ]
   },
   {
    "id": 11749,
@@ -14823,7 +16677,10 @@
    "zone": "South Zone 2",
    "length_m": "173.4",
    "lat": 12.889548,
-   "lon": 77.605811
+   "lon": 77.605811,
+   "wards": [
+    59
+   ]
   },
   {
    "id": 354,
@@ -14848,7 +16705,12 @@
    "zone": "South Zone 2",
    "length_m": "2250.0",
    "lat": 12.905774,
-   "lon": 77.608525
+   "lon": 77.608525,
+   "wards": [
+    17,
+    18,
+    60
+   ]
   },
   {
    "id": 10708,
@@ -14873,7 +16735,11 @@
    "zone": "South Zone 2",
    "length_m": "921.4",
    "lat": 12.902034,
-   "lon": 77.601087
+   "lon": 77.601087,
+   "wards": [
+    14,
+    60
+   ]
   },
   {
    "id": 10709,
@@ -14898,7 +16764,11 @@
    "zone": "South Zone 2",
    "length_m": "248.7",
    "lat": 12.905959,
-   "lon": 77.603851
+   "lon": 77.603851,
+   "wards": [
+    14,
+    60
+   ]
   },
   {
    "id": 10710,
@@ -14923,7 +16793,10 @@
    "zone": "South Zone 2",
    "length_m": "213.0",
    "lat": 12.905405,
-   "lon": 77.603832
+   "lon": 77.603832,
+   "wards": [
+    60
+   ]
   },
   {
    "id": 12019,
@@ -14950,7 +16823,10 @@
    "zone": "South Zone 2",
    "length_m": "50.7",
    "lat": 12.89224,
-   "lon": 77.629748
+   "lon": 77.629748,
+   "wards": [
+    62
+   ]
   },
   {
    "id": 12020,
@@ -14977,7 +16853,10 @@
    "zone": "South Zone 2",
    "length_m": "54.0",
    "lat": 12.892248,
-   "lon": 77.629476
+   "lon": 77.629476,
+   "wards": [
+    62
+   ]
   },
   {
    "id": 12021,
@@ -15004,7 +16883,11 @@
    "zone": "South Zone 2",
    "length_m": "51.1",
    "lat": 12.892342,
-   "lon": 77.629205
+   "lon": 77.629205,
+   "wards": [
+    62,
+    65
+   ]
   },
   {
    "id": 12022,
@@ -15031,7 +16914,11 @@
    "zone": "South Zone 2",
    "length_m": "47.0",
    "lat": 12.892395,
-   "lon": 77.628924
+   "lon": 77.628924,
+   "wards": [
+    62,
+    65
+   ]
   },
   {
    "id": 9400,
@@ -15056,7 +16943,11 @@
    "zone": "South Zone 1",
    "length_m": "376.5",
    "lat": 12.88651,
-   "lon": 77.632356
+   "lon": 77.632356,
+   "wards": [
+    35,
+    65
+   ]
   },
   {
    "id": 8329,
@@ -15081,7 +16972,11 @@
    "zone": "South Zone 2",
    "length_m": "405.7",
    "lat": 12.870694,
-   "lon": 77.654535
+   "lon": 77.654535,
+   "wards": [
+    34,
+    66
+   ]
   },
   {
    "id": 8330,
@@ -15106,7 +17001,11 @@
    "zone": "South Zone 2",
    "length_m": "389.0",
    "lat": 12.870729,
-   "lon": 77.654532
+   "lon": 77.654532,
+   "wards": [
+    34,
+    66
+   ]
   },
   {
    "id": 8339,
@@ -15131,7 +17030,10 @@
    "zone": "South Zone 2",
    "length_m": "78.6",
    "lat": 12.878298,
-   "lon": 77.639598
+   "lon": 77.639598,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8340,
@@ -15156,7 +17058,10 @@
    "zone": "South Zone 2",
    "length_m": "89.9",
    "lat": 12.878969,
-   "lon": 77.640546
+   "lon": 77.640546,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8342,
@@ -15181,7 +17086,10 @@
    "zone": "South Zone 2",
    "length_m": "115.3",
    "lat": 12.878343,
-   "lon": 77.641044
+   "lon": 77.641044,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8343,
@@ -15206,7 +17114,10 @@
    "zone": "South Zone 2",
    "length_m": "116.1",
    "lat": 12.877952,
-   "lon": 77.640801
+   "lon": 77.640801,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8344,
@@ -15231,7 +17142,10 @@
    "zone": "South Zone 2",
    "length_m": "118.2",
    "lat": 12.877889,
-   "lon": 77.640457
+   "lon": 77.640457,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8345,
@@ -15256,7 +17170,10 @@
    "zone": "South Zone 2",
    "length_m": "109.6",
    "lat": 12.877879,
-   "lon": 77.640087
+   "lon": 77.640087,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8346,
@@ -15281,7 +17198,10 @@
    "zone": "South Zone 2",
    "length_m": "139.5",
    "lat": 12.879006,
-   "lon": 77.640732
+   "lon": 77.640732,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8347,
@@ -15306,7 +17226,10 @@
    "zone": "South Zone 2",
    "length_m": "123.1",
    "lat": 12.878162,
-   "lon": 77.639313
+   "lon": 77.639313,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8349,
@@ -15331,7 +17254,10 @@
    "zone": "South Zone 2",
    "length_m": "103.0",
    "lat": 12.881557,
-   "lon": 77.639498
+   "lon": 77.639498,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8350,
@@ -15356,7 +17282,10 @@
    "zone": "South Zone 2",
    "length_m": "227.6",
    "lat": 12.88016,
-   "lon": 77.640355
+   "lon": 77.640355,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8351,
@@ -15381,7 +17310,10 @@
    "zone": "South Zone 2",
    "length_m": "39.3",
    "lat": 12.881089,
-   "lon": 77.638358
+   "lon": 77.638358,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8352,
@@ -15406,7 +17338,10 @@
    "zone": "South Zone 2",
    "length_m": "126.5",
    "lat": 12.881097,
-   "lon": 77.638365
+   "lon": 77.638365,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8353,
@@ -15431,7 +17366,10 @@
    "zone": "South Zone 2",
    "length_m": "110.7",
    "lat": 12.879856,
-   "lon": 77.637167
+   "lon": 77.637167,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 8354,
@@ -15456,7 +17394,10 @@
    "zone": "South Zone 2",
    "length_m": "132.2",
    "lat": 12.878845,
-   "lon": 77.637829
+   "lon": 77.637829,
+   "wards": [
+    66
+   ]
   },
   {
    "id": 15936,
@@ -15483,7 +17424,10 @@
    "zone": "South Zone 2",
    "length_m": "305.4",
    "lat": 12.87822,
-   "lon": 77.650836
+   "lon": 77.650836,
+   "wards": [
+    67
+   ]
   },
   {
    "id": 10834,
@@ -15508,7 +17452,11 @@
    "zone": "South Zone 2",
    "length_m": "647.3",
    "lat": 12.924155,
-   "lon": 77.648429
+   "lon": 77.648429,
+   "wards": [
+    70,
+    72
+   ]
   },
   {
    "id": 10840,
@@ -15533,7 +17481,11 @@
    "zone": "South Zone 2",
    "length_m": "465.5",
    "lat": 12.921053,
-   "lon": 77.647291
+   "lon": 77.647291,
+   "wards": [
+    70,
+    72
+   ]
   },
   {
    "id": 10842,
@@ -15558,7 +17510,10 @@
    "zone": "South Zone 2",
    "length_m": "192.0",
    "lat": 12.919953,
-   "lon": 77.647236
+   "lon": 77.647236,
+   "wards": [
+    70
+   ]
   },
   {
    "id": 10843,
@@ -15583,7 +17538,10 @@
    "zone": "South Zone 2",
    "length_m": "120.2",
    "lat": 12.920701,
-   "lon": 77.645874
+   "lon": 77.645874,
+   "wards": [
+    70
+   ]
   },
   {
    "id": 10844,
@@ -15608,7 +17566,10 @@
    "zone": "South Zone 2",
    "length_m": "119.4",
    "lat": 12.920686,
-   "lon": 77.64695
+   "lon": 77.64695,
+   "wards": [
+    70
+   ]
   },
   {
    "id": 15944,
@@ -15635,7 +17596,10 @@
    "zone": "South Zone 2",
    "length_m": "590.2",
    "lat": 12.913721,
-   "lon": 77.653661
+   "lon": 77.653661,
+   "wards": [
+    70
+   ]
   },
   {
    "id": 15945,
@@ -15662,7 +17626,10 @@
    "zone": "South Zone 2",
    "length_m": "91.6",
    "lat": 12.918079,
-   "lon": 77.653228
+   "lon": 77.653228,
+   "wards": [
+    70
+   ]
   },
   {
    "id": 15946,
@@ -15689,7 +17656,10 @@
    "zone": "South Zone 2",
    "length_m": "92.4",
    "lat": 12.918897,
-   "lon": 77.65287
+   "lon": 77.65287,
+   "wards": [
+    70
+   ]
   },
   {
    "id": 15947,
@@ -15716,7 +17686,10 @@
    "zone": "South Zone 2",
    "length_m": "164.4",
    "lat": 12.918902,
-   "lon": 77.653194
+   "lon": 77.653194,
+   "wards": [
+    70
+   ]
   },
   {
    "id": 15948,
@@ -15743,7 +17716,11 @@
    "zone": "South Zone 2",
    "length_m": "301.2",
    "lat": 12.918079,
-   "lon": 77.653228
+   "lon": 77.653228,
+   "wards": [
+    70,
+    71
+   ]
   },
   {
    "id": 136,
@@ -15768,7 +17745,10 @@
    "zone": "South Zone 2",
    "length_m": "1060.0",
    "lat": 12.924595,
-   "lon": 77.647791
+   "lon": 77.647791,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 5197,
@@ -15793,7 +17773,11 @@
    "zone": "South Zone 2",
    "length_m": "930.0",
    "lat": 12.920649,
-   "lon": 77.638589
+   "lon": 77.638589,
+   "wards": [
+    30,
+    72
+   ]
   },
   {
    "id": 6833,
@@ -15818,7 +17802,10 @@
    "zone": "South Zone 2",
    "length_m": "1200.0",
    "lat": 12.914118,
-   "lon": 77.627091
+   "lon": 77.627091,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 6834,
@@ -15843,7 +17830,10 @@
    "zone": "South Zone 2",
    "length_m": "270.0",
    "lat": 12.914945,
-   "lon": 77.62811
+   "lon": 77.62811,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 6835,
@@ -15868,7 +17858,10 @@
    "zone": "South Zone 2",
    "length_m": "265.0",
    "lat": 12.915462,
-   "lon": 77.628773
+   "lon": 77.628773,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 6836,
@@ -15893,7 +17886,10 @@
    "zone": "South Zone 2",
    "length_m": "254.9",
    "lat": 12.915265,
-   "lon": 77.630025
+   "lon": 77.630025,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 6837,
@@ -15918,7 +17914,10 @@
    "zone": "South Zone 2",
    "length_m": "132.7",
    "lat": 12.915229,
-   "lon": 77.629916
+   "lon": 77.629916,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 6838,
@@ -15943,7 +17942,10 @@
    "zone": "South Zone 2",
    "length_m": "157.8",
    "lat": 12.915369,
-   "lon": 77.629328
+   "lon": 77.629328,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 10820,
@@ -15968,7 +17970,11 @@
    "zone": "South Zone 2",
    "length_m": "635.2",
    "lat": 12.910473,
-   "lon": 77.6279
+   "lon": 77.6279,
+   "wards": [
+    63,
+    72
+   ]
   },
   {
    "id": 10821,
@@ -15993,7 +17999,10 @@
    "zone": "South Zone 2",
    "length_m": "203.9",
    "lat": 12.90995,
-   "lon": 77.631923
+   "lon": 77.631923,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 10826,
@@ -16018,7 +18027,10 @@
    "zone": "South Zone 2",
    "length_m": "91.7",
    "lat": 12.910399,
-   "lon": 77.631184
+   "lon": 77.631184,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 10828,
@@ -16043,7 +18055,10 @@
    "zone": "South Zone 2",
    "length_m": "222.9",
    "lat": 12.911358,
-   "lon": 77.632975
+   "lon": 77.632975,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 10830,
@@ -16068,7 +18083,10 @@
    "zone": "South Zone 2",
    "length_m": "184.6",
    "lat": 12.911338,
-   "lon": 77.634326
+   "lon": 77.634326,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 10831,
@@ -16093,7 +18111,10 @@
    "zone": "South Zone 2",
    "length_m": "105.2",
    "lat": 12.910654,
-   "lon": 77.633973
+   "lon": 77.633973,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 10832,
@@ -16118,7 +18139,10 @@
    "zone": "South Zone 2",
    "length_m": "171.1",
    "lat": 12.911331,
-   "lon": 77.634678
+   "lon": 77.634678,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 10833,
@@ -16143,7 +18167,10 @@
    "zone": "South Zone 2",
    "length_m": "117.5",
    "lat": 12.911338,
-   "lon": 77.634326
+   "lon": 77.634326,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15925,
@@ -16170,7 +18197,10 @@
    "zone": "South Zone 2",
    "length_m": "288.0",
    "lat": 12.914757,
-   "lon": 77.632993
+   "lon": 77.632993,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15926,
@@ -16197,7 +18227,10 @@
    "zone": "South Zone 2",
    "length_m": "130.3",
    "lat": 12.913015,
-   "lon": 77.635281
+   "lon": 77.635281,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15927,
@@ -16224,7 +18257,10 @@
    "zone": "South Zone 2",
    "length_m": "119.7",
    "lat": 12.91303,
-   "lon": 77.634088
+   "lon": 77.634088,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15928,
@@ -16251,7 +18287,10 @@
    "zone": "South Zone 2",
    "length_m": "246.0",
    "lat": 12.91343,
-   "lon": 77.635253
+   "lon": 77.635253,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15929,
@@ -16278,7 +18317,10 @@
    "zone": "South Zone 2",
    "length_m": "203.8",
    "lat": 12.913971,
-   "lon": 77.635314
+   "lon": 77.635314,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15930,
@@ -16305,7 +18347,10 @@
    "zone": "South Zone 2",
    "length_m": "198.0",
    "lat": 12.915256,
-   "lon": 77.635241
+   "lon": 77.635241,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15931,
@@ -16332,7 +18377,10 @@
    "zone": "South Zone 2",
    "length_m": "97.5",
    "lat": 12.914977,
-   "lon": 77.633905
+   "lon": 77.633905,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15932,
@@ -16359,7 +18407,10 @@
    "zone": "South Zone 2",
    "length_m": "158.8",
    "lat": 12.914856,
-   "lon": 77.635349
+   "lon": 77.635349,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15933,
@@ -16386,7 +18437,10 @@
    "zone": "South Zone 2",
    "length_m": "323.4",
    "lat": 12.914536,
-   "lon": 77.633454
+   "lon": 77.633454,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15934,
@@ -16413,7 +18467,10 @@
    "zone": "South Zone 2",
    "length_m": "284.8",
    "lat": 12.914859,
-   "lon": 77.63346
+   "lon": 77.63346,
+   "wards": [
+    72
+   ]
   },
   {
    "id": 15939,
@@ -16440,7 +18497,10 @@
    "zone": "South Zone 2",
    "length_m": "172.5",
    "lat": 12.910291,
-   "lon": 77.636588
+   "lon": 77.636588,
+   "wards": [
+    72
+   ]
   }
  ]
 }
