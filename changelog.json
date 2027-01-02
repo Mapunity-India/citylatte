@@ -2877,5 +2877,18 @@
     "bscc/vault/naksha-works-south.json"
    ]
   }
+ },
+ {
+  "id": "naksha-map-browse",
+  "date": "2027-01-02",
+  "change": "The Map tab of naksha.html can be browsed by ward: a sidebar beside the map lists all 72 wards with their work counts, the ward boundaries are a layer on the map (a layer control ticks Ward boundaries and Works on and off) and a ward can be picked from the list or clicked on the map. Picking one highlights the ward, zooms the map to it and lists the works tagged with it in the sidebar; 'all wards' clears the pick and returns to the whole corporation",
+  "scope": "bscc/naksha.html",
+  "check": {
+   "type": "contains",
+   "pattern": "id=\"nk-wlist\"",
+   "paths": [
+    "bscc/naksha.html"
+   ]
+  }
  }
 ]

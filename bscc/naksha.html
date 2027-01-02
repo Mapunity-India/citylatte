@@ -209,6 +209,22 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
 .footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:2px; border-top:2px solid #E9B422; border-bottom:2px solid #B3212D; background:rgba(0,0,0,0.12); }
 .footer p { margin: 0 0 6px; line-height: 1.5; }
 .footer{font-size:13px !important}
+.nk-browse{display:flex;gap:18px;align-items:flex-start}
+.nk-side{flex:0 0 320px;max-height:72vh;overflow:auto;border:1px solid var(--border);border-radius:6px;padding:8px 4px 10px;background:var(--surface)}
+.nk-side__h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);padding:0 10px 6px}
+.nk-wlist{list-style:none;margin:0;padding:0}
+.nk-wlist button{display:flex;width:100%;gap:8px;align-items:baseline;border:0;background:none;padding:6px 10px;cursor:pointer;text-align:left;font-family:var(--font-body);font-size:13px;color:var(--text);border-radius:4px}
+.nk-wlist button:hover{background:var(--surface-warm)}
+.nk-wlist button.on{background:var(--accent-dim);color:var(--accent)}
+.nk-wlist .n{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);flex:0 0 22px}
+.nk-wlist .c{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
+.nk-works{border-top:1px solid var(--border);margin:8px 6px 0;padding:10px 4px 0}
+.nk-works h3{font-family:var(--font-display);font-size:20px;font-weight:400;margin:0 0 2px}
+.nk-works .sub{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:0 0 8px}
+.nk-works ul{list-style:none;margin:0;padding:0}
+.nk-works li{padding:6px 0;border-bottom:1px dotted var(--border);font-size:12.5px;line-height:1.4}
+.nk-works li .m{display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--text-dim);margin-top:2px}
+.nk-mapwrap{flex:1;min-width:0}
 #nkmap{height:72vh;min-height:520px;width:100%;border:1px solid rgba(0,0,0,.09);border-radius:6px;background:#f2eee9}
 .nk-leg{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0 0;font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
 .nk-leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
@@ -1108,13 +1124,22 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
   </div>
 
   <div class="tabpanel" id="tab-map" hidden>
-    <p class="mapcap">The 629 works inside the corporation, drawn where they lie. Click one for its record.</p>
-    <div id="nkmap"></div>
-    <div class="nk-leg">
-      <span><i style="background:#b05529"></i>South Corp</span>
-      <span><i style="background:#2563eb"></i>BWSSB</span>
-      <span><i style="background:#65a30d"></i>B-SMILE</span>
-      <span><i style="background:#78716c"></i>other corporations</span>
+    <p class="mapcap">The 629 works inside the corporation, drawn where they lie. Pick a ward &mdash; from the list or on the map &mdash; to zoom to it and list its works.</p>
+    <div class="nk-browse">
+      <aside class="nk-side">
+        <div class="nk-side__h">Wards</div>
+        <ul class="nk-wlist" id="nk-wlist"></ul>
+        <div class="nk-works" id="nk-works" hidden></div>
+      </aside>
+      <div class="nk-mapwrap">
+        <div id="nkmap"></div>
+        <div class="nk-leg">
+          <span><i style="background:#b05529"></i>South Corp</span>
+          <span><i style="background:#2563eb"></i>BWSSB</span>
+          <span><i style="background:#65a30d"></i>B-SMILE</span>
+          <span><i style="background:#78716c"></i>other corporations</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1133,8 +1158,83 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
   }
   tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tab')); }); });
 
-  var map = null;
+  var map = null, wardLayers = {}, selected = null, worksLayer = null;
   function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function ring(r) { return r.map(function (p) { return [p[1], p[0]]; }); }
+  function wname(n) { var w = window.WARD_DATA.wards[n - 1]; return w ? w.name : ''; }
+
+  function renderWorks(n) {
+    var box = document.getElementById('nk-works');
+    if (!box) return;
+    var ws = NK_WORKS.features.filter(function (f) { return f.properties.wards.indexOf(n) >= 0; });
+    var h = '<h3>' + esc(wname(n)) + '</h3><p class="sub">Ward ' + n + ' &middot; ' + ws.length + ' work' + (ws.length === 1 ? '' : 's') + ' &middot; <a href="#" id="nk-all">all wards</a></p>';
+    if (!ws.length) h += '<p class="mapnote">No works on Naksha in this ward.</p>';
+    else {
+      h += '<ul>';
+      ws.forEach(function (f) {
+        var p = f.properties;
+        h += '<li>' + esc(p.name) + '<span class="m">' + esc(p.ag) + ' &middot; ' + esc(p.st) +
+             (p.est ? ' &middot; &#8377;' + esc(p.est) + ' Cr' : '') + '</span></li>';
+      });
+      h += '</ul>';
+    }
+    box.innerHTML = h;
+    box.hidden = false;
+    var side = box.closest('.nk-side');
+    if (side) side.scrollTop = box.offsetTop - side.offsetTop - 8;
+  }
+
+  function clearWard() {
+    if (selected && wardLayers[selected]) wardLayers[selected].eachLayer(function (l) {
+      l.setStyle({ color: '#b05529', weight: 1, opacity: .3, fillOpacity: .02 });
+    });
+    selected = null;
+    [].forEach.call(document.querySelectorAll('#nk-wlist button'), function (b) { b.classList.remove('on'); });
+    var box = document.getElementById('nk-works');
+    if (box) { box.hidden = true; box.innerHTML = ''; }
+    if (map && worksLayer) map.fitBounds(worksLayer.getBounds(), { padding: [10, 10] });
+  }
+
+  function selectWard(n) {
+    if (!map) return;
+    if (selected && wardLayers[selected]) wardLayers[selected].eachLayer(function (l) {
+      l.setStyle({ color: '#b05529', weight: 1, opacity: .3, fillOpacity: .02 });
+    });
+    selected = n;
+    var g = wardLayers[n];
+    if (g) {
+      g.eachLayer(function (l) { l.setStyle({ color: '#b05529', weight: 2.4, opacity: 1, fillOpacity: .12 }); });
+      map.fitBounds(g.getBounds(), { padding: [20, 20] });
+    }
+    [].forEach.call(document.querySelectorAll('#nk-wlist button'), function (b) {
+      b.classList.toggle('on', +b.getAttribute('data-ward') === n);
+    });
+    renderWorks(n);
+  }
+
+  function buildList() {
+    var ul = document.getElementById('nk-wlist');
+    if (!ul || ul.children.length) return;
+    var counts = {};
+    NK_WORKS.features.forEach(function (f) {
+      f.properties.wards.forEach(function (w) { counts[w] = (counts[w] || 0) + 1; });
+    });
+    var h = '';
+    for (var i = 1; i <= 72; i++) {
+      h += '<li><button type="button" data-ward="' + i + '"><span class="n">' + (i < 10 ? '0' : '') + i + '</span>' +
+           esc(wname(i)) + '<span class="c">' + (counts[i] || 0) + '</span></button></li>';
+    }
+    ul.innerHTML = h;
+    ul.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-ward]') : null;
+      if (b) selectWard(+b.getAttribute('data-ward'));
+    });
+    var side = ul.parentNode;
+    if (side) side.addEventListener('click', function (e) {
+      if (e.target && e.target.id === 'nk-all') { e.preventDefault(); clearWard(); }
+    });
+  }
+
   function showMap() {
     var el = document.getElementById('nkmap');
     if (!el) return;
@@ -1152,14 +1252,21 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
     var errs = 0;
     street.on('tileerror', function () { if (++errs === 4 && map.hasLayer(street)) { map.removeLayer(street); osm.addTo(map); } });
 
-    function ring(r) { return r.map(function (p) { return [p[1], p[0]]; }); }
     window.WARD_DATA.boundary.forEach(function (poly) {
       poly.forEach(function (r) { L.polygon(ring(r), { color: '#b3212d', weight: 2.5, fill: false, opacity: .9 }).addTo(map); });
     });
-    window.WARD_DATA.wards.forEach(function (w) {
+
+    var wardGroup = L.layerGroup().addTo(map);
+    window.WARD_DATA.wards.forEach(function (w, idx) {
+      var n = idx + 1, g = L.featureGroup();
       w.rings.forEach(function (poly) { poly.forEach(function (r) {
-        L.polygon(ring(r), { color: '#b05529', weight: 1, opacity: .3, fill: false }).addTo(map);
+        var shape = L.polygon(ring(r), { color: '#b05529', weight: 1, opacity: .3, fill: true, fillColor: '#b05529', fillOpacity: .02 });
+        shape.on('click', function () { selectWard(n); });
+        shape.bindTooltip(n + ' ' + w.name, { sticky: true });
+        g.addLayer(shape);
       }); });
+      g.addTo(wardGroup);
+      wardLayers[n] = g;
     });
 
     var COL = { 'South Corp': '#b05529', 'BWSSB': '#2563eb', 'BSMILE': '#65a30d' };
@@ -1168,9 +1275,13 @@ table.roads.reg th:nth-child(7),table.roads.reg td:nth-child(7){min-width:96px}
       onEachFeature: function (f, layer) {
         var p = f.properties;
         layer.bindPopup('<b>' + esc(p.name) + '</b><br>' + esc(p.ag) + ' &middot; ' + esc(p.st) +
-          (p.est ? ' &middot; &#8377;' + esc(p.est) + ' Cr' : '') + '<br>Ward' + (p.wards.length>1?'s ':' ') + p.wards.join(', '));
+          (p.est ? ' &middot; &#8377;' + esc(p.est) + ' Cr' : '') + '<br>Ward' + (p.wards.length > 1 ? 's ' : ' ') + p.wards.join(', '));
       }
     }).addTo(map);
+    worksLayer = works;
+
+    L.control.layers(null, { 'Ward boundaries': wardGroup, 'Works': works }, { collapsed: false, position: 'topright' }).addTo(map);
+    buildList();
     map.fitBounds(works.getBounds(), { padding: [10, 10] });
   }
 })();
